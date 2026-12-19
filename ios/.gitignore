@@ -9,3 +9,4 @@ xcuserdata/
 *.xcuserstate
 build/
 DerivedData/
+*.xcodeproj/project.xcworkspace/
