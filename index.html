@@ -376,7 +376,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-19_19:49"></script>
+<script src="pics.js?v=2026-12-19_19:58"></script>
 <script>
 {
 // ---------- data ----------
@@ -405,7 +405,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-19 19:49';
+const VERSION = '2026-12-19 19:58';
 const START = {};
 
 // ---------- state ----------
@@ -567,7 +567,9 @@ async function speak(text,opt={}){
   if(HUSH&&!opt.force){HUSHED=[text,opt];return}
   const id=++speakId;musDuck(1);
   try{if(NAT)NAT.postMessage({cmd:'stop'});else synth.cancel()}catch(e){}
-  const parts=text.split('|').map(t=>t.trim()).filter(Boolean);
+  const parts0=text.split('|').map(t=>t.trim()).filter(Boolean),parts=[];
+  // slutar en mening på "bokstaven r" säger vi bokstaven en gång till för sig själv: "Bokstaven r. r."
+  parts0.forEach((t,i)=>{parts.push(t);const m=t.match(/bokstaven ([a-zåäö])[.!?]?$/i);if(m&&(parts0[i+1]||'').replace(/[.!?]/g,'').toLowerCase()!==m[1].toLowerCase())parts.push(m[1].toLowerCase()+'.')});
   for(let k=0;k<parts.length;k++){
     if(id!==speakId)return;
     await say1(parts[k],opt,id);
@@ -715,6 +717,7 @@ const CHANGELOG=[
     'Testfamilj under kugghjulet: visar en påhittad stor familj utan att spara något.',
     'Rita bokstaven: spelet väntar en och en halv sekund efter att fingret släppts innan det bedömer, så man hinner rita fler streck.',
     'Ägget: mätaren medan ägget vilar börjar där den är i stället för att rusa från noll, och ägget säger inte längre schh.',
+    'Slutar en mening på "bokstaven r" säger rösten bokstaven en gång till för sig själv: "bokstaven r. r."',
     'Musikknappen sitter uppe till höger bredvid kugghjulet. Klistermärkesboken finns bara nere till vänster i skogen, utan siffra.',
     'När djuren sover visas en klocka mitt i skogen. Svaga blinkande visare visar när man kan leka igen, och spelet säger till exempel "Vi kan leka igen om 10 minuter". Speltiden börjar om när solen går upp efter nattleken.',
     'Natt: alla sover inne i husen (💤) och går inte omkring. Ett tryck på en förälder i skogen tar en inte längre in i ett hus, man måste dra dit föräldern.',
