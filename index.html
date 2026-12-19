@@ -404,7 +404,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-19_22:29"></script>
+<script src="pics.js?v=2026-12-19_22:35"></script>
 <script>
 {
 // ---------- data ----------
@@ -433,7 +433,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-19 22:29';
+const VERSION = '2026-12-19 22:35';
 const START = {};
 
 // ---------- state ----------
@@ -771,6 +771,7 @@ const CHANGELOG=[
     'Sjön i skogen har flyttat till höger, så att ingen gång går över den. Ungarna får också stå längre ut till höger nu när Aa-knappen sitter till vänster.',
     'Under kugghjulet finns knappen Leta efter ny version. Den frågar GitHub direkt, utan cache, och erbjuder omstart om det finns en nyare version.',
     'De gamla minispelen är borttagna: Mata monstret, Första ljudet, den långa Bygg ordet och den gamla skärmen Välj ditt djur. Inget av dem gick att nå i spelet längre (bara de två första gick att testa under kugghjulet). Bokstavsboken (Aa) finns kvar.',
+    'Djuren är skarpa överallt på iPad: färgerna räknas nu ut direkt i stället för med SVG-filter, som Safari ritade i låg upplösning (pixligt). Det gör också skogen lättare att rita.',
     'Efter namnbubblorna upprepas namnet, bokstäverna räknas och sägs, och man får höra något roligt om namnet (till exempel att det blir likadant baklänges).',
     'Nytt spel när en unge kläcks: namnet står i såpbubblor på rad. Man spräcker dem en i taget, och namnet avslöjas och läses upp först när alla är spräckta. Det ersätter frågan om vilken bokstav namnet börjar på.',
     'Rutorna i Var i ordet-leken syns nu tydligt i husen, även på enhörningens molngolv.',
@@ -1170,21 +1171,34 @@ function petOf(k){const A=petAll();return A.pets[k]}
 const HUES=[0,95,150,200,255,310,335];
 const PALE=['kanin','enhörning']; // vita/grå djur färgas in lite först så att färgtonen syns
 const RB=1000; // regnbåge: ett eget färgvärde, 1 chans på 12 (eller garanterad när man har 10+ djur utan någon regnbåge)
+// Djurens färger räknas ut direkt i färgkoderna i stället för med SVG-filter. Filter ritas i låg upplösning
+// i Safari/iPad (pixligt) och är tunga att rita. Samma matte som feColorMatrix (sRGB), så färgerna blir desamma.
+const RCC={};
+function recol(svg,f){return svg.replace(/#([0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3})(?![0-9a-zA-Z_-])/g,(m,h)=>{
+  if(h.length===3)h=[...h].map(c=>c+c).join('');
+  const c=[0,2,4].map(i=>parseInt(h.slice(i,i+2),16)/255),o=f(c).map(v=>Math.round(Math.max(0,Math.min(1,v))*255).toString(16).padStart(2,'0')).join('');
+  return '#'+o+(h.length===8?h.slice(6):'')})}
+const cm=(M,c)=>[0,1,2].map(r=>Math.max(0,Math.min(1,M[r][0]*c[0]+M[r][1]*c[1]+M[r][2]*c[2])));
+function hueM(d){const a=d*Math.PI/180,C=Math.cos(a),N=Math.sin(a);return [
+  [.213+C*.787-N*.213,.715-C*.715-N*.715,.072-C*.072+N*.928],
+  [.213-C*.213+N*.143,.715+C*.285+N*.140,.072-C*.072-N*.283],
+  [.213-C*.213-N*.787,.715-C*.715+N*.715,.072+C*.928+N*.072]]}
+function satM(v){return [[.213+.787*v,.715-.715*v,.072-.072*v],[.213-.213*v,.715+.285*v,.072-.072*v],[.213-.213*v,.715-.715*v,.072+.928*v]]}
 const RBC=['#ff4fa3','#ff2e63','#ff8a1f','#ffd60a','#2ed158','#1e9bff','#a14dff','#ff6ad5']; // med rosa i båda ändar
-function rbInner(k){const P=window.PICS[k],id='rb'+KINDS.findIndex(K=>K.k===k);
+function rbInner(k){const P=window.PICS[k],id='rb'+KINDS.findIndex(K=>K.k===k),ck='rb|'+k;
+  if(!RCC[ck])RCC[ck]=[recol(P,c=>{const a=2.4*c[0]+4.8*c[1]+c[2]-2.6;return [a,a,a]}),recol(P,c=>{const g=.45+.2*c[0]+.4*c[1]+.08*c[2];return [g,g,g]})];
+  const [mk,gr]=RCC[ck];
   return `<defs><linearGradient id="${id}g" gradientUnits="userSpaceOnUse" x1="15" y1="15" x2="85" y2="85">${RBC.map((c,i)=>`<stop offset="${i/(RBC.length-1)}" stop-color="${c}"/>`).join('')}</linearGradient>
-  <filter id="${id}l" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".2 .4 .08 0 .45  .2 .4 .08 0 .45  .2 .4 .08 0 .45  0 0 0 1 0"/></filter>
-  <filter id="${id}m" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  2.4 4.8 1 0 -2.6"/></filter>
-  <mask id="${id}k"><g filter="url(#${id}m)">${P}</g></mask></defs>${P}<g mask="url(#${id}k)"><g filter="url(#${id}l)">${P}</g><rect width="100" height="100" fill="url(#${id}g)" style="mix-blend-mode:multiply"/></g>`}
+  <mask id="${id}k">${mk}</mask></defs>${P}<g mask="url(#${id}k)">${gr}<rect width="100" height="100" fill="url(#${id}g)" style="mix-blend-mode:multiply"/></g>`}
 function allHues(){const h=S.album.map(a=>a.hue||0);Object.values(petAll().pets).forEach(p=>{if(p.stage==='grow'&&p.name){h.push(p.hue||0);if(p.tw)h.push(p.tw.hue||0);if(p.tw2)h.push(p.tw2.hue||0)}});return h}
 function pickHue(not){const H=allHues();if(H.length>=10&&!H.includes(RB))return RB;
   return Math.random()<1/12?RB:rnd(HUES.filter(h=>h!==not))}
 function ainner(k,h){
   if(h===RB&&window.PICS[k])return rbInner(k);
   if(!h||!window.PICS[k])return window.PICS[k]||'';
-  const m='.97 0 0 0 0 0 .78 0 0 0 0 0 .62 0 0 0 0 0 1 0'; // vitt blir varmt pastell, sedan vrids färgtonen
-  const id='hu'+h+(PALE.includes(k)?'p':'');
-  return `<filter id="${id}" color-interpolation-filters="sRGB">${PALE.includes(k)?`<feColorMatrix type="matrix" values="${m}"/><feColorMatrix type="saturate" values="1.6"/>`:''}<feColorMatrix type="hueRotate" values="${h}"/></filter><g filter="url(#${id})">${window.PICS[k]}</g>`;
+  const ck=k+'|'+h;if(RCC[ck])return RCC[ck];
+  const pale=PALE.includes(k),H=hueM(h),Sa=satM(1.6),Pm=[[.97,0,0],[0,.78,0],[0,0,.62]]; // vitt blir varmt pastell, sedan vrids färgtonen
+  return RCC[ck]=recol(window.PICS[k],c=>cm(H,pale?cm(Sa,cm(Pm,c)):c));
 }
 const apic=(k,h)=>window.PICS[k]?`<svg viewBox="0 0 100 100" class="art" role="img" aria-label="${k}">${ainner(k,h)}</svg>`:window.pic(k);
 const hueOf=k=>ACT&&ACT.k===k?ACT.hue:(petOf(k)||{}).hue||0;
