@@ -333,7 +333,7 @@ body.forest{background:linear-gradient(#ffc8ea,#c6e9ff 60%)}body.forest .sun{dis
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-19_15:44"></script>
+<script src="pics.js?v=2026-12-19_15:47"></script>
 <script>
 {
 // ---------- data ----------
@@ -362,7 +362,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-19 15:44';
+const VERSION = '2026-12-19 15:47';
 const START = {};
 
 // ---------- state ----------
@@ -627,6 +627,7 @@ function restoreAsk(i,label){
 // ---------- vad är nytt ----------
 const CHANGELOG=[
   ['19 december',[
+    'Startinfon om rösten är kortare. Under kugghjulet finns ett tekniskt avsnitt om rösten och iPad-appen.',
     'Rubriken Äggspelet uppe till vänster i skogen är borttagen. I iPad-appen ligger knapparna högre upp.',
     'Läs in kod tål nu radbrytningar och mellanslag i koden, till exempel om den legat i Anteckningar.',
     'I iPad-appen sparas framsteg och statistik också som filer på iPaden (syns i Filer-appen), och läses tillbaka om lagringen skulle tömmas.',
@@ -716,7 +717,7 @@ function info(){
   <h3>🔊 Ljud</h3>
   <p>Spelet pratar och säger bokstäver och ord. Skruva upp ljudet. Om rösten låter konstig eller inte hörs, lägg till en svensk röst på iPad eller iPhone:</p>
   <p class="steps">Inställningar › Hjälpmedel › Uppläst innehåll › Röster › Svenska<br>Ladda ner <b>Alva</b>.</p>
-  <p>Spelet är byggt och testat med rösten <b>Alva</b>. Andra svenska röster bör också fungera, men de är inte testade. ${window.__aggNative?'I iPad-appen används iPadens egen uppläsning, så Alva (Premium) fungerar om den är nedladdad.':'Obs: Safari på iPad och iPhone låter inte webbsidor använda Premium- eller Förbättrade röster, så det är den vanliga Alva som hörs även om Premium är nedladdad.'}</p>
+  <p>Spelet är byggt och testat med rösten <b>Alva</b>. Andra svenska röster bör också fungera, men de är inte testade. Mer om rösten finns under kugghjulet.</p>
   <p style="text-align:center"><button class="btn alt" id="infoV">🔊 Testa rösten</button></p>
   <p class="note" id="infoVt" style="text-align:center"></p>
   ${app?'':`<h3>📱 Gör det till en app</h3>
@@ -2012,6 +2013,9 @@ function adult(){
   <p class="note">Spelet sparar själv en kopia varje dag och varje gång en ny version startar. För att gå tillbaka till en kopia trycker man på den och skriver ÅTERSTÄLL.</p>
   <div id="abk">${bkList().slice().reverse().map((b,i,a)=>{let d={};try{d=JSON.parse(b.d)}catch(e){}const n=Object.values(d.pet?.pets||{}).filter(p=>p.stage==='grow'||p.stage==='egg').length,al=(d.album||[]).length;
     return `<button class="btn alt abk" data-i="${a.length-1-i}" style="display:block;width:100%;text-align:left;font-size:15px;margin:6px 0">${new Date(b.t).toLocaleString('sv-SE',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})} · ${d.stars||0} ★ · ${n} djur · ${al} i albumet</button>`}).join('')||'<p class="note">Ingen kopia än.</p>'}</div>
+  <h3>Teknik: rösten</h3>
+  <p class="note">Spelet använder enhetens inbyggda talsyntes. Safari på iPad och iPhone låter bara webbsidor (och hemskärmsappar) använda de enklare rösterna, så Premium- och Förbättrade röster hörs inte även om de är nedladdade. Det är en begränsning i Safari som spelet inte kan ändra.</p>
+  <p class="note">Bättre röst går att få genom att köra spelet i en egen liten iPad-app som skickar uppläsningen till iPadens riktiga talsyntes (då fungerar t.ex. Alva Premium). En sådan app finns som exempel i spelets källkod (mappen ios), men den måste byggas själv i Xcode på en Mac och kan inte delas ut till andra.${window.__aggNative?' <b>Du kör den appen just nu.</b>':''}</p>
   <p class="note">Talsyntesen läser bokstaven och ett exempelord (”M, som i mus”), inte det rena ljudet ”mmm”.</p>
   <p class="note" style="text-align:center;opacity:.7">Version ${VERSION}</p>
   <p style="text-align:center;margin-top:28px"><button class="linkbtn" id="reset">Radera alla framsteg …</button></p>
