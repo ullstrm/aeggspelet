@@ -333,7 +333,7 @@ body.forest{background:linear-gradient(#ffc8ea,#c6e9ff 60%)}body.forest .sun{dis
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-19_15:48"></script>
+<script src="pics.js?v=2026-12-19_16:13"></script>
 <script>
 {
 // ---------- data ----------
@@ -362,7 +362,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-19 15:48';
+const VERSION = '2026-12-19 16:13';
 const START = {};
 
 // ---------- state ----------
@@ -496,8 +496,11 @@ function say1(text,opt,id){
     try{synth.speak(u);synth.resume&&synth.resume()}catch(e){fin()}
   });
 }
+// medan klistermärkesrutan är öppen hålls övrigt prat tillbaka, så att det inte pratas i mun
+let HUSH=0;
 async function speak(text,opt={}){
   if(!synth&&!NAT)return;
+  if(HUSH&&!opt.force)return;
   const id=++speakId;
   try{if(NAT)NAT.postMessage({cmd:'stop'});else synth.cancel()}catch(e){}
   const parts=text.split('|').map(t=>t.trim()).filter(Boolean);
@@ -533,9 +536,10 @@ function stickCheck(){
 }
 function newSticker(k){
   const d=document.createElement('div');d.className='ov';d.innerHTML=`<div class="card"><h2>Nytt klistermärke!</h2><div class="sticker big" style="margin:10px auto">${window.pic(k)}</div><button class="btn" id="stOk">Toppen!</button><button class="btn alt" id="stBook">Öppna boken</button></div>`;
-  document.body.appendChild(d);confetti();speak('Du fick ett nytt klistermärke!|Det sitter i din klistermärkesbok.');
-  d.querySelector('#stOk').onclick=()=>d.remove();
-  d.querySelector('#stBook').onclick=()=>{d.remove();stickerBook()};
+  document.body.appendChild(d);confetti();HUSH++;speak('Du fick ett nytt klistermärke!|Det sitter i din klistermärkesbok.',{force:1});
+  const close=()=>{d.remove();HUSH=Math.max(0,HUSH-1)};
+  d.querySelector('#stOk').onclick=close;
+  d.querySelector('#stBook').onclick=()=>{close();stickerBook()};
 }
 function stickerBook(){
   const n=nSticks(),left=PER-(S.stars%PER);
@@ -627,6 +631,7 @@ function restoreAsk(i,label){
 // ---------- vad är nytt ----------
 const CHANGELOG=[
   ['19 december',[
+    'När man får ett nytt klistermärke pratar inget annat samtidigt, förrän man tryckt Toppen!.',
     'Startinfon om rösten är kortare. Under kugghjulet finns ett tekniskt avsnitt om rösten och iPad-appen.',
     'Rubriken Äggspelet uppe till vänster i skogen är borttagen. I iPad-appen ligger knapparna högre upp.',
     'Läs in kod tål nu radbrytningar och mellanslag i koden, till exempel om den legat i Anteckningar.',
