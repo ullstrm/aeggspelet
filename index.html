@@ -404,7 +404,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-19_22:22"></script>
+<script src="pics.js?v=2026-12-19_22:25"></script>
 <script>
 {
 // ---------- data ----------
@@ -433,7 +433,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-19 22:22';
+const VERSION = '2026-12-19 22:25';
 const START = {};
 
 // ---------- state ----------
@@ -771,7 +771,7 @@ const CHANGELOG=[
     'Sjön i skogen har flyttat till höger, så att ingen gång går över den. Ungarna får också stå längre ut till höger nu när Aa-knappen sitter till vänster.',
     'Under kugghjulet finns knappen Leta efter ny version. Den frågar GitHub direkt, utan cache, och erbjuder omstart om det finns en nyare version.',
     'De gamla minispelen är borttagna: Mata monstret, Första ljudet, den långa Bygg ordet och den gamla skärmen Välj ditt djur. Inget av dem gick att nå i spelet längre (bara de två första gick att testa under kugghjulet). Bokstavsboken (Aa) finns kvar.',
-    'Nytt spel när en unge kläcks: namnet står i såpbubblor på rad. Man spräcker dem en i taget, och sen läses hela namnet upp. Det ersätter frågan om vilken bokstav namnet börjar på.',
+    'Nytt spel när en unge kläcks: namnet står i såpbubblor på rad. Man spräcker dem en i taget, och namnet avslöjas och läses upp först när alla är spräckta. Det ersätter frågan om vilken bokstav namnet börjar på.',
     'Rutorna i Var i ordet-leken syns nu tydligt i husen, även på enhörningens molngolv.',
     'Ägget har en enklare regel: varje gång det vill ha omsorg kan man göra två saker innan det vilar. Högst en av dem får vara klapp eller sång (de blir gråa efteråt), bokstavslekarna går alltid.',
     'Hjälptexterna under Spel och utmaningar stämmer nu: ägget (fem gånger med vila) och nattleken i stället för den gamla kurragömman i skogen.',
@@ -1871,25 +1871,27 @@ async function hatchAt(k){
   if(trip||twin)P.tw=sib();if(trip){P.tw2=sib();S.trip=1}
   P.stage='grow';P.p=0;P.need={mat:90,lek:90,kel:90};P.t=vnow();P.tt=null;save();confetti();
   main.innerHTML=`<div style="display:flex;gap:10px;justify-content:center"><div class="pic" style="width:clamp(110px,28vw,200px)"><div class="happyhop" style="transform:scale(.6)">${apic(k,P.hue)}</div></div>${[P.tw,P.tw2].filter(Boolean).map(t=>`<div class="pic" style="width:clamp(110px,28vw,200px)"><div class="happyhop" style="transform:scale(.6)">${apic(k,t.hue)}</div></div>`).join('')}</div>
-  <div class="bubble"><span>${P.tw2?`Tre ungar! De heter ${esc(P.name)}, ${esc(P.tw.name)} och ${esc(P.tw2.name)}!`:P.tw?`Två ungar! De heter ${esc(P.name)} och ${esc(P.tw.name)}!`:`Ägget kläcktes! ${P.g==='m'?'Han':'Hon'} heter ${esc(P.name)}!`}</span></div>`;
-  $('title').textContent=petTitle(k);
-  if(P.tw2)await speak(`Titta!|Ägget kläcktes!|Det kom tre ungar!|Trillingar!|De heter ${P.name}, ${P.tw.name} och ${P.tw2.name}.`);
-  else if(P.tw)await speak(`Titta!|Ägget kläcktes!|Det kom två ungar!|Tvillingar!|De heter ${P.name} och ${P.tw.name}.`);
-  else await speak(`Titta!|Ägget kläcktes!|${P.g==='m'?'Han':'Hon'} heter ${P.name}.|${P.hue===RB?'Titta!|'+pron(P.g)+' är regnbågsfärgad!':rnd(['Vilken fin färg!','Så fin färg '+pron(P.g)+' fick!','Titta vilken färg!'])}`);
+  <div class="bubble"><span>${P.tw2?'Tre ungar! Trillingar!':P.tw?'Två ungar! Tvillingar!':'Ägget kläcktes!'}</span></div>`;
+  $('title').textContent=Nm(k); // namnen avslöjas först i namnbubblorna
+  if(P.tw2)await speak(`Titta!|Ägget kläcktes!|Det kom tre ungar!|Trillingar!|Vad heter de?`);
+  else if(P.tw)await speak(`Titta!|Ägget kläcktes!|Det kom två ungar!|Tvillingar!|Vad heter de?`);
+  else await speak(`Titta!|Ägget kläcktes!|${P.hue===RB?'Titta!|'+pron(P.g)+' är regnbågsfärgad!':rnd(['Vilken fin färg!','Så fin färg '+pron(P.g)+' fick!','Titta vilken färg!'])}`);
   // ungen får sitt namn: barnet spräcker en såpbubbla per bokstav, i ordning (tvillingar en i taget)
-  const kids=[{name:P.name,hue:P.hue},...[P.tw,P.tw2].filter(Boolean).map(t=>({name:t.name,hue:t.hue}))];
+  const kids=[{name:P.name,hue:P.hue,g:P.g},...[P.tw,P.tw2].filter(Boolean).map(t=>({name:t.name,hue:t.hue,g:t.g}))];
   for(const c of kids)if($('world')==null&&c.name)await nameBubbles(k,c);
+  $('title').textContent=petTitle(k);
   homeAt(k);
 }
 function nameBubbles(k,c){return new Promise(res=>{
   // en bubbla per bokstav i namnet. Bara nästa bubbla går att spräcka, så det går inte att göra fel.
   const ch=[...c.name],n=ch.length,W=Math.max(300,main.getBoundingClientRect().width),sz=Math.round(Math.max(54,Math.min(120,(W-30)/n-14)));
   main.innerHTML=`<div class="pic" style="width:clamp(110px,24vw,180px)"><div style="transform:scale(.85)">${apic(k,c.hue)}</div></div>
-    ${bubble('Spräck bubblorna en i taget!')}
+    ${bubble(`Vad heter ${c.g?pron(c.g):'ungen'}? Spräck bubblorna!`)}
     <div class="nbrow">${ch.map((l,i)=>`<div class="nbi" style="width:${sz}px;height:${sz}px"><span class="nbl" style="font-size:${sz*.62}px">${esc(l)}</span>${/\p{L}/u.test(l)?`<button class="sbub nbub" data-i="${i}" style="width:${sz}px;height:${sz}px;font-size:${sz*.45}px;animation-delay:-${i*.37}s" aria-label="Bubbla ${i+1}"></button>`:''}</div>`).join('')}</div>`;
   const bs=[...main.querySelectorAll('.nbub')];let at=0,busy=false;
   const mark=()=>bs.forEach((b,i)=>b.classList.toggle('next',i===at));mark();
-  const ask=()=>speak(`${c.name}.|Spräck bubblorna en i taget, så får du se hur ${c.name} skrivs.`);
+  // namnet sägs inte förrän alla bubblor är spräckta
+  const ask=()=>speak(`Vad heter ${c.g?pron(c.g):'ungen'}?|Spräck bubblorna en i taget, så får du se!`);
   main.querySelector('#sayBtn').onclick=ask;ask();
   bs.forEach((b,i)=>b.onpointerdown=async e=>{e.preventDefault();if(busy)return;
     if(i!==at){const nb=bs[at];nb.classList.remove('nope2');void nb.offsetWidth;nb.classList.add('nope2');tock();return}
@@ -1897,9 +1899,9 @@ function nameBubbles(k,c){return new Promise(res=>{
     const l=ch[+b.dataset.i];
     if(at<bs.length){speak(nameOf(l));return}
     busy=true;await speak(nameOf(l));await new Promise(r=>setTimeout(r,350));
-    main.querySelector('.nbrow').classList.add('all');$('btext').innerHTML=`<b>${esc(c.name)}</b>!`;
+    main.querySelector('.nbrow').classList.add('all');const Pr=c.g?(c.g==='m'?'Han':'Hon'):'Ungen';$('btext').innerHTML=`${Pr} heter <b>${esc(c.name)}</b>!`;
     main.querySelector('#sayBtn').onclick=()=>speak(c.name);
-    await speak(`${c.name}!|${rnd(PRAISE)}`);setTimeout(res,600);
+    await speak(`${Pr} heter ${c.name}!|${c.name}.`);setTimeout(res,600);
   });
 })}
 // gnugga/klappa: dra eller tryck på saken, hjärtan dyker upp
