@@ -247,6 +247,11 @@ body.forest{background:linear-gradient(#ffc8ea,#c6e9ff 60%)}body.forest .sun{dis
 .peeky{animation:peek 2.4s ease-in-out infinite}
 @keyframes peek{0%,100%{transform:translateY(6px)}50%{transform:translateY(-4px)}}
 .par.drag{animation:none}
+.rbub{position:absolute;border-radius:50%;border:3px solid #fffc;background:radial-gradient(circle at 32% 28%,#fff 0 12%,#bfe6ffcc 13%,#9ad0ffaa 60%,#c8a8ffaa);box-shadow:inset -6px -8px 16px #7a6bff55,0 6px 14px #0002;z-index:3;padding:0;display:grid;place-items:center;animation:bob2 2.4s ease-in-out infinite}
+.rbub b{font-size:clamp(28px,5vw,54px);color:#1d2340;position:relative;z-index:2}.rbub .hpk{position:absolute;inset:12%;opacity:0;transition:opacity .3s,transform .4s;z-index:1}
+.rbub.found{background:none;border-color:transparent;box-shadow:none;animation:none}.rbub.found b{opacity:0}.rbub.found .hpk{opacity:1;transform:translateY(-10%) scale(1.15)}
+.rbub.nope{animation:shake .3s}
+.rhint{cursor:pointer}
 .rhide{position:absolute;transform:translate(-50%,-80%);background:none;border:0;padding:0;z-index:2}
 .rhide svg{position:relative;z-index:1}
 .rhide .hpk{position:absolute;left:20%;width:60%;bottom:35%;animation:peek 2.4s ease-in-out infinite}
@@ -361,7 +366,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-19_18:57"></script>
+<script src="pics.js?v=2026-12-19_19:09"></script>
 <script>
 {
 // ---------- data ----------
@@ -390,7 +395,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-19 18:57';
+const VERSION = '2026-12-19 19:09';
 const START = {};
 
 // ---------- state ----------
@@ -697,6 +702,10 @@ const CHANGELOG=[
     'Ägget kläcks inte direkt: man tar hand om det fem gånger, och efter varje gång vilar det två minuter. I skogen syns ett hjärta och ägget vickar när det vill ha omsorg.',
     'Familjealbumet visas i helskärm, så att stora släktträd får plats. Breda träd krymps lite och scrollas till de som växer nu.',
     'Testfamilj under kugghjulet: visar en påhittad stor familj utan att spara något.',
+    'Rita bokstaven: spelet väntar en och en halv sekund efter att fingret släppts innan det bedömer, så man hinner rita fler streck.',
+    'Ägget: mätaren medan ägget vilar börjar där den är i stället för att rusa från noll, och ägget säger inte längre schh.',
+    'Djurens mätare sjunker 20 gånger långsammare när appen är stängd eller ligger i bakgrunden, och när djuren sover.',
+    'Gömmer sig en unge i någon annans hus drar man mamman eller pappan dit och letar inne i huset: ungen gömmer sig bakom en bubbla, och man trycker på bubblan med rätt bokstav.',
     'Mamman eller pappan står lugnt vid sidan inne i huset.',
     'Sovtimer under kugghjulet: en vuxen väljer hur länge man får spela. När tiden är slut och man kommer ut i skogen blir det natt, alla djur och föräldrar sover i sina hus och det går inte att leka på en halvtimme. Där kan man också väcka djuren.',
     'När allt är grått en stund efter ett fel säger spelet ingenting om man trycker.',
@@ -1242,14 +1251,21 @@ function ainner(k,h){
 }
 const apic=(k,h)=>window.PICS[k]?`<svg viewBox="0 0 100 100" class="art" role="img" aria-label="${k}">${ainner(k,h)}</svg>`:window.pic(k);
 const hueOf=k=>(petOf(k)||{}).hue||0;
+// djurens egen klocka: går som vanligt när spelet är öppet, men 20 gånger långsammare när appen är stängd,
+// ligger i bakgrunden eller när djuren sover (sovtimern). Då är de inte jättehungriga när man kommer tillbaka.
+// S.vc={r:verklig tid vid senaste avläsning, v:djurens tid då}. Startar lika med verklig tid, så gamla sparningar fungerar.
+const AWAY=1/20;
+function vnow(){const t=Date.now();if(!S.vc||!S.vc.r){S.vc={r:t,v:t};return t}
+  const d=Math.max(0,t-S.vc.r),act=typeof bedOn==='function'&&bedOn()?0:Math.min(d,65000);S.vc.v+=act+(d-act)*AWAY;S.vc.r=t;return S.vc.v}
+setInterval(()=>{if(!document.hidden)vnow()},30000);document.addEventListener('visibilitychange',()=>vnow());
 function needs(P){
   if(!P||P.stage!=='grow')return null;
-  const now=Date.now();
+  const now=vnow();
   if(!P.need){P.need={mat:80,lek:80,kel:80};P.t=now}
   if(!P.tt){const t=P.t||now;P.tt={mat:t,lek:t,kel:t}}
   return Object.fromEntries(Object.keys(RATE).map(n=>{const dt=Math.max(0,(now-P.tt[n])/1000-GRACE);return [n,Math.max(0,P.need[n]-dt*RATE[n])]}));
 }
-function setNeed(P,n,v){needs(P);P.need[n]=Math.min(100,v);P.tt[n]=Date.now();save()}
+function setNeed(P,n,v){needs(P);P.need[n]=Math.min(100,v);P.tt[n]=vnow();save()}
 // i skogen visas bara en pratbubbla åt gången: hos det djur som behöver mest, och först när det är riktigt lågt
 function neediest(){let best=null,bv=30;KINDS.forEach(K=>{const p=petOf(K.k);if(!p||p.stage!=='grow')return;const c=needs(p);if(!c)return;const v=Math.min(...Object.values(c));if(v<bv){bv=v;best=K.k}});return best}
 function worst(P){const c=needs(P);if(!c)return null;const n=Object.keys(c).sort((a,b)=>c[a]-c[b])[0];return c[n]<NEEDY?n:null}
@@ -1553,7 +1569,10 @@ function hideSvg(w,h,s,tall,P){
   return hides().map(o=>hideSvg1(o,w,h,s,tall,P)).join('')}
 const bushG=(x,y,s)=>`<g transform="translate(${x-s*.42} ${y-s*.5}) scale(${s*.0084})"><circle cx="28" cy="44" r="24" fill="#3a9b4f"/><circle cx="72" cy="44" r="24" fill="#3a9b4f"/><circle cx="50" cy="32" r="28" fill="#43b05c"/><circle cx="40" cy="22" r="6" fill="#7bd36c"/><circle cx="66" cy="40" r="3" fill="#ff5c8a"/><circle cx="34" cy="46" r="3" fill="#ff5c8a"/></g>`;
 // var gömmer sig ungen? för föräldern att lyssna på
-function hideHint(o){const n=kidName(o.k);if(o.where==='house')return speak(`${n} gömmer sig i ${nm(o.h)}s hus.|Gå in och leta!`);
+// bubblor inne i huset: ungen gömmer sig bakom bubblan med rätt bokstav (sparas på gömningen så att det håller i sig)
+function seekBubs(o){if(!o.bl){const bl=[];for(let g=0;bl.length<3&&g<60;g++){const l=pickLetter();if(!bl.some(x=>x.toLowerCase()===l.toLowerCase()))bl.push(l)}o.bl=bl;o.bs=bl.map(show);o.bi=Math.floor(Math.random()*3);save()}if(!o.bs)o.bs=o.bl.map(show);return o.bl}
+function seekSay(o){const n=kidName(o.k),L=seekBubs(o)[o.bi];return speak(`${SEEK&&SEEK.k===o.k?`${parName(o.k)[0].toUpperCase()+parName(o.k).slice(1)} letar efter ${n}.|`:''}${n} gömmer sig bakom en bubbla.|Tryck på bubblan med ${nameOf(L)}.`)}
+function hideHint(o){const n=kidName(o.k);if(o.where==='house')return speak(`${n} gömmer sig i ${nm(o.h)}s hus.|${parName(o.k)?`Dra ${parName(o.k)} dit, så får ni leta inne i huset!`:'Gå in och leta!'}`);
   const l=(S.night&&S.night.bl||[])[o.i];return speak(l?`${n} gömmer sig bakom ${nameOf(l)}.|Dra ${parName(o.k)||'mamman eller pappan'} till ${nameOf(l)}.`:`Var kan ${n} vara?`)}
 function hideSvg1(o,w,h,s,tall,P){
   const t=hideTarget(o,w,h,s,tall,P),k=o.k,p=petOf(k);if(!p)return '';const [x,y]=t,hu=p.hue||0;
@@ -1585,7 +1604,7 @@ function hideWire(draw){
   svg.querySelectorAll('.hidek').forEach(hk=>hk.addEventListener('click',e=>{e.stopPropagation();const o=hideOf(hk.dataset.k);if(!o)return;
     // på natten säger busken bara sin bokstav, om ungen har en förälder att dra dit
     if(nightMode==='night'&&o.where==='bush'&&parName(o.k)){speak(nameOf(nl(o.i))+'.');return}
-    if(o.where==='house'){speak(`Kolla i ${nm(o.h)}s hus!`);return}
+    if(o.where==='house'){speak(`Kolla i ${nm(o.h)}s hus!${parName(o.k)?`|Dra ${parName(o.k)} dit.`:''}`);return}
     const pn=parName(o.k);if(pn&&hideTaps++<1){speak(`Där!|Dra ${pn} hit, så hittar ${pron((parOf(o.k)||{}).g)} sin unge.`);return}
     hideFound(o.k,'tap').then(draw);draw()}));
   svg.querySelectorAll('.par.drag').forEach(par=>{const k=par.dataset.k,hk=svg.querySelector(`.hidek[data-k="${k}"]`);if(!hk)return;
@@ -1604,11 +1623,15 @@ function hideWire(draw){
       let fx=cx,fy=cy;try{const pt=svg.createSVGPoint();pt.x=ev.clientX;pt.y=ev.clientY;const q=pt.matrixTransform(svg.getScreenCTM().inverse());fx=q.x;fy=q.y}catch(e){}
       const R=Math.max(bb.width*.85,70),df=Math.hypot(fx-tx,fy-ty),dd=Math.min(d,df);
       const near=[...svg.querySelectorAll('.hidek,.nbush')].filter(b=>b.dataset.x).every(b=>b===hk||Math.min(Math.hypot(cx-b.dataset.x,cy-b.dataset.y),Math.hypot(fx-b.dataset.x,fy-b.dataset.y))>=dd);
-      if(dd<R&&near){dragEnd=Date.now();hideFound(k,'par');draw();return}
+      const ho=hideOf(k);
+      if(ho&&ho.where==='house'){const hb=svg.querySelector(`.home[data-k="${ho.h}"]`),b2=hb&&hb.getBBox(),m=20;
+        // gömmer sig ungen i ett annat hus: släpp föräldern på huset, så går man in och letar bakom bubblorna
+        if(b2&&((fx>b2.x-m&&fx<b2.x+b2.width+m&&fy>b2.y-m&&fy<b2.y+b2.height+m)||(cx>b2.x&&cx<b2.x+b2.width&&cy>b2.y&&cy<b2.y+b2.height))){dragEnd=Date.now();SEEK={k,t:Date.now()};main.classList.remove('full');visit(ho.h);return}}
+      else if(dd<R&&near){dragEnd=Date.now();hideFound(k,'par');draw();return}
       par.setAttribute('transform','');layer(0);const mvd=Math.hypot(ev.clientX-sx,ev.clientY-sy);if(mvd<12){const o=hideOf(k);if(o)hideHint(o);return}if(mvd>30)speak(rnd(['Inte här.|Leta mer!','Nej, inte där.','Hmm, var kan '+kidName(k)+' vara?']))};
     addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up);layer(0)};});
 }
-let bedSeen=0;
+let bedSeen=0,SEEK=null;
 setTimeout(()=>{if(!DEMO)return;const b=document.createElement('button');b.className='demob';b.textContent='Testläge, inget sparas. Tryck för att avsluta.';b.onclick=()=>{location.hash='';location.reload()};document.body.appendChild(b)},0);
 function world(){TRY=null;
   if(newV&&askedV!==newV)setTimeout(checkVersion,800);
@@ -1663,7 +1686,7 @@ function eggAt(k){
   if(P.p>=HATCH)return hatchAt(k);
   const ep=Math.min(P.ep||0,P.p); // klapp/sång gjorda för detta ägg (äldre ägg saknar fältet)
   const onlyAbc=ep>=Math.ceil(HATCH/2)&&P.p<HATCH; // högst hälften lekar, resten bokstäver
-  const wait=eggWait(P);
+  const wait=eggWait(P)>4000?eggWait(P):0; // nästan klart räknas som klart, så mätaren inte rusar
   const cr=Math.min(4,Math.round(P.p/HATCH*4));
   // ägget ligger inne i djurets hus (Ruts idé), med mamman eller pappan bredvid
   document.body.classList.add('forest');main.classList.add('full');
@@ -1681,8 +1704,8 @@ function eggAt(k){
   const busy=()=>{jigOk=false;clearInterval(window._eggT)};
   if(wait){
     // ägget vilar: visa en mätare som fylls tills det vill ha omsorg igen
-    $('qz').innerHTML=`<div class="bubble"><span>Ägget vilar en stund. Kom tillbaka snart!</span></div><div class="eggrest"><i style="animation-duration:${wait}ms"></i></div>`;
-    speak(rnd(['Ägget vilar en stund.|Kom tillbaka snart!','Schh, ägget sover lite.|Snart vill det ha mer omsorg.','Ägget behöver vila.|Lek med de andra djuren så länge!']));
+    $('qz').innerHTML=`<div class="bubble"><span>Ägget vilar en stund. Kom tillbaka snart!</span></div><div class="eggrest"><i style="animation-duration:${EGGREST}ms;animation-delay:-${EGGREST-wait}ms"></i></div>`;
+    speak(rnd(['Ägget vilar en stund.|Kom tillbaka snart!','Ägget vilar lite.|Snart vill det ha mer omsorg.','Ägget behöver vila.|Lek med de andra djuren så länge!']));
     clearTimeout(window._eggW);window._eggW=setTimeout(()=>{if(egg.isConnected){busy();eggAt(k)}},wait+300);
     return;
   }
@@ -1721,10 +1744,11 @@ function traceLetter(el,lead,ok){
     if(cov/tgt.length>.72&&on/pts.length>.6){done=true;statRight(l,true,'trace');mark(l,true);S.stars++;save();setStars();confetti();
       speak(`${rnd(PRAISE)}|Du ritade ${nameOf(l)}!|${nameOf(l)}, som i ${w}.`).then(ok)}};
   c.style.touchAction='none';
-  c.onpointerdown=e=>{e.preventDefault();c.setPointerCapture(e.pointerId);drawing=true;last=pos(e);pts.push(last)};
+  c.onpointerdown=e=>{e.preventDefault();clearTimeout(chkT);c.setPointerCapture(e.pointerId);drawing=true;last=pos(e);pts.push(last)};
   c.onpointermove=e=>{if(!drawing)return;e.preventDefault();const p=pos(e);g.strokeStyle='#ff5fa2';g.lineWidth=W*.07;g.beginPath();g.moveTo(last[0],last[1]);g.lineTo(p[0],p[1]);g.stroke();
     const d=Math.hypot(p[0]-last[0],p[1]-last[1]),n=Math.ceil(d/(R*.5));for(let i=1;i<=n;i++)pts.push([last[0]+(p[0]-last[0])*i/n,last[1]+(p[1]-last[1])*i/n]);last=p};
-  c.onpointerup=c.onpointercancel=()=>{drawing=false;check()};
+  // vänta en stund efter att fingret släppts, så hinner man rita fler streck innan det bedöms
+  let chkT=0;c.onpointerup=c.onpointercancel=()=>{drawing=false;clearTimeout(chkT);chkT=setTimeout(check,1500)};
   $('trClr').onclick=()=>{pts.length=0;paint();speak('Försök igen!|Rita '+nameOf(l)+'.')};
 }
 // sjunga för ägget: tryck på tonerna som svävar runt ägget
@@ -1757,7 +1781,7 @@ async function hatchAt(k){
   const trip=(allHues().length>=10&&!S.trip)||Math.random()<.1,twin=!trip&&Math.random()<.3;
   const sib=()=>{let t,g=0;do{t=newName()}while((t.name===P.name||(P.tw&&t.name===P.tw.name))&&g++<20);return {...t,hue:P.hue===RB?rnd(HUES):pickHue(P.hue)}};
   if(trip||twin)P.tw=sib();if(trip){P.tw2=sib();S.trip=1}
-  P.stage='grow';P.p=0;P.need={mat:90,lek:90,kel:90};P.t=Date.now();P.tt=null;save();confetti();
+  P.stage='grow';P.p=0;P.need={mat:90,lek:90,kel:90};P.t=vnow();P.tt=null;save();confetti();
   main.innerHTML=`<div style="display:flex;gap:10px;justify-content:center"><div class="pic" style="width:clamp(110px,28vw,200px)"><div class="happyhop" style="transform:scale(.6)">${apic(k,P.hue)}</div></div>${[P.tw,P.tw2].filter(Boolean).map(t=>`<div class="pic" style="width:clamp(110px,28vw,200px)"><div class="happyhop" style="transform:scale(.6)">${apic(k,t.hue)}</div></div>`).join('')}</div>
   <div class="bubble"><span>${P.tw2?`Tre ungar! De heter ${esc(P.name)}, ${esc(P.tw.name)} och ${esc(P.tw2.name)}!`:P.tw?`Två ungar! De heter ${esc(P.name)} och ${esc(P.tw.name)}!`:`Ägget kläcktes! ${P.g==='m'?'Han':'Hon'} heter ${esc(P.name)}!`}</span></div>`;
   $('title').textContent=petTitle(k);
@@ -2115,7 +2139,7 @@ function room(k,edit=false,quiet=false){
     main.innerHTML=`${roomSvg(k,w,h,edit===true)}
     ${mine.map(o=>`<div class="rstk" data-s="${o.s}" style="width:${ssz}px;left:${o.x*w}px;top:${o.y*h}px">${window.pic(o.s)}</div>`).join('')}
     <div class="rmeters">${meters(P)}${eggMeter(k)}</div>
-    ${edit?'':hides().filter(o=>o.where==='house'&&o.h===k).map(o=>`<button class="rhide" data-k="${o.k}" style="left:${o.rx*w}px;top:${o.ry*h}px;width:${Math.min(w,h)*.2}px" aria-label="Någon gömmer sig"><span class="hpk">${apic(o.k,(petOf(o.k)||{}).hue||0)}</span>${bushSvg}</button>`).join('')}
+    ${edit?'':hides().filter(o=>o.where==='house'&&o.h===k).map(o=>{const B=seekBubs(o),bw=Math.min(w,h)*.17;return B.map((l,bi)=>`<button class="rbub" data-k="${o.k}" data-bi="${bi}" style="left:${[.22,.5,.78][bi]*w-bw/2}px;top:${h*(ROOM[k].f+[.02,-.12,.04][bi])-bw/2}px;width:${bw}px;height:${bw}px" aria-label="Bubbla ${esc(o.bs[bi])}">${bi===o.bi?`<span class="hpk">${apic(o.k,(petOf(o.k)||{}).hue||0)}</span>`:''}<b class="L">${esc(o.bs[bi])}</b></button>`).join('')}).join('')}
     <button class="walker" id="walker" style="width:${size}px;left:${w*.45}px;top:${h*(f+.12)-size}px" aria-label="${esc(nmF(k))}"><div class="wb">${apic(k,hueOf(k))}</div>${n?`<span class="wneed">${NEEDIC[n]()}</span>`:''}${(petOf(k)||{}).name?`<span class="sibn">${esc(petOf(k).name)}</span>`:''}</button>
     ${(()=>{const pa=P.gen>0&&parOf(k);if(!pa)return '';const pw=Math.min(w,h)*.24;return `<button class="rpar" id="rpar" style="width:${pw}px;left:${w*.015}px;top:${h*(f+.02)-pw}px" aria-label="${esc(pa.name)}"><div class="wb">${apic(k,pa.hue||0)}</div><span class="sibn">${esc(pa.name)}</span></button>`})()}
     ${homeSibs(k).map((a,i)=>{const sw=Math.min(w,h)*.19,xs=[.86,.2,.74,.56,.34,.08][i%6];return `<button class="walker sibw" data-n="${esc(a.name)}" style="width:${sw}px;left:${Math.min(w-sw-6,w*xs)}px;top:${h*(f+.08)-sw}px" aria-label="${esc(a.name)}"><div class="wb">${apic(k,a.hue||0)}</div><span class="sibn">${esc(a.name)}</span></button>`}).join('')}
@@ -2126,7 +2150,10 @@ function room(k,edit=false,quiet=false){
     ${edit?'':`<button class="rbtn rbtn2" id="stkBtn"><svg viewBox="0 0 24 24" width="40" height="40"><path d="M5 3h11a3 3 0 0 1 3 3v15H7a2 2 0 0 1-2-2z" fill="#ff7ab8"/><path d="M5 19a2 2 0 0 1 2-2h12v4H7a2 2 0 0 1-2-2z" fill="#ffd6ea"/><path d="M12 6l1.2 2.5 2.8.4-2 2 .5 2.7L12 12.3 9.5 13.6l.5-2.7-2-2 2.8-.4z" fill="#ffd23f"/></svg><span>Klistra</span></button>`}
     ${stk?`<div class="stray" id="stray">${nSticks()?STICKS.slice(0,nSticks()).map(x=>`<button data-s="${x}" class="${mine.some(o=>o.s===x)?'on':''}" aria-label="${x}">${window.pic(x)}</button>`).join(''):'<p>Inga klistermärken än. Samla stjärnor!</p>'}</div>`:''}`;
     $('walker').onclick=()=>{if(edit)return;stopWalk();menu(k)};
-    main.querySelectorAll('.rhide').forEach(b=>b.onclick=()=>{b.classList.add('found');stopWalk();hideFound(b.dataset.k,'tap').then(()=>room(k,false,true))});
+    main.querySelectorAll('.rbub').forEach(b=>b.onclick=e=>{const o=hideOf(b.dataset.k);if(!o||edit)return;const B=seekBubs(o),L=B[o.bi],l=B[+b.dataset.bi];
+      if(+b.dataset.bi!==o.bi){b.classList.remove('nope');void b.offsetWidth;b.classList.add('nope');statWrong(L,l,'gombubbla',!o.miss);o.miss=1;speak(`Det där är ${nameOf(l)}.|Hitta ${nameOf(L)}.`);return}
+      statRight(L,!o.miss,'gombubbla');b.classList.add('found');stopWalk();heartsAt(e.clientX,e.clientY);const how=SEEK&&SEEK.k===o.k?'par':'tap';SEEK=null;
+      hideFound(b.dataset.k,how).then(()=>room(k,false,true))});
     if($('rpar'))$('rpar').onclick=()=>{if(edit)return;const pa=parOf(k)||{};speak(`${pa.name}.|${rnd([`Jag är ${pa.g==='m'?'pappa':'mamma'}.`,'Jag vilar lite.','Vad fint ni leker!','Mina ungar är så duktiga.'])}`)};
     main.querySelectorAll('.sibw').forEach(b=>b.onclick=()=>{if(edit)return;speak(`${b.dataset.n}.|${rnd(['Hej!','Jag bor här också.','Jag är storasyskon!'])}`)});
     if($('walker3'))$('walker3').onclick=()=>{if(edit)return;stopWalk();menu(k)};
@@ -2145,6 +2172,7 @@ function room(k,edit=false,quiet=false){
   const n=worst(P);
   if(quiet)return;
   if(edit==='stk'){speak(nSticks()?'Klistra klistermärken!|Tryck på ett klistermärke nere, och flytta det dit du vill.':'Du har inga klistermärken än.|Samla stjärnor så får du klistermärken.');return}
+  {const so=!edit&&hides().find(o=>o.where==='house'&&o.h===k);if(so){const ht=$('rhint');if(ht){seekBubs(so);ht.textContent=`Hitta bubblan med ${so.bs[so.bi]}!`;ht.onclick=()=>seekSay(so)}return seekSay(so)}}
   speak(edit?'Var ska pyntet stå?|Tryck på en ring.':(n?NEEDTXT[n](k):snd(k,.5)));
 }
 // klistermärken i husen: S.rs = {djur: [{s, x, y}]} där x och y är andelar av skärmen
