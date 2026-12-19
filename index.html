@@ -1156,6 +1156,11 @@ function adult(){
   <label><span>Långsam</span><input type="range" id="rate" min="0.5" max="1.2" step="0.05" value="${S.rate}"><span>Snabb</span></label>
   <p class="note">${voiceTxt}</p>
   <div><button class="btn alt" id="testV">Testa rösten</button><button class="btn alt" id="reset">Börja om</button></div>
+  <h3>Säkerhetskopia</h3>
+  <p class="note">Spara koden någonstans (t.ex. i Anteckningar). Klistra in den här för att få tillbaka ägg, djur, stjärnor och pynt, även i en annan webbläsare eller hemskärmsappen.</p>
+  <div><button class="btn alt" id="bkCopy">Kopiera kod</button><button class="btn alt" id="bkLoad">Läs in kod</button></div>
+  <textarea id="bkTxt" rows="3" style="width:100%;font:12px monospace;border-radius:12px;border:2px solid #dde3ff;padding:8px;user-select:text;-webkit-user-select:text;-webkit-touch-callout:default" placeholder="Klistra in en kod här och tryck Läs in kod"></textarea>
+  <p class="note" id="bkMsg"></p>
   <p class="note">Talsyntesen läser bokstaven och ett exempelord (”M, som i mus”), inte det rena ljudet ”mmm”.</p>
   </div><button class="btn" id="closeOv">Stäng</button>`;
   $('ov').classList.remove('hidden');
@@ -1167,6 +1172,14 @@ function adult(){
   $('extra').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.extra=b.dataset.x==='1';save();adult()});
   $('rate').oninput=e=>{S.rate=+e.target.value;save()};
   $('testV').onclick=()=>speak('Hej! Jag är bokstavsmonstret. M, som i mus.');
+  const bk=$('bkTxt'),msg=t=>$('bkMsg').textContent=t;
+  $('bkCopy').onclick=async()=>{const c='AGG1:'+btoa(unescape(encodeURIComponent(JSON.stringify(S))));bk.value=c;bk.select();
+    try{await navigator.clipboard.writeText(c);msg('Koden är kopierad! Klistra in den i t.ex. Anteckningar.')}catch(e){msg('Markera koden ovan och kopiera den.')}};
+  let sure2=false;
+  $('bkLoad').onclick=e=>{const c=bk.value.trim();let d;
+    try{if(!c.startsWith('AGG1:'))throw 0;d=JSON.parse(decodeURIComponent(escape(atob(c.slice(5)))));if(!d||!d.scores)throw 0}catch(x){msg('Koden fungerar inte. Kontrollera att hela koden är med.');return}
+    if(!sure2){sure2=true;e.target.textContent='Tryck igen: ersätt allt';msg('Det som finns nu ersätts av koden.');return}
+    S={...fresh(),...d};save();setStars();msg('Klart! Allt är inläst.');setTimeout(adult,900)};
   let sure=false;
   $('reset').onclick=e=>{if(!sure){sure=true;e.target.textContent='Tryck igen för att börja om';return}S=fresh();save();setStars();adult()};
   $('closeOv').onclick=()=>{$('ov').classList.add('hidden');if($('world'))world()};
