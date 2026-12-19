@@ -107,6 +107,7 @@ main{flex:1;display:flex;flex-direction:column;align-items:center;justify-conten
 .grid div{border-radius:10px;padding:4px 0;font-size:22px;color:#1d2340}
 .adult{text-align:left;font-size:16px}
 .adult h3{margin:16px 0 4px;font-size:18px}
+.info .steps{background:#eef3ff;border-radius:14px;padding:10px 14px;font-weight:600}
 .adult label{display:flex;align-items:center;gap:10px;min-height:44px}
 .adult input[type=range]{flex:1}
 .seg{display:flex;gap:6px;flex-wrap:wrap}
@@ -283,7 +284,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-19 11:45';
+const VERSION = '2026-12-19 11:51';
 const START = {};
 
 // ---------- state ----------
@@ -399,6 +400,25 @@ function stickerBook(){
   $('ovCard').querySelectorAll('button.sticker').forEach(b=>b.onclick=()=>{b.classList.remove('wig');void b.offsetWidth;b.classList.add('wig');speak(`${b.dataset.k}.`)});
   $('closeOv').onclick=()=>$('ov').classList.add('hidden');
   speak(n?`Du har ${n} klistermärken!`:'Samla stjärnor så får du klistermärken!');
+}
+
+// ---------- startinfo (visas första gången) ----------
+function info(){
+  const app=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+  $('ovCard').innerHTML=`<div style="width:110px;margin:0 auto">${window.pic('_agg')}</div>
+  <h2>Välkommen till Äggspelet!</h2>
+  <div class="adult info">
+  <p>Äggspelet är byggt av <b>Rut</b> och gjort för barn i förskoleklass som håller på att lära sig bokstäverna. Leta ägg, kläck dem och ta hand om djuren i den magiska skogen.</p>
+  <h3>🔊 Ljud</h3>
+  <p>Spelet pratar och säger bokstäver och ord. Skruva upp ljudet. Om rösten låter konstig eller inte hörs, lägg till en svensk röst på iPad eller iPhone:</p>
+  <p class="steps">Inställningar › Hjälpmedel › Uppläst innehåll › Röster › Svenska<br>Ladda ner en röst, till exempel Alva.</p>
+  ${app?'':`<h3>📱 Gör det till en app</h3>
+  <p>Då startar spelet från en egen ikon och fyller hela skärmen:</p>
+  <p class="steps">Öppna sidan i Safari › tryck på dela-knappen › Lägg till på hemskärmen</p>`}
+  <p class="note">Framstegen sparas bara på den här enheten. Inställningar och den här infon finns under kugghjulet.</p>
+  </div><button class="btn" id="closeOv">Börja spela!</button>`;
+  $('ov').classList.remove('hidden');
+  $('closeOv').onclick=()=>{S.info=1;save();$('ov').classList.add('hidden');speak('Välkommen till Äggspelet!')};
 }
 
 function setStars(){$('stars').textContent=S.stars;stickCheck()}
@@ -1157,7 +1177,7 @@ function adult(){
   <h3>Talhastighet</h3>
   <label><span>Långsam</span><input type="range" id="rate" min="0.5" max="1.2" step="0.05" value="${S.rate}"><span>Snabb</span></label>
   <p class="note">${voiceTxt}</p>
-  <div><button class="btn alt" id="testV">Testa rösten</button><button class="btn alt" id="reset">Börja om</button></div>
+  <div><button class="btn alt" id="testV">Testa rösten</button><button class="btn alt" id="reset">Börja om</button><button class="btn alt" id="infoB">Visa startinfo</button></div>
   <h3>Säkerhetskopia</h3>
   <p class="note">Spara koden någonstans (t.ex. i Anteckningar). Klistra in den här för att få tillbaka ägg, djur, stjärnor och pynt, även i en annan webbläsare eller hemskärmsappen.</p>
   <div><button class="btn alt" id="bkCopy">Kopiera kod</button><button class="btn alt" id="bkLoad">Läs in kod</button></div>
@@ -1183,6 +1203,7 @@ function adult(){
     try{if(!c.startsWith('AGG1:'))throw 0;d=JSON.parse(decodeURIComponent(escape(atob(c.slice(5)))));if(!d||!d.scores)throw 0}catch(x){msg('Koden fungerar inte. Kontrollera att hela koden är med.');return}
     if(!sure2){sure2=true;e.target.textContent='Tryck igen: ersätt allt';msg('Det som finns nu ersätts av koden.');return}
     S={...fresh(),...d};save();setStars();msg('Klart! Allt är inläst.');setTimeout(adult,900)};
+  $('infoB').onclick=info;
   let sure=false;
   $('reset').onclick=e=>{if(!sure){sure=true;e.target.textContent='Tryck igen för att börja om';return}S=fresh();save();setStars();adult()};
   $('closeOv').onclick=()=>{$('ov').classList.add('hidden');if($('world'))world()};
@@ -1202,6 +1223,7 @@ $('adultBtn').onclick=adult;
 $('bookBtn').onclick=stickerBook;
 setStars();
 home();
+if(!S.info)info();
 }
 </script>
 </body>
