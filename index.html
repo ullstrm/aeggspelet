@@ -284,7 +284,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-19 11:51';
+const VERSION = '2026-12-19 11:52';
 const START = {};
 
 // ---------- state ----------
@@ -418,7 +418,7 @@ function info(){
   <p class="note">Framstegen sparas bara på den här enheten. Inställningar och den här infon finns under kugghjulet.</p>
   </div><button class="btn" id="closeOv">Börja spela!</button>`;
   $('ov').classList.remove('hidden');
-  $('closeOv').onclick=()=>{S.info=1;save();$('ov').classList.add('hidden');speak('Välkommen till Äggspelet!')};
+  $('closeOv').onclick=()=>{S.info=1;save();$('ov').classList.add('hidden');speak('Välkommen till Ägg-spelet!')};
 }
 
 function setStars(){$('stars').textContent=S.stars;stickCheck()}
