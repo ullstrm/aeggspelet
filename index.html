@@ -393,7 +393,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-19_22:12"></script>
+<script src="pics.js?v=2026-12-19_22:15"></script>
 <script>
 {
 // ---------- data ----------
@@ -422,7 +422,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-19 22:12';
+const VERSION = '2026-12-19 22:15';
 const START = {};
 
 // ---------- state ----------
@@ -1683,9 +1683,9 @@ function eggAt(k){
   document.body.classList.add('forest');main.classList.add('full');
   const mr=main.getBoundingClientRect(),par=parOf(k);
   main.innerHTML=`${roomSvg(k,Math.max(300,mr.width),Math.max(300,mr.height),false)}<div class="eggin"><div class="eggrow">${par?`<div class="eggpar"><div class="wb">${apic(k,par.hue||0)}</div><span class="sibn">${esc(par.name)}</span></div>`:''}<div class="nest"><div class="pic wob" id="egg" style="width:clamp(110px,min(26vw,24vh),200px)">${eggSvg(k,cr)}</div>${nestSvg}</div></div>
-  ${dots(P.p,HATCH)}<div id="qz" class="qz"><div class="bubble"><span>${onlyAbc?'Nu vill ägget ha en bokstavslek!':'Ta hand om ägget!'}</span></div>
+  ${dots(P.p,HATCH)}<div id="qz" class="qz"><div class="bubble"><span>${onlyAbc?'Nu vill ägget lära sig bokstäver!':'Ta hand om ägget!'}</span></div>
   <div class="needs"><button id="pat"${rp?' class="used"':''}><span>${NEEDIC.kel()}</span>Klappa</button><button id="sing"${rp?' class="used"':''}><span class="note">♪</span>Sjunga</button><button id="abc"><span>${window.pic('_klossar')}</span>Bokstäver</button><button id="draw"><span class="note">✏️</span>Rita</button></div></div></div>`;
-  if(!wait)speak(onlyAbc?'Nu vill ägget ha en bokstavslek!|Gör bokstäver eller rita en bokstav.':(rc?'Ägget vill ha en sak till!|Klappa, sjung, gör bokstäver eller rita.':(P.p?'Ta hand om ägget!|Klappa, sjung, gör bokstäver eller rita.':'Ta hand om ägget!|Klappa det, sjung för det, och gör bokstäver eller rita.|Gör det några gånger, med lite vila emellan, så kläcks det!')));
+  if(!wait)speak(onlyAbc?'Nu vill ägget lära sig bokstäver!|Gör bokstäver eller rita en bokstav.':(rc?'Ägget vill ha en sak till!|Klappa, sjung, gör bokstäver eller rita.':(P.p?'Ta hand om ägget!|Klappa, sjung, gör bokstäver eller rita.':'Ta hand om ägget!|Klappa det, sjung för det, och gör bokstäver eller rita.|Gör det några gånger, med lite vila emellan, så kläcks det!')));
   const step=play=>{P.p++;if(play){P.ep=(P.ep||0)+1;P.rp=1}P.rc=rc+1;if(P.rc>=2){P.et=Date.now();P.rc=0;P.rp=0}save()};
   // ägget vickar till och knackar när man trycker på det, och ibland av sig självt
   const egg=$('egg');let jigOk=true;
@@ -1701,7 +1701,7 @@ function eggAt(k){
     return;
   }
   if(onlyAbc){
-    const no=()=>{tock();speak(rnd(['Ägget har fått en klapp eller en sång.|Nu vill det ha en bokstavslek!','Nu vill ägget ha bokstäver.|Gör bokstäver eller rita!']))};
+    const no=()=>{tock();speak(rnd(['Ägget har fått en klapp eller en sång.|Nu vill det lära sig bokstäver!','Nu vill ägget lära sig bokstäver.|Gör bokstäver eller rita!']))};
     $('pat').onclick=no;$('sing').onclick=no;
   }else{
     $('pat').onclick=()=>{busy();
