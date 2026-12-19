@@ -327,7 +327,7 @@ body.forest{background:linear-gradient(#ffc8ea,#c6e9ff 60%)}body.forest .sun{dis
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-19_13:51"></script>
+<script src="pics.js?v=2026-12-19_14:10"></script>
 <script>
 {
 // ---------- data ----------
@@ -356,7 +356,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-19 13:51';
+const VERSION = '2026-12-19 14:10';
 const START = {};
 
 // ---------- state ----------
@@ -600,6 +600,7 @@ function restoreAsk(i,label){
 // ---------- vad är nytt ----------
 const CHANGELOG=[
   ['19 december',[
+    'Regnbåge: en ny, ovanlig färg (ungefär 1 på 12). Har man 10 djur eller fler och ingen regnbåge än blir nästa unge regnbågsfärgad.',
     'Extra skydd: om lagringen någon gång blir full rensas gamla säkerhetskopior och gammal statistik först, så att framstegen alltid kan sparas.',
     'Kurragömma säger vilken bokstav ungen gömmer sig bakom, till exempel "Hon gömmer sig bakom S".',
     'Namnbokstaven: när en unge kläcks får man välja vilken bokstav namnet börjar på (tvillingar en i taget). Rätt direkt ger en stjärna.',
@@ -1049,7 +1050,18 @@ function petOf(k){const A=petAll();return A.pets[k]}
 // djurens färger: varje kläckt djur får en egen färgton (0 = originalfärgen)
 const HUES=[0,95,150,200,255,310,335];
 const PALE=['kanin','enhörning']; // vita/grå djur färgas in lite först så att färgtonen syns
+const RB=1000; // regnbåge: ett eget färgvärde, 1 chans på 12 (eller garanterad när man har 10+ djur utan någon regnbåge)
+const RBC=['#ff2e63','#ff8a1f','#ffd60a','#2ed158','#1e9bff','#a14dff'];
+function rbInner(k){const P=window.PICS[k],id='rb'+KINDS.findIndex(K=>K.k===k);
+  return `<defs><linearGradient id="${id}g" gradientUnits="userSpaceOnUse" x1="15" y1="15" x2="85" y2="85">${RBC.map((c,i)=>`<stop offset="${i/(RBC.length-1)}" stop-color="${c}"/>`).join('')}</linearGradient>
+  <filter id="${id}l" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".2 .4 .08 0 .45  .2 .4 .08 0 .45  .2 .4 .08 0 .45  0 0 0 1 0"/></filter>
+  <filter id="${id}m" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  2.4 4.8 1 0 -2.6"/></filter>
+  <mask id="${id}k"><g filter="url(#${id}m)">${P}</g></mask></defs>${P}<g mask="url(#${id}k)"><g filter="url(#${id}l)">${P}</g><rect width="100" height="100" fill="url(#${id}g)" style="mix-blend-mode:multiply"/></g>`}
+function allHues(){const h=S.album.map(a=>a.hue||0);Object.values(petAll().pets).forEach(p=>{if(p.stage==='grow'&&p.name){h.push(p.hue||0);if(p.tw)h.push(p.tw.hue||0)}});return h}
+function pickHue(not){const H=allHues();if(H.length>=10&&!H.includes(RB))return RB;
+  return Math.random()<1/12?RB:rnd(HUES.filter(h=>h!==not))}
 function ainner(k,h){
+  if(h===RB&&window.PICS[k])return rbInner(k);
   if(!h||!window.PICS[k])return window.PICS[k]||'';
   const m='.97 0 0 0 0 0 .78 0 0 0 0 0 .62 0 0 0 0 0 1 0'; // vitt blir varmt pastell, sedan vrids färgtonen
   const id='hu'+h+(PALE.includes(k)?'p':'');
@@ -1430,15 +1442,15 @@ function eggSing(k,done){
 }
 async function hatchAt(k){
   const P=petState();
-  P.hue=rnd(HUES.filter(h=>h!==(P.hue||0)));Object.assign(P,newName());statEv('h',k,P.hue);
+  P.hue=pickHue(P.hue||0);Object.assign(P,newName());statEv('h',k,P.hue);
   // ibland kommer det två ungar ur ägget (tvillingar). P.tw finns bara då.
-  delete P.tw;if(Math.random()<.3){let t;do{t=newName()}while(t.name===P.name);P.tw={...t,hue:rnd(HUES.filter(h=>h!==P.hue))}}
+  delete P.tw;if(Math.random()<.3){let t;do{t=newName()}while(t.name===P.name);P.tw={...t,hue:P.hue===RB?rnd(HUES):pickHue(P.hue)}}
   P.stage='grow';P.p=0;P.need={mat:90,lek:90,kel:90};P.t=Date.now();P.tt=null;save();confetti();
   main.innerHTML=`<div style="display:flex;gap:10px;justify-content:center"><div class="pic" style="width:clamp(110px,28vw,200px)"><div class="happyhop" style="transform:scale(.6)">${apic(k,P.hue)}</div></div>${P.tw?`<div class="pic" style="width:clamp(110px,28vw,200px)"><div class="happyhop" style="transform:scale(.6)">${apic(k,P.tw.hue)}</div></div>`:''}</div>
   <div class="bubble"><span>${P.tw?`Två ungar! De heter ${esc(P.name)} och ${esc(P.tw.name)}!`:`Ägget kläcktes! ${P.g==='m'?'Han':'Hon'} heter ${esc(P.name)}!`}</span></div>`;
   $('title').textContent=petTitle(k);
   if(P.tw)await speak(`Titta!|Ägget kläcktes!|Det kom två ungar!|Tvillingar!|De heter ${P.name} och ${P.tw.name}.`);
-  else await speak(`Titta!|Ägget kläcktes!|${P.g==='m'?'Han':'Hon'} heter ${P.name}.|${rnd(['Vilken fin färg!','Så fin färg '+pron(P.g)+' fick!','Titta vilken färg!'])}`);
+  else await speak(`Titta!|Ägget kläcktes!|${P.g==='m'?'Han':'Hon'} heter ${P.name}.|${P.hue===RB?'Wow!|'+pron(P.g)+' är regnbågsfärgad!':rnd(['Vilken fin färg!','Så fin färg '+pron(P.g)+' fick!','Titta vilken färg!'])}`);
   // ungen får sitt namn: barnet väljer namnets första bokstav (tvillingar en i taget)
   const kids=[{name:P.name,hue:P.hue},...(P.tw?[{name:P.tw.name,hue:P.tw.hue}]:[])];
   for(const c of kids)if($('world')==null&&ABC.includes(c.name[0].toLowerCase()))await nameLetter(k,c);
@@ -1446,7 +1458,7 @@ async function hatchAt(k){
 }
 function nameLetter(k,c){return new Promise(res=>{
   const t=c.name[0].toLowerCase(),opts=shuffle([t,...distract(t,2)]),sh=Object.fromEntries(opts.map(l=>[l,show(l)]));
-  main.innerHTML=`<div class="pic" style="width:clamp(100px,24vw,180px)"><div style="transform:scale(.6)">${apic(k,c.hue)}</div></div>
+  main.innerHTML=`<div class="pic" style="width:clamp(110px,26vw,190px)"><div style="transform:scale(.85)">${apic(k,c.hue)}</div></div>
     ${bubble(`Vad börjar <b>${esc(c.name)}</b> på?`)}
     <div class="opts">${opts.map(l=>`<div class="optw"><button class="cookie L" data-l="${l}">${esc(sh[l])}</button>${spk(l)}</div>`).join('')}</div>`;
   const ask=()=>speak(`${c.name}.|Vad börjar ${c.name} på?`);
