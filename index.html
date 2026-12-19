@@ -332,7 +332,7 @@ body.forest{background:linear-gradient(#ffc8ea,#c6e9ff 60%)}body.forest .sun{dis
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-19_15:16"></script>
+<script src="pics.js?v=2026-12-19_15:36"></script>
 <script>
 {
 // ---------- data ----------
@@ -361,7 +361,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-19 15:16';
+const VERSION = '2026-12-19 15:36';
 const START = {};
 
 // ---------- state ----------
@@ -626,6 +626,7 @@ function restoreAsk(i,label){
 // ---------- vad är nytt ----------
 const CHANGELOG=[
   ['19 december',[
+    'Läs in kod tål nu radbrytningar och mellanslag i koden, till exempel om den legat i Anteckningar.',
     'I iPad-appen sparas framsteg och statistik också som filer på iPaden (syns i Filer-appen), och läses tillbaka om lagringen skulle tömmas.',
     'Förberett för en egen iPad-app (som bara visar spelet) där uppläsningen kan använda Alva (Premium).',
     'Startinfon förklarar att Safari bara låter webbsidor använda de vanliga rösterna, inte Premium.',
@@ -2027,8 +2028,11 @@ function adult(){
   $('bkCopy').onclick=async()=>{const c=bkCode();bk.value=c;bk.select();
     try{await navigator.clipboard.writeText(c);msg('Koden är kopierad! Klistra in den i t.ex. Anteckningar.')}catch(e){msg('Markera koden ovan och kopiera den.')}};
   let sure2=false;
-  $('bkLoad').onclick=e=>{const c=bk.value.trim();let d;
-    try{if(!c.startsWith('AGG1:'))throw 0;d=JSON.parse(decodeURIComponent(escape(atob(c.slice(5)))));if(!d||!d.scores)throw 0}catch(x){msg('Koden fungerar inte. Kontrollera att hela koden är med.');return}
+  $('bkLoad').onclick=e=>{
+    // tål radbrytningar/mellanslag (t.ex. från Anteckningar) och text runt koden
+    const raw=bk.value,m=raw.replace(/\s+/g,'').match(/AGG1:([A-Za-z0-9+/=_-]+)/);let d;
+    try{if(!m)throw 0;let b=m[1].replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';d=JSON.parse(decodeURIComponent(escape(atob(b))));if(!d||!d.scores)throw 0}
+    catch(x){msg(`Koden fungerar inte. Kontrollera att hela koden är med (${raw.length} tecken inklistrade${m?'':', hittar inte början AGG1:'}).`);return}
     if(!sure2){sure2=true;e.target.textContent='Tryck igen: ersätt allt';msg('Det som finns nu ersätts av koden.');return}
     S={...fresh(),...d};save();setStars();msg('Klart! Allt är inläst.');setTimeout(adult,900)};
   $('ovCard').querySelectorAll('.abk').forEach(b=>b.onclick=()=>restoreAsk(+b.dataset.i,b.textContent));
