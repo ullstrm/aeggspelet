@@ -93,6 +93,7 @@ main{flex:1;display:flex;flex-direction:column;align-items:center;justify-conten
 .slots,.tiles{display:flex;gap:clamp(8px,2vw,16px);justify-content:center;flex-wrap:wrap}
 .slot{width:clamp(64px,16vw,110px);aspect-ratio:.85;border-radius:18px;border:5px dashed #ffffffcc;background:#ffffff40;display:grid;place-items:center;font-size:clamp(48px,11vw,84px);color:var(--ink)}
 .slot.on{border-style:solid;border-color:var(--accent);background:var(--card)}
+.how{padding-left:20px;margin:4px 0}.how li{margin:6px 0}
 .gmi{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eef}.gmi .btn{flex:none;margin:0}
 .slot.pos{cursor:pointer}.slot.pos.wrong{animation:shake .4s;opacity:.45}.slot.done{background:#ffffffaa;border-style:solid}
 .slot.next{border-color:#ffb703;animation:pulse 1s infinite}
@@ -329,7 +330,7 @@ body.forest{background:linear-gradient(#ffc8ea,#c6e9ff 60%)}body.forest .sun{dis
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-19_14:25"></script>
+<script src="pics.js?v=2026-12-19_14:28"></script>
 <script>
 {
 // ---------- data ----------
@@ -358,7 +359,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-19 14:25';
+const VERSION = '2026-12-19 14:28';
 const START = {};
 
 // ---------- state ----------
@@ -1903,6 +1904,17 @@ const GLIST=[
 ];
 function gamesMenu(){
   $('ovCard').innerHTML=`<h2>Spel och utmaningar</h2><div class="adult">
+  <h3>Så väljs spelen</h3>
+  <ul class="note how">
+  <li><b>Bokstäverna:</b> Varje uppgift slumpar en bokstav, men de som barnet inte kan än kommer upp mycket oftare (en röd bokstav ungefär sex gånger oftare än en grön). Samma bokstav kommer inte tillbaka direkt. Bortvalda bokstäver kommer inte med alls. Q, W, X och Z är ovanliga.</li>
+  <li><b>Bokstavsuppgiften:</b> Där det står ”bokstavsuppgift” blir det Var i ordet ungefär var tredje gång. Annars blir det Vilken bokstav hör du eller Vad börjar ordet på, hälften var.</li>
+  <li><b>Ägget:</b> Ägget behöver tre steg för att kläckas. Först kan man välja Klappa, Sjunga, Bokstäver eller Rita, men efter två lekar finns bara Bokstäver och Rita kvar. Minst ett steg blir alltså en bokstav.</li>
+  <li><b>Djuren som växer:</b> Man väljer själv Klappa, Leka, Mata eller Bokstäver. Leka slumpar mellan bollen, såpbubblor och kurragömma, aldrig samma två gånger i rad, och ger en stjärna ungefär var tredje gång. Mata blir maten-uppgiften två gånger av tre och annars en bokstavsuppgift. Bokstäver blir Bygg ordet. Ett djur behöver åtta omsorger för att bli vuxet, och bokstavsuppgifter räknas dubbelt.</li>
+  <li><b>Överraskningar i skogen:</b> En skattkista, fjäril eller liknande kan dyka upp tidigast tio minuter efter den förra. Man öppnar den med en bokstavsuppgift där bokstaven väljs på samma sätt som ovan.</li>
+  <li><b>Kurragömma i skogen:</b> Var femtonde minut slumpas det om något djur gömmer sig (ungefär 3 gånger av 10) och om några sover inne i sina hus. Läget ligger kvar i 15 minuter.</li>
+  <li><b>Stjärnor:</b> Man får en stjärna när man svarar rätt på första försöket, och ibland när man leker.</li>
+  </ul>
+  <h3>Testa</h3>
   <p class="note">Testa ett spel här. Djurens mätare och växande påverkas inte när man testar.</p>
   ${GLIST.map(([h,L])=>`<h3>${h}</h3>${L.map(([id,n,what,when])=>`<div class="gmi"><div><b>${n}</b><br><span class="note">${what}</span><br><span class="note"><i>Dyker upp:</i> ${when}</span></div>${id?`<button class="btn alt gmt" data-g="${id}">Testa</button>`:''}</div>`).join('')}`).join('')}
   </div><button class="btn" id="gmBack">Tillbaka</button>`;
