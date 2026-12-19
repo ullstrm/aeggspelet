@@ -327,7 +327,7 @@ body.forest{background:linear-gradient(#ffc8ea,#c6e9ff 60%)}body.forest .sun{dis
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-19_13:45"></script>
+<script src="pics.js?v=2026-12-19_13:51"></script>
 <script>
 {
 // ---------- data ----------
@@ -356,7 +356,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-19 13:45';
+const VERSION = '2026-12-19 13:51';
 const START = {};
 
 // ---------- state ----------
@@ -365,7 +365,10 @@ const fresh = () => ({scores:Object.fromEntries(ABC.map(l=>[l,START[l]||0])),sta
 let S = fresh();
 try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&d.scores)S={...S,...d,scores:{...S.scores,...d.scores}}}catch(e){}
 const hd=window.claude?.hot?.data; if(hd&&hd.scores&&!localStorage.getItem?.(KEY))S={...S,...hd};
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+// om lagringen skulle bli full: släng gamla säkerhetskopior och halva loggen först, aldrig själva framstegen
+const save=()=>{const d=JSON.stringify(S);try{localStorage.setItem(KEY,d)}catch(e){
+  try{const b=JSON.parse(localStorage.getItem('aggspelet.backups')||'[]');localStorage.setItem('aggspelet.backups',JSON.stringify(b.slice(-2)))}catch(x){try{localStorage.removeItem('aggspelet.backups')}catch(y){}}
+  try{if(S.stats&&S.stats.log)S.stats.log.splice(0,Math.ceil(S.stats.log.length/2));localStorage.setItem(KEY,JSON.stringify(S))}catch(x){}}};
 window.claude?.hot?.snapshot?.(()=>S);
 
 const $=id=>document.getElementById(id);
@@ -597,6 +600,7 @@ function restoreAsk(i,label){
 // ---------- vad är nytt ----------
 const CHANGELOG=[
   ['19 december',[
+    'Extra skydd: om lagringen någon gång blir full rensas gamla säkerhetskopior och gammal statistik först, så att framstegen alltid kan sparas.',
     'Kurragömma säger vilken bokstav ungen gömmer sig bakom, till exempel "Hon gömmer sig bakom S".',
     'Namnbokstaven: när en unge kläcks får man välja vilken bokstav namnet börjar på (tvillingar en i taget). Rätt direkt ger en stjärna.',
     'Rummen säger inte längre "Tryck på … för att leka" varje gång.',
