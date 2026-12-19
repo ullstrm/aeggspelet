@@ -71,6 +71,10 @@ main{flex:1;display:flex;flex-direction:column;align-items:center;justify-conten
 .pic{width:clamp(110px,min(30vw,26vh),220px);aspect-ratio:1;display:grid;place-items:center;animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
 .pic .art{width:100%;height:100%}.pic .emo{font-size:clamp(90px,min(22vw,22vh),170px);line-height:1}
 @keyframes pop{from{transform:scale(.3);opacity:0}}
+@keyframes spend{30%{transform:scale(1.25);background:#ffe0e6}}@keyframes gain{30%{transform:scale(1.25);background:#fff4c2}}
+.spend{animation:spend .7s}.gain{animation:gain .7s}
+.spendf{position:fixed;transform:translateX(-50%);z-index:40;background:#ff4d6d;color:#fff;font-weight:700;font-size:22px;border-radius:999px;padding:4px 14px;pointer-events:none;animation:spendf 1.4s forwards}
+@keyframes spendf{from{opacity:0;margin-top:-10px}20%{opacity:1;margin-top:0}80%{opacity:1}to{opacity:0;margin-top:24px}}
 .mon svg{animation:bob 2.4s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-4%)}}
 .pup{transition:transform .25s}
@@ -257,7 +261,7 @@ body.forest{background:linear-gradient(#ffc8ea,#c6e9ff 60%)}body.forest .sun{dis
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-19_12:01"></script>
+<script src="pics.js?v=2026-12-19_12:08"></script>
 <script>
 {
 // ---------- data ----------
@@ -286,7 +290,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-19 12:01';
+const VERSION = '2026-12-19 12:08';
 const START = {};
 
 // ---------- state ----------
@@ -449,7 +453,11 @@ function info(){
   $('closeOv').onclick=()=>{S.info=1;save();$('ov').classList.add('hidden');speak('Välkommen till Ägg-spelet!')};
 }
 
-function setStars(){$('stars').textContent=S.stars;stickCheck()}
+let lastSpare=null;
+function setStars(){const v=spare(),el=$('stars');el.textContent=v;
+  if(lastSpare!==null&&v!==lastSpare){const p=el.parentElement;p.classList.remove(v<lastSpare?'spend':'gain');void p.offsetWidth;p.classList.add(v<lastSpare?'spend':'gain');
+    if(v<lastSpare){const r=p.getBoundingClientRect(),f=document.createElement('div');f.className='spendf';f.textContent='−'+(lastSpare-v)+' ★';f.style.left=(r.left+r.width/2)+'px';f.style.top=(r.bottom+4)+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),1400)}}
+  lastSpare=v;stickCheck()}
 function confetti(){const cs=['#ff7a3d','#2b59ff','#ffb703','#ff4d6d','#22c3a6'];for(let i=0;i<40;i++){const c=document.createElement('div');c.className='confetti';c.style.left=Math.random()*100+'vw';c.style.background=rnd(cs);c.style.animationDelay=Math.random()*.6+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),2600)}}
 const PRAISE=['Ja, rätt!','Jättebra!','Bra jobbat!','Rätt!','Toppen!','Kanon!','Superbra!'];
 
@@ -838,7 +846,7 @@ function decorate(k){
   $('shopBack').onclick=()=>homeAt(k);
   $('qz').querySelectorAll('.shop button').forEach(b=>b.onclick=()=>{
     const id=b.dataset.id;if(owned(k).includes(id)||spare()<COST)return;
-    S.spent=(S.spent||0)+COST;S.decor=S.decor||{};S.decor[k]=[...owned(k),id];save();confetti();
+    S.spent=(S.spent||0)+COST;S.decor=S.decor||{};S.decor[k]=[...owned(k),id];save();confetti();setStars();
     speak(`Vad fint!|${list.find(i=>i.id===id).name}.`);homeAt(k);
   });
 }
@@ -1150,7 +1158,7 @@ function buy(k,id){
   const it=DECOR[k].find(i=>i.id===id);
   if(owned(k).includes(id))return;
   if(spare()<COST){speak(`${it.name} kostar ${COST} stjärnor.|Du har ${spare()}.|Lös bokstavsuppgifter för att få fler.`);return}
-  S.spent=(S.spent||0)+COST;S.decor=S.decor||{};S.decor[k]=[...owned(k),id];save();confetti();
+  S.spent=(S.spent||0)+COST;S.decor=S.decor||{};S.decor[k]=[...owned(k),id];save();confetti();setStars();
   speak(`Vad fint!|${it.name}.`);room(k,true);
 }
 function menu(k){
