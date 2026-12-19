@@ -344,7 +344,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-19_17:08"></script>
+<script src="pics.js?v=2026-12-19_17:09"></script>
 <script>
 {
 // ---------- data ----------
@@ -373,7 +373,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-19 17:08';
+const VERSION = '2026-12-19 17:09';
 const START = {};
 
 // ---------- state ----------
@@ -653,7 +653,7 @@ const CHANGELOG=[
     'En förälder kan få högst sex barn, sedan måste nästa generation ta över.',
     'Regnbågsfärgen har fått rosa.',
     'Klistermärkesraden i husen går att scrolla igen.',
-    'Alla djur inne i huset har sitt namn under sig.',
+    'Alla djur inne i huset har sitt namn under sig, och rubriken uppe till vänster i huset är borttagen.',
     'Natt i skogen: när klockan passerar en halvtimme (till exempel 16.30) blir det natt. Upp till fyra ungar smyger iväg och gömmer sig bakom buskar med bokstäver eller i andras hus. Tryck på mamman eller pappan för att höra var, och dra dit. När alla är hittade går solen upp.',
     'Kurragömma: först gömmer sig djuret, sedan byter buskarna plats och sist syns bokstäverna.',
     'Såpbubblor: bara bubblorna med bokstaven som sägs går att spräcka.',
@@ -1980,7 +1980,7 @@ function room(k,edit=false,quiet=false){
   const P=petState();
   document.body.classList.add('forest');
   main.classList.add('full');
-  $('title').textContent=petTitle(k);
+  $('title').textContent=''; // namnen står under djuren i stället
   const draw=()=>{
     const r=main.getBoundingClientRect(),w=Math.max(300,r.width),h=Math.max(300,r.height),f=ROOM[k].f;
     const size=Math.min(w,h)*(.22+.14*Math.min(1,P.p/GROWW));
