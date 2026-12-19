@@ -267,7 +267,7 @@ body.forest{background:linear-gradient(#ffc8ea,#c6e9ff 60%)}body.forest .sun{dis
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-19_12:15"></script>
+<script src="pics.js?v=2026-12-19_12:16"></script>
 <script>
 {
 // ---------- data ----------
@@ -296,7 +296,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-19 12:15';
+const VERSION = '2026-12-19 12:16';
 const START = {};
 
 // ---------- state ----------
@@ -460,7 +460,7 @@ const CHANGELOG=[
   ['19 december',[
     'Bokstavsboken ligger i skogen (Aa-knappen) så man kan träna själv.',
     'Djuren får en egen färg när de kläcks.',
-    'Ibland dyker något spännande upp i skogen: en ballong, en present, en skattkista eller en fjäril. Tryck på den för att få stjärnor.',
+    'Ungefär var tionde minut dyker något spännande upp i skogen: en ballong, en present, en skattkista eller en fjäril. Tryck på den för att få stjärnor.',
     'Stjärnorna uppe till höger visar det man kan handla för och räknas ner när man köper.',
     'Spelet säger till när det finns en ny version (hemskärmsappen).',
     'Startinfo första gången, och den här listan.',
@@ -958,7 +958,7 @@ function forest(w,h){
   ${homes}${ff}</svg><button class="wbook wabc" id="wabc" aria-label="Bokstavsboken"><b>Aa</b></button><button class="wbook" id="wbook" aria-label="Klistermärkesbok"><svg viewBox="0 0 24 24"><path d="M5 3h11a3 3 0 0 1 3 3v15H7a2 2 0 0 1-2-2z" fill="#ff7ab8"/><path d="M5 19a2 2 0 0 1 2-2h12v4H7a2 2 0 0 1-2-2z" fill="#ffd6ea"/><path d="M12 6l1.2 2.5 2.8.4-2 2 .5 2.7L12 12.3 9.5 13.6l.5-2.7-2-2 2.8-.4z" fill="#ffd23f"/></svg><span>${nSticks()}</span></button>${S.extra?`<div class="extra">${GAMES.filter(g=>g.id!=='pet').map(g=>`<button class="game" data-g="${g.id}"><span class="ic" style="background:${g.bg}">${pic(g.ic)}</span>${g.name}</button>`).join('')}</div>`:''}`;
 }
 // ---------- överraskningar i skogen: dyker upp ibland och ger stjärnor ----------
-const SURP_GAP=3*60*1000;
+const SURP_GAP=10*60*1000;
 const SURP=[
   {k:'ballong',name:'en ballong',svg:l=>`<path d="M50 70 Q46 82 52 96" stroke="#7a4a1f" stroke-width="2" fill="none"/><ellipse cx="50" cy="38" rx="28" ry="33" fill="#ff4d6d"/><path d="M45 70 h10 l-5 6z" fill="#e03a59"/><ellipse cx="40" cy="24" rx="6" ry="10" fill="#fff" opacity=".5"/>`},
   {k:'present',name:'en present',svg:l=>`<rect x="18" y="40" width="64" height="50" rx="6" fill="#5fc2ff"/><rect x="12" y="30" width="76" height="16" rx="5" fill="#2b9be0"/><rect x="44" y="30" width="12" height="60" fill="#ffd23f"/><path d="M50 30 Q30 8 26 24 Q30 32 50 30 Q70 8 74 24 Q70 32 50 30Z" fill="#ffd23f"/>`},
@@ -969,7 +969,7 @@ const SPOTS={wide:[[.47,.9],[.92,.72],[.36,.68],[.6,.42]],tall:[[.15,.8],[.85,.8
 let surp=null;
 function surpMaybe(){
   if(surp)return;
-  if(S.surpT===undefined){S.surpT=Date.now()-SURP_GAP+60*1000;save()}
+  if(S.surpT===undefined){S.surpT=Date.now();save()}
   if(Date.now()-S.surpT<SURP_GAP||Math.random()<.4)return;
   const it=rnd(SURP);const l=pickLetter();surp={it,l,sh:show(l),spot:Math.floor(Math.random()*4)};
 }
