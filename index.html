@@ -369,7 +369,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-19_19:22"></script>
+<script src="pics.js?v=2026-12-19_19:27"></script>
 <script>
 {
 // ---------- data ----------
@@ -398,7 +398,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-19 19:22';
+const VERSION = '2026-12-19 19:27';
 const START = {};
 
 // ---------- state ----------
@@ -713,7 +713,7 @@ const CHANGELOG=[
     'Rösten säger inte längre ensamma utrop som Sch!, Oj!, Wow! och Tittut!, som lät konstigt.',
     'Djurens mätare sjunker 20 gånger långsammare när appen är stängd eller ligger i bakgrunden, och när djuren sover.',
     'Gömmer sig en unge i någon annans hus drar man mamman eller pappan dit och letar inne i huset: ungen gömmer sig bakom en bubbla, och man trycker på bubblan med rätt bokstav.',
-    'Mamman eller pappan står lugnt vid sidan inne i huset.',
+    'Mamman eller pappan står lugnt vid sidan inne i huset, och är större än ungarna.',
     'Sovtimer under kugghjulet: en vuxen väljer hur länge man får spela. När tiden är slut och man kommer ut i skogen blir det natt, alla djur och föräldrar sover i sina hus och det går inte att leka på en halvtimme. Där kan man också väcka djuren.',
     'När allt är grått en stund efter ett fel säger spelet ingenting om man trycker.',
     'Nattens kurragömma: mamman eller pappan räknas som framme när antingen den eller fingret är nära rätt buske (lagom stor yta).',
@@ -2202,7 +2202,7 @@ function room(k,edit=false,quiet=false){
     <div class="rmeters">${meters(P)}${eggMeter(k)}</div>
     ${edit?'':hides().filter(o=>o.where==='house'&&o.h===k).map(o=>{const B=seekBubs(o),bw=Math.min(w,h)*.17;return B.map((l,bi)=>`<button class="rbub" data-k="${o.k}" data-bi="${bi}" style="left:${[.22,.5,.78][bi]*w-bw/2}px;top:${h*(ROOM[k].f+[.02,-.12,.04][bi])-bw/2}px;width:${bw}px;height:${bw}px" aria-label="Bubbla ${esc(o.bs[bi])}">${bi===o.bi?`<span class="hpk">${apic(o.k,(petOf(o.k)||{}).hue||0)}</span>`:''}<b class="L">${esc(o.bs[bi])}</b></button>`).join('')}).join('')}
     <button class="walker" id="walker" style="width:${size}px;left:${w*.45}px;top:${h*(f+.12)-size}px" aria-label="${esc(nmF(k))}"><div class="wb">${apic(k,hueOf(k))}</div>${n?`<span class="wneed">${NEEDIC[n]()}</span>`:''}${(petOf(k)||{}).name?`<span class="sibn">${esc(petOf(k).name)}</span>`:''}</button>
-    ${(()=>{const pa=P.gen>0&&parOf(k);if(!pa)return '';const pw=Math.min(w,h)*.24;return `<button class="rpar" id="rpar" style="width:${pw}px;left:${w*.015}px;top:${h*(f+.02)-pw}px" aria-label="${esc(pa.name)}"><div class="wb">${apic(k,pa.hue||0)}</div><span class="sibn">${esc(pa.name)}</span></button>`})()}
+    ${(()=>{const pa=P.gen>0&&parOf(k);if(!pa)return '';const pw=Math.min(w,h)*.38;return `<button class="rpar" id="rpar" style="width:${pw}px;left:${w*.01}px;top:${h*(f+.06)-pw}px" aria-label="${esc(pa.name)}"><div class="wb">${apic(k,pa.hue||0)}</div><span class="sibn">${esc(pa.name)}</span></button>`})()}
     ${homeSibs(k).map((a,i)=>{const sw=Math.min(w,h)*.19,xs=[.86,.2,.74,.56,.34,.08][i%6];return `<button class="walker sibw" data-n="${esc(a.name)}" style="width:${sw}px;left:${Math.min(w-sw-6,w*xs)}px;top:${h*(f+.08)-sw}px" aria-label="${esc(a.name)}"><div class="wb">${apic(k,a.hue||0)}</div><span class="sibn">${esc(a.name)}</span></button>`}).join('')}
     ${P.tw2?`<button class="walker" id="walker3" style="width:${size*.85}px;left:${w*.65}px;top:${h*(f+.14)-size*.85}px" aria-label="${esc(P.tw2.name)}"><div class="wb">${apic(k,P.tw2.hue||0)}</div><span class="sibn">${esc(P.tw2.name)}</span></button>`:''}
     ${P.tw?`<button class="walker" id="walker2" style="width:${size*.85}px;left:${w*.25}px;top:${h*(f+.14)-size*.85}px" aria-label="${esc(P.tw.name)}"><div class="wb">${apic(k,P.tw.hue||0)}</div><span class="sibn">${esc(P.tw.name)}</span></button>`:''}
