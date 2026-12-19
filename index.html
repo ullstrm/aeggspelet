@@ -327,7 +327,7 @@ body.forest{background:linear-gradient(#ffc8ea,#c6e9ff 60%)}body.forest .sun{dis
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-19_14:37"></script>
+<script src="pics.js?v=2026-12-19_14:39"></script>
 <script>
 {
 // ---------- data ----------
@@ -356,7 +356,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-19 14:37';
+const VERSION = '2026-12-19 14:39';
 const START = {};
 
 // ---------- state ----------
@@ -448,11 +448,13 @@ function mark(l,ok){S.scores[l]=Math.max(0,Math.min(5,S.scores[l]+(ok?1:-1)));sa
 
 // ---------- speech ----------
 let voice=null;
+const VTEST='Hej! Välkommen till Ägg-spelet.|M, som i mus.|S, O, L.|Sol.';
 const synth=window.speechSynthesis;
 function pickVoice(){
   if(!synth)return;
   const vs=synth.getVoices().filter(v=>/^sv/i.test(v.lang.replace('_','-')));
-  voice=vs.find(v=>/alva|google|klara|oskar/i.test(v.name))||vs[0]||null;
+  const hq=v=>/premium|enhanced|förbättrad/i.test(v.name+' '+(v.voiceURI||''));
+  voice=vs.find(v=>/alva/i.test(v.name)&&hq(v))||vs.find(v=>/alva/i.test(v.name))||vs.find(v=>/google|klara|oskar/i.test(v.name))||vs[0]||null;
 }
 if(synth){pickVoice();synth.onvoiceschanged=pickVoice}
 // Text delas vid | och läses som separata delar med en paus emellan
@@ -600,6 +602,7 @@ function restoreAsk(i,label){
 // ---------- vad är nytt ----------
 const CHANGELOG=[
   ['19 december',[
+    'Startinfon har en knapp för att testa rösten och rekommenderar Alva (Premium), som spelet är byggt med. Spelet väljer Alva (Premium) automatiskt om den finns.',
     'Mörkt läge på telefonen eller plattan gör inte längre texter svåra att läsa. Spelet är alltid ljust.',
     'Bokstavsboken förklarar för vuxna vad stjärnorna under bokstäverna betyder.',
     'När man drar mamman eller pappan i skogen hamnar den framför eller bakom husen beroende på var den står. Zzz sitter lägre ner.',
@@ -680,7 +683,10 @@ function info(){
   <p class="steps">📐 Spelet är gjort för att spelas på iPad i liggande läge (landskap).</p>
   <h3>🔊 Ljud</h3>
   <p>Spelet pratar och säger bokstäver och ord. Skruva upp ljudet. Om rösten låter konstig eller inte hörs, lägg till en svensk röst på iPad eller iPhone:</p>
-  <p class="steps">Inställningar › Hjälpmedel › Uppläst innehåll › Röster › Svenska<br>Ladda ner en röst, till exempel Alva.</p>
+  <p class="steps">Inställningar › Hjälpmedel › Uppläst innehåll › Röster › Svenska<br>Ladda ner <b>Alva (Premium)</b>.</p>
+  <p>Spelet är byggt och testat med rösten <b>Alva (Premium)</b>, så den rekommenderas. Andra svenska röster bör också fungera, men de är inte testade.</p>
+  <p style="text-align:center"><button class="btn alt" id="infoV">🔊 Testa rösten</button></p>
+  <p class="note" id="infoVt" style="text-align:center"></p>
   ${app?'':`<h3>📱 Gör det till en app</h3>
   <p>Då startar spelet från en egen ikon och fyller hela skärmen:</p>
   <p class="steps">Öppna <u>ullstrm.github.io/aeggspelet</u> i Safari › tryck på dela-knappen › Lägg till på hemskärmen</p>`}
@@ -688,6 +694,7 @@ function info(){
   </div><button class="btn" id="closeOv">Börja spela!</button>`;
   $('ov').classList.remove('hidden');
   $('closeOv').onclick=()=>{S.info=1;save();$('ov').classList.add('hidden');speak('Välkommen till Ägg-spelet!')};
+  $('infoV').onclick=()=>{pickVoice&&pickVoice();$('infoVt').textContent=!synth?'Den här webbläsaren kan inte prata.':voice?`Röst som används nu: ${voice.name}`:'Ingen svensk röst hittades. Ladda ner Alva (Premium) enligt stegen ovan.';speak(VTEST)};
 }
 
 let lastSpare=null;
@@ -1983,7 +1990,7 @@ function adult(){
   $('allOn').onclick=()=>setOff([]);$('vowOff').onclick=()=>setOff(V);$('consOff').onclick=()=>setOff(ABC.filter(l=>!V.includes(l)));
   $('gmB').onclick=gamesMenu;
   $('rate').oninput=e=>{S.rate=+e.target.value;save()};
-  $('testV').onclick=()=>speak('Hej! Jag är bokstavsmonstret. M, som i mus.');
+  $('testV').onclick=()=>speak(VTEST);
   const bk=$('bkTxt'),msg=t=>$('bkMsg').textContent=t;
   $('bkCopy').onclick=async()=>{const c=bkCode();bk.value=c;bk.select();
     try{await navigator.clipboard.writeText(c);msg('Koden är kopierad! Klistra in den i t.ex. Anteckningar.')}catch(e){msg('Markera koden ovan och kopiera den.')}};
