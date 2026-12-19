@@ -370,7 +370,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-19_19:35"></script>
+<script src="pics.js?v=2026-12-19_19:38"></script>
 <script>
 {
 // ---------- data ----------
@@ -399,7 +399,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-19 19:35';
+const VERSION = '2026-12-19 19:38';
 const START = {};
 
 // ---------- state ----------
@@ -709,6 +709,7 @@ const CHANGELOG=[
     'Testfamilj under kugghjulet: visar en påhittad stor familj utan att spara något.',
     'Rita bokstaven: spelet väntar en och en halv sekund efter att fingret släppts innan det bedömer, så man hinner rita fler streck.',
     'Ägget: mätaren medan ägget vilar börjar där den är i stället för att rusa från noll, och ägget säger inte längre schh.',
+    'Rösten säger "bokstaven e" i stället för bara "e" mitt i meningar, till exempel "Saga gömmer sig bakom bokstaven e".',
     'Natten kommer inte längre varje halvtimme. I stället: när djuren vaknar efter sovtimern har ungarna gömt sig, och man hjälper föräldrarna att hitta dem innan solen går upp. Under kugghjulet väljer man hur länge djuren sover (10 till 60 minuter).',
     'Musik: sju låtar (nya: Regnbåge, Snöflingor, Skogspromenad) och en volymkontroll.',
     'Vem lägger nästa ägg: mamman eller pappan är lite större än barnen i släktträdet. Har föräldern fått sex barn säger spelet det.',
@@ -896,7 +897,7 @@ function feed(n=0){
   const shown=Object.fromEntries(opts.map(l=>[l,show(l)]));
   main.innerHTML=`${dots(n,ROUND)}${monster()}${bubble(`Vilken bokstav vill jag ha?`)}
   <div class="opts">${opts.map(l=>`<div class="optw"><button class="cookie L" data-l="${l}" aria-label="${esc(shown[l])}">${esc(shown[l])}</button>${spk(l)}</div>`).join('')}</div>`;
-  const ask=()=>speak(`Ge mig ${nameOf(t)}!|${nameOf(t)}, som i ${WORDS[t][0][0]}.`);
+  const ask=()=>speak(`Ge mig bokstaven ${nameOf(t)}!|${nameOf(t)}, som i ${WORDS[t][0][0]}.`);
   $('sayBtn').onclick=ask;ask();
   let miss=false,lock=false;
   main.querySelectorAll('.cookie').forEach(b=>b.onclick=async()=>{
@@ -909,7 +910,7 @@ function feed(n=0){
       feed(n+1);
     }else{
       statWrong(t,l,'feed',!miss);miss=true;mark(t,false);mark(l,false);b.classList.add('wrong');monAnim('sad');
-      speak(`Det där är ${nameOf(l)}.|Jag vill ha ${nameOf(t)}.`);
+      speak(`Det där är bokstaven ${nameOf(l)}.|Jag vill ha bokstaven ${nameOf(t)}.`);
     }
   });
 }
@@ -933,11 +934,11 @@ function first(n=0){
       lock=true;b.classList.add('right');
       statRight(t,!miss,'first');if(!miss){mark(t,true);S.stars++;save();setStars()}
       $('btext').innerHTML=`<span class="L">${esc(showPair(t))}</span> &nbsp;som i ${esc(w)}`;
-      await speak(`${rnd(PRAISE)}|${w} börjar på ${nameOf(t)}.`);
+      await speak(`${rnd(PRAISE)}|${w} börjar på bokstaven ${nameOf(t)}.`);
       first(n+1);
     }else{
       statWrong(t,l,'first',!miss);miss=true;mark(t,false);b.classList.add('wrong');
-      speak(`Det där är ${nameOf(l)}.|Lyssna.|${w}.`);
+      speak(`Det där är bokstaven ${nameOf(l)}.|Lyssna.|${w}.`);
     }
   });
 }
@@ -973,7 +974,7 @@ function build(n=0){
       }else speak(nameOf(l));
     }else{
       miss=true;coolDown();b.classList.add('wrong');setTimeout(()=>b.classList.remove('wrong'),450);
-      speak(`${nameOf(l)}.|Nej, vi behöver ${nameOf(letters[pos])}.`);
+      speak(`${nameOf(l)}.|Nej, vi behöver bokstaven ${nameOf(letters[pos])}.`);
     }
   });
   tileDrag(main);
@@ -1100,7 +1101,7 @@ function wordPos(el,lead,ok,t0){
       const W=S.kase==='upper'?w.toUpperCase():w;bs.forEach((x,j)=>{x.textContent=W[j];x.classList.add(j===at?'on':'done')});
       await speak(`${rnd(PRAISE)}|${[...w].join(', ')}.|${w}.`);ok()}
     else{statWrong(t,null,'plats',!miss);miss=true;mark(t,false);b.classList.add('wrong');
-      speak(`Inte där.|Lyssna.|${w}.|Var är ${nameOf(t)}?`)}
+      speak(`Inte där.|Lyssna.|${w}.|Var är bokstaven ${nameOf(t)}?`)}
   });
 }
 function quiz(el,lead,ok,t0,fm){
@@ -1113,16 +1114,16 @@ function quiz(el,lead,ok,t0,fm){
   el.innerHTML=`${mode==='first'?`<div class="pic" style="width:clamp(80px,min(20vw,16vh),140px)">${window.pic(w,pc)}</div>`:''}
     ${bubble(mode==='hear'?'Vilken bokstav hör du?':`Vad börjar <b>${esc(w)}</b> på?`)}
     <div class="opts">${opts.map(l=>`<div class="optw"><button class="cookie L" data-l="${l}">${esc(sh[l])}</button>${spk(l)}</div>`).join('')}</div>`;
-  const ask=()=>speak(mode==='hear'?`${lead}|Tryck på ${nameOf(t)}.|${nameOf(t)}, som i ${w}.`:`${lead}|${w}.|Vad börjar ${w} på?`);
+  const ask=()=>speak(mode==='hear'?`${lead}|Tryck på bokstaven ${nameOf(t)}.|${nameOf(t)}, som i ${w}.`:`${lead}|${w}.|Vad börjar ${w} på?`);
   el.querySelector('#sayBtn').onclick=ask;ask();
   let miss=false,lock=false;
   el.querySelectorAll('.cookie').forEach(b=>b.onclick=async()=>{
     if(lock||b.classList.contains('wrong'))return;
     const l=b.dataset.l;
     if(l===t){lock=true;b.classList.add('right');statRight(t,!miss,'quiz');if(!miss){mark(t,true);S.stars++;setStars()}save();
-      await speak(`${rnd(PRAISE)}|${mode==='hear'?`${nameOf(t)}, som i ${w}.`:`${w} börjar på ${nameOf(t)}.`}`);ok()}
+      await speak(`${rnd(PRAISE)}|${mode==='hear'?`${nameOf(t)}, som i ${w}.`:`${w} börjar på bokstaven ${nameOf(t)}.`}`);ok()}
     else{statWrong(t,l,'quiz',!miss);miss=true;mark(t,false);b.classList.add('wrong');
-      speak(mode==='hear'?`Det där är ${nameOf(l)}.|Lyssna.|${nameOf(t)}.`:`Det där är ${nameOf(l)}.|Lyssna.|${w}.`)}
+      speak(mode==='hear'?`Det där är bokstaven ${nameOf(l)}.|Lyssna.|${nameOf(t)}.`:`Det där är bokstaven ${nameOf(l)}.|Lyssna.|${w}.`)}
   });
 }
 function familyRow(){const f=petAll().family;return f.length?`<div class="fam">${f.map(k=>`<span>${window.pic(k)}</span>`).join('')}</div>`:''}
@@ -1154,7 +1155,7 @@ function petHunt(){
   const sh=Object.fromEntries(letters.map(l=>[l,show(l)]));
   main.innerHTML=`${bubble(`Hitta ägget!`)}
   <div class="hunt">${letters.map(l=>`<div class="optw"><button data-l="${l}"><span class="egg">${eggSvg(P.kind,0,sh[l])}</span>${bushSvg}</button>${spk(l)}</div>`).join('')}</div>${familyRow()}`;
-  const ask=()=>speak(`Ägget till ${K.name} har bokstaven ${nameOf(t)}.|Hitta ägget med ${nameOf(t)}!`);
+  const ask=()=>speak(`Ägget till ${K.name} har bokstaven ${nameOf(t)}.|Hitta ägget med bokstaven ${nameOf(t)}!`);
   $('sayBtn').onclick=ask;ask();
   let lock=false,miss=false;
   main.querySelectorAll('.hunt button').forEach(b=>b.onclick=async()=>{
@@ -1162,7 +1163,7 @@ function petHunt(){
     const l=b.dataset.l;
     if(l===t){lock=true;b.classList.add('found');statRight(t,!miss,'petHunt');if(!miss){mark(t,true);S.stars++;setStars()}confetti();
       P.stage='egg';P.p=0;save();await speak(`Du hittade ägget!|${nameOf(t)}.|Nu ska vi ta hand om det.`);eggAt(P.kind)}
-    else{statWrong(t,l,'petHunt',!miss);miss=true;mark(t,false);b.classList.add('wrong');speak(`Det ägget har ${nameOf(l)}.|Vi letar efter ${nameOf(t)}.`)}
+    else{statWrong(t,l,'petHunt',!miss);miss=true;mark(t,false);b.classList.add('wrong');speak(`Det ägget har bokstaven ${nameOf(l)}.|Vi letar efter bokstaven ${nameOf(t)}.`)}
   });
 }
 function petEgg(){
@@ -1583,9 +1584,9 @@ const bushG=(x,y,s)=>`<g transform="translate(${x-s*.42} ${y-s*.5}) scale(${s*.0
 // var gömmer sig ungen? för föräldern att lyssna på
 // bubblor inne i huset: ungen gömmer sig bakom bubblan med rätt bokstav (sparas på gömningen så att det håller i sig)
 function seekBubs(o){if(!o.bl){const bl=[];for(let g=0;bl.length<3&&g<60;g++){const l=pickLetter();if(!bl.some(x=>x.toLowerCase()===l.toLowerCase()))bl.push(l)}o.bl=bl;o.bs=bl.map(show);o.bi=Math.floor(Math.random()*3);save()}if(!o.bs)o.bs=o.bl.map(show);return o.bl}
-function seekSay(o){const n=kidName(o.k),L=seekBubs(o)[o.bi];return speak(`${SEEK&&SEEK.k===o.k?`${parName(o.k)[0].toUpperCase()+parName(o.k).slice(1)} letar efter ${n}.|`:''}${n} gömmer sig bakom en bubbla.|Tryck på bubblan med ${nameOf(L)}.`)}
+function seekSay(o){const n=kidName(o.k),L=seekBubs(o)[o.bi];return speak(`${SEEK&&SEEK.k===o.k?`${parName(o.k)[0].toUpperCase()+parName(o.k).slice(1)} letar efter ${n}.|`:''}${n} gömmer sig bakom en bubbla.|Tryck på bubblan med bokstaven ${nameOf(L)}.`)}
 function hideHint(o){const n=kidName(o.k);if(o.where==='house')return speak(`${n} gömmer sig i ${nm(o.h)}s hus.|${parName(o.k)?`Dra ${parName(o.k)} dit, så får ni leta inne i huset!`:'Gå in och leta!'}`);
-  const l=(S.night&&S.night.bl||[])[o.i];return speak(l?`${n} gömmer sig bakom ${nameOf(l)}.|Dra ${parName(o.k)||'mamman eller pappan'} till ${nameOf(l)}.`:`Var kan ${n} vara?`)}
+  const l=(S.night&&S.night.bl||[])[o.i];return speak(l?`${n} gömmer sig bakom bokstaven ${nameOf(l)}.|Dra ${parName(o.k)||'mamman eller pappan'} till bokstaven ${nameOf(l)}.`:`Var kan ${n} vara?`)}
 function hideSvg1(o,w,h,s,tall,P){
   const t=hideTarget(o,w,h,s,tall,P),k=o.k,p=petOf(k);if(!p)return '';const [x,y]=t,hu=p.hue||0;
   if(o.where==='bush')return `<g class="hidek" data-k="${k}" data-x="${x}" data-y="${y}"><g class="peeky"><svg x="${x-s*.22}" y="${y-s*.74}" width="${s*.44}" height="${s*.44}" viewBox="0 0 100 100">${ainner(k,hu)}</svg></g><g transform="translate(${x-s*.42} ${y-s*.5}) scale(${s*.0084})"><circle cx="28" cy="44" r="24" fill="#3a9b4f"/><circle cx="72" cy="44" r="24" fill="#3a9b4f"/><circle cx="50" cy="32" r="28" fill="#43b05c"/><circle cx="40" cy="22" r="6" fill="#7bd36c"/><circle cx="66" cy="40" r="3" fill="#ff5c8a"/><circle cx="34" cy="46" r="3" fill="#ff5c8a"/></g><rect x="${x-s*.45}" y="${y-s*.7}" width="${s*.9}" height="${s*.75}" fill="transparent"/></g>`;
@@ -1739,7 +1740,7 @@ function traceLetter(el,lead,ok){
   const l=pickLetter(ABC.filter(x=>!'qwxz'.includes(x))),L=show(l),[w]=rnd(WORDS[l]);
   const sz=Math.round(Math.min(innerWidth*.8,innerHeight*.42,420));
   el.innerHTML=`${bubble('Rita <b>'+esc(L)+'</b> med fingret!')}<div class="trace" style="width:${sz}px;height:${sz}px"><canvas id="trC" width="${sz*2}" height="${sz*2}" style="width:${sz}px;height:${sz}px"></canvas></div><button class="btn alt" id="trClr">Börja om</button>`;
-  const ask=()=>speak(`${lead}|Rita ${nameOf(l)}.|${nameOf(l)}, som i ${w}.`);el.querySelector('#sayBtn').onclick=ask;ask();
+  const ask=()=>speak(`${lead}|Rita bokstaven ${nameOf(l)}.|${nameOf(l)}, som i ${w}.`);el.querySelector('#sayBtn').onclick=ask;ask();
   const c=$('trC'),g=c.getContext('2d'),W=c.width;
   // bokstavens pixlar som mål
   const off=document.createElement('canvas');off.width=off.height=W;const o=off.getContext('2d');
@@ -1755,14 +1756,14 @@ function traceLetter(el,lead,ok){
     let cov=0;for(const [x,y] of tgt){for(const [a,b] of pts){if((a-x)*(a-x)+(b-y)*(b-y)<R*R){cov++;break}}}
     let on=0;for(const [a,b] of pts){if(tgt.some(([x,y])=>(a-x)*(a-x)+(b-y)*(b-y)<(R*1.4)**2))on++}
     if(cov/tgt.length>.72&&on/pts.length>.6){done=true;statRight(l,true,'trace');mark(l,true);S.stars++;save();setStars();confetti();
-      speak(`${rnd(PRAISE)}|Du ritade ${nameOf(l)}!|${nameOf(l)}, som i ${w}.`).then(ok)}};
+      speak(`${rnd(PRAISE)}|Du ritade bokstaven ${nameOf(l)}!|${nameOf(l)}, som i ${w}.`).then(ok)}};
   c.style.touchAction='none';
   c.onpointerdown=e=>{e.preventDefault();clearTimeout(chkT);c.setPointerCapture(e.pointerId);drawing=true;last=pos(e);pts.push(last)};
   c.onpointermove=e=>{if(!drawing)return;e.preventDefault();const p=pos(e);g.strokeStyle='#ff5fa2';g.lineWidth=W*.07;g.beginPath();g.moveTo(last[0],last[1]);g.lineTo(p[0],p[1]);g.stroke();
     const d=Math.hypot(p[0]-last[0],p[1]-last[1]),n=Math.ceil(d/(R*.5));for(let i=1;i<=n;i++)pts.push([last[0]+(p[0]-last[0])*i/n,last[1]+(p[1]-last[1])*i/n]);last=p};
   // vänta en stund efter att fingret släppts, så hinner man rita fler streck innan det bedöms
   let chkT=0;c.onpointerup=c.onpointercancel=()=>{drawing=false;clearTimeout(chkT);chkT=setTimeout(check,1500)};
-  $('trClr').onclick=()=>{pts.length=0;paint();speak('Försök igen!|Rita '+nameOf(l)+'.')};
+  $('trClr').onclick=()=>{pts.length=0;paint();speak('Försök igen!|Rita bokstaven '+nameOf(l)+'.')};
 }
 // sjunga för ägget: tryck på tonerna som svävar runt ägget
 let actx=null;
@@ -1880,8 +1881,8 @@ function nameLetter(k,c){return new Promise(res=>{
   main.querySelectorAll('.cookie').forEach(b=>b.onclick=async()=>{
     if(lock||b.classList.contains('wrong'))return;const l=b.dataset.l;
     if(l===t){lock=true;b.classList.add('right');statRight(t,!miss,'namn');if(!miss){mark(t,true);S.stars++;setStars()}save();
-      await speak(`${rnd(PRAISE)}|${c.name} börjar på ${nameOf(t)}.`);res()}
-    else{statWrong(t,l,'namn',!miss);miss=true;mark(t,false);b.classList.add('wrong');speak(`Det där är ${nameOf(l)}.|Lyssna.|${c.name}.`)}
+      await speak(`${rnd(PRAISE)}|${c.name} börjar på bokstaven ${nameOf(t)}.`);res()}
+    else{statWrong(t,l,'namn',!miss);miss=true;mark(t,false);b.classList.add('wrong');speak(`Det där är bokstaven ${nameOf(l)}.|Lyssna.|${c.name}.`)}
   });
 })}
 // gnugga/klappa: dra eller tryck på saken, hjärtan dyker upp
@@ -1971,7 +1972,7 @@ function petBubbles(k){
   const NEED=6,T=pickLetter();let miss=false;
   $('qz').innerHTML=`<div class="bubble"><span>Spräck bubblorna med <b class="L">${esc(show(T))}</b>! <b id="bc">0</b> av ${NEED}</span>${spk(T)}</div>
   <div class="play" id="play"><div class="runner" id="run">${apic(k,hueOf(k))}</div></div>`;
-  speak(rnd(['Såpbubblor!','Titta, bubblor!'])+`|Spräck bara bubblorna med ${nameOf(T)}.|${nameOf(T)}.`);
+  speak(rnd(['Såpbubblor!','Titta, bubblor!'])+`|Spräck bara bubblorna med bokstaven ${nameOf(T)}.|${nameOf(T)}.`);
   const pb=main.querySelector('.petbig');if(pb)pb.style.display='none';
   const play=$('play'),run=$('run');let c=0,done=false,last=performance.now(),spawnT=0;const bubs=[];
   const spawn=()=>{const W=play.clientWidth,H=play.clientHeight,sz=Math.max(56,Math.min(90,W*.13)),gold=Math.random()<.15;
@@ -1979,7 +1980,7 @@ function petBubbles(k){
     const b=document.createElement('button');b.className='sbub'+(gold?' gold':'');b.style.width=b.style.height=sz+'px';b.setAttribute('aria-label','Bubbla '+bl);b.innerHTML=`<b class="L">${esc(show(bl))}</b>`;b.style.fontSize=(sz*.45)+'px';play.appendChild(b);
     const o={b,x:Math.random()*(W-sz),y:H-sz*1.05,sz,ph:Math.random()*6,gold,v:H/(5.5+Math.random()*2)};bubs.push(o);
     b.onpointerdown=e=>{if(done)return;e.preventDefault();
-      if(bl.toLowerCase()!==T.toLowerCase()){b.classList.add('nope');statWrong(T,bl,'bubbla',!miss);miss=true;speak(`Det där är ${nameOf(bl)}.|Spräck ${nameOf(T)}.`);return}
+      if(bl.toLowerCase()!==T.toLowerCase()){b.classList.add('nope');statWrong(T,bl,'bubbla',!miss);miss=true;speak(`Det där är bokstaven ${nameOf(bl)}.|Spräck bokstaven ${nameOf(T)}.`);return}
       c+=gold?2:1;$('bc').textContent=Math.min(NEED,c);heartsAt(e.clientX,e.clientY,gold);b.classList.add('popped');bubs.splice(bubs.indexOf(o),1);setTimeout(()=>b.remove(),250);
       run.firstElementChild.classList.remove('happyhop');void run.offsetWidth;run.firstElementChild.classList.add('happyhop');
       speak(gold?`${nameOf(bl)}!|En guldbubbla!`:nameOf(bl));
@@ -2019,12 +2020,12 @@ function petHide(k){
     play.classList.remove('nol');
     // ledtråd: säg bokstaven på busken där ungen gömmer sig
     const L=bl[at],Pn=pron((petOf(k)||{}).g);let miss=false;
-    const hint=()=>speak(`${Pn[0].toUpperCase()+Pn.slice(1)} gömmer sig bakom ${nameOf(L)}.|${nameOf(L)}.`);
+    const hint=()=>speak(`${Pn[0].toUpperCase()+Pn.slice(1)} gömmer sig bakom bokstaven ${nameOf(L)}.|${nameOf(L)}.`);
     hint();lock=false;
     bs.forEach((b,i)=>b.onclick=e=>{if(lock)return;
       if(i===at){lock=true;statRight(L,!miss,'gomma');b.classList.add('found');r++;$('bc').textContent=r;heartsAt(e.clientX,e.clientY);
         speak(`${nameOf(b.dataset.l)}!|`+rnd(['Där är du!','Hittad!'])).then(()=>{if(r>=ROUNDS)playWon(k,rnd(['Vad roligt!','Du hittade '+name+' varje gång!','Kurragömma är kul!']));else round()})}
-      else{b.classList.remove('wig');void b.offsetWidth;b.classList.add('wig');statWrong(L,b.dataset.l,'gomma',!miss);miss=true;speak(`Det där är ${nameOf(b.dataset.l)}.|`+rnd(['Inte här!','Nej, inte där.'])+`|${Pn[0].toUpperCase()+Pn.slice(1)} gömmer sig bakom ${nameOf(L)}.`)}});
+      else{b.classList.remove('wig');void b.offsetWidth;b.classList.add('wig');statWrong(L,b.dataset.l,'gomma',!miss);miss=true;speak(`Det där är bokstaven ${nameOf(b.dataset.l)}.|`+rnd(['Inte här!','Nej, inte där.'])+`|${Pn[0].toUpperCase()+Pn.slice(1)} gömmer sig bakom bokstaven ${nameOf(L)}.`)}});
   };
   round();
 }
@@ -2070,13 +2071,13 @@ function petFeed(k){
   const t=pickLetter(pool), opts=shuffle([t,...shuffle(pool.filter(l=>l!==t)).slice(0,2)]), L=show(t);
   $('qz').innerHTML=`<div class="bubble"><button class="say" id="sayBtn" aria-label="Lyssna igen">${sayIcon}</button><span>Något som börjar på <b class="L" style="font-size:1.6em">${esc(L)}</b></span></div>
   <div class="opts">${opts.map(l=>`<button class="food" data-l="${l}">${window.pic(FOOD[l])}</button>`).join('')}</div>`;
-  const ask=()=>speak(`${NmF(k)} vill ha något som börjar på ${nameOf(t)}.|${nameOf(t)}.`);
+  const ask=()=>speak(`${NmF(k)} vill ha något som börjar på bokstaven ${nameOf(t)}.|${nameOf(t)}.`);
   $('sayBtn').onclick=ask;ask();
   let miss=false,lock=false;
   $('qz').querySelectorAll('.food').forEach(b=>b.onclick=()=>{
     if(lock||b.classList.contains('wrong'))return;const l=b.dataset.l;
-    if(l===t){lock=true;b.classList.add('right');statRight(t,!miss,'petFeed');if(!miss){mark(t,true);S.stars++;setStars()}save();cared(k,'mat',`Så gott! ${FOOD[t]} börjar på ${nameOf(t)}!`,2)}
-    else{statWrong(t,l,'petFeed',!miss);miss=true;mark(t,false);b.classList.add('wrong');speak(`${FOOD[l]} börjar på ${nameOf(l)}.|Vi letar efter ${nameOf(t)}.`)}
+    if(l===t){lock=true;b.classList.add('right');statRight(t,!miss,'petFeed');if(!miss){mark(t,true);S.stars++;setStars()}save();cared(k,'mat',`Så gott! ${FOOD[t]} börjar på bokstaven ${nameOf(t)}!`,2)}
+    else{statWrong(t,l,'petFeed',!miss);miss=true;mark(t,false);b.classList.add('wrong');speak(`${FOOD[l]} börjar på bokstaven ${nameOf(l)}.|Vi letar efter bokstaven ${nameOf(t)}.`)}
   });
 }
 // bokstavsjobb: ett kort ord att bygga, ger mer växt
@@ -2106,7 +2107,7 @@ function petWord(k){
     if(l===letters[pos]){b.classList.add('used');const s=$('sl'+pos);s.textContent=cs(l);s.classList.add('on');s.classList.remove('next');pos++;
       if(pos<letters.length){$('sl'+pos).classList.add('next');speak(nameOf(l))}
       else{statWord(letters.join(''),!miss,'petWord');if(!miss){S.stars++;letters.forEach(x=>mark(x,true));setStars()}save();speak(`${nameOf(l)}.|${letters.map(nameOf).join('|')}|${w}!`,{pause:350}).then(()=>cared(k,null,'Superbra jobbat!',2))}}
-    else{miss=true;coolDown();b.classList.add('wrong');setTimeout(()=>b.classList.remove('wrong'),450);speak(`${nameOf(l)}.|Vi behöver ${nameOf(letters[pos])}.`)}
+    else{miss=true;coolDown();b.classList.add('wrong');setTimeout(()=>b.classList.remove('wrong'),450);speak(`${nameOf(l)}.|Vi behöver bokstaven ${nameOf(letters[pos])}.`)}
   });
   tileDrag($('qz'));
 }
@@ -2227,7 +2228,7 @@ function room(k,edit=false,quiet=false){
     ${stk?`<div class="stray" id="stray">${nSticks()?STICKS.slice(0,nSticks()).map(x=>`<button data-s="${x}" class="${mine.some(o=>o.s===x)?'on':''}" aria-label="${x}">${window.pic(x)}</button>`).join(''):'<p>Inga klistermärken än. Samla stjärnor!</p>'}</div>`:''}`;
     $('walker').onclick=()=>{if(edit)return;stopWalk();menu(k)};
     main.querySelectorAll('.rbub').forEach(b=>b.onclick=e=>{const o=hideOf(b.dataset.k);if(!o||edit)return;const B=seekBubs(o),L=B[o.bi],l=B[+b.dataset.bi];
-      if(+b.dataset.bi!==o.bi){b.classList.remove('nope');void b.offsetWidth;b.classList.add('nope');statWrong(L,l,'gombubbla',!o.miss);o.miss=1;speak(`Det där är ${nameOf(l)}.|Hitta ${nameOf(L)}.`);return}
+      if(+b.dataset.bi!==o.bi){b.classList.remove('nope');void b.offsetWidth;b.classList.add('nope');statWrong(L,l,'gombubbla',!o.miss);o.miss=1;speak(`Det där är bokstaven ${nameOf(l)}.|Hitta bokstaven ${nameOf(L)}.`);return}
       statRight(L,!o.miss,'gombubbla');b.classList.add('found');stopWalk();heartsAt(e.clientX,e.clientY);const how=SEEK&&SEEK.k===o.k?'par':'tap';SEEK=null;
       hideFound(b.dataset.k,how).then(()=>room(k,false,true))});
     if($('rpar'))$('rpar').onclick=()=>{if(edit)return;const pa=parOf(k)||{};speak(`${pa.name}.|${rnd([`Jag är ${pa.g==='m'?'pappa':'mamma'}.`,'Jag vilar lite.','Vad fint ni leker!','Mina ungar är så duktiga.'])}`)};
