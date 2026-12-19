@@ -216,6 +216,8 @@ body.forest{background:linear-gradient(#ffc8ea,#c6e9ff 60%)}body.forest .sun{dis
 .shop button:disabled{opacity:.45}
 @media(max-width:520px){.shop{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .wbook{position:absolute;left:max(14px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));width:72px;height:72px;border-radius:22px;background:#fff;box-shadow:0 5px 0 #0002;display:grid;place-items:center}
+.walb{left:calc(max(14px,env(safe-area-inset-left)) + 86px)}
+.alb{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;margin-bottom:8px}.albc{background:#f4f6ff;border-radius:18px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:2px}.albc .pic{width:70px}.albc b{font-size:16px}.albc i{font-style:normal;font-size:13px;color:#8a90b0}
 .wabc{left:auto;right:max(14px,env(safe-area-inset-right));background:#ffd98a}.wabc b{font:700 34px/1 Andika,sans-serif;color:#1d2340}
 .wbook svg{width:46px;height:46px}.wbook span{position:absolute;top:-8px;right:-8px;background:#ff4d6d;color:#fff;border-radius:999px;min-width:28px;height:28px;font-weight:700;display:grid;place-items:center;font-size:16px}
 #room{display:block;width:100%;height:100%}
@@ -269,7 +271,7 @@ body.forest{background:linear-gradient(#ffc8ea,#c6e9ff 60%)}body.forest .sun{dis
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-19_12:30"></script>
+<script src="pics.js?v=2026-12-19_12:34"></script>
 <script>
 {
 // ---------- data ----------
@@ -298,7 +300,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-19 12:30';
+const VERSION = '2026-12-19 12:34';
 const START = {};
 
 // ---------- state ----------
@@ -505,6 +507,7 @@ function wipe(){
 // ---------- vad är nytt ----------
 const CHANGELOG=[
   ['19 december',[
+    'Familjealbum i skogen (knappen bredvid klistermärkesboken) med alla djur man fött upp. Varje djur får ett eget namn när det kläcks.',
     'Statistik för vuxna under kugghjulet: per bokstav, per dag, förväxlingar, högtalartryck och en händelselogg som kan kopieras.',
     'Hundens koja står på marken i stället för att sväva.',
     'Vid husen i skogen syns de fyra senaste ungarna.',
@@ -727,7 +730,35 @@ const NEEDS=[
 function petAll(){
   const o=S.pet;
   if(!o||!o.pets){S.pet={cur:null,pets:{},family:(o&&o.family)||[]};if(o&&o.kind){S.pet.pets[o.kind]={stage:o.stage==='choose'?'hunt':o.stage,p:o.p||0};S.pet.cur=o.kind}}
+  if(!S.album)albumInit();
   return S.pet;
+}
+// ---------- namn och familjealbum ----------
+const NAMES={f:['Alva','Elsa','Maja','Ella','Wilma','Saga','Alice','Astrid','Ebba','Freja','Selma','Signe','Stella','Nora','Olivia','Ines','Iris','Tyra','Juni','Lova','Siri','Agnes','Ester','Greta','Hedda','Klara','Lilly','Molly','Majken','Edith','Leah','Sigrid','Märta','Svea','Tilda','Vera','Moa','Hilma','Ronja','Doris'],
+  m:['Oscar','Lucas','William','Liam','Hugo','Elias','Noah','Adam','Alfred','Ludvig','Vincent','Theo','Nils','Charlie','Frans','Gustav','Harry','Isak','Leo','Melvin','Otto','Sixten','Viggo','Alvin','Arvid','Axel','Elton','Ebbe','Folke','Love','Sigge','Valter','Melker','Tage','Bruno','Edvin','Kalle','Malte','Elis','Ture']};
+function newName(){const used=new Set([...(S.album||[]).map(a=>a.name),...Object.values(S.pet?.pets||{}).map(p=>p.name)]);const g=Math.random()<.5?'f':'m';const free=NAMES[g].filter(n=>!used.has(n));return {name:rnd(free.length?free:NAMES[g]),g}}
+// gör om äldre sparad data: vuxna djur blir poster i albumet, växande djur får namn
+function albumInit(){
+  S.album=[];const P=S.pet;
+  for(const [k,p] of Object.entries(P.pets||{})){
+    const hues=p.kh||[],n=Math.max(hues.length,(P.family||[]).filter(x=>x===k).length);
+    for(let i=0;i<n;i++)S.album.push({k,hue:hues[i]||0,...newName(),t:0});
+    if(p.stage==='grow'&&!p.name)Object.assign(p,newName());
+  }
+  save();
+}
+const pron=g=>g==='m'?'han':'hon', parent=g=>g==='m'?'pappa':'mamma';
+const petTitle=k=>{const p=petOf(k);return p&&p.name&&p.stage==='grow'?`${Nm(k)} ${p.name}`:Nm(k)};
+function album(){
+  petAll();
+  const sec=KINDS.map(K=>{const grown=S.album.filter(a=>a.k===K.k),p=petOf(K.k),cur=p&&p.stage==='grow'&&p.name?[{k:K.k,hue:p.hue||0,name:p.name,g:p.g,cur:1}]:[];
+    const all=[...cur,...grown.slice().reverse()];if(!all.length)return '';
+    return `<h3>${esc(Nm(K.k))} <span class="note">(${all.length})</span></h3><div class="alb">${all.map(a=>`<button class="albc" data-n="${esc(a.name)}" data-g="${a.g}" data-c="${a.cur||0}"><span class="pic">${apic(a.k,a.hue)}</span><b>${esc(a.name)}</b><i>${a.cur?'växer':parent(a.g)}</i></button>`).join('')}</div>`}).join('');
+  $('ovCard').innerHTML=`<h2>Familjealbum</h2>${sec||'<p>Här samlas alla djur du föder upp. Kläck ett ägg för att börja!</p>'}<button class="btn" id="closeOv">Stäng</button>`;
+  $('ov').classList.remove('hidden');
+  $('ovCard').querySelectorAll('.albc').forEach(b=>b.onclick=()=>{b.classList.remove('wig');void b.offsetWidth;b.classList.add('wig');{const P=pron(b.dataset.g),C=P[0].toUpperCase()+P.slice(1);speak(`Det här är ${b.dataset.n}.|${b.dataset.c==='1'?C+' växer fortfarande.':C+' är '+parent(b.dataset.g)+'.'}`)}});
+  $('closeOv').onclick=()=>$('ov').classList.add('hidden');
+  const n=S.album.length;speak(n?`Du har fött upp ${n} djur!`:'Här samlas alla djur du föder upp.');
 }
 // varje djur kommer ihåg hur långt det har kommit
 function petState(){const A=petAll(),k=A.cur;if(!k)return {kind:null};if(!A.pets[k])A.pets[k]={stage:'hunt',p:0};const P=A.pets[k];P.kind=k;return P}
@@ -1008,7 +1039,7 @@ function forest(w,h){
   <ellipse cx="${w*(tall?.75:.6)}" cy="${h*(tall?.8:.7)}" rx="${s*.55}" ry="${s*.16}" fill="#7fd3ff"/><ellipse cx="${w*(tall?.73:.58)}" cy="${h*(tall?.795:.695)}" rx="${s*.2}" ry="${s*.04}" fill="#fff" opacity=".6"/>
   <path d="${path}" stroke="#f6e2b3" stroke-width="${s*.14}" fill="none" stroke-linecap="round" opacity=".9"/>
   ${fl}${mush(w*.06,h*.7,s*.35)}${mush(w*.93,h*.95,s*.3)}${mush(w*.55,h*.98,s*.25)}${tall?'':pine(w*.04,h*.98,s*1.1,'#2b8a63')+tree(w*.97,h*.72,s*.9,'#3aa57a')}
-  ${homes}${ff}</svg><button class="wbook wabc" id="wabc" aria-label="Bokstavsboken"><b>Aa</b></button><button class="wbook" id="wbook" aria-label="Klistermärkesbok"><svg viewBox="0 0 24 24"><path d="M5 3h11a3 3 0 0 1 3 3v15H7a2 2 0 0 1-2-2z" fill="#ff7ab8"/><path d="M5 19a2 2 0 0 1 2-2h12v4H7a2 2 0 0 1-2-2z" fill="#ffd6ea"/><path d="M12 6l1.2 2.5 2.8.4-2 2 .5 2.7L12 12.3 9.5 13.6l.5-2.7-2-2 2.8-.4z" fill="#ffd23f"/></svg><span>${nSticks()}</span></button>${S.extra?`<div class="extra">${GAMES.filter(g=>g.id!=='pet').map(g=>`<button class="game" data-g="${g.id}"><span class="ic" style="background:${g.bg}">${pic(g.ic)}</span>${g.name}</button>`).join('')}</div>`:''}`;
+  ${homes}${ff}</svg><button class="wbook wabc" id="wabc" aria-label="Bokstavsboken"><b>Aa</b></button><button class="wbook walb" id="walb" aria-label="Familjealbum"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3" fill="#ffb347"/><rect x="5.5" y="6.5" width="13" height="11" rx="2" fill="#fff"/><circle cx="10" cy="11" r="2" fill="#ff7ab8"/><circle cx="14.5" cy="12" r="1.6" fill="#5fc2ff"/><path d="M7 17 q3-4 5 0 q2-3 5 0z" fill="#6cdc7a"/></svg></button><button class="wbook" id="wbook" aria-label="Klistermärkesbok"><svg viewBox="0 0 24 24"><path d="M5 3h11a3 3 0 0 1 3 3v15H7a2 2 0 0 1-2-2z" fill="#ff7ab8"/><path d="M5 19a2 2 0 0 1 2-2h12v4H7a2 2 0 0 1-2-2z" fill="#ffd6ea"/><path d="M12 6l1.2 2.5 2.8.4-2 2 .5 2.7L12 12.3 9.5 13.6l.5-2.7-2-2 2.8-.4z" fill="#ffd23f"/></svg><span>${nSticks()}</span></button>${S.extra?`<div class="extra">${GAMES.filter(g=>g.id!=='pet').map(g=>`<button class="game" data-g="${g.id}"><span class="ic" style="background:${g.bg}">${pic(g.ic)}</span>${g.name}</button>`).join('')}</div>`:''}`;
 }
 // ---------- överraskningar i skogen: dyker upp ibland och ger stjärnor ----------
 const SURP_GAP=10*60*1000;
@@ -1047,6 +1078,7 @@ function world(){
     if($('surp'))$('surp').onclick=surpTap;
     main.querySelectorAll('.home').forEach(g=>g.addEventListener('click',()=>{main.classList.remove('full');visit(g.dataset.k)}));
     $('wbook').onclick=stickerBook;
+    $('walb').onclick=album;
     $('wabc').onclick=()=>{start('book');speak('Bokstavsboken!|Tryck på en bokstav.')};
     main.querySelectorAll('.extra .game').forEach(b=>b.onclick=()=>start(b.dataset.g));};
   draw();
@@ -1067,7 +1099,7 @@ const FOREST_SAY=['Välkommen till skogen!|Tryck på ett hem.','Hej igen!|Vem vi
 function visit(k){
   const A=petAll();A.cur=k;save();
   const P=petState();
-  $('title').textContent=Nm(k);
+  $('title').textContent=petTitle(k);
   if(P.stage==='hunt'||!P.stage)return huntAt(k);
   if(P.stage==='egg')return eggAt(k);
   return homeAt(k);
@@ -1092,11 +1124,12 @@ function eggAt(k){
 }
 async function hatchAt(k){
   const P=petState();
-  P.hue=rnd(HUES.filter(h=>h!==(P.hue||0)));statEv('h',k,P.hue);
+  P.hue=rnd(HUES.filter(h=>h!==(P.hue||0)));Object.assign(P,newName());statEv('h',k,P.hue);
   P.stage='grow';P.p=0;P.need={mat:90,lek:90,kel:90};P.t=Date.now();P.tt=null;save();confetti();
   main.innerHTML=`<div class="pic" style="width:clamp(110px,28vw,200px)"><div class="happyhop" style="transform:scale(.6)">${apic(k,P.hue)}</div></div>
-  <div class="bubble"><span>Ägget kläcktes! Vilken fin färg!</span></div>`;
-  await speak(`Titta!|Ägget kläcktes!|${rnd(['Vilken fin färg!','Så fin färg den fick!','Titta vilken färg!'])}`);
+  <div class="bubble"><span>Ägget kläcktes! ${P.g==='m'?'Han':'Hon'} heter ${esc(P.name)}!</span></div>`;
+  $('title').textContent=petTitle(k);
+  await speak(`Titta!|Ägget kläcktes!|${P.g==='m'?'Han':'Hon'} heter ${P.name}.|${rnd(['Vilken fin färg!','Så fin färg '+pron(P.g)+' fick!','Titta vilken färg!'])}`);
   homeAt(k);
 }
 // gnugga/klappa: dra eller tryck på saken, hjärtan dyker upp
@@ -1122,10 +1155,11 @@ async function cared(k,need,msg,extra=1){
   if(need)setNeed(P,need,100);
   P.p+=extra;save();
   if(P.p>=GROWW){
-    P.gen=(P.gen||0)+1;petAll().family.push(k);P.kh=[...(P.kh||[]),P.hue||0];statEv('m',k);P.stage='egg';P.p=0;save();confetti();
+    const who=P.name||Nm(k),gg=P.g;
+    P.gen=(P.gen||0)+1;petAll().family.push(k);P.kh=[...(P.kh||[]),P.hue||0];S.album.push({k,hue:P.hue||0,name:P.name||newName().name,g:P.g||'f',t:Date.now()});statEv('m',k,P.name);P.stage='egg';P.p=0;delete P.name;delete P.g;save();confetti();
     main.innerHTML=`<div class="pic" style="width:clamp(130px,30vw,230px)"><div class="happyhop">${apic(k,P.hue)}</div></div><div class="nest"><div class="pic" style="width:clamp(70px,16vw,110px)">${eggSvg(k)}</div>${nestSvg}</div>
-    <div class="bubble"><span>${esc(Nm(k))} är vuxen och har blivit mamma! Här är ett nytt ägg.</span></div>`;
-    await speak(`Titta!|${Nm(k)} är vuxen och har blivit mamma!|Här är ett nytt ägg.`);
+    <div class="bubble"><span>${esc(who)} är vuxen och har blivit ${parent(gg)}! Här är ett nytt ägg.</span></div>`;
+    await speak(`Titta!|${who} är vuxen och har blivit ${parent(gg)}!|Här är ett nytt ägg.|${who} finns nu i familjealbumet.`);
     return eggAt(k);
   }
   const box=main.querySelector('#pp>div');if(box){box.classList.remove('happyhop');void box.offsetWidth;box.classList.add('happyhop')}
@@ -1278,7 +1312,7 @@ function room(k,edit=false){
   const P=petState();
   document.body.classList.add('forest');
   main.classList.add('full');
-  $('title').textContent=Nm(k);
+  $('title').textContent=petTitle(k);
   const draw=()=>{
     const r=main.getBoundingClientRect(),w=Math.max(300,r.width),h=Math.max(300,r.height),f=ROOM[k].f;
     const size=Math.min(w,h)*(.22+.14*Math.min(1,P.p/GROWW));
