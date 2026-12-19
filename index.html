@@ -279,7 +279,8 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 .wbook svg{width:46px;height:46px}.wbook span{position:absolute;top:-8px;right:-8px;background:#ff4d6d;color:#fff;border-radius:999px;min-width:28px;height:28px;font-weight:700;display:grid;place-items:center;font-size:16px}
 #room{display:block;width:100%;height:100%}
 #room .slot{cursor:pointer}
-.rmeters{position:absolute;top:calc(var(--top) + 66px);left:0;right:0;display:flex;justify-content:center;pointer-events:none}
+.rmeters{position:absolute;top:calc(var(--top) + 66px);left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
+.meter.eggm b{width:clamp(120px,24vw,240px);height:16px;border-radius:8px}.meter.eggm i{background:linear-gradient(90deg,#ffd23f,#ff9f1c)}.meter.eggm span{width:40px;height:40px}.meter.eggm{padding:4px 4px 4px 12px}
 .rstk{position:absolute;transform:translate(-50%,-50%);pointer-events:none}
 .rstk ellipse[fill="#0000001f"]{display:none}
 .rstk>div,.rstk svg{width:100%;height:auto;display:block}
@@ -344,7 +345,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-19_17:17"></script>
+<script src="pics.js?v=2026-12-19_17:22"></script>
 <script>
 {
 // ---------- data ----------
@@ -373,7 +374,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-19 17:17';
+const VERSION = '2026-12-19 17:22';
 const START = {};
 
 // ---------- state ----------
@@ -656,6 +657,7 @@ const CHANGELOG=[
     'Bokstavsuppgifterna hos djuren: djuret är mindre så att högtalarna under bokstäverna syns utan att scrolla.',
     'Bygg ordet: sista bokstaven sägs först, sedan hela ordet.',
     'Bygg ordet: bokstäverna kan också dras till rutorna.',
+    'Inne i husen finns en äggmätare som visar hur långt det är kvar tills ungen är vuxen och det kommer ett nytt ägg.',
     'Regnbågsfärgade hus fångade tryck långt utanför huset (till exempel hundens hus över enhörningen). Det är rättat.',
     'Ordet ben är utbytt mot ren, eftersom rösten läste det konstigt.',
     'Klistermärkesraden i husen är större, ligger lite högre upp och behåller var man scrollat.',
@@ -1699,6 +1701,9 @@ function rubbing(el,need,done){
   el.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
 }
 function meters(P){const c=needs(P);return `<div class="meters">${['mat','lek','kel'].map(n=>`<div class="meter ${c[n]<NEEDY?'low':''}"><span>${NEEDIC[n]()}</span><b><i style="width:${c[n]}%"></i></b></div>`).join('')}</div>`}
+// hur långt kvar tills ungen är vuxen och det kommer ett nytt ägg
+function eggMeter(k){const p=petOf(k);if(!p||p.stage!=='grow')return '';const pc=Math.round(Math.min(1,(p.p||0)/GROWW)*100);
+  return `<div class="meter eggm" aria-label="Nytt ägg: ${pc} procent"><b><i style="width:${pc}%"></i></b><span>${eggSvg(k)}</span></div>`}
 function homeAt(k){room(k)}
 async function cared(k,need,msg,extra=1){
   if(TRY){await speak(msg);return tryEnd()}
@@ -2009,7 +2014,7 @@ function room(k,edit=false,quiet=false){
     main.classList.toggle('stkm',stk);
     main.innerHTML=`${roomSvg(k,w,h,edit===true)}
     ${mine.map(o=>`<div class="rstk" data-s="${o.s}" style="width:${ssz}px;left:${o.x*w}px;top:${o.y*h}px">${window.pic(o.s)}</div>`).join('')}
-    <div class="rmeters">${meters(P)}</div>
+    <div class="rmeters">${meters(P)}${eggMeter(k)}</div>
     ${edit?'':hides().filter(o=>o.where==='house'&&o.h===k).map(o=>`<button class="rhide" data-k="${o.k}" style="left:${o.rx*w}px;top:${o.ry*h}px;width:${Math.min(w,h)*.2}px" aria-label="Någon gömmer sig"><span class="hpk">${apic(o.k,(petOf(o.k)||{}).hue||0)}</span>${bushSvg}</button>`).join('')}
     <button class="walker" id="walker" style="width:${size}px;left:${w*.45}px;top:${h*(f+.12)-size}px" aria-label="${esc(nmF(k))}"><div class="wb">${apic(k,hueOf(k))}</div>${n?`<span class="wneed">${NEEDIC[n]()}</span>`:''}${(petOf(k)||{}).name?`<span class="sibn">${esc(petOf(k).name)}</span>`:''}</button>
     ${homeSibs(k).map((a,i)=>{const sw=Math.min(w,h)*.19,xs=[.02,.86,.14,.74,.56,.32][i%6];return `<button class="walker sibw" data-n="${esc(a.name)}" style="width:${sw}px;left:${Math.min(w-sw-6,w*xs)}px;top:${h*(f+.08)-sw}px" aria-label="${esc(a.name)}"><div class="wb">${apic(k,a.hue||0)}</div><span class="sibn">${esc(a.name)}</span></button>`}).join('')}
