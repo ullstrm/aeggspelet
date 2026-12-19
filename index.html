@@ -343,7 +343,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-19_16:47"></script>
+<script src="pics.js?v=2026-12-19_16:51"></script>
 <script>
 {
 // ---------- data ----------
@@ -372,7 +372,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-19 16:47';
+const VERSION = '2026-12-19 16:51';
 const START = {};
 
 // ---------- state ----------
@@ -545,11 +545,14 @@ let shownSticks=null;
 function stickCheck(){
   const n=nSticks();
   if(shownSticks===null){shownSticks=n;return}
-  if(n>shownSticks){const k=STICKS[n-1];shownSticks=n;setTimeout(()=>newSticker(k),900)}
+  // nya klistermärken visas inte mitt i en lek, utan nästa gång man kommer ut i skogen
+  if(n>shownSticks){for(let i=shownSticks;i<n;i++)stPend.push(STICKS[i]);shownSticks=n}
 }
-function newSticker(k){
-  const d=document.createElement('div');d.className='ov';d.innerHTML=`<div class="card"><h2>Nytt klistermärke!</h2><div class="sticker big" style="margin:10px auto">${window.pic(k)}</div><button class="btn" id="stOk">Toppen!</button><button class="btn alt" id="stBook">Öppna boken</button></div>`;
-  document.body.appendChild(d);confetti();HUSH++;speak('Du fick ett nytt klistermärke!|Det sitter i din klistermärkesbok.',{force:1});
+let stPend=[];
+function newSticker(ks){
+  ks=[].concat(ks);const many=ks.length>1;
+  const d=document.createElement('div');d.className='ov';d.innerHTML=`<div class="card"><h2>${many?'Nya klistermärken!':'Nytt klistermärke!'}</h2><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">${ks.map(k=>`<div class="sticker big" style="margin:10px 0">${window.pic(k)}</div>`).join('')}</div><button class="btn" id="stOk">Toppen!</button><button class="btn alt" id="stBook">Öppna boken</button></div>`;
+  document.body.appendChild(d);confetti();HUSH++;speak(many?`Du fick ${ks.length} nya klistermärken!|De sitter i din klistermärkesbok.`:'Du fick ett nytt klistermärke!|Det sitter i din klistermärkesbok.',{force:1});
   const close=()=>{d.remove();HUSH=Math.max(0,HUSH-1);if(!HUSH&&HUSHED){const [t,o]=HUSHED;HUSHED=null;speak(t,o)}};
   d.querySelector('#stOk').onclick=close;
   d.querySelector('#stBook').onclick=()=>{close();stickerBook()};
@@ -652,6 +655,8 @@ const CHANGELOG=[
     'Tvillingar: båda namnen står uppe till vänster.',
     'Djuren sover bara på natten, inte längre inne i huset på dagen.',
     'Husens tryckytor följer husen bättre, så att man inte råkar gå in hos renen när man trycker nära papegojan.',
+    'Nya klistermärken visas inte längre mitt i en lek, utan nästa gång man kommer ut i skogen (flera på en gång om man fått flera).',
+    'Solen och månen sitter uppe till vänster.',
     'Uppläsning som skulle ha kommit medan klistermärkesrutan var öppen läses upp när man stänger den.',
     'Var i ordet syns nu även i överraskningarna (rutorna var vita på vitt).',
     'Nytt djur: renen, med en egen röd stuga med snö på taket och ett mysigt rum med brasa.',
@@ -1352,14 +1357,14 @@ function forest(w,h){
   <defs><linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc8ea"/><stop offset=".55" stop-color="#c6e9ff"/></linearGradient>
   <linearGradient id="grG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fdc7a"/><stop offset="1" stop-color="#5fb355"/></linearGradient></defs>
   <rect width="${w}" height="${h}" fill="url(#skyG)"/>
-  <circle cx="${w*.86}" cy="${h*.1}" r="${s*.25}" fill="#fff6c2"/><circle cx="${w*.86}" cy="${h*.1}" r="${s*.38}" fill="#fff6c2" opacity=".35"/>
+  <circle cx="${w*.12}" cy="${h*.1}" r="${s*.25}" fill="#fff6c2"/><circle cx="${w*.12}" cy="${h*.1}" r="${s*.38}" fill="#fff6c2" opacity=".35"/>
   <path d="M0 ${h*.3} Q${w*.15} ${h*.12} ${w*.3} ${h*.26} Q${w*.5} ${h*.08} ${w*.7} ${h*.24} Q${w*.85} ${h*.14} ${w} ${h*.26} V${h} H0Z" fill="#cdb8f5"/>
   ${back}
   <path d="M0 ${h*.36} Q${w*.5} ${h*.28} ${w} ${h*.36} V${h} H0Z" fill="url(#grG)"/>
   ${tall?'':`<ellipse cx="${w*(tall?.5:.525)}" cy="${h*(tall?.68:.7)}" rx="${s*.55}" ry="${s*.16}" fill="#7fd3ff"/><ellipse cx="${w*(tall?.48:.505)}" cy="${h*(tall?.675:.695)}" rx="${s*.2}" ry="${s*.04}" fill="#fff" opacity=".6"/>`}
   <path d="${path}" stroke="#f6e2b3" stroke-width="${s*.14}" fill="none" stroke-linecap="round" opacity=".9"/>
   ${fl}${mush(w*.06,h*.7,s*.35)}${mush(w*.93,h*.95,s*.3)}${mush(w*(tall?.5:.64),h*.98,s*.25)}${tall?'':pine(w*.03,h*.99,s*1.1,'#2b8a63')}
-  ${nightMode==='night'?`<rect width="${w}" height="${h}" fill="#1b2459" opacity=".55"/>${Array.from({length:30},(_,i)=>`<circle class="ff" style="animation-delay:-${(r(i+40)*4).toFixed(2)}s" cx="${w*r(i+50)}" cy="${h*r(i+70)*.3}" r="${1.5+r(i+9)*2}" fill="#fff"/>`).join('')}<circle cx="${w*.86}" cy="${h*.1}" r="${s*.22}" fill="#fff6c2"/><circle cx="${w*.86+s*.09}" cy="${h*.1-s*.05}" r="${s*.2}" fill="#3a4378"/>`:''}
+  ${nightMode==='night'?`<rect width="${w}" height="${h}" fill="#1b2459" opacity=".55"/>${Array.from({length:30},(_,i)=>`<circle class="ff" style="animation-delay:-${(r(i+40)*4).toFixed(2)}s" cx="${w*r(i+50)}" cy="${h*r(i+70)*.3}" r="${1.5+r(i+9)*2}" fill="#fff"/>`).join('')}<circle cx="${w*.12}" cy="${h*.1}" r="${s*.22}" fill="#fff6c2"/><circle cx="${w*.12+s*.09}" cy="${h*.1-s*.05}" r="${s*.2}" fill="#3a4378"/>`:''}
   ${homes}${hideG}${nightMode==='night'?`<rect width="${w}" height="${h}" fill="#1b2459" opacity=".22" pointer-events="none"/>`:''}${ff}</svg><button class="wbook wabc" id="wabc" aria-label="Bokstavsboken"><b>Aa</b></button><button class="wbook walb" id="walb" aria-label="Familjealbum"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3" fill="#ffb347"/><rect x="5.5" y="6.5" width="13" height="11" rx="2" fill="#fff"/><circle cx="10" cy="11" r="2" fill="#ff7ab8"/><circle cx="14.5" cy="12" r="1.6" fill="#5fc2ff"/><path d="M7 17 q3-4 5 0 q2-3 5 0z" fill="#6cdc7a"/></svg></button><button class="wbook" id="wbook" aria-label="Klistermärkesbok"><svg viewBox="0 0 24 24"><path d="M5 3h11a3 3 0 0 1 3 3v15H7a2 2 0 0 1-2-2z" fill="#ff7ab8"/><path d="M5 19a2 2 0 0 1 2-2h12v4H7a2 2 0 0 1-2-2z" fill="#ffd6ea"/><path d="M12 6l1.2 2.5 2.8.4-2 2 .5 2.7L12 12.3 9.5 13.6l.5-2.7-2-2 2.8-.4z" fill="#ffd23f"/></svg><span>${nSticks()}</span></button>${S.extra?`<div class="extra">${GAMES.filter(g=>g.id!=='pet').map(g=>`<button class="game" data-g="${g.id}"><span class="ic" style="background:${g.bg}">${pic(g.ic)}</span>${g.name}</button>`).join('')}</div>`:''}`;
 }
 // ---------- överraskningar i skogen: dyker upp ibland och ger stjärnor ----------
@@ -1527,6 +1532,7 @@ function world(){TRY=null;
   if(window._wr)window.removeEventListener('resize',window._wr);
   window._wr=()=>{if(main.classList.contains('full'))draw()};window.addEventListener('resize',window._wr);
   clearInterval(window._wt);window._wt=setInterval(()=>{if(main.classList.contains('full')&&$('world')&&!hideDrag)draw()},20000);
+  if(stPend.length)newSticker(stPend.splice(0));
   if(nNew){const n=nightLeft().length;return speak(`Det har blivit natt!|${n===1?'Ungen har smugit iväg och gömt sig.':'Alla ungar har smugit iväg och gömt sig.'}|Kan du hjälpa till att hitta ${n===1?'den':'dem'}?|Tryck på mamman eller pappan, så får du veta var.`)}
   if(nightMode==='night'){const n=nightLeft().length;if(!worldSeen||Math.random()<.4){worldSeen=true;return speak(`Det är natt.|${n===1?'En unge gömmer':n+' ungar gömmer'} sig fortfarande.|Kan du hitta ${n===1?'den':'dem'}?`)}return}
   if(hid)return hideSay();
