@@ -317,6 +317,12 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 .stray p{margin:0 8px;font-weight:700}
 .stray.trash{background:#ffd6dd}
 .sibw .wb svg{animation-duration:.9s}.sibn{display:block;font-size:clamp(13px,1.8vw,17px);font-weight:700;color:#1d2340;background:#fffc;border-radius:10px;padding:0 6px;margin:2px auto 0;width:max-content;max-width:100%}
+.nightroom #room{filter:brightness(.55) saturate(.8)}.nightroom .walker .wb svg,.nightroom .rpar .wb svg{animation:none;filter:brightness(.85)}
+.nightroom .walker::after,.nightroom .rpar::after{content:'💤';position:absolute;top:-6%;right:2%;font-size:clamp(22px,3vw,36px);animation:bob2 2.4s ease-in-out infinite}
+.nightroom .rmeters,.nightroom .rbtn{opacity:.6}
+.bedclock{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(28vw,36vh);pointer-events:none;z-index:2;filter:drop-shadow(0 6px 10px #0004)}
+.bedclock svg{display:block;width:100%}.bedclock .now line{stroke:#1d2340;stroke-linecap:round}.bedclock .ghost line{stroke:#ff7ab8;stroke-linecap:round;animation:ghostb 2.2s ease-in-out infinite}
+@keyframes ghostb{0%,100%{opacity:.12}50%{opacity:.5}}
 .rpar{position:absolute;padding:0;background:none;border:0}.rpar .wb svg{width:100%;height:auto;display:block;animation:breathe 4s ease-in-out infinite;transform-origin:50% 100%}
 @keyframes breathe{50%{transform:scale(1.025,.985)}}
 .walker{position:absolute;transition:left 2.2s ease-in-out,top 2.2s ease-in-out;padding:0}
@@ -370,7 +376,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-19_19:38"></script>
+<script src="pics.js?v=2026-12-19_19:44"></script>
 <script>
 {
 // ---------- data ----------
@@ -399,7 +405,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-19 19:38';
+const VERSION = '2026-12-19 19:44';
 const START = {};
 
 // ---------- state ----------
@@ -709,6 +715,8 @@ const CHANGELOG=[
     'Testfamilj under kugghjulet: visar en påhittad stor familj utan att spara något.',
     'Rita bokstaven: spelet väntar en och en halv sekund efter att fingret släppts innan det bedömer, så man hinner rita fler streck.',
     'Ägget: mätaren medan ägget vilar börjar där den är i stället för att rusa från noll, och ägget säger inte längre schh.',
+    'När djuren sover visas en klocka mitt i skogen. Svaga blinkande visare visar när man kan leka igen, och spelet säger till exempel "Vi kan leka igen om 10 minuter". Speltiden börjar om när solen går upp efter nattleken.',
+    'Natt: alla sover inne i husen (💤) och går inte omkring. Ett tryck på en förälder i skogen tar en inte längre in i ett hus, man måste dra dit föräldern.',
     'Rösten säger "bokstaven e" i stället för bara "e" mitt i meningar, till exempel "Saga gömmer sig bakom bokstaven e".',
     'Natten kommer inte längre varje halvtimme. I stället: när djuren vaknar efter sovtimern har ungarna gömt sig, och man hjälper föräldrarna att hitta dem innan solen går upp. Under kugghjulet väljer man hur länge djuren sover (10 till 60 minuter).',
     'Musik: sju låtar (nya: Regnbåge, Snöflingor, Skogspromenad) och en volymkontroll.',
@@ -1516,7 +1524,13 @@ const nowD=()=>window._clock?new Date(window._clock):new Date();
 const PTGAP=10*60*1000;const bedLen=()=>(S.bedLen||30)*60000;
 function bedOn(){return !window._noBed&&!!S.bed&&Date.now()<S.bed}
 const bedTime=()=>new Date(S.bed).toLocaleTimeString('sv-SE',{hour:'2-digit',minute:'2-digit'});
-function bedSay(){return speak(`Alla djuren sover.|Vi kan leka igen klockan ${bedTime()}.`)}
+const bedLeft=()=>{const m=Math.max(1,Math.ceil((S.bed-Date.now())/60000));return m===1?'om en minut':`om ${m} minuter`};
+// klocka mitt på skärmen när djuren sover: visarna visar tiden nu, och svaga blinkande visare visar när man kan leka igen
+function bedClock(){const hand=(d,cls)=>{const h=d.getHours()%12+d.getMinutes()/60,m=d.getMinutes()+d.getSeconds()/60;
+    return `<g class="${cls}"><line x1="100" y1="100" x2="${100+48*Math.sin(h*Math.PI/6)}" y2="${100-48*Math.cos(h*Math.PI/6)}" stroke-width="9"/><line x1="100" y1="100" x2="${100+72*Math.sin(m*Math.PI/30)}" y2="${100-72*Math.cos(m*Math.PI/30)}" stroke-width="5"/></g>`};
+  const ticks=Array.from({length:12},(_,i)=>{const a=i*Math.PI/6;return `<line x1="${100+78*Math.sin(a)}" y1="${100-78*Math.cos(a)}" x2="${100+(i%3?84:88)*Math.sin(a)}" y2="${100-(i%3?84:88)*Math.cos(a)}" stroke="#1d2340" stroke-width="${i%3?3:5}" stroke-linecap="round"/>`}).join('');
+  return `<div class="bedclock" aria-hidden="true"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="94" fill="#fffef6" stroke="#ffd23f" stroke-width="8"/>${ticks}${hand(new Date(S.bed),'ghost')}${hand(new Date(),'now')}<circle cx="100" cy="100" r="7" fill="#1d2340"/></svg></div>`}
+function bedSay(){return speak(`Alla djuren sover.|Vi kan leka igen ${bedLeft()}.`)}
 function playTick(){if(document.hidden||window._noBed)return;const t=Date.now();
   if(!S.pt||t-S.pt.l>PTGAP)S.pt={s:Math.max(t,S.pt&&S.pt.l>t?S.pt.l:0),l:t};else S.pt.l=Math.max(S.pt.l,t);
   if(S.sleepT&&!bedOn()&&!S.bedDue&&S.pt.s<=t&&t-S.pt.s>=S.sleepT*60000)S.bedDue=1;
@@ -1534,6 +1548,7 @@ function nightRoll(){
   const d=nowD(),key=slotKey(d),G=nightGrown();
   if(!S.bedWake||bedOn())return false;
   S.bedWake=0;if(!G.length){save();return false}
+  {const far=Date.now()+365*864e5;S.pt={s:far,l:far}} // speltiden står still under nattleken och börjar om när solen går upp
   const ks=G.slice().sort(()=>Math.random()-.5).slice(0,4),bush=[0,1,2,3].sort(()=>Math.random()-.5),hid=[];
   ks.forEach(k=>{const used=hid.filter(o=>o.where==='house').map(o=>o.h),hs=G.filter(x=>x!==k&&!used.includes(x));
     if(bush.length&&(Math.random()<.5||!hs.length))hid.push({k,n:petOf(k).name,where:'bush',i:bush.pop()});
@@ -1596,7 +1611,7 @@ function hideFound(k,how){
   const n=kidName(k),pn=parName(k);confetti();
   let msg=how==='par'?`${pn[0].toUpperCase()+pn.slice(1)} hittade ${n}!|Vad glada de blev!`:rnd([`Där var du, ${n}!`,`Hittad!|${n} gömde sig där.`]);
   if(nightOn()){S.night.found=[...(S.night.found||[]),k];const left=nightLeft().length;
-    if(left)msg+=`|Nu kan ${n} sova hemma.`;else{S.night.done=1;nightMode=null;S.hs={t:Date.now(),hide:null,inside:{}};msg+='|Alla ungar är hittade!|Solen går upp. God morgon!'}
+    if(left)msg+=`|Nu kan ${n} sova hemma.`;else{S.night.done=1;nightMode=null;S.hs={t:Date.now(),hide:null,inside:{}};{const t=Date.now();S.pt={s:t,l:t};S.bedDue=0}msg+='|Alla ungar är hittade!|Solen går upp. God morgon!'}
     if(!left){S.stars++;msg+='|Du fick en stjärna!'}
     else if(Math.random()<.3){S.stars++;msg+='|Du fick en stjärna!'}
     save();setStars();
@@ -1637,10 +1652,11 @@ function hideWire(draw){
       const R=Math.max(bb.width*.85,70),df=Math.hypot(fx-tx,fy-ty),dd=Math.min(d,df);
       const near=[...svg.querySelectorAll('.hidek,.nbush')].filter(b=>b.dataset.x).every(b=>b===hk||Math.min(Math.hypot(cx-b.dataset.x,cy-b.dataset.y),Math.hypot(fx-b.dataset.x,fy-b.dataset.y))>=dd);
       const ho=hideOf(k);
-      if(ho&&ho.where==='house'){const hb=svg.querySelector(`.home[data-k="${ho.h}"]`),b2=hb&&hb.getBBox(),m=20;
+      const moved=Math.hypot(ev.clientX-sx,ev.clientY-sy);
+      if(ho&&ho.where==='house'&&moved>30){const hb=svg.querySelector(`.home[data-k="${ho.h}"]`),b2=hb&&hb.getBBox(),m=20;
         // gömmer sig ungen i ett annat hus: släpp föräldern på huset, så går man in och letar bakom bubblorna
         if(b2&&((fx>b2.x-m&&fx<b2.x+b2.width+m&&fy>b2.y-m&&fy<b2.y+b2.height+m)||(cx>b2.x&&cx<b2.x+b2.width&&cy>b2.y&&cy<b2.y+b2.height))){dragEnd=Date.now();SEEK={k,t:Date.now()};main.classList.remove('full');visit(ho.h);return}}
-      else if(dd<R&&near){dragEnd=Date.now();hideFound(k,'par');draw();return}
+      else if(ho&&ho.where!=='house'&&dd<R&&near){dragEnd=Date.now();hideFound(k,'par');draw();return}
       par.setAttribute('transform','');layer(0);const mvd=Math.hypot(ev.clientX-sx,ev.clientY-sy);if(mvd<12){const o=hideOf(k);if(o)hideHint(o);return}if(mvd>30)speak(rnd(['Inte här.|Leta mer!','Nej, inte där.','Var kan '+kidName(k)+' vara?']))};
     addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up);layer(0)};});
 }
@@ -1653,7 +1669,7 @@ function world(){TRY=null;
   document.body.classList.add('forest');
   $('title').textContent='';
   main.classList.add('full');
-  const draw=()=>{const r=main.getBoundingClientRect(),W=Math.max(300,r.width),H=Math.max(300,r.height);surpMaybe();main.innerHTML=forest(W,H)+surpHtml(W,H);
+  const draw=()=>{const r=main.getBoundingClientRect(),W=Math.max(300,r.width),H=Math.max(300,r.height);surpMaybe();main.innerHTML=forest(W,H)+surpHtml(W,H)+(bedOn()?bedClock():'');
     if($('surp'))$('surp').onclick=surpTap;
     main.querySelectorAll('.home').forEach(g=>g.addEventListener('click',()=>{if(Date.now()-dragEnd<500)return;if(bedOn()){bedSay();return}if(hideHomeTap(g.dataset.k))return;main.classList.remove('full');visit(g.dataset.k)}));
     hideWire(draw);
@@ -1668,7 +1684,7 @@ function world(){TRY=null;
   window._wr=()=>{if(main.classList.contains('full'))draw()};window.addEventListener('resize',window._wr);
   clearInterval(window._wt);window._wt=setInterval(()=>{if(main.classList.contains('full')&&$('world')&&!hideDrag){if(bed!==bedOn())return world();draw()}},20000);
   if(stPend.length)newSticker(stPend.splice(0));
-  if(bed){if(!bedSeen||Date.now()-bedSeen>60000){bedSeen=Date.now();return speak(`Nu har vi lekt länge!|Alla djuren är trötta och har somnat i sina hus.|Vi kan leka igen klockan ${bedTime()}.|God natt!`,{force:1})}return}
+  if(bed){if(!bedSeen||Date.now()-bedSeen>60000){bedSeen=Date.now();return speak(`Nu har vi lekt länge!|Alla djuren är trötta och har somnat i sina hus.|Vi kan leka igen ${bedLeft()}.|God natt!`,{force:1})}return}
   if(nNew){const n=nightLeft().length;return speak(`Djuren har vaknat, men det är fortfarande natt!|${n===1?'Ungen har smugit iväg och gömt sig.':'Alla ungar har smugit iväg och gömt sig.'}|Kan du hjälpa till att hitta ${n===1?'den':'dem'}?|Tryck på mamman eller pappan, så får du veta var.`)}
   if(nightMode==='night'){const n=nightLeft().length;if(!worldSeen||Math.random()<.4){worldSeen=true;return speak(`Det är natt.|${n===1?'En unge gömmer':n+' ungar gömmer'} sig fortfarande.|Kan du hitta ${n===1?'den':'dem'}?`)}return}
   if(hid)return hideSay();
@@ -2216,7 +2232,7 @@ function room(k,edit=false,quiet=false){
     main.innerHTML=`${roomSvg(k,w,h,edit===true)}
     ${mine.map(o=>`<div class="rstk" data-s="${o.s}" style="width:${ssz}px;left:${o.x*w}px;top:${o.y*h}px">${window.pic(o.s)}</div>`).join('')}
     <div class="rmeters">${meters(P)}${eggMeter(k)}</div>
-    ${edit?'':hides().filter(o=>o.where==='house'&&o.h===k).map(o=>{const B=seekBubs(o),bw=Math.min(w,h)*.17;return B.map((l,bi)=>`<button class="rbub" data-k="${o.k}" data-bi="${bi}" style="left:${[.22,.5,.78][bi]*w-bw/2}px;top:${h*(ROOM[k].f+[.02,-.12,.04][bi])-bw/2}px;width:${bw}px;height:${bw}px" aria-label="Bubbla ${esc(o.bs[bi])}">${bi===o.bi?`<span class="hpk">${apic(o.k,(petOf(o.k)||{}).hue||0)}</span>`:''}<b class="L">${esc(o.bs[bi])}</b></button>`).join('')}).join('')}
+    ${edit?'':hides().filter(o=>o.where==='house'&&o.h===k).map(o=>{const B=seekBubs(o),bw=Math.min(w,h)*.17;return B.map((l,bi)=>`<button class="rbub" data-k="${o.k}" data-bi="${bi}" style="left:${[.36,.6,.84][bi]*w-bw/2}px;top:${h*(ROOM[k].f+[.02,-.12,.04][bi])-bw/2}px;width:${bw}px;height:${bw}px" aria-label="Bubbla ${esc(o.bs[bi])}">${bi===o.bi?`<span class="hpk">${apic(o.k,(petOf(o.k)||{}).hue||0)}</span>`:''}<b class="L">${esc(o.bs[bi])}</b></button>`).join('')}).join('')}
     <button class="walker" id="walker" style="width:${size}px;left:${w*.45}px;top:${h*(f+.12)-size}px" aria-label="${esc(nmF(k))}"><div class="wb">${apic(k,hueOf(k))}</div>${n?`<span class="wneed">${NEEDIC[n]()}</span>`:''}${(petOf(k)||{}).name?`<span class="sibn">${esc(petOf(k).name)}</span>`:''}</button>
     ${(()=>{const pa=P.gen>0&&parOf(k);if(!pa)return '';const pw=Math.min(w,h)*.38;return `<button class="rpar" id="rpar" style="width:${pw}px;left:${w*.01}px;top:${h*(f+.06)-pw}px" aria-label="${esc(pa.name)}"><div class="wb">${apic(k,pa.hue||0)}</div><span class="sibn">${esc(pa.name)}</span></button>`})()}
     ${homeSibs(k).map((a,i)=>{const sw=Math.min(w,h)*.19,xs=[.86,.2,.74,.56,.34,.08][i%6];return `<button class="walker sibw" data-n="${esc(a.name)}" style="width:${sw}px;left:${Math.min(w-sw-6,w*xs)}px;top:${h*(f+.08)-sw}px" aria-label="${esc(a.name)}"><div class="wb">${apic(k,a.hue||0)}</div><span class="sibn">${esc(a.name)}</span></button>`}).join('')}
@@ -2226,22 +2242,26 @@ function room(k,edit=false,quiet=false){
     <button class="rbtn" id="pyntBtn">${edit?'Klar':`<svg viewBox="0 0 100 100" width="40" height="40">${star(50,52,40,'#ffd23f')}</svg><span>Pynta</span>`}</button>
     ${edit?'':`<button class="rbtn rbtn2" id="stkBtn"><svg viewBox="0 0 24 24" width="40" height="40"><path d="M5 3h11a3 3 0 0 1 3 3v15H7a2 2 0 0 1-2-2z" fill="#ff7ab8"/><path d="M5 19a2 2 0 0 1 2-2h12v4H7a2 2 0 0 1-2-2z" fill="#ffd6ea"/><path d="M12 6l1.2 2.5 2.8.4-2 2 .5 2.7L12 12.3 9.5 13.6l.5-2.7-2-2 2.8-.4z" fill="#ffd23f"/></svg><span>Klistra</span></button>`}
     ${stk?`<div class="stray" id="stray">${nSticks()?STICKS.slice(0,nSticks()).map(x=>`<button data-s="${x}" class="${mine.some(o=>o.s===x)?'on':''}" aria-label="${x}">${window.pic(x)}</button>`).join(''):'<p>Inga klistermärken än. Samla stjärnor!</p>'}</div>`:''}`;
-    $('walker').onclick=()=>{if(edit)return;stopWalk();menu(k)};
+    const nightR=nightMode==='night'&&!!S.night;main.classList.toggle('nightroom',nightR&&!edit);
+    // på natten sover alla inne i huset; ungen som gömmer sig någon annanstans syns inte hemma
+    if(nightR&&hideOf(k)&&$('walker'))$('walker').style.display='none';
+    if(nightR)main.querySelectorAll('.walker,.rpar').forEach(b=>b.onclick=()=>speak(`${b.getAttribute('aria-label')} sover.|God natt!`));
+    if(!nightR)$('walker').onclick=()=>{if(edit)return;stopWalk();menu(k)};
     main.querySelectorAll('.rbub').forEach(b=>b.onclick=e=>{const o=hideOf(b.dataset.k);if(!o||edit)return;const B=seekBubs(o),L=B[o.bi],l=B[+b.dataset.bi];
       if(+b.dataset.bi!==o.bi){b.classList.remove('nope');void b.offsetWidth;b.classList.add('nope');statWrong(L,l,'gombubbla',!o.miss);o.miss=1;speak(`Det där är bokstaven ${nameOf(l)}.|Hitta bokstaven ${nameOf(L)}.`);return}
       statRight(L,!o.miss,'gombubbla');b.classList.add('found');stopWalk();heartsAt(e.clientX,e.clientY);const how=SEEK&&SEEK.k===o.k?'par':'tap';SEEK=null;
       hideFound(b.dataset.k,how).then(()=>room(k,false,true))});
-    if($('rpar'))$('rpar').onclick=()=>{if(edit)return;const pa=parOf(k)||{};speak(`${pa.name}.|${rnd([`Jag är ${pa.g==='m'?'pappa':'mamma'}.`,'Jag vilar lite.','Vad fint ni leker!','Mina ungar är så duktiga.'])}`)};
-    main.querySelectorAll('.sibw').forEach(b=>b.onclick=()=>{if(edit)return;speak(`${b.dataset.n}.|${rnd(['Hej!','Jag bor här också.','Jag är storasyskon!'])}`)});
-    if($('walker3'))$('walker3').onclick=()=>{if(edit)return;stopWalk();menu(k)};
-    if($('walker2'))$('walker2').onclick=()=>{if(edit)return;stopWalk();menu(k)};
+    if(!nightR&&$('rpar'))$('rpar').onclick=()=>{if(edit)return;const pa=parOf(k)||{};speak(`${pa.name}.|${rnd([`Jag är ${pa.g==='m'?'pappa':'mamma'}.`,'Jag vilar lite.','Vad fint ni leker!','Mina ungar är så duktiga.'])}`)};
+    if(!nightR)main.querySelectorAll('.sibw').forEach(b=>b.onclick=()=>{if(edit)return;speak(`${b.dataset.n}.|${rnd(['Hej!','Jag bor här också.','Jag är storasyskon!'])}`)});
+    if(!nightR&&$('walker3'))$('walker3').onclick=()=>{if(edit)return;stopWalk();menu(k)};
+    if(!nightR&&$('walker2'))$('walker2').onclick=()=>{if(edit)return;stopWalk();menu(k)};
     $('pyntBtn').onclick=()=>{stopWalk();room(k,!edit)};
     if($('stkBtn'))$('stkBtn').onclick=()=>{stopWalk();trayX=0;room(k,'stk')};
     const top=main.querySelector('.rmeters').getBoundingClientRect().bottom-main.getBoundingClientRect().top+8;
     $('room').outerHTML=roomSvg(k,w,h,edit===true,top);
     if(stk)stkEdit(k,w,h,ssz,top);
     main.querySelectorAll('.slot').forEach(g=>g.addEventListener('click',()=>buy(k,g.dataset.id)));
-    startWalk(w,h,f,size);
+    if(!nightR)startWalk(w,h,f,size);else stopWalk();
   };
   draw();
   if(window._wr)window.removeEventListener('resize',window._wr);
