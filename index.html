@@ -292,6 +292,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 .stray button.on{background:#ffe9a8;outline:3px solid #ffb703}
 .stray p{margin:0 8px;font-weight:700}
 .stray.trash{background:#ffd6dd}
+.sibw .wb svg{animation-duration:.9s}.sibn{display:block;font-size:13px;font-weight:700;color:#1d2340;background:#fffc;border-radius:10px;padding:0 6px;margin:2px auto 0;width:max-content;max-width:100%}
 .walker{position:absolute;transition:left 2.2s ease-in-out,top 2.2s ease-in-out;padding:0}
 .walker .wb{transition:transform .3s}.walker .wb svg{animation:bob2 .5s ease-in-out infinite;width:100%;height:auto;display:block}
 .wneed{position:absolute;top:-30%;right:-20%;width:44%;aspect-ratio:1;background:#fff;border-radius:50%;border:4px solid #ff4d6d;padding:6%;animation:bob2 1s infinite}
@@ -343,7 +344,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-19_16:51"></script>
+<script src="pics.js?v=2026-12-19_17:06"></script>
 <script>
 {
 // ---------- data ----------
@@ -372,7 +373,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-19 16:51';
+const VERSION = '2026-12-19 17:06';
 const START = {};
 
 // ---------- state ----------
@@ -647,11 +648,15 @@ function restoreAsk(i,label){
 // ---------- vad är nytt ----------
 const CHANGELOG=[
   ['19 december',[
+    'Trillingar: ett ägg kan ge en, två eller tre ungar. Trillingar kommer ungefär var tionde gång, och direkt om man har 10 djur eller fler och aldrig fått trillingar.',
+    'Syskonen bor kvar hemma och syns inne i huset. När ett av barnen tar över huset flyttar föräldern och de andra syskonen ut (de finns kvar i albumet).',
+    'En förälder kan få högst sex barn, sedan måste nästa generation ta över.',
+    'Regnbågsfärgen har fått rosa.',
     'Natt i skogen: när klockan passerar en halvtimme (till exempel 16.30) blir det natt. Upp till fyra ungar smyger iväg och gömmer sig bakom buskar med bokstäver eller i andras hus. Tryck på mamman eller pappan för att höra var, och dra dit. När alla är hittade går solen upp.',
     'Kurragömma: först gömmer sig djuret, sedan byter buskarna plats och sist syns bokstäverna.',
     'Såpbubblor: bara bubblorna med bokstaven som sägs går att spräcka.',
     'Efter ett fel svar går det inte att välja något på 3 sekunder, så att man hinner lyssna.',
-    'Vem lägger nästa ägg visas som ett litet släktträd. En förälder kan få högst tre kullar.',
+    'Vem lägger nästa ägg visas som ett litet släktträd.',
     'Tvillingar: båda namnen står uppe till vänster.',
     'Djuren sover bara på natten, inte längre inne i huset på dagen.',
     'Husens tryckytor följer husen bättre, så att man inte råkar gå in hos renen när man trycker nära papegojan.',
@@ -925,7 +930,7 @@ const KINDS=[
   {k:'ekorre',name:'ekorren',c1:'#ffc2a0',c2:'#e0702c'},
   {k:'ren',name:'renen',c1:'#e8dccb',c2:'#8a6040'},
 ];
-const HATCH=3, GROW=6, MAXKULL=3;
+const HATCH=3, GROW=6, MAXBARN=6;
 const kindOf=k=>KINDS.find(x=>x.k===k)||KINDS[0];
 function eggSvg(k,cr=0,letter=''){
   const K=kindOf(k);
@@ -953,7 +958,7 @@ function petAll(){
 // ---------- namn och familjealbum ----------
 const NAMES={f:['Alva','Elsa','Maja','Ella','Wilma','Saga','Alice','Astrid','Ebba','Freja','Selma','Signe','Stella','Nora','Olivia','Ines','Iris','Tyra','Juni','Lova','Siri','Agnes','Ester','Greta','Hedda','Klara','Lilly','Molly','Majken','Edith','Leah','Sigrid','Märta','Svea','Tilda','Vera','Moa','Hilma','Ronja','Doris'],
   m:['Oscar','Lucas','William','Liam','Hugo','Elias','Noah','Adam','Alfred','Ludvig','Vincent','Theo','Nils','Charlie','Frans','Gustav','Harry','Isak','Leo','Melvin','Otto','Sixten','Viggo','Alvin','Arvid','Axel','Elton','Ebbe','Folke','Love','Sigge','Valter','Melker','Tage','Bruno','Edvin','Kalle','Malte','Elis','Ture']};
-function newName(){const used=new Set([...(S.album||[]).map(a=>a.name),...Object.values(S.pet?.pets||{}).map(p=>p.name)]);const all=[...(S.album||[]),...Object.values(S.pet?.pets||{}).flatMap(p=>[p.name?p:null,p.tw||null]).filter(Boolean)],nf=all.filter(a=>a.g==='f').length,nm_=all.length-nf;
+function newName(){const used=new Set([...(S.album||[]).map(a=>a.name),...Object.values(S.pet?.pets||{}).map(p=>p.name)]);const all=[...(S.album||[]),...Object.values(S.pet?.pets||{}).flatMap(p=>[p.name?p:null,p.tw||null,p.tw2||null]).filter(Boolean)],nf=all.filter(a=>a.g==='f').length,nm_=all.length-nf;
   // slumpa, men väg mot det kön som är ovanligast hittills så det blir ungefär hälften av varje
   const g=Math.random()<(nf===nm_?.5:nf<nm_?.75:.25)?'f':'m';const free=NAMES[g].filter(n=>!used.has(n));return {name:rnd(free.length?free:NAMES[g]),g}}
 // gör om äldre sparad data: vuxna djur blir poster i albumet, växande djur får namn
@@ -967,10 +972,10 @@ function albumInit(){
   save();
 }
 const pron=g=>g==='m'?'han':'hon', parent=g=>g==='m'?'pappa':'mamma';
-const petTitle=k=>{const p=petOf(k);return p&&p.name&&p.stage==='grow'?`${Nm(k)} ${p.name}${p.tw&&p.tw.name?' och '+p.tw.name:''}`:Nm(k)};
+const petTitle=k=>{const p=petOf(k);return p&&p.name&&p.stage==='grow'?`${Nm(k)} ${[p.name,p.tw&&p.tw.name,p.tw2&&p.tw2.name].filter(Boolean).join(p.tw2?', ':' och ').replace(/, ([^,]*)$/,' och $1')}`:Nm(k)};
 function album(){
   petAll();
-  const sec=KINDS.map(K=>{const grown=S.album.filter(a=>a.k===K.k),p=petOf(K.k),cur=p&&p.stage==='grow'&&p.name?[{k:K.k,hue:p.hue||0,name:p.name,g:p.g,cur:1},...(p.tw?[{k:K.k,hue:p.tw.hue||0,name:p.tw.name,g:p.tw.g,cur:1,tw:1}]:[])]:[];
+  const sec=KINDS.map(K=>{const grown=S.album.filter(a=>a.k===K.k),p=petOf(K.k),cur=p&&p.stage==='grow'&&p.name?[{k:K.k,hue:p.hue||0,name:p.name,g:p.g,cur:1},...[p.tw,p.tw2].filter(Boolean).map(t=>({k:K.k,hue:t.hue||0,name:t.name,g:t.g,cur:1,tw:1}))]:[];
     const all=[...grown,...cur];if(!all.length)return '';
     // släktträd: varje post vet sin förälder (par). Äldre poster utan par får föregående vuxna som förälder.
     let lastMain=null;const gen={};
@@ -1155,13 +1160,13 @@ function petOf(k){const A=petAll();return A.pets[k]}
 const HUES=[0,95,150,200,255,310,335];
 const PALE=['kanin','enhörning']; // vita/grå djur färgas in lite först så att färgtonen syns
 const RB=1000; // regnbåge: ett eget färgvärde, 1 chans på 12 (eller garanterad när man har 10+ djur utan någon regnbåge)
-const RBC=['#ff2e63','#ff8a1f','#ffd60a','#2ed158','#1e9bff','#a14dff'];
+const RBC=['#ff4fa3','#ff2e63','#ff8a1f','#ffd60a','#2ed158','#1e9bff','#a14dff','#ff6ad5']; // med rosa i båda ändar
 function rbInner(k){const P=window.PICS[k],id='rb'+KINDS.findIndex(K=>K.k===k);
   return `<defs><linearGradient id="${id}g" gradientUnits="userSpaceOnUse" x1="15" y1="15" x2="85" y2="85">${RBC.map((c,i)=>`<stop offset="${i/(RBC.length-1)}" stop-color="${c}"/>`).join('')}</linearGradient>
   <filter id="${id}l" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".2 .4 .08 0 .45  .2 .4 .08 0 .45  .2 .4 .08 0 .45  0 0 0 1 0"/></filter>
   <filter id="${id}m" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  2.4 4.8 1 0 -2.6"/></filter>
   <mask id="${id}k"><g filter="url(#${id}m)">${P}</g></mask></defs>${P}<g mask="url(#${id}k)"><g filter="url(#${id}l)">${P}</g><rect width="100" height="100" fill="url(#${id}g)" style="mix-blend-mode:multiply"/></g>`}
-function allHues(){const h=S.album.map(a=>a.hue||0);Object.values(petAll().pets).forEach(p=>{if(p.stage==='grow'&&p.name){h.push(p.hue||0);if(p.tw)h.push(p.tw.hue||0)}});return h}
+function allHues(){const h=S.album.map(a=>a.hue||0);Object.values(petAll().pets).forEach(p=>{if(p.stage==='grow'&&p.name){h.push(p.hue||0);if(p.tw)h.push(p.tw.hue||0);if(p.tw2)h.push(p.tw2.hue||0)}});return h}
 function pickHue(not){const H=allHues();if(H.length>=10&&!H.includes(RB))return RB;
   return Math.random()<1/12?RB:rnd(HUES.filter(h=>h!==not))}
 function ainner(k,h){
@@ -1451,6 +1456,9 @@ function hideRoll(){
 window._hide=o=>{HIDE=o?{t:Date.now(),rx:.3,ry:.7,...o}:null;hideTaps=0;S.hs={t:Date.now(),hide:HIDE,inside:{}};save()};
 function kidName(k){return (petOf(k)||{}).name||nm(k)}
 // förälder till ungen som växer nu: P.par om den finns, annars senaste vuxna i albumet
+// syskon som bor kvar hemma: vuxna barn till samma förälder som ungen som växer nu.
+// När ett av barnen tar över huset flyttar de andra hemifrån (de finns kvar i albumet).
+function homeSibs(k){const p=petOf(k),a=parOf(k);if(!p||!a||!p.gen)return [];return S.album.filter(x=>x.k===k&&x.par===a.name).slice(-6)}
 function parOf(k){const p=petOf(k);if(p&&p.par)return p.par;const a=S.album.filter(x=>x.k===k&&!x.tw).slice(-1)[0];return a?{name:a.name,g:a.g,hue:a.hue||0}:null}
 function parName(k){const a=parOf(k);return a?`${nm(k)} ${a.name}`:''}
 function hideSay(){if(!HIDE)return;const k=HIDE.k,n=kidName(k),pn=parName(k);
@@ -1631,16 +1639,21 @@ function eggSing(k,done){
 async function hatchAt(k){
   const P=petState();
   P.hue=pickHue(P.hue||0);Object.assign(P,newName());statEv('h',k,P.hue);
-  // ibland kommer det två ungar ur ägget (tvillingar). P.tw finns bara då.
-  delete P.tw;if(Math.random()<.3){let t;do{t=newName()}while(t.name===P.name);P.tw={...t,hue:P.hue===RB?rnd(HUES):pickHue(P.hue)}}
+  // ibland kommer det två ungar ur ägget (tvillingar, P.tw) eller tre (trillingar, P.tw och P.tw2).
+  // Trillingar: ungefär 1 på 10, men har man 10 djur eller fler och aldrig fått trillingar kommer de direkt.
+  delete P.tw;delete P.tw2;
+  const trip=(allHues().length>=10&&!S.trip)||Math.random()<.1,twin=!trip&&Math.random()<.3;
+  const sib=()=>{let t,g=0;do{t=newName()}while((t.name===P.name||(P.tw&&t.name===P.tw.name))&&g++<20);return {...t,hue:P.hue===RB?rnd(HUES):pickHue(P.hue)}};
+  if(trip||twin)P.tw=sib();if(trip){P.tw2=sib();S.trip=1}
   P.stage='grow';P.p=0;P.need={mat:90,lek:90,kel:90};P.t=Date.now();P.tt=null;save();confetti();
-  main.innerHTML=`<div style="display:flex;gap:10px;justify-content:center"><div class="pic" style="width:clamp(110px,28vw,200px)"><div class="happyhop" style="transform:scale(.6)">${apic(k,P.hue)}</div></div>${P.tw?`<div class="pic" style="width:clamp(110px,28vw,200px)"><div class="happyhop" style="transform:scale(.6)">${apic(k,P.tw.hue)}</div></div>`:''}</div>
-  <div class="bubble"><span>${P.tw?`Två ungar! De heter ${esc(P.name)} och ${esc(P.tw.name)}!`:`Ägget kläcktes! ${P.g==='m'?'Han':'Hon'} heter ${esc(P.name)}!`}</span></div>`;
+  main.innerHTML=`<div style="display:flex;gap:10px;justify-content:center"><div class="pic" style="width:clamp(110px,28vw,200px)"><div class="happyhop" style="transform:scale(.6)">${apic(k,P.hue)}</div></div>${[P.tw,P.tw2].filter(Boolean).map(t=>`<div class="pic" style="width:clamp(110px,28vw,200px)"><div class="happyhop" style="transform:scale(.6)">${apic(k,t.hue)}</div></div>`).join('')}</div>
+  <div class="bubble"><span>${P.tw2?`Tre ungar! De heter ${esc(P.name)}, ${esc(P.tw.name)} och ${esc(P.tw2.name)}!`:P.tw?`Två ungar! De heter ${esc(P.name)} och ${esc(P.tw.name)}!`:`Ägget kläcktes! ${P.g==='m'?'Han':'Hon'} heter ${esc(P.name)}!`}</span></div>`;
   $('title').textContent=petTitle(k);
-  if(P.tw)await speak(`Titta!|Ägget kläcktes!|Det kom två ungar!|Tvillingar!|De heter ${P.name} och ${P.tw.name}.`);
+  if(P.tw2)await speak(`Titta!|Ägget kläcktes!|Det kom tre ungar!|Trillingar!|De heter ${P.name}, ${P.tw.name} och ${P.tw2.name}.`);
+  else if(P.tw)await speak(`Titta!|Ägget kläcktes!|Det kom två ungar!|Tvillingar!|De heter ${P.name} och ${P.tw.name}.`);
   else await speak(`Titta!|Ägget kläcktes!|${P.g==='m'?'Han':'Hon'} heter ${P.name}.|${P.hue===RB?'Wow!|'+pron(P.g)+' är regnbågsfärgad!':rnd(['Vilken fin färg!','Så fin färg '+pron(P.g)+' fick!','Titta vilken färg!'])}`);
   // ungen får sitt namn: barnet väljer namnets första bokstav (tvillingar en i taget)
-  const kids=[{name:P.name,hue:P.hue},...(P.tw?[{name:P.tw.name,hue:P.tw.hue}]:[])];
+  const kids=[{name:P.name,hue:P.hue},...[P.tw,P.tw2].filter(Boolean).map(t=>({name:t.name,hue:t.hue}))];
   for(const c of kids)if($('world')==null&&ABC.includes(c.name[0].toLowerCase()))await nameLetter(k,c);
   homeAt(k);
 }
@@ -1684,33 +1697,38 @@ async function cared(k,need,msg,extra=1){
   P.p+=extra;save();
   if(P.p>=GROWW){
     // vem lägger nästa ägg? Den nya vuxna (eller tvillingen) eller mamman/pappan igen (då blir det ett syskon).
-    const A={name:P.name||newName().name,g:P.g||'f',hue:P.hue||0},B=P.tw?{name:P.tw.name,g:P.tw.g||'f',hue:P.tw.hue||0}:null,prev=parOf(k);
-    // en förälder kan få högst MAXKULL kullar (tvillingar räknas som en kull), sedan tar nästa generation över
-    const kull=prev?S.album.filter(a=>a.k===k&&a.par===prev.name&&!a.tw).length+1:0,prevOk=prev&&kull<MAXKULL;
-    const opts=[A,...(B?[B]:[]),...(prevOk?[{...prev,old:1}]:[])];let C=A;
+    const A={name:P.name||newName().name,g:P.g||'f',hue:P.hue||0},B=P.tw?{name:P.tw.name,g:P.tw.g||'f',hue:P.tw.hue||0}:null,T3=P.tw2?{name:P.tw2.name,g:P.tw2.g||'f',hue:P.tw2.hue||0}:null,prev=parOf(k),litter=[A,B,T3].filter(Boolean);
+    // en förälder kan få högst MAXBARN barn (tvillingar och trillingar räknas som flera), sedan tar nästa generation över
+    const nbarn=prev?S.album.filter(a=>a.k===k&&a.par===prev.name).length+litter.length:0,prevOk=prev&&nbarn<MAXBARN;
+    const opts=[...litter,...(prevOk?[{...prev,old:1}]:[])];let C=A;
     if(opts.length>1){
       const pick=await new Promise(res=>{
         // visas som ett litet släktträd: föräldern överst, alla barn under, de nya vuxna går att välja
         const card=(x,i,cap,cls='')=>`<${i>=0?'button':'div'} class="albc etc ${cls}${i>=0?' twp':''}" ${i>=0?`data-i="${i}"`:''}><span class="pic">${apic(k,x.hue||0)}</span><b>${esc(x.name)}</b><i>${cap}</i></${i>=0?'button':'div'}>`;
         const sibs=prev?S.album.filter(a=>a.k===k&&a.par===prev.name):[];
         const pi=opts.findIndex(x=>x.old);
-        main.innerHTML=`<div class="bubble"><span>${esc(A.name)}${B?' och '+esc(B.name)+' är vuxna':' är vuxen'}! Vem ska lägga nästa ägg?</span></div>
-        <div class="eggtree">${prev?`<div class="etop">${card(prev,pi,pi>=0?'får en unge till':`har fått ${MAXKULL} kullar`,pi>=0?'':'dim')}</div>`:''}
-        <div class="ekids${prev?' line':''}">${sibs.map(a=>card(a,-1,'syskon','dim')).join('')}${[A,...(B?[B]:[])].map((x,i)=>card(x,i,'blir '+parent(x.g),'new')).join('')}</div></div>`;
-        speak(`Titta!|${A.name}${B?' och '+B.name+' är vuxna':' är vuxen'}!|Vem ska lägga nästa ägg?|${opts.map(x=>x.old?nm(k)+' '+x.name+' kan få en unge till':x.name).join('|')}`);
+        const names=litter.map(x=>x.name),nmL=names.length>1?names.slice(0,-1).join(', ')+' och '+names[names.length-1]:names[0];
+        main.innerHTML=`<div class="bubble"><span>${esc(nmL)} ${litter.length>1?'är vuxna':'är vuxen'}! Vem ska lägga nästa ägg?</span></div>
+        <div class="eggtree">${prev?`<div class="etop">${card(prev,pi,pi>=0?'får en unge till':`har fått ${nbarn} barn`,pi>=0?'':'dim')}</div>`:''}
+        <div class="ekids${prev?' line':''}">${sibs.map(a=>card(a,-1,'syskon','dim')).join('')}${litter.map((x,i)=>card(x,i,'blir '+parent(x.g),'new')).join('')}</div></div>`;
+        speak(`Titta!|${nmL} ${litter.length>1?'är vuxna':'är vuxen'}!|Vem ska lägga nästa ägg?|${opts.map(x=>x.old?nm(k)+' '+x.name+' kan få en unge till':x.name).join('|')}`);
         main.querySelectorAll('.twp').forEach(b=>b.onclick=()=>res(+b.dataset.i))});
       C=opts[pick];
     }
-    const mainK=C===B?B:A,twK=C===B?A:B,par=prev?prev.name:'';
+    const mainK=litter.includes(C)?C:A,rest=litter.filter(x=>x!==mainK),par=prev?prev.name:'',oldSibs=prev?S.album.filter(a=>a.k===k&&a.par===prev.name):[];
     P.gen=(P.gen||0)+1;petAll().family.push(k);P.kh=[...(P.kh||[]),C.hue||0];
     S.album.push({k,hue:mainK.hue,name:mainK.name,g:mainK.g,t:Date.now(),par});
-    if(twK)S.album.push({k,hue:twK.hue,name:twK.name,g:twK.g,t:Date.now(),tw:1,par});
+    rest.forEach(t=>S.album.push({k,hue:t.hue,name:t.name,g:t.g,t:Date.now(),tw:1,par}));
     P.par={name:C.name,g:C.g,hue:C.hue};P.hue=C.hue;
-    const who=C.old?A.name:C.name,gg=C.g,tw=C.old?B:twK;
-    statEv('m',k,P.name);P.stage='egg';P.p=0;P.ep=0;delete P.name;delete P.g;delete P.tw;save();confetti();
+    const who=C.old?A.name:C.name,gg=C.g,tw=rest.length?rest:null;
+    // ny generation: föräldern och de andra syskonen flyttar hemifrån, den valda tar över huset
+    const andL=l=>l.length===1?l[0]:l.slice(0,-1).join(', ')+' och '+l[l.length-1];
+    const kidsOut=C.old?[]:[...oldSibs.map(a=>a.name),...rest.map(t=>t.name)],parOut=!C.old&&prev?`${parent(prev.g)} ${prev.name}`:'';
+    const moveOut=kidsOut.length?`${andL(kidsOut)} flyttar ut${parOut?`, och ${parOut} också`:''}`:parOut?`${parOut} flyttar ut`:'';
+    statEv('m',k,P.name);P.stage='egg';P.p=0;P.ep=0;delete P.name;delete P.g;delete P.tw;delete P.tw2;save();confetti();
     main.innerHTML=`<div class="pic" style="width:clamp(130px,30vw,230px)"><div class="happyhop">${apic(k,P.hue)}</div></div><div class="nest"><div class="pic" style="width:clamp(70px,16vw,110px)">${eggSvg(k)}</div>${nestSvg}</div>
-    <div class="bubble"><span>${C.old?`${esc(C.name)} har lagt ett ägg till! Det blir ett syskon till ${esc(A.name)}.`:`${esc(who)} är vuxen och har blivit ${parent(gg)}!${tw?` ${esc(tw.name)} är också vuxen.`:''} Här är ett nytt ägg.`}</span></div>`;
-    await speak(C.old?`${Nm(k)} ${C.name} har lagt ett ägg till!|Det blir ett syskon till ${A.name}.|${A.name} finns nu i familjealbumet.`:`${opts.length>1?'':'Titta!|'}${who} är vuxen och har blivit ${parent(gg)}!|${tw?tw.name+' är också vuxen.|':''}Här är ett nytt ägg.|${tw?'De':who} finns nu i familjealbumet.`);
+    <div class="bubble"><span>${C.old?`${esc(C.name)} har lagt ett ägg till! Det blir ett syskon till ${esc(A.name)}, och syskonen bor kvar hemma.`:`${esc(who)} är vuxen och har blivit ${parent(gg)}!${moveOut?` Barnen är vuxna: ${esc(moveOut)}. ${esc(who)} tar över huset.`:''} Här är ett nytt ägg.`}</span></div>`;
+    await speak(C.old?`${Nm(k)} ${C.name} har lagt ett ägg till!|Det blir ett syskon till ${A.name}.|Syskonen bor kvar hemma.`:`${opts.length>1?'':'Titta!|'}${who} är vuxen och har blivit ${parent(gg)}!|${moveOut?`Nu är barnen vuxna och flyttar hemifrån.|${moveOut}.|${who} tar över huset!|`:''}Här är ett nytt ägg.|Alla finns i familjealbumet.`);
     return eggAt(k);
   }
   const box=main.querySelector('#pp>div');if(box){box.classList.remove('happyhop');void box.offsetWidth;box.classList.add('happyhop')}
@@ -1972,6 +1990,8 @@ function room(k,edit=false,quiet=false){
     <div class="rmeters">${meters(P)}</div>
     ${edit?'':hides().filter(o=>o.where==='house'&&o.h===k).map(o=>`<button class="rhide" data-k="${o.k}" style="left:${o.rx*w}px;top:${o.ry*h}px;width:${Math.min(w,h)*.2}px" aria-label="Någon gömmer sig"><span class="hpk">${apic(o.k,(petOf(o.k)||{}).hue||0)}</span>${bushSvg}</button>`).join('')}
     <button class="walker" id="walker" style="width:${size}px;left:${w*.45}px;top:${h*(f+.12)-size}px" aria-label="${esc(nmF(k))}"><div class="wb">${apic(k,hueOf(k))}</div>${n?`<span class="wneed">${NEEDIC[n]()}</span>`:''}</button>
+    ${homeSibs(k).map((a,i)=>{const sw=Math.min(w,h)*.19,xs=[.02,.86,.14,.74,.56,.32][i%6];return `<button class="walker sibw" data-n="${esc(a.name)}" style="width:${sw}px;left:${Math.min(w-sw-6,w*xs)}px;top:${h*(f+.08)-sw}px" aria-label="${esc(a.name)}"><div class="wb">${apic(k,a.hue||0)}</div><span class="sibn">${esc(a.name)}</span></button>`}).join('')}
+    ${P.tw2?`<button class="walker" id="walker3" style="width:${size*.85}px;left:${w*.65}px;top:${h*(f+.14)-size*.85}px" aria-label="${esc(P.tw2.name)}"><div class="wb">${apic(k,P.tw2.hue||0)}</div></button>`:''}
     ${P.tw?`<button class="walker" id="walker2" style="width:${size*.85}px;left:${w*.25}px;top:${h*(f+.14)-size*.85}px" aria-label="${esc(P.tw.name)}"><div class="wb">${apic(k,P.tw.hue||0)}</div></button>`:''}
     <div class="rhint" id="rhint">${stk?'Tryck på ett klistermärke och flytta det dit du vill!':edit?`Tryck på en ring för att pynta! Du har ${spare()} ★`:''}</div>
     <button class="rbtn" id="pyntBtn">${edit?'Klar':`<svg viewBox="0 0 100 100" width="40" height="40">${star(50,52,40,'#ffd23f')}</svg><span>Pynta</span>`}</button>
@@ -1979,6 +1999,8 @@ function room(k,edit=false,quiet=false){
     ${stk?`<div class="stray" id="stray">${nSticks()?STICKS.slice(0,nSticks()).map(x=>`<button data-s="${x}" class="${mine.some(o=>o.s===x)?'on':''}" aria-label="${x}">${window.pic(x)}</button>`).join(''):'<p>Inga klistermärken än. Samla stjärnor!</p>'}</div>`:''}`;
     $('walker').onclick=()=>{if(edit)return;stopWalk();menu(k)};
     main.querySelectorAll('.rhide').forEach(b=>b.onclick=()=>{b.classList.add('found');stopWalk();hideFound(b.dataset.k,'tap').then(()=>room(k,false,true))});
+    main.querySelectorAll('.sibw').forEach(b=>b.onclick=()=>{if(edit)return;speak(`${b.dataset.n}.|${rnd(['Hej!','Jag bor här också.','Jag är storasyskon!'])}`)});
+    if($('walker3'))$('walker3').onclick=()=>{if(edit)return;stopWalk();menu(k)};
     if($('walker2'))$('walker2').onclick=()=>{if(edit)return;stopWalk();menu(k)};
     $('pyntBtn').onclick=()=>{stopWalk();room(k,!edit)};
     if($('stkBtn'))$('stkBtn').onclick=()=>{stopWalk();room(k,'stk')};
