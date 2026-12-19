@@ -78,6 +78,9 @@ main{flex:1;display:flex;flex-direction:column;align-items:center;justify-conten
 .surpgone{animation:surpout .5s forwards}@keyframes surpout{to{transform:scale(1.6);opacity:0}}
 @keyframes spend{30%{transform:scale(1.25);background:#ffe0e6}}@keyframes gain{30%{transform:scale(1.25);background:#fff4c2}}
 .spend{animation:spend .7s}.gain{animation:gain .7s}
+@keyframes gain2{20%{transform:scale(1.5) rotate(-8deg);background:#ffe066}50%{transform:scale(1.3) rotate(6deg)}}.gain2{animation:gain2 .8s}
+.flystar{position:fixed;left:0;top:0;width:90px;height:90px;margin:-45px 0 0 -45px;z-index:60;pointer-events:none;font-size:90px;line-height:90px;text-align:center;color:#ffd23f;text-shadow:0 0 18px #fff6a8,0 4px 0 #e0a800}
+.gainf{position:fixed;transform:translateX(-50%);z-index:40;background:#ffb703;color:#fff;font-weight:700;font-size:24px;border-radius:999px;padding:4px 14px;pointer-events:none;animation:spendf 1.4s forwards}
 .spendf{position:fixed;transform:translateX(-50%);z-index:40;background:#ff4d6d;color:#fff;font-weight:700;font-size:22px;border-radius:999px;padding:4px 14px;pointer-events:none;animation:spendf 1.4s forwards}
 @keyframes spendf{from{opacity:0;margin-top:-10px}20%{opacity:1;margin-top:0}80%{opacity:1}to{opacity:0;margin-top:24px}}
 .mon svg{animation:bob 2.4s ease-in-out infinite}
@@ -207,6 +210,8 @@ body.forest{background:linear-gradient(#ffc8ea,#c6e9ff 60%)}body.forest .sun{dis
 .rhide.found .hpk{transform:translateY(-60%);animation:none;transition:transform .4s}
 .hbush{position:relative;width:28%;background:none;border:0;padding:0}
 .hbush svg{position:relative;z-index:1}
+.hbush .hl{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);z-index:2;background:#fff;border-radius:50%;width:1.7em;height:1.7em;line-height:1.7em;font-size:clamp(22px,4vw,34px);color:#1d2340;box-shadow:0 3px 0 #0002}
+.sbub .L{color:#1d2340;font-weight:700;pointer-events:none;text-shadow:0 0 6px #fff}
 .hbush .hpet{position:absolute;left:20%;width:60%;bottom:30%;transition:transform .4s;transform:translateY(40%);opacity:0}
 .hbush.peek .hpet,.hbush.found .hpet{opacity:1;transform:translateY(-35%)}
 .hbush.shuf{animation:shake .35s 3}
@@ -306,7 +311,7 @@ body.forest{background:linear-gradient(#ffc8ea,#c6e9ff 60%)}body.forest .sun{dis
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-19_12:55"></script>
+<script src="pics.js?v=2026-12-19_13:02"></script>
 <script>
 {
 // ---------- data ----------
@@ -335,7 +340,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-19 12:55';
+const VERSION = '2026-12-19 13:02';
 const START = {};
 
 // ---------- state ----------
@@ -542,6 +547,8 @@ function wipe(){
 // ---------- vad är nytt ----------
 const CHANGELOG=[
   ['19 december',[
+    'Bokstäver i såpbubblorna och på buskarna i kurragömma. Spelet säger bokstaven när man trycker.',
+    'Tydligare när man får en stjärna: en stor stjärna snurrar upp och flyger till stjärnräknaren.',
     'Överraskningar i skogen öppnas först när man löst en bokstavsuppgift med överraskningens bokstav.',
     'Ibland kläcks tvillingar: två ungar med var sitt namn. De står bredvid varandra i albumet.',
     'Kurragömma i skogen: ibland gömmer sig en unge bakom en buske eller i ett annat djurs hus. Dra mamman eller pappan dit med fingret för att hitta ungen. Ibland är djuren inne i sitt eget hus och sover.',
@@ -608,7 +615,21 @@ function info(){
 }
 
 let lastSpare=null;
-function setStars(){const v=spare(),el=$('stars');el.textContent=v;
+// när man får stjärnor: en stor stjärna snurrar upp där man tryckte och flyger till räknaren
+let lastPt=null;document.addEventListener('pointerdown',e=>{lastPt=[e.clientX,e.clientY]},true);
+function starFly(from,to,n){
+  const el=$('stars'),p=el.parentElement,r=p.getBoundingClientRect(),tx=r.left+r.width/2,ty=r.top+r.height/2;
+  const [sx,sy]=lastPt||[innerWidth/2,innerHeight/2];const k=Math.min(n,4);let done=0;
+  for(let i=0;i<k;i++){const st=document.createElement('div');st.className='flystar';st.textContent='★';document.body.appendChild(st);
+    const ox=sx+(i-(k-1)/2)*50,oy=Math.max(80,sy-40);
+    const a=st.animate([{transform:`translate(${sx}px,${sy}px) scale(.2) rotate(0)`,opacity:0},{transform:`translate(${ox}px,${oy-90}px) scale(1.4) rotate(200deg)`,opacity:1,offset:.35},{transform:`translate(${ox}px,${oy-100}px) scale(1.2) rotate(300deg)`,opacity:1,offset:.5},{transform:`translate(${tx}px,${ty}px) scale(.35) rotate(720deg)`,opacity:.9}],{duration:1300,delay:i*200,easing:'cubic-bezier(.4,0,.3,1)',fill:'forwards'});
+    a.onfinish=()=>{st.remove();done++;el.textContent=done>=k?to:Math.min(to,from+Math.round(done*(to-from)/k));p.classList.remove('gain2','gain');void p.offsetWidth;p.classList.add('gain2');
+      try{tone(3+done)}catch(e){}
+      if(done>=k){const f=document.createElement('div');f.className='gainf';f.textContent='+'+n+' ★';f.style.left=tx+'px';f.style.top=(r.bottom+4)+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),1400)}}}
+}
+function setStars(){const v=spare(),el=$('stars');
+  if(lastSpare!==null&&v>lastSpare&&el.getClientRects().length){const from=lastSpare;el.textContent=from;starFly(from,v,v-from);lastSpare=v;stickCheck();return}
+  el.textContent=v;
   if(lastSpare!==null&&v!==lastSpare){const p=el.parentElement;p.classList.remove(v<lastSpare?'spend':'gain');void p.offsetWidth;p.classList.add(v<lastSpare?'spend':'gain');
     if(v<lastSpare){const r=p.getBoundingClientRect(),f=document.createElement('div');f.className='spendf';f.textContent='−'+(lastSpare-v)+' ★';f.style.left=(r.left+r.width/2)+'px';f.style.top=(r.bottom+4)+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),1400)}}
   lastSpare=v;stickCheck()}
@@ -1128,6 +1149,7 @@ function surpTap(){
 let HIDE=null,INSIDE={},hideDrag=false,hideTaps=0;
 const HSPOT={wide:[[.07,.68],[.6,.63],[.94,.74],[.4,.95]],tall:[[.1,.5],[.9,.52],[.12,.78],[.88,.86]]};
 function hideRoll(){
+  if(window._noHide){HIDE=null;INSIDE={};return false}
   if(HIDE&&Date.now()-HIDE.t>15*60*1000)HIDE=null;
   const G=KINDS.map(K=>K.k).filter(k=>{const p=petOf(k);return p&&p.stage==='grow'});
   INSIDE={};if(HIDE)return false;
@@ -1332,11 +1354,11 @@ function petBubbles(k){
   const pb=main.querySelector('.petbig');if(pb)pb.style.display='none';
   const play=$('play'),run=$('run');let c=0,done=false,last=performance.now(),spawnT=0;const bubs=[];
   const spawn=()=>{const W=play.clientWidth,H=play.clientHeight,sz=Math.max(56,Math.min(90,W*.13)),gold=Math.random()<.15;
-    const b=document.createElement('button');b.className='sbub'+(gold?' gold':'');b.style.width=b.style.height=sz+'px';b.setAttribute('aria-label','Bubbla');play.appendChild(b);
+    const bl=pickLetter(),b=document.createElement('button');b.className='sbub'+(gold?' gold':'');b.style.width=b.style.height=sz+'px';b.setAttribute('aria-label','Bubbla '+bl);b.innerHTML=`<b class="L">${esc(show(bl))}</b>`;b.style.fontSize=(sz*.45)+'px';play.appendChild(b);
     const o={b,x:Math.random()*(W-sz),y:H,sz,ph:Math.random()*6,gold,v:H/(5.5+Math.random()*2)};bubs.push(o);
     b.onpointerdown=e=>{if(done)return;e.preventDefault();c+=gold?2:1;$('bc').textContent=Math.min(NEED,c);heartsAt(e.clientX,e.clientY,gold);b.classList.add('popped');bubs.splice(bubs.indexOf(o),1);setTimeout(()=>b.remove(),250);
       run.firstElementChild.classList.remove('happyhop');void run.offsetWidth;run.firstElementChild.classList.add('happyhop');
-      if(gold)speak('En guldbubbla!');
+      speak(gold?`${nameOf(bl)}!|En guldbubbla!`:nameOf(bl));
       if(c>=NEED){done=true;bubs.forEach(q=>q.b.remove());playWon(k,rnd(['Vad roligt!','Bubblor är det bästa!','Så många bubblor!','Vilken rolig lek!']))}}};
   const step=t=>{if(done||!document.body.contains(play))return;const dt=Math.min(.05,(t-last)/1000);last=t;const W=play.clientWidth,H=play.clientHeight;
     spawnT-=dt;if(spawnT<=0&&bubs.length<4){spawn();spawnT=1+Math.random()*.6}
@@ -1353,7 +1375,8 @@ function petHide(k){
   const play=$('play'),name=(petOf(k)||{}).name||nm(k);
   const round=async()=>{
     const at=Math.floor(Math.random()*N);lock=true;
-    play.innerHTML=Array.from({length:N},(_,i)=>`<button class="hbush" data-i="${i}" aria-label="Buske"><span class="hpet">${apic(k,hueOf(k))}</span>${bushSvg}</button>`).join('');
+    const bl=[];let gd=0;while(bl.length<N){const x=pickLetter();if(!bl.includes(x)||gd++>60)bl.push(x)}
+    play.innerHTML=Array.from({length:N},(_,i)=>`<button class="hbush" data-i="${i}" data-l="${bl[i]}" aria-label="Buske ${bl[i]}"><span class="hpet">${apic(k,hueOf(k))}</span>${bushSvg}<b class="hl L">${esc(show(bl[i]))}</b></button>`).join('');
     const bs=[...play.querySelectorAll('.hbush')];
     bs[at].classList.add('peek');
     await speak(r?rnd(['En gång till!','Nu gömmer '+pron((petOf(k)||{}).g)+' sig igen!','Blunda!']):`${name} vill leka kurragömma!|Blunda!`);
@@ -1362,8 +1385,8 @@ function petHide(k){
     speak(rnd([`Var är ${name}?`,'Var gömmer sig '+name+'?','Leta!']));lock=false;
     bs.forEach((b,i)=>b.onclick=e=>{if(lock)return;
       if(i===at){lock=true;b.classList.add('found');r++;$('bc').textContent=r;heartsAt(e.clientX,e.clientY);
-        speak(rnd(['Tittut!','Där är du!','Hittad!'])).then(()=>{if(r>=ROUNDS)playWon(k,rnd(['Vad roligt!','Du hittade '+name+' varje gång!','Kurragömma är kul!']));else round()})}
-      else{b.classList.remove('wig');void b.offsetWidth;b.classList.add('wig');speak(rnd(['Inte här!','Nej, inte där.','Försök igen!']))}});
+        speak(`${nameOf(b.dataset.l)}!|`+rnd(['Tittut!','Där är du!','Hittad!'])).then(()=>{if(r>=ROUNDS)playWon(k,rnd(['Vad roligt!','Du hittade '+name+' varje gång!','Kurragömma är kul!']));else round()})}
+      else{b.classList.remove('wig');void b.offsetWidth;b.classList.add('wig');speak(`${nameOf(b.dataset.l)}.|`+rnd(['Inte här!','Nej, inte där.','Försök igen!']))}});
   };
   round();
 }
