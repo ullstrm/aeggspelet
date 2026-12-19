@@ -93,6 +93,7 @@ main{flex:1;display:flex;flex-direction:column;align-items:center;justify-conten
 .slots,.tiles{display:flex;gap:clamp(8px,2vw,16px);justify-content:center;flex-wrap:wrap}
 .slot{width:clamp(64px,16vw,110px);aspect-ratio:.85;border-radius:18px;border:5px dashed #ffffffcc;background:#ffffff40;display:grid;place-items:center;font-size:clamp(48px,11vw,84px);color:var(--ink)}
 .slot.on{border-style:solid;border-color:var(--accent);background:var(--card)}
+.gmi{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eef}.gmi .btn{flex:none;margin:0}
 .slot.pos{cursor:pointer}.slot.pos.wrong{animation:shake .4s;opacity:.45}.slot.done{background:#ffffffaa;border-style:solid}
 .slot.next{border-color:#ffb703;animation:pulse 1s infinite}
 @keyframes pulse{50%{transform:scale(1.05)}}
@@ -328,7 +329,7 @@ body.forest{background:linear-gradient(#ffc8ea,#c6e9ff 60%)}body.forest .sun{dis
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-19_14:19"></script>
+<script src="pics.js?v=2026-12-19_14:25"></script>
 <script>
 {
 // ---------- data ----------
@@ -357,7 +358,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-19 14:19';
+const VERSION = '2026-12-19 14:25';
 const START = {};
 
 // ---------- state ----------
@@ -601,6 +602,7 @@ function restoreAsk(i,label){
 // ---------- vad är nytt ----------
 const CHANGELOG=[
   ['19 december',[
+    'Ny meny under inställningar: Spel och utmaningar. Där listas alla lekar och bokstavsuppgifter, när de dyker upp, och man kan testa dem direkt. Mata monstret är borttaget.',
     'Nytt bokstavsspel: "Var i ordet?" Man ser en bild och tomma rutor, hör ordet och väljer rutan där bokstaven finns. Det blandas in bland de andra bokstavsuppgifterna.',
     'Regnbåge: en ny, ovanlig färg (ungefär 1 på 12). Har man 10 djur eller fler och ingen regnbåge än blir nästa unge regnbågsfärgad.',
     'Extra skydd: om lagringen någon gång blir full rensas gamla säkerhetskopior och gammal statistik först, så att framstegen alltid kan sparas.',
@@ -711,7 +713,6 @@ const PRAISE=['Ja, rätt!','Jättebra!','Bra jobbat!','Rätt!','Toppen!','Kanon!
 
 // ---------- screens ----------
 const GAMES=[
-  {id:'feed',name:'Mata monstret',ic:'_kaka',bg:'#ff7a3d'},
   {id:'first',name:'Första ljudet',ic:'öra',bg:'#9fdcff'},
   {id:'build',name:'Bygg ordet',ic:'_klossar',bg:'#ffe1ef'},
   {id:'book',name:'Bokstavsboken',ic:'bok',bg:'#ffd98a'},
@@ -936,10 +937,10 @@ function wordPos(el,lead,ok,t0){
       speak(`Inte där.|Lyssna.|${w}.|Var är ${nameOf(t)}?`)}
   });
 }
-function quiz(el,lead,ok,t0){
-  if(posWords(t0).length&&Math.random()<1/3)return wordPos(el,lead,ok,t0);
+function quiz(el,lead,ok,t0,fm){
+  if(fm==='pos'||(!fm&&posWords(t0).length&&Math.random()<1/3))return wordPos(el,lead,ok,t0);
   const t=t0||pickLetter(ABC.filter(l=>!'qwxz'.includes(l)));
-  const mode=Math.random()<.5?'hear':'first';
+  const mode=fm||(Math.random()<.5?'hear':'first');
   const opts=shuffle([t,...distract(t,2)]);
   const sh=Object.fromEntries(opts.map(l=>[l,show(l)]));
   const [w,pc]=rnd(WORDS[t]);
@@ -1353,7 +1354,7 @@ function hideWire(draw){
       if(d<Math.max(bb.width*.9,60)){hideFound('par');draw();return}
       par.setAttribute('transform','');if(Math.hypot(ev.clientX-sx,ev.clientY-sy)>30)speak(rnd(['Inte här.|Leta mer!','Nej, inte där.','Hmm, var kan '+kidName(HIDE.k)+' vara?']))}};
 }
-function world(){
+function world(){TRY=null;
   if(newV&&askedV!==newV)setTimeout(checkVersion,800);
   const hid=hideRoll();
   document.body.classList.add('forest');
@@ -1514,6 +1515,7 @@ function rubbing(el,need,done){
 function meters(P){const c=needs(P);return `<div class="meters">${['mat','lek','kel'].map(n=>`<div class="meter ${c[n]<NEEDY?'low':''}"><span>${NEEDIC[n]()}</span><b><i style="width:${c[n]}%"></i></b></div>`).join('')}</div>`}
 function homeAt(k){room(k)}
 async function cared(k,need,msg,extra=1){
+  if(TRY){await speak(msg);return tryEnd()}
   const P=petState();
   if(need)setNeed(P,need,100);
   P.p+=extra;save();
@@ -1554,7 +1556,7 @@ function petPat(k){
 let lastPlay='';
 function petPlay(k){const g=rnd(['ball','bubbles','hide'].filter(x=>x!==lastPlay));lastPlay=g;statEv('p',g,k);({ball:petBall,bubbles:petBubbles,hide:petHide})[g](k)}
 // kryss uppe till vänster i alla rutor (gör samma sak som knappen längst ner)
-const XIDS=['closeOv','logBack','stBack','wNo','upLater','sheetX'];
+const XIDS=['gmBack','closeOv','logBack','stBack','wNo','upLater','sheetX'];
 function addX(box){if(!box||box.querySelector(':scope>.ovx'))return;const c=XIDS.map(i=>box.querySelector('#'+i)).find(Boolean);if(!c)return;
   const x=document.createElement('button');x.className='ovx';x.textContent='×';x.setAttribute('aria-label','Stäng');x.onclick=e=>{e.stopPropagation();c.click()};box.prepend(x)}
 new MutationObserver(()=>{addX($('ovCard'));document.querySelectorAll('.sheetc').forEach(addX)}).observe(document.body,{childList:true,subtree:true});
@@ -1861,6 +1863,7 @@ function actAt(k,a){
 
 // --- klar med en runda
 function done(g){
+  if(TRY){confetti();return tryEnd()}
   confetti();
   S.seen++;save();
   const earned=Math.floor(S.stars/5);
@@ -1874,6 +1877,52 @@ function done(g){
 }
 
 // ---------- vuxenläge ----------
+// ---- Spel och utmaningar: lista över alla spel, när de dyker upp, och testläge.
+// I testläget (TRY) ändras inte djurens mätare eller växande; stjärnor kan man fortfarande få.
+var TRY=null;
+const GLIST=[
+  ['Bokstavsuppgifter',[
+    ['hear','Vilken bokstav hör du?','Spelet säger en bokstav, man väljer rätt av tre.','Vid ägget (Bokstäver), ibland när man matar, och vid överraskningar i skogen. Slumpas bland de tre översta.'],
+    ['first','Vad börjar ordet på?','En bild och ett ord, man väljer första bokstaven.','Samma ställen som ovan.'],
+    ['pos','Var i ordet?','En bild och tomma rutor. Man väljer rutan där bokstaven finns.','Samma ställen som ovan, ungefär var tredje gång.'],
+    ['food','Mata: något som börjar på …','Man ser en bokstav och väljer maten som börjar på den.','När man trycker Mata (ibland blir det i stället en av de tre översta).'],
+    ['word','Bygg ordet','Man bygger ett kort ord med bokstavsbrickor.','Knappen Bokstäver hos ett djur som växer.'],
+    ['trace','Rita bokstaven','Man följer bokstaven med fingret.','Knappen Rita vid ägget.'],
+    ['name','Namnbokstaven','Man väljer vilken bokstav ungens namn börjar på.','När en unge kläcks.'],
+    ['','Hitta ägget','Man letar upp ägget bakom rätt bokstav.','När ett nytt ägg ska hittas.']]],
+  ['Lekar',[
+    ['ball','Bollen','Fånga bollen sex gånger.','Knappen Leka (slumpas, aldrig samma två gånger i rad).'],
+    ['bubbles','Såpbubblor','Spräck bubblor med bokstäver.','Knappen Leka.'],
+    ['hide','Kurragömma','Hitta ungen bakom busken med rätt bokstav.','Knappen Leka.'],
+    ['pat','Klappa','Klappa eller stryk djuret.','Knappen Klappa, och vid ägget.'],
+    ['','Kurragömma i skogen','En unge gömmer sig bakom en buske eller i ett annat hus. Dra mamman eller pappan dit.','Ibland i skogen. Ligger kvar i 15 minuter.']]],
+  ['Gamla minispel',[
+    ['g:first','Första ljudet','Åtta rundor: bild och ord, välj första bokstaven.','Bara härifrån.'],
+    ['g:build','Bygg ordet (lång)','Åtta ord att bygga.','Bara härifrån.'],
+    ['g:book','Bokstavsboken','Alla bokstäver med ord och ljud.','Aa-knappen i skogen.']]]
+];
+function gamesMenu(){
+  $('ovCard').innerHTML=`<h2>Spel och utmaningar</h2><div class="adult">
+  <p class="note">Testa ett spel här. Djurens mätare och växande påverkas inte när man testar.</p>
+  ${GLIST.map(([h,L])=>`<h3>${h}</h3>${L.map(([id,n,what,when])=>`<div class="gmi"><div><b>${n}</b><br><span class="note">${what}</span><br><span class="note"><i>Dyker upp:</i> ${when}</span></div>${id?`<button class="btn alt gmt" data-g="${id}">Testa</button>`:''}</div>`).join('')}`).join('')}
+  </div><button class="btn" id="gmBack">Tillbaka</button>`;
+  $('ov').classList.remove('hidden');
+  $('gmBack').onclick=adult;
+  $('ovCard').querySelectorAll('.gmt').forEach(b=>b.onclick=()=>tryGame(b.dataset.g));
+}
+function tryEnd(){TRY=null;world();gamesMenu()}
+function tryGame(g){
+  $('ov').classList.add('hidden');TRY=g;stopWalk();
+  if(g.startsWith('g:'))return start(g.slice(2));
+  const A=petAll(),k=Object.keys(A.pets).find(x=>A.pets[x].stage==='grow')||'katt';
+  main.classList.remove('full');document.body.classList.remove('forest');$('title').textContent='Testa';
+  main.innerHTML=`<div class="petbox petbig"><div class="pic" id="pp" style="width:clamp(110px,min(30vw,24vh),220px);animation:none"><div>${apic(k,hueOf(k))}</div></div></div><div id="qz" class="qz"></div>`;
+  const qz=$('qz'),back=()=>tryEnd();
+  ({hear:()=>quiz(qz,'',back,null,'hear'),first:()=>quiz(qz,'',back,null,'first'),pos:()=>quiz(qz,'',back,null,'pos'),
+    food:()=>petFeed(k),word:()=>petWord(k),trace:()=>traceLetter(qz,'Rita bokstaven!',back),
+    name:()=>nameLetter(k,{name:newName().name,hue:hueOf(k)}).then(back),
+    ball:()=>petBall(k),bubbles:()=>petBubbles(k),hide:()=>petHide(k),pat:()=>petPat(k)})[g]();
+}
 function adult(){
   const col=s=>['#ffc2cc','#ffd9b3','#ffe9a8','#fff2a8','#d4f5b5','#9fe58a'][s];
   const voiceTxt=!synth?'Den här webbläsaren saknar talsyntes.':voice?`Röst: ${esc(voice.name)} (${esc(voice.lang)})`:'Ingen svensk röst hittades. Installera svensk röst i enhetens inställningar (Hjälpmedel → Uppläst innehåll → Röster på iPad).';
@@ -1885,8 +1934,9 @@ function adult(){
   <p class="note">Tryck för att välja bort en bokstav. Överstrukna bokstäver kommer inte med i spelet.</p>
   <div class="grid" id="offG">${ABC.map(l=>`<button class="L ${isOn(l)?'':'off'}" data-l="${l}">${l.toUpperCase()}${l}</button>`).join('')}</div>
   <div class="seg"><button id="allOn">Välj alla</button><button id="vowOff">Bara konsonanter</button><button id="consOff">Bara vokaler</button></div>
-  <h3>Fler minispel</h3>
-  <div class="seg" id="extra"><button data-x="0" class="${S.extra?'':'on'}">Bara Äggjakten</button><button data-x="1" class="${S.extra?'on':''}">Visa även Mata monstret m.fl.</button></div>
+  <h3>Spel och utmaningar</h3>
+  <p class="note">Alla lekar och bokstavsuppgifter, när de dyker upp, och en knapp för att testa dem.</p>
+  <div><button class="btn alt" id="gmB">Visa alla spel</button></div>
   <h3>Visa bokstäver som</h3>
   <div class="seg" id="kase">${[['both','Båda'],['upper','VERSALER'],['lower','gemener']].map(([k,t])=>`<button data-k="${k}" class="${S.kase===k?'on':''}">${t}</button>`).join('')}</div>
   <h3>Talhastighet</h3>
@@ -1912,7 +1962,7 @@ function adult(){
   const setOff=a=>{S.off=a;save();adult()};
   $('offG').querySelectorAll('button').forEach(b=>b.onclick=()=>{const l=b.dataset.l,o=S.off||[];setOff(o.includes(l)?o.filter(x=>x!==l):(ABC.length-o.length>3?[...o,l]:o))});
   $('allOn').onclick=()=>setOff([]);$('vowOff').onclick=()=>setOff(V);$('consOff').onclick=()=>setOff(ABC.filter(l=>!V.includes(l)));
-  $('extra').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.extra=b.dataset.x==='1';save();adult()});
+  $('gmB').onclick=gamesMenu;
   $('rate').oninput=e=>{S.rate=+e.target.value;save()};
   $('testV').onclick=()=>speak('Hej! Jag är bokstavsmonstret. M, som i mus.');
   const bk=$('bkTxt'),msg=t=>$('bkMsg').textContent=t;
