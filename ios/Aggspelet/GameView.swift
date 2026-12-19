@@ -15,9 +15,11 @@ struct GameView: UIViewRepresentable {
         cfg.websiteDataStore = .default() // localStorage (framstegen) sparas mellan starter
         let ucc = WKUserContentController()
         // talar om för spelet att det körs i appen och vilken röst som används
-        let info = "window.__aggNative={voice:\(jsString(bridge.speech.voiceLabel))};"
+        let saved = bridge.store.load().map(jsString) ?? "null"
+        let info = "window.__aggNative={voice:\(jsString(bridge.speech.voiceLabel)),saved:\(saved)};"
         ucc.addUserScript(WKUserScript(source: info, injectionTime: .atDocumentStart, forMainFrameOnly: true))
         ucc.add(bridge, name: "tts")
+        ucc.add(bridge, name: "store")
         cfg.userContentController = ucc
 
         let web = WKWebView(frame: .zero, configuration: cfg)
@@ -45,6 +47,7 @@ func jsString(_ s: String) -> String {
 
 final class Bridge: NSObject, WKScriptMessageHandler, WKNavigationDelegate {
     let speech = Speech()
+    let store = Store()
     weak var web: WKWebView?
 
     // meddelanden från spelet: {cmd:'speak', id, text, rate, pitch} eller {cmd:'stop'}
@@ -59,6 +62,10 @@ final class Bridge: NSObject, WKScriptMessageHandler, WKNavigationDelegate {
             speech.say(text, id: id, rate: rate, pitch: pitch)
         case "stop":
             speech.stop()
+        case "save":
+            if let d = b["data"] as? String { store.save(d) }
+        case "backup":
+            if let d = b["data"] as? String { store.backup(d, why: b["why"] as? String ?? "") }
         default: break
         }
     }
@@ -127,4 +134,45 @@ final class Speech: NSObject, AVSpeechSynthesizerDelegate {
     }
     func speechSynthesizer(_ s: AVSpeechSynthesizer, didFinish u: AVSpeechUtterance) { done(u) }
     func speechSynthesizer(_ s: AVSpeechSynthesizer, didCancel u: AVSpeechUtterance) { done(u) }
+}
+
+// Framsteg och statistik som filer i appens Dokument-mapp. Mappen syns i Filer-appen
+// (På min iPad › Äggspelet) och ingår i iPadens vanliga säkerhetskopia (iCloud/dator).
+final class Store {
+    private let fm = FileManager.default
+    private let dir: URL
+    private var stateURL: URL { dir.appendingPathComponent("framsteg.json") }
+    private var backupDir: URL { dir.appendingPathComponent("Säkerhetskopior", isDirectory: true) }
+    private let q = DispatchQueue(label: "aggspelet.store")
+
+    init() {
+        dir = fm.urls(for: .documentDirectory, in: .userDomainMask)[0]
+        try? fm.createDirectory(at: backupDir, withIntermediateDirectories: true)
+    }
+
+    func load() -> String? {
+        guard let d = try? Data(contentsOf: stateURL) else { return nil }
+        return String(data: d, encoding: .utf8)
+    }
+
+    func save(_ json: String) {
+        q.async { try? Data(json.utf8).write(to: self.stateURL, options: .atomic) }
+    }
+
+    func backup(_ json: String, why: String) {
+        q.async {
+            let f = DateFormatter()
+            f.locale = Locale(identifier: "sv_SE")
+            f.dateFormat = "yyyy-MM-dd_HHmm"
+            let safe = why.filter { $0.isLetter }
+            let url = self.backupDir.appendingPathComponent("\(f.string(from: Date()))_\(safe).json")
+            try? Data(json.utf8).write(to: url, options: .atomic)
+            // behåll de 60 senaste
+            if let all = try? self.fm.contentsOfDirectory(at: self.backupDir, includingPropertiesForKeys: nil)
+                .filter({ $0.pathExtension == "json" })
+                .sorted(by: { $0.lastPathComponent < $1.lastPathComponent }), all.count > 60 {
+                for old in all.prefix(all.count - 60) { try? self.fm.removeItem(at: old) }
+            }
+        }
+    }
 }

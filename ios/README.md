@@ -19,6 +19,12 @@ appen behöver bara byggas om när själva appen ändras (eller när signeringen
 Appen har ett eget lager, skilt från Safari och hemskärmsappen. Flytta framstegen en gång:
 i den gamla versionen, kugghjulet › Kopiera kod. I appen, kugghjulet › Läs in kod.
 
+## Framsteg som filer
+
+Appen sparar framsteg och statistik som `framsteg.json` och dagliga kopior i mappen
+`Säkerhetskopior` (max 60). De syns i Filer-appen under *På min iPad › Äggspelet* och ingår
+i iPadens vanliga säkerhetskopia. Om webbvyns lagring är tom vid start läses `framsteg.json` tillbaka.
+
 ## Bra att veta
 
 - Med gratis Apple-ID slutar bygget fungera efter 7 dagar; bygg om från Xcode (framstegen ligger kvar).

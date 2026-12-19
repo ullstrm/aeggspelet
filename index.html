@@ -332,7 +332,7 @@ body.forest{background:linear-gradient(#ffc8ea,#c6e9ff 60%)}body.forest .sun{dis
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-19_15:13"></script>
+<script src="pics.js?v=2026-12-19_15:16"></script>
 <script>
 {
 // ---------- data ----------
@@ -361,17 +361,22 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-19 15:13';
+const VERSION = '2026-12-19 15:16';
 const START = {};
 
 // ---------- state ----------
 const KEY = 'bokstavsmonstret.v1';
 const fresh = () => ({scores:Object.fromEntries(ABC.map(l=>[l,START[l]||0])),stars:0,kase:'both',rate:0.85,seen:0});
 let S = fresh();
+// iPad-appen sparar en kopia som fil på iPaden. Är webbvyns lagring tom, läs tillbaka kopian.
+try{const nv=window.__aggNative;if(nv&&nv.saved&&!localStorage.getItem(KEY)){localStorage.setItem(KEY,nv.saved);nv.restored=1}}catch(e){}
 try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&d.scores)S={...S,...d,scores:{...S.scores,...d.scores}}}catch(e){}
 const hd=window.claude?.hot?.data; if(hd&&hd.scores&&!localStorage.getItem?.(KEY))S={...S,...hd};
 // om lagringen skulle bli full: släng gamla säkerhetskopior och halva loggen först, aldrig själva framstegen
-const save=()=>{const d=JSON.stringify(S);try{localStorage.setItem(KEY,d)}catch(e){
+const natStore=()=>window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.store;
+let natT=null,natD=null;const natFlush=()=>{clearTimeout(natT);natT=null;const h=natStore();if(h&&natD){try{h.postMessage({cmd:'save',data:natD})}catch(e){}natD=null}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)natFlush()});
+const save=()=>{const d=JSON.stringify(S);if(natStore()){natD=d;clearTimeout(natT);natT=setTimeout(natFlush,800)}try{localStorage.setItem(KEY,d)}catch(e){
   try{const b=JSON.parse(localStorage.getItem('aggspelet.backups')||'[]');localStorage.setItem('aggspelet.backups',JSON.stringify(b.slice(-2)))}catch(x){try{localStorage.removeItem('aggspelet.backups')}catch(y){}}
   try{if(S.stats&&S.stats.log)S.stats.log.splice(0,Math.ceil(S.stats.log.length/2));localStorage.setItem(KEY,JSON.stringify(S))}catch(x){}}};
 window.claude?.hot?.snapshot?.(()=>S);
@@ -554,6 +559,7 @@ function autoBackup(why){
     if(why==='start'&&last&&last.v===VERSION&&new Date(last.t).toDateString()===day)return;
     if(last&&last.d===d&&why!=='före')return;
     L.push({t:Date.now(),v:VERSION,why,d});
+    try{const h=natStore();if(h)h.postMessage({cmd:'backup',why,data:JSON.stringify(S)})}catch(e){}
     while(L.length>BKMAX){ // släng den äldsta men behåll en per dag så långt det går
       const days=L.map(x=>new Date(x.t).toDateString());const i=days.findIndex((x,j)=>days.indexOf(x)!==j);L.splice(i>=0?i:0,1)}
     localStorage.setItem(BKEY,JSON.stringify(L));
@@ -620,6 +626,7 @@ function restoreAsk(i,label){
 // ---------- vad är nytt ----------
 const CHANGELOG=[
   ['19 december',[
+    'I iPad-appen sparas framsteg och statistik också som filer på iPaden (syns i Filer-appen), och läses tillbaka om lagringen skulle tömmas.',
     'Förberett för en egen iPad-app (som bara visar spelet) där uppläsningen kan använda Alva (Premium).',
     'Startinfon förklarar att Safari bara låter webbsidor använda de vanliga rösterna, inte Premium.',
     'Röst: visar om rösten är Premium, Förbättrad eller Standard, och under kugghjulet kan man välja bland alla svenska röster som finns.',
@@ -1998,6 +2005,7 @@ function adult(){
   <textarea id="bkTxt" rows="3" style="width:100%;font:12px monospace;border-radius:12px;border:2px solid #dde3ff;padding:8px;user-select:text;-webkit-user-select:text;-webkit-touch-callout:default" placeholder="Klistra in en kod här och tryck Läs in kod"></textarea>
   <p class="note" id="bkMsg"></p>
   <h3>Automatiska säkerhetskopior</h3>
+  ${window.__aggNative?'<p class="note"><b>iPad-appen</b> sparar dessutom framstegen och statistiken som filer på iPaden. De syns i Filer-appen under På min iPad › Äggspelet och följer med i iPadens vanliga säkerhetskopia. Om webbvyns lagring skulle tömmas läser appen tillbaka den senaste filen själv.</p>':''}
   <p class="note">Spelet sparar själv en kopia varje dag och varje gång en ny version startar. För att gå tillbaka till en kopia trycker man på den och skriver ÅTERSTÄLL.</p>
   <div id="abk">${bkList().slice().reverse().map((b,i,a)=>{let d={};try{d=JSON.parse(b.d)}catch(e){}const n=Object.values(d.pet?.pets||{}).filter(p=>p.stage==='grow'||p.stage==='egg').length,al=(d.album||[]).length;
     return `<button class="btn alt abk" data-i="${a.length-1-i}" style="display:block;width:100%;text-align:left;font-size:15px;margin:6px 0">${new Date(b.t).toLocaleString('sv-SE',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})} · ${d.stars||0} ★ · ${n} djur · ${al} i albumet</button>`}).join('')||'<p class="note">Ingen kopia än.</p>'}</div>
