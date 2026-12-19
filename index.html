@@ -327,7 +327,7 @@ body.forest{background:linear-gradient(#ffc8ea,#c6e9ff 60%)}body.forest .sun{dis
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-19_13:38"></script>
+<script src="pics.js?v=2026-12-19_13:45"></script>
 <script>
 {
 // ---------- data ----------
@@ -356,7 +356,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-19 13:38';
+const VERSION = '2026-12-19 13:45';
 const START = {};
 
 // ---------- state ----------
@@ -597,6 +597,7 @@ function restoreAsk(i,label){
 // ---------- vad är nytt ----------
 const CHANGELOG=[
   ['19 december',[
+    'Kurragömma säger vilken bokstav ungen gömmer sig bakom, till exempel "Hon gömmer sig bakom S".',
     'Namnbokstaven: när en unge kläcks får man välja vilken bokstav namnet börjar på (tvillingar en i taget). Rätt direkt ger en stjärna.',
     'Rummen säger inte längre "Tryck på … för att leka" varje gång.',
     'Rita bokstaven: när ägget ska kläckas kan man rita en bokstav med fingret i stället för att välja bokstäver.',
@@ -1557,11 +1558,14 @@ function petHide(k){
     await speak(r?rnd(['En gång till!','Nu gömmer '+pron((petOf(k)||{}).g)+' sig igen!','Blunda!']):`${name} vill leka kurragömma!|Blunda!`);
     bs[at].classList.remove('peek');bs.forEach(b=>b.classList.add('shuf'));
     await new Promise(res=>setTimeout(res,1100));bs.forEach(b=>b.classList.remove('shuf'));
-    speak(rnd([`Var är ${name}?`,'Var gömmer sig '+name+'?','Leta!']));lock=false;
+    // ledtråd: säg bokstaven på busken där ungen gömmer sig
+    const L=bl[at],Pn=pron((petOf(k)||{}).g);let miss=false;
+    const hint=()=>speak(`${Pn[0].toUpperCase()+Pn.slice(1)} gömmer sig bakom ${nameOf(L)}.|${nameOf(L)}.`);
+    hint();lock=false;
     bs.forEach((b,i)=>b.onclick=e=>{if(lock)return;
-      if(i===at){lock=true;b.classList.add('found');r++;$('bc').textContent=r;heartsAt(e.clientX,e.clientY);
+      if(i===at){lock=true;statRight(L,!miss,'gomma');b.classList.add('found');r++;$('bc').textContent=r;heartsAt(e.clientX,e.clientY);
         speak(`${nameOf(b.dataset.l)}!|`+rnd(['Tittut!','Där är du!','Hittad!'])).then(()=>{if(r>=ROUNDS)playWon(k,rnd(['Vad roligt!','Du hittade '+name+' varje gång!','Kurragömma är kul!']));else round()})}
-      else{b.classList.remove('wig');void b.offsetWidth;b.classList.add('wig');speak(`${nameOf(b.dataset.l)}.|`+rnd(['Inte här!','Nej, inte där.','Försök igen!']))}});
+      else{b.classList.remove('wig');void b.offsetWidth;b.classList.add('wig');statWrong(L,b.dataset.l,'gomma',!miss);miss=true;speak(`Det där är ${nameOf(b.dataset.l)}.|`+rnd(['Inte här!','Nej, inte där.'])+`|${Pn[0].toUpperCase()+Pn.slice(1)} gömmer sig bakom ${nameOf(L)}.`)}});
   };
   round();
 }
