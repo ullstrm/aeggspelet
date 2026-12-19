@@ -392,7 +392,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-19_21:42"></script>
+<script src="pics.js?v=2026-12-19_21:45"></script>
 <script>
 {
 // ---------- data ----------
@@ -421,7 +421,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-19 21:42';
+const VERSION = '2026-12-19 21:45';
 const START = {};
 
 // ---------- state ----------
@@ -749,6 +749,7 @@ const CHANGELOG=[
     'Inne i husen går alla syskon att ta hand om, inte bara ungen. De delar mätare och framsteg.',
     'Rita bokstaven: klotter räknas inte längre. Det mesta av strecket måste ligga på bokstaven, och ritar man alldeles för mycket eller mest utanför suddas det och man får försöka igen.',
     'I skogen syns ungen och ett syskon i taget, och syskonet byts var åttonde sekund. Får de inte plats bredvid huset står de framför det.',
+    'Hjälptexterna under Spel och utmaningar stämmer nu: ägget (fem gånger med vila) och nattleken i stället för den gamla kurragömman i skogen.',
     'Kurragömman på dagen (en unge som gömde sig bakom en buske eller i ett annat hus mitt på dagen) är borttagen. Nu gömmer sig ungarna bara i nattleken.',
     'Flyt i skogen: allt som rör sig (ungarna, syskonen, eldflugorna och ungarna som kikar ut på natten) ligger i ett eget lager som iPad kan flytta utan att rita om hela skogen. Skogen ritas bara om när något faktiskt har ändrats. Ungarna ställer sig framför huset om de annars skulle hamna i grannhusets förälder.',
     'Testfamiljen har djur i alla hus utom enhörningens: kaniner med storasyskon, papegojtvillingar, ett hungrigt rådjur och ett ekorrägg.',
@@ -2524,7 +2525,7 @@ const GLIST=[
     ['bubbles','Såpbubblor','Spräck bubblor med bokstäver.','Knappen Leka.'],
     ['hide','Kurragömma','Hitta ungen bakom busken med rätt bokstav.','Knappen Leka.'],
     ['pat','Klappa','Klappa eller stryk djuret.','Knappen Klappa, och vid ägget.'],
-    ['','Kurragömma i skogen','En unge gömmer sig bakom en buske eller i ett annat hus. Dra mamman eller pappan dit.','Ibland i skogen. Ligger kvar i 15 minuter.']]],
+    ['','Nattleken','Ungarna gömmer sig bakom buskar och i andras hus. Dra mamman eller pappan till rätt buske eller hus. I huset trycker man på bubblan med rätt bokstav.','När djuren vaknar efter sovtimern (bara om sovtimern är på).']]],
   ['Gamla minispel',[
     ['g:first','Första ljudet','Åtta rundor: bild och ord, välj första bokstaven.','Bara härifrån.'],
     ['g:build','Bygg ordet (lång)','Åtta ord att bygga.','Bara härifrån.'],
@@ -2536,7 +2537,7 @@ function gamesMenu(){
   <ul class="note how">
   <li><b>Bokstäverna:</b> Varje uppgift slumpar en bokstav, men de som barnet inte kan än kommer upp mycket oftare (en röd bokstav ungefär sex gånger oftare än en grön). Samma bokstav kommer inte tillbaka direkt. Bortvalda bokstäver kommer inte med alls. Q, W, X och Z är ovanliga.</li>
   <li><b>Bokstavsuppgiften:</b> Där det står ”bokstavsuppgift” blir det Var i ordet ungefär var tredje gång. Annars blir det Vilken bokstav hör du eller Vad börjar ordet på, hälften var.</li>
-  <li><b>Ägget:</b> Ägget behöver tre steg för att kläckas. Först kan man välja Klappa, Sjunga, Bokstäver eller Rita, men efter två lekar finns bara Bokstäver och Rita kvar. Minst ett steg blir alltså en bokstav.</li>
+  <li><b>Ägget:</b> Ägget ligger i boet inne i huset. Det behöver omsorg fem gånger för att kläckas, och efter varje gång vilar det i två minuter (då visas en äggbubbla i skogen när det är redo igen). De första gångerna kan man välja Klappa, Sjunga, Bokstäver eller Rita. Efter tre lekar finns bara Bokstäver och Rita kvar.</li>
   <li><b>Djuren som växer:</b> Man väljer själv Klappa, Leka, Mata eller Bokstäver. Leka slumpar mellan bollen, såpbubblor och kurragömma, aldrig samma två gånger i rad, och ger en stjärna ungefär var tredje gång. Mata blir maten-uppgiften två gånger av tre och annars en bokstavsuppgift. Bokstäver blir Bygg ordet. Ett djur behöver åtta omsorger för att bli vuxet, och bokstavsuppgifter räknas dubbelt.</li>
   <li><b>Överraskningar i skogen:</b> En skattkista, fjäril eller liknande kan dyka upp tidigast tio minuter efter den förra. Man öppnar den med en bokstavsuppgift där bokstaven väljs på samma sätt som ovan.</li>
   <li><b>Nattleken:</b> Är sovtimern på blir det natt när djuren vaknar, och ungarna gömmer sig bakom buskar och i andras hus. Man drar mamman eller pappan till rätt buske eller hus. Ungar som gömmer sig i ett hus kikar ut ungefär var 25:e sekund. Tiden står still tills alla är hittade.</li>
