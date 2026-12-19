@@ -245,7 +245,7 @@ body.forest{background:linear-gradient(#ffc8ea,#c6e9ff 60%)}body.forest .sun{dis
 .hbush.peek .hpet,.hbush.found .hpet{opacity:1;transform:translateY(-35%)}
 .hbush.shuf{animation:shake .35s 3}
 body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #main button,body.cool #ov .qz button{filter:saturate(.5) brightness(.95);transition:filter .2s}
-.hidep .hl{transition:opacity .3s}.hidep.nol .hl{opacity:0}
+#world .ff{pointer-events:none}.hidep .hl{transition:opacity .3s}.hidep.nol .hl{opacity:0}
 .boing{animation:hop .4s}
 .pop{position:fixed;font-style:normal;color:#ff4d6d;font-size:34px;pointer-events:none;z-index:30;transform:translate(-50%,-50%);animation:heart .9s ease-out forwards}
 .wig{animation:shake .3s}
@@ -344,7 +344,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-19_17:16"></script>
+<script src="pics.js?v=2026-12-19_17:17"></script>
 <script>
 {
 // ---------- data ----------
@@ -366,14 +366,14 @@ const WORDS = {
 // korta ord att bygga, lätt -> svårare
 const BUILD = [
   ['ko','🐄'],['is','🧊'],['ö','🏝️'],['sol','☀️'],['mus','🐭'],['bil','🚗'],['ros','🌹'],['hus','🏠'],['båt','⛵'],['ost','🧀'],
-  ['get','🐐'],['tåg','🚂'],['sko','👟'],['ris','🍚'],['val','🐋'],['lök','🧅'],['räv','🦊'],['orm','🐍'],['apa','🐒'],['ben','🦴'],
+  ['get','🐐'],['tåg','🚂'],['sko','👟'],['ris','🍚'],['val','🐋'],['lök','🧅'],['räv','🦊'],['orm','🐍'],['apa','🐒'],['ren','🦌'],
   ['bok','📖'],['ägg','🥚'],['öga','👁️'],['öra','👂'],['gris','🐷'],['fisk','🐟'],['katt','🐱'],['hund','🐶'],['yxa','🪓'],['uggla','🦉']
 ];
 // lätt att blanda ihop
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-19 17:16';
+const VERSION = '2026-12-19 17:17';
 const START = {};
 
 // ---------- state ----------
@@ -656,6 +656,8 @@ const CHANGELOG=[
     'Bokstavsuppgifterna hos djuren: djuret är mindre så att högtalarna under bokstäverna syns utan att scrolla.',
     'Bygg ordet: sista bokstaven sägs först, sedan hela ordet.',
     'Bygg ordet: bokstäverna kan också dras till rutorna.',
+    'Regnbågsfärgade hus fångade tryck långt utanför huset (till exempel hundens hus över enhörningen). Det är rättat.',
+    'Ordet ben är utbytt mot ren, eftersom rösten läste det konstigt.',
     'Klistermärkesraden i husen är större, ligger lite högre upp och behåller var man scrollat.',
     'När ett minispel är klart firar familjen i stället för det gamla monstret.',
     'Alla djur inne i huset har sitt namn under sig, och rubriken uppe till vänster i huset är borttagen.',
@@ -1313,7 +1315,7 @@ function rbHome(k,x,y,s){const id='rh'+(++rhN),H=HOME[k](x,y,s);
   return `<defs><linearGradient id="${id}g" gradientUnits="userSpaceOnUse" x1="${x-s*.8}" y1="${y-s*1.5}" x2="${x+s*.8}" y2="${y}">${RBC.map((c,i)=>`<stop offset="${i/(RBC.length-1)}" stop-color="${c}"/>`).join('')}</linearGradient>
   <filter id="${id}l" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".2 .4 .08 0 .45  .2 .4 .08 0 .45  .2 .4 .08 0 .45  0 0 0 1 0"/></filter>
   <filter id="${id}m" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  2.4 4.8 1 0 -2.6"/></filter>
-  <mask id="${id}k" maskUnits="userSpaceOnUse" x="${x-s}" y="${y-s*1.8}" width="${s*2}" height="${s*1.95}"><g filter="url(#${id}m)">${H}</g></mask></defs>${H}<g mask="url(#${id}k)"><g filter="url(#${id}l)">${H}</g><rect x="${x-s}" y="${y-s*1.8}" width="${s*2}" height="${s*1.95}" fill="url(#${id}g)" style="mix-blend-mode:multiply"/></g>`}
+  <mask id="${id}k" maskUnits="userSpaceOnUse" x="${x-s}" y="${y-s*1.8}" width="${s*2}" height="${s*1.95}"><g filter="url(#${id}m)">${H}</g></mask></defs>${H}<g mask="url(#${id}k)" pointer-events="none"><g filter="url(#${id}l)">${H}</g><rect x="${x-s}" y="${y-s*1.8}" width="${s*2}" height="${s*1.95}" fill="url(#${id}g)" style="mix-blend-mode:multiply"/></g>`}
 KINDS.forEach(K=>DECOR[K.k].push({id:'regnbage',name:'Regnbågsfärg',d:(x,y,s)=>rbHome(K.k,x,y,s)}));
 const homeSvg=(k,x,y,s)=>owned(k).includes('regnbage')?rbHome(k,x,y,s):HOME[k](x,y,s);
 const owned=k=>((S.decor||{})[k]||[]);
