@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="sv">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><meta name="color-scheme" content="light only">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Äggspelet</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -15,8 +15,6 @@
 <meta name="theme-color" content="#7fd3ff">
 <style>
 :root{color-scheme:light;--sky1:#7fd3ff;--sky2:#d8f3ff;--hill:#7cc96b;--hill2:#5fb355;--ink:#1d2340;--mon:#ff7a3d;--mon2:#e85d22;--cookie:#ffd98a;--cookie2:#e8b14f;--accent:#2b59ff;--card:#fff;--bad:#ff4d6d}
-:root[data-theme=dark]{color-scheme:dark;--sky1:#1b2a5c;--sky2:#3b4f8f;--hill:#2f6b3a;--hill2:#255a30;--ink:#f3f5ff;--card:#25305c}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--sky1:#1b2a5c;--sky2:#3b4f8f;--hill:#2f6b3a;--hill2:#255a30;--ink:#f3f5ff;--card:#25305c}}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0;overscroll-behavior:none}
 html{background:#7cc96b}
@@ -32,8 +30,6 @@ button:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
 #scene{position:absolute;inset:0;z-index:-1;pointer-events:none}
 #scene .hills{position:absolute;bottom:0;left:0;width:100%;height:45%}
 .sun{position:absolute;top:6%;right:7%;width:min(18vw,110px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 40%,#fff6b0,#ffd23f 60%,#ffb703);box-shadow:0 0 0 14px #ffe9784d,0 0 0 30px #ffe97826}
-:root[data-theme=dark] .sun{background:radial-gradient(circle at 40% 40%,#fff,#e6e9ff 60%,#c4cbf5);box-shadow:0 0 0 14px #ffffff1a}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .sun{background:radial-gradient(circle at 40% 40%,#fff,#e6e9ff 60%,#c4cbf5);box-shadow:0 0 0 14px #ffffff1a}}
 header{display:flex;align-items:center;gap:10px;min-height:56px}
 header h1{font-size:clamp(22px,5vw,40px);line-height:1.05;margin:0;flex:1;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html:fullscreen header,html:-webkit-full-screen header{padding-left:64px;padding-top:6px}
@@ -331,7 +327,7 @@ body.forest{background:linear-gradient(#ffc8ea,#c6e9ff 60%)}body.forest .sun{dis
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-19_14:35"></script>
+<script src="pics.js?v=2026-12-19_14:37"></script>
 <script>
 {
 // ---------- data ----------
@@ -360,7 +356,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-19 14:35';
+const VERSION = '2026-12-19 14:37';
 const START = {};
 
 // ---------- state ----------
@@ -604,6 +600,7 @@ function restoreAsk(i,label){
 // ---------- vad är nytt ----------
 const CHANGELOG=[
   ['19 december',[
+    'Mörkt läge på telefonen eller plattan gör inte längre texter svåra att läsa. Spelet är alltid ljust.',
     'Bokstavsboken förklarar för vuxna vad stjärnorna under bokstäverna betyder.',
     'När man drar mamman eller pappan i skogen hamnar den framför eller bakom husen beroende på var den står. Zzz sitter lägre ner.',
     'Ny meny under inställningar: Spel och utmaningar. Där listas alla lekar och bokstavsuppgifter, när de dyker upp, och man kan testa dem direkt. Mata monstret är borttaget.',
