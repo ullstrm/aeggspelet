@@ -306,7 +306,7 @@ body.forest{background:linear-gradient(#ffc8ea,#c6e9ff 60%)}body.forest .sun{dis
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-19_12:51"></script>
+<script src="pics.js?v=2026-12-19_12:55"></script>
 <script>
 {
 // ---------- data ----------
@@ -335,7 +335,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-19 12:51';
+const VERSION = '2026-12-19 12:55';
 const START = {};
 
 // ---------- state ----------
@@ -542,6 +542,7 @@ function wipe(){
 // ---------- vad är nytt ----------
 const CHANGELOG=[
   ['19 december',[
+    'Överraskningar i skogen öppnas först när man löst en bokstavsuppgift med överraskningens bokstav.',
     'Ibland kläcks tvillingar: två ungar med var sitt namn. De står bredvid varandra i albumet.',
     'Kurragömma i skogen: ibland gömmer sig en unge bakom en buske eller i ett annat djurs hus. Dra mamman eller pappan dit med fingret för att hitta ungen. Ibland är djuren inne i sitt eget hus och sover.',
     'Klistermärken kan klistras i husen. Tryck på Klistra i ett hus och dra dem dit du vill. Varje hus kan ha alla klistermärken.',
@@ -808,8 +809,8 @@ function album(){
 function petState(){const A=petAll(),k=A.cur;if(!k)return {kind:null};if(!A.pets[k])A.pets[k]={stage:'hunt',p:0};const P=A.pets[k];P.kind=k;return P}
 
 // En liten bokstavsuppgift. Anropar ok() vid rätt svar.
-function quiz(el,lead,ok){
-  const t=pickLetter(ABC.filter(l=>!'qwxz'.includes(l)));
+function quiz(el,lead,ok,t0){
+  const t=t0||pickLetter(ABC.filter(l=>!'qwxz'.includes(l)));
   const mode=Math.random()<.5?'hear':'first';
   const opts=shuffle([t,...distract(t,2)]);
   const sh=Object.fromEntries(opts.map(l=>[l,show(l)]));
@@ -1109,12 +1110,18 @@ function surpHtml(w,h){
   const [fx,fy]=SPOTS[w>=h?'wide':'tall'][surp.spot],sz=Math.max(72,Math.min(110,Math.min(w,h)*.14));
   return `<button class="surp" id="surp" style="width:${sz}px;height:${sz}px;left:${fx*w-sz/2}px;top:${fy*h-sz}px" aria-label="Överraskning"><svg viewBox="0 0 100 100">${surp.it.svg()}<circle cx="78" cy="22" r="17" fill="#fff" stroke="#ffd23f" stroke-width="4"/><text x="78" y="30" text-anchor="middle" font-family="Andika,sans-serif" font-weight="700" font-size="24" fill="#1d2340">${esc(surp.sh)}</text></svg></button>`;
 }
-async function surpTap(){
-  const {it,l}=surp;surp=null;S.surpT=Date.now();statEv('x',l,it.k);
-  const n=2+Math.floor(Math.random()*2);S.stars+=n;save();setStars();confetti();
-  const b=$('surp');if(b){b.classList.add('surpgone');setTimeout(()=>b.remove(),500)}
-  const [w]=rnd(WORDS[l]);
-  await speak(`${rnd(['Oj!','Titta!','Vad spännande!'])}|Du hittade ${it.name}!|Den har bokstaven ${nameOf(l)}.|${nameOf(l)}, som i ${w}.|Du får ${n} stjärnor!`);
+// överraskningen öppnas först när man löst en bokstavsuppgift med dess bokstav
+function surpTap(){
+  if(!surp)return;const {it,l}=surp;
+  $('ovCard').innerHTML=`<h2>${esc(it.name[0].toUpperCase()+it.name.slice(1))}!</h2><div style="width:90px;margin:0 auto"><svg viewBox="0 0 100 100">${it.svg()}</svg></div><div id="sq" class="qz"></div><button class="btn alt" id="closeOv">Senare</button>`;
+  $('ov').classList.remove('hidden');
+  $('closeOv').onclick=()=>$('ov').classList.add('hidden');
+  quiz($('sq'),`${rnd(['Oj!','Titta!','Vad spännande!'])}|Du hittade ${it.name}!|Lös uppgiften så öppnas den.`,async()=>{
+    $('ov').classList.add('hidden');surp=null;S.surpT=Date.now();statEv('x',l,it.k);const b=$('surp');
+    const n=2+Math.floor(Math.random()*2);S.stars+=n;save();setStars();confetti();
+    if(b){b.classList.add('surpgone');setTimeout(()=>b.remove(),500)}
+    await speak(`Den öppnades!|Du får ${n} stjärnor!`);
+  },l);
 }
 // kurragömma i skogen: ibland gömmer sig en unge bakom en buske eller i ett annat djurs hus.
 // Man drar mamman/pappan dit (eller trycker). Inget av detta sparas, så framsteg påverkas inte.
