@@ -195,6 +195,7 @@ body.forest{background:linear-gradient(#ffc8ea,#c6e9ff 60%)}body.forest .sun{dis
 .sbub.popped{animation:none}
 @keyframes bubin{from{opacity:0;scale:.3}to{opacity:1;scale:1}}
 .sing{height:clamp(150px,30vh,240px)}
+.trace{margin:8px auto;background:#fff;border-radius:24px;box-shadow:0 4px 0 #0001}.trace canvas{display:block;border-radius:24px}
 .snote{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border:0;border-radius:50%;background:#ffffffcc;font-size:40px;line-height:64px;padding:0;box-shadow:0 4px 0 #0001;animation:snf 1.8s ease-in-out infinite;touch-action:none}
 @keyframes snf{50%{transform:translateY(-10px) rotate(8deg)}}
 .needs .note{font-size:64px;line-height:1;color:#9b7bff;font-weight:700}
@@ -279,6 +280,7 @@ body.forest{background:linear-gradient(#ffc8ea,#c6e9ff 60%)}body.forest .sun{dis
 .walker .wb{transition:transform .3s}.walker .wb svg{animation:bob2 .5s ease-in-out infinite;width:100%;height:auto;display:block}
 .wneed{position:absolute;top:-30%;right:-20%;width:44%;aspect-ratio:1;background:#fff;border-radius:50%;border:4px solid #ff4d6d;padding:6%;animation:bob2 1s infinite}
 .rhint{position:absolute;left:50%;transform:translateX(-50%);bottom:max(16px,env(safe-area-inset-bottom));background:#fff;border-radius:999px;padding:10px 20px;font-weight:700;font-size:clamp(16px,2.6vw,22px);box-shadow:0 4px 0 #0002;max-width:calc(100% - 140px);text-align:center}
+.rhint:empty{display:none}
 .rbtn{position:absolute;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));min-width:80px;min-height:72px;border-radius:22px;background:#fff;box-shadow:0 5px 0 #0002;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;font-size:16px;padding:4px 10px}
 .ovx{position:sticky;top:0;float:left;z-index:5;width:48px;height:48px;margin:-6px 0 0 -6px;border:0;border-radius:50%;background:#fff;box-shadow:0 3px 0 #0002;font-size:30px;line-height:48px;padding:0;color:#1d2340;font-weight:700}
 .sheetc{position:relative}.sheetc>.ovx{position:absolute;top:10px;left:10px;margin:0}
@@ -325,7 +327,7 @@ body.forest{background:linear-gradient(#ffc8ea,#c6e9ff 60%)}body.forest .sun{dis
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-19_13:30"></script>
+<script src="pics.js?v=2026-12-19_13:38"></script>
 <script>
 {
 // ---------- data ----------
@@ -354,7 +356,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-19 13:30';
+const VERSION = '2026-12-19 13:38';
 const START = {};
 
 // ---------- state ----------
@@ -595,6 +597,10 @@ function restoreAsk(i,label){
 // ---------- vad är nytt ----------
 const CHANGELOG=[
   ['19 december',[
+    'Namnbokstaven: när en unge kläcks får man välja vilken bokstav namnet börjar på (tvillingar en i taget). Rätt direkt ger en stjärna.',
+    'Rummen säger inte längre "Tryck på … för att leka" varje gång.',
+    'Rita bokstaven: när ägget ska kläckas kan man rita en bokstav med fingret i stället för att välja bokstäver.',
+    'Gömda och sovande djur ligger kvar i 15 minuter, även om man går ut och in.',
     'Lugnare: djuren behöver uppmärksamhet mer sällan (mätarna sjunker ungefär fyra gånger långsammare), och i skogen visas bara en pratbubbla åt gången.',
     'Djuren kallas vid namn, till exempel "hunden Elias".',
     'Nytt riktigt släktträd i albumet, med linjer från förälder till barn.',
@@ -1252,17 +1258,19 @@ let HIDE=null,INSIDE={},hideDrag=false,hideTaps=0;
 const HSPOT={wide:[[.06,.76],[.64,.6],[.95,.64],[.31,.63]],tall:[[.93,.44],[.5,.79],[.07,.46],[.93,.6]]};
 function hideRoll(){
   if(window._noHide){HIDE=null;INSIDE={};return false}
-  if(HIDE&&Date.now()-HIDE.t>15*60*1000)HIDE=null;
+  // samma läge ligger kvar i 15 minuter, även om man går ut och in eller startar om (sparas i S.hs)
   const G=KINDS.map(K=>K.k).filter(k=>{const p=petOf(k);return p&&p.stage==='grow'});
-  INSIDE={};if(HIDE)return false;
+  const hs=S.hs;
+  if(hs&&Date.now()-hs.t<15*60*1000){HIDE=hs.hide&&G.includes(hs.hide.k)?hs.hide:null;INSIDE=Object.fromEntries(Object.keys(hs.inside||{}).filter(k=>G.includes(k)).map(k=>[k,1]));return false}
+  HIDE=null;INSIDE={};const keep=()=>{S.hs={t:Date.now(),hide:HIDE,inside:INSIDE};save()};
   G.forEach(k=>{if(Math.random()<.15)INSIDE[k]=1});
   const cand=G.filter(k=>!INSIDE[k]);
-  if(!cand.length||Math.random()>.3)return false;
+  if(!cand.length||Math.random()>.3){keep();return false}
   const k=rnd(cand),others=G.filter(x=>x!==k&&!INSIDE[x]);
   HIDE=others.length&&Math.random()<.4?{k,where:'house',h:rnd(others),t:Date.now(),rx:.15+Math.random()*.6,ry:.55+Math.random()*.25}:{k,where:'bush',i:Math.floor(Math.random()*4),t:Date.now()};
-  hideTaps=0;return true;
+  hideTaps=0;keep();return true;
 }
-window._hide=o=>{HIDE=o?{t:Date.now(),rx:.3,ry:.7,...o}:null;hideTaps=0};
+window._hide=o=>{HIDE=o?{t:Date.now(),rx:.3,ry:.7,...o}:null;hideTaps=0;S.hs={t:Date.now(),hide:HIDE,inside:{}};save()};
 function kidName(k){return (petOf(k)||{}).name||nm(k)}
 // förälder till ungen som växer nu: P.par om den finns, annars senaste vuxna i albumet
 function parOf(k){const p=petOf(k);if(p&&p.par)return p.par;const a=S.album.filter(x=>x.k===k&&!x.tw).slice(-1)[0];return a?{name:a.name,g:a.g,hue:a.hue||0}:null}
@@ -1276,7 +1284,7 @@ function hideSvg(w,h,s,tall,P){
   return `<g class="hidek" data-x="${x}" data-y="${y}"><g class="peeky"><svg x="${x-s*.14}" y="${y-s*.2}" width="${s*.28}" height="${s*.28}" viewBox="0 0 100 100">${ainner(k,hu)}</svg></g></g>`;
 }
 function hideFound(how){
-  const k=HIDE.k,n=kidName(k),pn=parName(k);HIDE=null;confetti();
+  const k=HIDE.k,n=kidName(k),pn=parName(k);HIDE=null;if(S.hs){S.hs.hide=null;save()}confetti();
   let msg=how==='par'?`${pn[0].toUpperCase()+pn.slice(1)} hittade ${n}!|Vad glada de blev!`:rnd([`Tittut!|Där var du, ${n}!`,`Hittad!|${n} gömde sig där.`]);
   if(Math.random()<.4){S.stars++;save();setStars();msg+='|Du fick en stjärna!'}
   statEv('p','hide-found',k);return speak(msg);
@@ -1354,8 +1362,8 @@ function eggAt(k){
   const cr=Math.min(4,Math.round(P.p/HATCH*4));
   main.innerHTML=`<div class="nest"><div class="pic wob" id="egg" style="width:clamp(110px,min(26vw,24vh),200px)">${eggSvg(k,cr)}</div>${nestSvg}</div>
   ${dots(P.p,HATCH)}<div id="qz" class="qz"><div class="bubble"><span>${onlyAbc?'Nu vill ägget höra bokstäver!':'Ta hand om ägget!'}</span></div>
-  <div class="needs">${onlyAbc?'':`<button id="pat"><span>${NEEDIC.kel()}</span>Klappa</button><button id="sing"><span class="note">♪</span>Sjunga</button>`}<button id="abc"><span>${window.pic('_klossar')}</span>Bokstäver</button></div></div>`;
-  speak(onlyAbc?'Nu vill ägget höra bokstäver!':(P.p?'Ta hand om ägget!|Klappa, sjung, eller gör bokstäver.':'Ta hand om ägget!|Klappa det, sjung för det, och gör bokstäver.|Tre saker, så kläcks det!'));
+  <div class="needs">${onlyAbc?'':`<button id="pat"><span>${NEEDIC.kel()}</span>Klappa</button><button id="sing"><span class="note">♪</span>Sjunga</button>`}<button id="abc"><span>${window.pic('_klossar')}</span>Bokstäver</button><button id="draw"><span class="note">✏️</span>Rita</button></div></div>`;
+  speak(onlyAbc?'Nu vill ägget ha bokstäver!|Gör bokstäver eller rita en bokstav.':(P.p?'Ta hand om ägget!|Klappa, sjung, gör bokstäver eller rita.':'Ta hand om ägget!|Klappa det, sjung för det, och gör bokstäver eller rita.|Tre saker, så kläcks det!'));
   const step=play=>{P.p++;if(play)P.ep=ep+1;save()};
   if(!onlyAbc){
     $('pat').onclick=()=>{
@@ -1366,6 +1374,37 @@ function eggAt(k){
     $('sing').onclick=()=>eggSing(k,()=>{step(1);statEv('p','eggSing',k);eggAt(k)});
   }
   $('abc').onclick=()=>quiz($('qz'),'Bokstäver till ägget!',()=>{step(0);eggAt(k)});
+  $('draw').onclick=()=>traceLetter($('qz'),'Rita en bokstav till ägget!',()=>{step(0);eggAt(k)});
+}
+// rita bokstaven: följ den ljusa bokstaven med fingret. Klart när det mesta av bokstaven är täckt
+// och det mesta man ritat ligger på bokstaven (så att klotter överallt inte räknas).
+function traceLetter(el,lead,ok){
+  const l=pickLetter(ABC.filter(x=>!'qwxz'.includes(x))),L=show(l),[w]=rnd(WORDS[l]);
+  const sz=Math.round(Math.min(innerWidth*.8,innerHeight*.42,420));
+  el.innerHTML=`${bubble('Rita <b>'+esc(L)+'</b> med fingret!')}<div class="trace" style="width:${sz}px;height:${sz}px"><canvas id="trC" width="${sz*2}" height="${sz*2}" style="width:${sz}px;height:${sz}px"></canvas></div><button class="btn alt" id="trClr">Börja om</button>`;
+  const ask=()=>speak(`${lead}|Rita ${nameOf(l)}.|${nameOf(l)}, som i ${w}.`);el.querySelector('#sayBtn').onclick=ask;ask();
+  const c=$('trC'),g=c.getContext('2d'),W=c.width;
+  // bokstavens pixlar som mål
+  const off=document.createElement('canvas');off.width=off.height=W;const o=off.getContext('2d');
+  o.fillStyle='#000';o.font=`700 ${W*.78}px Andika, sans-serif`;o.textAlign='center';o.textBaseline='middle';o.fillText(L,W/2,W*.54);
+  const px=o.getImageData(0,0,W,W).data,tgt=[];const st=Math.max(4,Math.round(W/60));
+  for(let y=0;y<W;y+=st)for(let x=0;x<W;x+=st)if(px[(y*W+x)*4+3]>128)tgt.push([x,y]);
+  const R=W*.06,pts=[];let done=false,drawing=false,last=null;
+  const paint=()=>{g.clearRect(0,0,W,W);g.globalAlpha=1;g.fillStyle='#e7e2ff';g.font=o.font;g.textAlign='center';g.textBaseline='middle';g.fillText(L,W/2,W*.54);
+    g.setLineDash([W*.02,W*.02]);g.lineWidth=W*.008;g.strokeStyle='#b7a6f5';g.strokeText(L,W/2,W*.54);g.setLineDash([])};
+  paint();g.lineCap=g.lineJoin='round';
+  const pos=e=>{const r=c.getBoundingClientRect();return [(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*W/r.height]};
+  const check=()=>{if(done||pts.length<8)return;
+    let cov=0;for(const [x,y] of tgt){for(const [a,b] of pts){if((a-x)*(a-x)+(b-y)*(b-y)<R*R){cov++;break}}}
+    let on=0;for(const [a,b] of pts){if(tgt.some(([x,y])=>(a-x)*(a-x)+(b-y)*(b-y)<(R*1.4)**2))on++}
+    if(cov/tgt.length>.72&&on/pts.length>.6){done=true;statRight(l,true,'trace');mark(l,true);S.stars++;save();setStars();confetti();
+      speak(`${rnd(PRAISE)}|Du ritade ${nameOf(l)}!|${nameOf(l)}, som i ${w}.`).then(ok)}};
+  c.style.touchAction='none';
+  c.onpointerdown=e=>{e.preventDefault();c.setPointerCapture(e.pointerId);drawing=true;last=pos(e);pts.push(last)};
+  c.onpointermove=e=>{if(!drawing)return;e.preventDefault();const p=pos(e);g.strokeStyle='#ff5fa2';g.lineWidth=W*.07;g.beginPath();g.moveTo(last[0],last[1]);g.lineTo(p[0],p[1]);g.stroke();
+    const d=Math.hypot(p[0]-last[0],p[1]-last[1]),n=Math.ceil(d/(R*.5));for(let i=1;i<=n;i++)pts.push([last[0]+(p[0]-last[0])*i/n,last[1]+(p[1]-last[1])*i/n]);last=p};
+  c.onpointerup=c.onpointercancel=()=>{drawing=false;check()};
+  $('trClr').onclick=()=>{pts.length=0;paint();speak('Försök igen!|Rita '+nameOf(l)+'.')};
 }
 // sjunga för ägget: tryck på tonerna som svävar runt ägget
 let actx=null;
@@ -1395,8 +1434,26 @@ async function hatchAt(k){
   $('title').textContent=petTitle(k);
   if(P.tw)await speak(`Titta!|Ägget kläcktes!|Det kom två ungar!|Tvillingar!|De heter ${P.name} och ${P.tw.name}.`);
   else await speak(`Titta!|Ägget kläcktes!|${P.g==='m'?'Han':'Hon'} heter ${P.name}.|${rnd(['Vilken fin färg!','Så fin färg '+pron(P.g)+' fick!','Titta vilken färg!'])}`);
+  // ungen får sitt namn: barnet väljer namnets första bokstav (tvillingar en i taget)
+  const kids=[{name:P.name,hue:P.hue},...(P.tw?[{name:P.tw.name,hue:P.tw.hue}]:[])];
+  for(const c of kids)if($('world')==null&&ABC.includes(c.name[0].toLowerCase()))await nameLetter(k,c);
   homeAt(k);
 }
+function nameLetter(k,c){return new Promise(res=>{
+  const t=c.name[0].toLowerCase(),opts=shuffle([t,...distract(t,2)]),sh=Object.fromEntries(opts.map(l=>[l,show(l)]));
+  main.innerHTML=`<div class="pic" style="width:clamp(100px,24vw,180px)"><div style="transform:scale(.6)">${apic(k,c.hue)}</div></div>
+    ${bubble(`Vad börjar <b>${esc(c.name)}</b> på?`)}
+    <div class="opts">${opts.map(l=>`<div class="optw"><button class="cookie L" data-l="${l}">${esc(sh[l])}</button>${spk(l)}</div>`).join('')}</div>`;
+  const ask=()=>speak(`${c.name}.|Vad börjar ${c.name} på?`);
+  main.querySelector('#sayBtn').onclick=ask;ask();
+  let miss=false,lock=false;
+  main.querySelectorAll('.cookie').forEach(b=>b.onclick=async()=>{
+    if(lock||b.classList.contains('wrong'))return;const l=b.dataset.l;
+    if(l===t){lock=true;b.classList.add('right');statRight(t,!miss,'namn');if(!miss){mark(t,true);S.stars++;setStars()}save();
+      await speak(`${rnd(PRAISE)}|${c.name} börjar på ${nameOf(t)}.`);res()}
+    else{statWrong(t,l,'namn',!miss);miss=true;mark(t,false);b.classList.add('wrong');speak(`Det där är ${nameOf(l)}.|Lyssna.|${c.name}.`)}
+  });
+})}
 // gnugga/klappa: dra eller tryck på saken, hjärtan dyker upp
 // klappa: små tryck eller strykningar i sidled. Rörelser uppåt/nedåt räknas inte,
 // och sidans egna gester stängs av så att fullskärmen inte lämnas.
@@ -1673,7 +1730,7 @@ function room(k,edit=false,quiet=false){
     ${HIDE&&HIDE.where==='house'&&HIDE.h===k&&!edit?`<button class="rhide" id="rhide" style="left:${HIDE.rx*w}px;top:${HIDE.ry*h}px;width:${Math.min(w,h)*.2}px" aria-label="Någon gömmer sig"><span class="hpk">${apic(HIDE.k,(petOf(HIDE.k)||{}).hue||0)}</span>${bushSvg}</button>`:''}
     <button class="walker" id="walker" style="width:${size}px;left:${w*.45}px;top:${h*(f+.12)-size}px" aria-label="${esc(nmF(k))}"><div class="wb">${apic(k,hueOf(k))}</div>${n?`<span class="wneed">${NEEDIC[n]()}</span>`:''}</button>
     ${P.tw?`<button class="walker" id="walker2" style="width:${size*.85}px;left:${w*.25}px;top:${h*(f+.14)-size*.85}px" aria-label="${esc(P.tw.name)}"><div class="wb">${apic(k,P.tw.hue||0)}</div></button>`:''}
-    <div class="rhint" id="rhint">${stk?'Tryck på ett klistermärke och flytta det dit du vill!':edit?`Tryck på en ring för att pynta! Du har ${spare()} ★`:`Tryck på ${esc(nmF(k))} för att leka!`}</div>
+    <div class="rhint" id="rhint">${stk?'Tryck på ett klistermärke och flytta det dit du vill!':edit?`Tryck på en ring för att pynta! Du har ${spare()} ★`:''}</div>
     <button class="rbtn" id="pyntBtn">${edit?'Klar':`<svg viewBox="0 0 100 100" width="40" height="40">${star(50,52,40,'#ffd23f')}</svg><span>Pynta</span>`}</button>
     ${edit?'':`<button class="rbtn rbtn2" id="stkBtn"><svg viewBox="0 0 24 24" width="40" height="40"><path d="M5 3h11a3 3 0 0 1 3 3v15H7a2 2 0 0 1-2-2z" fill="#ff7ab8"/><path d="M5 19a2 2 0 0 1 2-2h12v4H7a2 2 0 0 1-2-2z" fill="#ffd6ea"/><path d="M12 6l1.2 2.5 2.8.4-2 2 .5 2.7L12 12.3 9.5 13.6l.5-2.7-2-2 2.8-.4z" fill="#ffd23f"/></svg><span>Klistra</span></button>`}
     ${stk?`<div class="stray" id="stray">${nSticks()?STICKS.slice(0,nSticks()).map(x=>`<button data-s="${x}" class="${mine.some(o=>o.s===x)?'on':''}" aria-label="${x}">${window.pic(x)}</button>`).join(''):'<p>Inga klistermärken än. Samla stjärnor!</p>'}</div>`:''}`;
@@ -1694,7 +1751,7 @@ function room(k,edit=false,quiet=false){
   const n=worst(P);
   if(quiet)return;
   if(edit==='stk'){speak(nSticks()?'Klistra klistermärken!|Tryck på ett klistermärke nere, och flytta det dit du vill.':'Du har inga klistermärken än.|Samla stjärnor så får du klistermärken.');return}
-  speak(edit?(spare()>=COST?'Var ska pyntet stå?|Tryck på en ring.':`Du behöver ${COST} stjärnor för att pynta.`):(n?NEEDTXT[n](k):`${snd(k,.5)}|Tryck på ${nmF(k)} för att leka.`));
+  speak(edit?(spare()>=COST?'Var ska pyntet stå?|Tryck på en ring.':`Du behöver ${COST} stjärnor för att pynta.`):(n?NEEDTXT[n](k):snd(k,.5)));
 }
 // klistermärken i husen: S.rs = {djur: [{s, x, y}]} där x och y är andelar av skärmen
 function roomStk(k){S.rs=S.rs||{};return (S.rs[k]||[]).filter(o=>STICKS.indexOf(o.s)>=0&&STICKS.indexOf(o.s)<nSticks())}
