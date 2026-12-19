@@ -1,0 +1,23 @@
+{
+ "name": "Äggspelet",
+ "short_name": "Äggspelet",
+ "start_url": ".",
+ "scope": ".",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#d8f3ff",
+ "theme_color": "#7fd3ff",
+ "lang": "sv",
+ "icons": [
+  {
+   "src": "icon-180.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
