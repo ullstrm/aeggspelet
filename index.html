@@ -313,7 +313,7 @@ body.forest{background:linear-gradient(#ffc8ea,#c6e9ff 60%)}body.forest .sun{dis
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-19_13:17"></script>
+<script src="pics.js?v=2026-12-19_13:18"></script>
 <script>
 {
 // ---------- data ----------
@@ -342,7 +342,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-19 13:17';
+const VERSION = '2026-12-19 13:18';
 const START = {};
 
 // ---------- state ----------
@@ -564,6 +564,21 @@ function wipe(){
   $('wTxt').oninput=e=>{$('wYes').disabled=e.target.value.trim().toUpperCase()!=='RADERA'};
   $('wNo').onclick=adult;
   $('wYes').onclick=()=>{if($('wTxt').value.trim().toUpperCase()!=='RADERA')return;S={...fresh(),info:1};save();lastSpare=null;setStars();$('ov').classList.add('hidden');surp=null;home()};
+}
+// gå tillbaka till en automatisk kopia: lika svårt som att radera, man skriver ÅTERSTÄLL
+function restoreAsk(i,label){
+  $('ovCard').innerHTML=`<h2>Gå tillbaka till en kopia?</h2><div class="adult">
+  <p>Kopia: <b>${esc(label)}</b></p>
+  <p>Allt som finns nu ersätts av kopian. Det nuvarande sparas först som en egen kopia, så det går att ångra under kugghjulet.</p>
+  <p>Skriv <b>ÅTERSTÄLL</b> för att bekräfta:</p>
+  <input id="rTxt" autocomplete="off" autocapitalize="characters" spellcheck="false" style="width:100%;font:700 20px Fredoka,sans-serif;padding:10px;border-radius:12px;border:2px solid #dde3ff;user-select:text;-webkit-user-select:text">
+  <p class="note" id="rMsg"></p></div><div><button class="btn alt" id="wNo">Avbryt</button><button class="btn danger" id="rYes" disabled>Gå tillbaka</button></div>`;
+  $('ov').classList.remove('hidden');
+  const ok=()=>$('rTxt').value.trim().toUpperCase()==='ÅTERSTÄLL';
+  $('rTxt').oninput=()=>{$('rYes').disabled=!ok()};
+  $('wNo').onclick=adult;
+  $('rYes').onclick=()=>{if(!ok())return;const bk_=bkList()[i];let d;try{d=JSON.parse(bk_.d)}catch(e){$('rMsg').textContent='Kopian gick inte att läsa.';return}
+    autoBackup('före');S={...fresh(),...d};save();lastSpare=null;setStars();surp=null;$('rMsg').textContent='Klart! Framstegen är återställda.';setTimeout(adult,900)};
 }
 // ---------- vad är nytt ----------
 const CHANGELOG=[
@@ -1728,7 +1743,7 @@ function adult(){
   <textarea id="bkTxt" rows="3" style="width:100%;font:12px monospace;border-radius:12px;border:2px solid #dde3ff;padding:8px;user-select:text;-webkit-user-select:text;-webkit-touch-callout:default" placeholder="Klistra in en kod här och tryck Läs in kod"></textarea>
   <p class="note" id="bkMsg"></p>
   <h3>Automatiska säkerhetskopior</h3>
-  <p class="note">Spelet sparar själv en kopia varje dag och varje gång en ny version startar. Tryck två gånger för att gå tillbaka till en kopia.</p>
+  <p class="note">Spelet sparar själv en kopia varje dag och varje gång en ny version startar. För att gå tillbaka till en kopia trycker man på den och skriver ÅTERSTÄLL.</p>
   <div id="abk">${bkList().slice().reverse().map((b,i,a)=>{let d={};try{d=JSON.parse(b.d)}catch(e){}const n=Object.values(d.pet?.pets||{}).filter(p=>p.stage==='grow'||p.stage==='egg').length,al=(d.album||[]).length;
     return `<button class="btn alt abk" data-i="${a.length-1-i}" style="display:block;width:100%;text-align:left;font-size:15px;margin:6px 0">${new Date(b.t).toLocaleString('sv-SE',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})} · ${d.stars||0} ★ · ${n} djur · ${al} i albumet</button>`}).join('')||'<p class="note">Ingen kopia än.</p>'}</div>
   <p class="note">Talsyntesen läser bokstaven och ett exempelord (”M, som i mus”), inte det rena ljudet ”mmm”.</p>
@@ -1752,11 +1767,7 @@ function adult(){
     try{if(!c.startsWith('AGG1:'))throw 0;d=JSON.parse(decodeURIComponent(escape(atob(c.slice(5)))));if(!d||!d.scores)throw 0}catch(x){msg('Koden fungerar inte. Kontrollera att hela koden är med.');return}
     if(!sure2){sure2=true;e.target.textContent='Tryck igen: ersätt allt';msg('Det som finns nu ersätts av koden.');return}
     S={...fresh(),...d};save();setStars();msg('Klart! Allt är inläst.');setTimeout(adult,900)};
-  let sureA=-1;
-  $('ovCard').querySelectorAll('.abk').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;
-    if(sureA!==i){sureA=i;$('ovCard').querySelectorAll('.abk').forEach(x=>x.style.outline='');b.style.outline='3px solid #ff4d6d';msg('Tryck igen på samma rad för att gå tillbaka dit. Det som finns nu sparas först som en egen kopia.');return}
-    const L=bkList(),bk_=L[i];if(!bk_)return;let d;try{d=JSON.parse(bk_.d)}catch(e){msg('Kopian gick inte att läsa.');return}
-    autoBackup('före');S={...fresh(),...d};save();setStars();msg('Klart! Framstegen är återställda.');setTimeout(adult,900)});
+  $('ovCard').querySelectorAll('.abk').forEach(b=>b.onclick=()=>restoreAsk(+b.dataset.i,b.textContent));
   $('infoB').onclick=info;
   $('reset').onclick=wipe;
   $('logB').onclick=changelog;
