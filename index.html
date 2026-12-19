@@ -294,7 +294,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 @media(max-width:520px){.shop{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .wbook{position:absolute;left:max(14px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));width:72px;height:72px;border-radius:22px;background:#fff;box-shadow:0 5px 0 #0002;display:grid;place-items:center}
 .walb{left:calc(max(14px,env(safe-area-inset-left)) + 86px)}
-.wmus{left:calc(max(14px,env(safe-area-inset-left)) + 172px)}.wmus b{font-size:40px;color:#9b7bff;line-height:1}
+#musBtn .music{font-size:28px;line-height:1;color:#9b7bff}#musBtn .music.on{color:#ff7ab8}
 .musv{display:flex;align-items:center;gap:10px;margin:4px 0 14px;font-size:26px}.musv input{flex:1;height:36px}
 .musl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}.musb{background:#f4f6ff;border:3px solid transparent;border-radius:18px;padding:12px 6px;font:700 18px Fredoka,sans-serif;color:#1d2340;display:flex;flex-direction:column;align-items:center;gap:4px}.musb span{font-size:34px}.musb.on{border-color:#ffd23f;background:#fff8dc}
 .alb{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;margin-bottom:8px}.albc{background:#f4f6ff;border-radius:18px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:2px}.albc .pic{width:70px}.albc b{font-size:16px}.albc i{font-style:normal;font-size:13px;color:#8a90b0}
@@ -350,9 +350,9 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
   <header>
     <h1 id="title"></h1>
     <button class="pill round" id="home" aria-label="Hem"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z" fill="currentColor"/></svg></button>
-    <button class="pill round" id="bookBtn" aria-label="Klistermärkesbok"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M5 3h11a3 3 0 0 1 3 3v15H7a2 2 0 0 1-2-2z" fill="#ff7ab8"/><path d="M5 19a2 2 0 0 1 2-2h12v4H7a2 2 0 0 1-2-2z" fill="#ffd6ea"/><path d="M12 6l1.2 2.5 2.8.4-2 2 .5 2.7L12 12.3 9.5 13.6l.5-2.7-2-2 2.8-.4z" fill="#ffd23f"/></svg></button>
     <span class="pill" aria-label="Stjärnor"><span class="star">★</span><span id="stars">0</span></span>
     <button class="pill round" id="fsBtn" aria-label="Fullskärm"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg></button>
+    <button class="pill round" id="musBtn" aria-label="Musik"><b class="music">♪</b></button>
     <button class="pill round" id="adultBtn" aria-label="För vuxna"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm9 4-2.1-.7-.5-1.3 1-2-1.4-1.4-2 1-1.3-.5L14 3h-4l-.7 2.1-1.3.5-2-1L4.6 6l1 2-.5 1.3L3 10v4l2.1.7.5 1.3-1 2L6 19.4l2-1 1.3.5L10 21h4l.7-2.1 1.3-.5 2 1 1.4-1.4-1-2 .5-1.3L21 14z" fill="currentColor"/></svg></button>
   </header>
   <main id="main"></main>
@@ -376,7 +376,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-19_19:44"></script>
+<script src="pics.js?v=2026-12-19_19:46"></script>
 <script>
 {
 // ---------- data ----------
@@ -405,7 +405,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-19 19:44';
+const VERSION = '2026-12-19 19:46';
 const START = {};
 
 // ---------- state ----------
@@ -715,6 +715,7 @@ const CHANGELOG=[
     'Testfamilj under kugghjulet: visar en påhittad stor familj utan att spara något.',
     'Rita bokstaven: spelet väntar en och en halv sekund efter att fingret släppts innan det bedömer, så man hinner rita fler streck.',
     'Ägget: mätaren medan ägget vilar börjar där den är i stället för att rusa från noll, och ägget säger inte längre schh.',
+    'Musikknappen sitter uppe till höger bredvid kugghjulet. Klistermärkesboken finns bara nere till vänster i skogen, utan siffra.',
     'När djuren sover visas en klocka mitt i skogen. Svaga blinkande visare visar när man kan leka igen, och spelet säger till exempel "Vi kan leka igen om 10 minuter". Speltiden börjar om när solen går upp efter nattleken.',
     'Natt: alla sover inne i husen (💤) och går inte omkring. Ett tryck på en förälder i skogen tar en inte längre in i ett hus, man måste dra dit föräldern.',
     'Rösten säger "bokstaven e" i stället för bara "e" mitt i meningar, till exempel "Saga gömmer sig bakom bokstaven e".',
@@ -1472,7 +1473,7 @@ function forest(w,h){
   <path d="${path}" stroke="#f6e2b3" stroke-width="${s*.14}" fill="none" stroke-linecap="round" opacity=".9"/>
   ${fl}${mush(w*.06,h*.7,s*.35)}${mush(w*.93,h*.95,s*.3)}${mush(w*(tall?.5:.64),h*.98,s*.25)}${tall?'':pine(w*.03,h*.99,s*1.1,'#2b8a63')}
   ${nightMode==='night'?`<rect width="${w}" height="${h}" fill="#1b2459" opacity=".55"/>${Array.from({length:30},(_,i)=>`<circle class="ff" style="animation-delay:-${(r(i+40)*4).toFixed(2)}s" cx="${w*r(i+50)}" cy="${h*r(i+70)*.3}" r="${1.5+r(i+9)*2}" fill="#fff"/>`).join('')}<circle cx="${w*.12}" cy="${h*.1}" r="${s*.22}" fill="#fff6c2"/><circle cx="${w*.12+s*.09}" cy="${h*.1-s*.05}" r="${s*.2}" fill="#3a4378"/>`:''}
-  ${homes}${hideG}${nightMode==='night'?`<rect width="${w}" height="${h}" fill="#1b2459" opacity=".22" pointer-events="none"/>`:''}${ff}</svg><button class="wbook wabc" id="wabc" aria-label="Bokstavsboken"><b>Aa</b></button><button class="wbook wmus" id="wmus" aria-label="Musik"><b>${S.mus&&SONGS[S.mus]?'♫':'♪'}</b></button><button class="wbook walb" id="walb" aria-label="Familjealbum"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3" fill="#ffb347"/><rect x="5.5" y="6.5" width="13" height="11" rx="2" fill="#fff"/><circle cx="10" cy="11" r="2" fill="#ff7ab8"/><circle cx="14.5" cy="12" r="1.6" fill="#5fc2ff"/><path d="M7 17 q3-4 5 0 q2-3 5 0z" fill="#6cdc7a"/></svg></button><button class="wbook" id="wbook" aria-label="Klistermärkesbok"><svg viewBox="0 0 24 24"><path d="M5 3h11a3 3 0 0 1 3 3v15H7a2 2 0 0 1-2-2z" fill="#ff7ab8"/><path d="M5 19a2 2 0 0 1 2-2h12v4H7a2 2 0 0 1-2-2z" fill="#ffd6ea"/><path d="M12 6l1.2 2.5 2.8.4-2 2 .5 2.7L12 12.3 9.5 13.6l.5-2.7-2-2 2.8-.4z" fill="#ffd23f"/></svg><span>${nSticks()}</span></button>${S.extra?`<div class="extra">${GAMES.filter(g=>g.id!=='pet').map(g=>`<button class="game" data-g="${g.id}"><span class="ic" style="background:${g.bg}">${pic(g.ic)}</span>${g.name}</button>`).join('')}</div>`:''}`;
+  ${homes}${hideG}${nightMode==='night'?`<rect width="${w}" height="${h}" fill="#1b2459" opacity=".22" pointer-events="none"/>`:''}${ff}</svg><button class="wbook wabc" id="wabc" aria-label="Bokstavsboken"><b>Aa</b></button><button class="wbook walb" id="walb" aria-label="Familjealbum"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3" fill="#ffb347"/><rect x="5.5" y="6.5" width="13" height="11" rx="2" fill="#fff"/><circle cx="10" cy="11" r="2" fill="#ff7ab8"/><circle cx="14.5" cy="12" r="1.6" fill="#5fc2ff"/><path d="M7 17 q3-4 5 0 q2-3 5 0z" fill="#6cdc7a"/></svg></button><button class="wbook" id="wbook" aria-label="Klistermärkesbok"><svg viewBox="0 0 24 24"><path d="M5 3h11a3 3 0 0 1 3 3v15H7a2 2 0 0 1-2-2z" fill="#ff7ab8"/><path d="M5 19a2 2 0 0 1 2-2h12v4H7a2 2 0 0 1-2-2z" fill="#ffd6ea"/><path d="M12 6l1.2 2.5 2.8.4-2 2 .5 2.7L12 12.3 9.5 13.6l.5-2.7-2-2 2.8-.4z" fill="#ffd23f"/></svg></button>${S.extra?`<div class="extra">${GAMES.filter(g=>g.id!=='pet').map(g=>`<button class="game" data-g="${g.id}"><span class="ic" style="background:${g.bg}">${pic(g.ic)}</span>${g.name}</button>`).join('')}</div>`:''}`;
 }
 // ---------- överraskningar i skogen: dyker upp ibland och ger stjärnor ----------
 const SURP_GAP=10*60*1000;
@@ -1675,7 +1676,6 @@ function world(){TRY=null;
     hideWire(draw);
     $('wbook').onclick=stickerBook;
     $('walb').onclick=album;
-    $('wmus').onclick=musMenu;
     $('wabc').onclick=()=>{if(bedOn())return bedSay();start('book');speak('Bokstavsboken!|Tryck på en bokstav.')};
     main.querySelectorAll('.extra .game').forEach(b=>b.onclick=()=>bedOn()?bedSay():start(b.dataset.g));
     if($('surp')&&bedOn())$('surp').remove();};
@@ -1826,7 +1826,7 @@ function musNote(inst,f,t,dur,vol){const a=actx,g=a.createGain(),o=a.createOscil
 function musTick(){const so=SONGS[musCur];if(!so||!actx||actx.state!=='running')return;const sec=60/so.bpm,ahead=actx.currentTime+.4;
   so.tracks.forEach((tr,i)=>{const st=musSt[i];while(st.t<ahead){const [n,b]=tr.notes[st.i];if(n!==null)musNote(tr.inst,440*Math.pow(2,(so.root+n-69)/12),st.t,b*sec,tr.vol);st.t+=b*sec;st.i=(st.i+1)%tr.notes.length;
     if(i===0&&st.i===0){/* ny varv: alla spår börjar om samtidigt, med en liten paus */const t0=st.t+sec;musSt.forEach(x=>{x.t=t0;x.i=0});break}}})}
-function musPlay(id){S.mus=id||'';save();clearInterval(musT);musCur='';
+function musPlay(id){S.mus=id||'';save();musIcon();clearInterval(musT);musCur='';
   if(!id||!SONGS[id]){if(musG){const t=actx.currentTime;musG.gain.cancelScheduledValues(t);musG.gain.setTargetAtTime(0,t,.3)}return}
   try{musCtx();if(actx.state!=='running')actx.resume()}catch(e){return}
   const t=actx.currentTime+.15;musCur=id;musSt=SONGS[id].tracks.map(()=>({t,i:0}));musG.gain.cancelScheduledValues(t);musG.gain.setValueAtTime(musG.gain.value,actx.currentTime);musG.gain.setTargetAtTime(musVol(),actx.currentTime,.5);
@@ -1837,6 +1837,9 @@ function musDuck(on){musDucked=on?1:0;if(musG&&musCur&&actx){musG.gain.setTarget
 // webbläsaren tillåter ljud först efter ett tryck: starta vald musik vid första trycket
 document.addEventListener('pointerdown',()=>{if(S.mus&&!musCur&&!document.hidden&&SONGS[S.mus])musPlay(S.mus)},true);
 document.addEventListener('visibilitychange',()=>{if(!actx||!musCur)return;if(document.hidden)actx.suspend();else actx.resume()});
+document.getElementById('musBtn').onclick=()=>musMenu();
+function musIcon(){const b=document.querySelector('#musBtn .music');if(b){b.textContent=S.mus&&SONGS[S.mus]?'♫':'♪';b.classList.toggle('on',!!(S.mus&&SONGS[S.mus]))}}
+setTimeout(musIcon,0);
 function musMenu(){
   const L=[['','🔇','Ingen musik'],...Object.entries(SONGS).map(([id,so])=>[id,so.ic,so.name])];
   $('ovCard').innerHTML=`<h2>Musik</h2><div class="musl">${L.map(([id,ic,n])=>`<button class="musb ${(S.mus||'')===id?'on':''}" data-id="${id}"><span>${ic}</span>${esc(n)}</button>`).join('')}</div><label class="musv"><span>🔈</span><input type="range" id="musV" min="0.1" max="1" step="0.05" value="${S.musv??.55}"><span>🔊</span></label><button class="btn" id="closeOv">Klar</button>`;
@@ -2508,7 +2511,7 @@ $('home').onclick=()=>{if($('world'))return;home()};
 // hemknappen göms i skogen (man är redan hemma)
 new MutationObserver(()=>{const hb=$('home');if(hb)hb.style.display=$('world')?'none':''}).observe(main,{childList:true});
 $('adultBtn').onclick=adult;
-$('bookBtn').onclick=stickerBook;
+
 if(isApp())document.documentElement.classList.add('app');
 if(window.__aggNative)document.documentElement.classList.add('native');
 setStars();
