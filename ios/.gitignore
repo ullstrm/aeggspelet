@@ -1,0 +1,11 @@
+# Signering och personligt får aldrig committas
+Config/Signing.local.xcconfig
+*.mobileprovision
+*.provisionprofile
+*.p12
+*.cer
+*.certSigningRequest
+xcuserdata/
+*.xcuserstate
+build/
+DerivedData/

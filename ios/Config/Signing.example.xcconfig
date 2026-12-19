@@ -1,0 +1,12 @@
+// Kopiera till Signing.local.xcconfig (som git ignorerar) och fyll i.
+// Inget härifrån ska committas.
+
+// Alternativ A: automatisk signering med ditt eget (gratis eller betalda) Apple-ID
+// DEVELOPMENT_TEAM = ABCDE12345
+
+// Alternativ B: manuell signering med en wildcard-profil (App ID "*")
+// DEVELOPMENT_TEAM = ABCDE12345
+// CODE_SIGN_STYLE = Manual
+// CODE_SIGN_IDENTITY = Apple Development
+// PROVISIONING_PROFILE_SPECIFIER = Namnet på wildcard-profilen
+// PRODUCT_BUNDLE_IDENTIFIER = valfritt.id.som.passar.profilen

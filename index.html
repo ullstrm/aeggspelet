@@ -332,7 +332,7 @@ body.forest{background:linear-gradient(#ffc8ea,#c6e9ff 60%)}body.forest .sun{dis
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-19_14:56"></script>
+<script src="pics.js?v=2026-12-19_15:13"></script>
 <script>
 {
 // ---------- data ----------
@@ -361,7 +361,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-19 14:56';
+const VERSION = '2026-12-19 15:13';
 const START = {};
 
 // ---------- state ----------
@@ -458,6 +458,9 @@ const vQual=v=>{const t=(v.name+' '+(v.voiceURI||'')).toLowerCase();return /prem
 const vLabel=v=>v.name.replace(/\s*\((premium|enhanced|förbättrad)\)/i,'')+(vQual(v)?` (${vQual(v)})`:'');
 const VTEST='Hej! Välkommen till Ägg-spelet.|M, som i mus.|S, O, L.|Sol.';
 const synth=window.speechSynthesis;
+// I iPad-appen (ios/ i repot) finns en brygga till iPadens egen uppläsning, som kan använda Premium-röster.
+const NAT=window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.tts;
+const natWait={};let natN=0;window.__ttsDone=n=>{const f=natWait[n];if(f){delete natWait[n];f()}};
 function pickVoice(){
   if(!synth)return;
   const vs=synth.getVoices().filter(v=>/^sv/i.test(v.lang.replace('_','-')));
@@ -470,6 +473,12 @@ if(synth){pickVoice();synth.onvoiceschanged=pickVoice}
 let speakId=0;
 const PAUSE=600;
 function say1(text,opt,id){
+  if(NAT)return new Promise(res=>{
+    if(id!==speakId)return res();
+    const n=++natN;let done=false;const fin=()=>{if(!done){done=true;delete natWait[n];res()}};natWait[n]=fin;
+    setTimeout(fin,4000+text.length*250/S.rate);
+    try{NAT.postMessage({cmd:'speak',id:n,text,rate:(opt.rate||1)*S.rate,pitch:1.15})}catch(e){fin()}
+  });
   return new Promise(res=>{
     if(id!==speakId)return res();
     const u=new SpeechSynthesisUtterance(text);
@@ -482,9 +491,9 @@ function say1(text,opt,id){
   });
 }
 async function speak(text,opt={}){
-  if(!synth)return;
+  if(!synth&&!NAT)return;
   const id=++speakId;
-  try{synth.cancel()}catch(e){}
+  try{if(NAT)NAT.postMessage({cmd:'stop'});else synth.cancel()}catch(e){}
   const parts=text.split('|').map(t=>t.trim()).filter(Boolean);
   for(let k=0;k<parts.length;k++){
     if(id!==speakId)return;
@@ -577,7 +586,7 @@ setInterval(checkVersion,5*60*1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkVersion()});
 setTimeout(checkVersion,4000);
 // körs spelet som hemskärmsapp från GitHub-adressen?
-function isApp(){return location.hostname.endsWith('github.io')&&(navigator.standalone===true||matchMedia('(display-mode: standalone)').matches)}
+function isApp(){return !!window.__aggNative||location.hostname.endsWith('github.io')&&(navigator.standalone===true||matchMedia('(display-mode: standalone)').matches)}
 // ---------- radera allt: kräver att en vuxen skriver RADERA ----------
 function wipe(){
   $('ovCard').innerHTML=`<h2>Radera alla framsteg?</h2><div class="adult">
@@ -611,6 +620,7 @@ function restoreAsk(i,label){
 // ---------- vad är nytt ----------
 const CHANGELOG=[
   ['19 december',[
+    'Förberett för en egen iPad-app (som bara visar spelet) där uppläsningen kan använda Alva (Premium).',
     'Startinfon förklarar att Safari bara låter webbsidor använda de vanliga rösterna, inte Premium.',
     'Röst: visar om rösten är Premium, Förbättrad eller Standard, och under kugghjulet kan man välja bland alla svenska röster som finns.',
     'Bokstavsboken: den stora bokstaven högst upp har fast storlek och hoppar inte längre runt.',
@@ -696,7 +706,7 @@ function info(){
   <h3>🔊 Ljud</h3>
   <p>Spelet pratar och säger bokstäver och ord. Skruva upp ljudet. Om rösten låter konstig eller inte hörs, lägg till en svensk röst på iPad eller iPhone:</p>
   <p class="steps">Inställningar › Hjälpmedel › Uppläst innehåll › Röster › Svenska<br>Ladda ner <b>Alva</b>.</p>
-  <p>Spelet är byggt och testat med rösten <b>Alva</b>. Andra svenska röster bör också fungera, men de är inte testade. Obs: Safari på iPad och iPhone låter inte webbsidor använda Premium- eller Förbättrade röster, så det är den vanliga Alva som hörs även om Premium är nedladdad.</p>
+  <p>Spelet är byggt och testat med rösten <b>Alva</b>. Andra svenska röster bör också fungera, men de är inte testade. ${window.__aggNative?'I iPad-appen används iPadens egen uppläsning, så Alva (Premium) fungerar om den är nedladdad.':'Obs: Safari på iPad och iPhone låter inte webbsidor använda Premium- eller Förbättrade röster, så det är den vanliga Alva som hörs även om Premium är nedladdad.'}</p>
   <p style="text-align:center"><button class="btn alt" id="infoV">🔊 Testa rösten</button></p>
   <p class="note" id="infoVt" style="text-align:center"></p>
   ${app?'':`<h3>📱 Gör det till en app</h3>
@@ -706,7 +716,7 @@ function info(){
   </div><button class="btn" id="closeOv">Börja spela!</button>`;
   $('ov').classList.remove('hidden');
   $('closeOv').onclick=()=>{S.info=1;save();$('ov').classList.add('hidden');speak('Välkommen till Ägg-spelet!')};
-  $('infoV').onclick=()=>{pickVoice&&pickVoice();$('infoVt').textContent=!synth?'Den här webbläsaren kan inte prata.':voice?`Röst som används nu: ${vLabel(voice)}`:'Ingen svensk röst hittades. Ladda ner Alva enligt stegen ovan.';speak(VTEST)};
+  $('infoV').onclick=()=>{pickVoice&&pickVoice();$('infoVt').textContent=window.__aggNative?`Röst som används nu: ${window.__aggNative.voice} (iPad-appen)`:!synth?'Den här webbläsaren kan inte prata.':voice?`Röst som används nu: ${vLabel(voice)}`:'Ingen svensk röst hittades. Ladda ner Alva enligt stegen ovan.';speak(VTEST)};
 }
 
 let lastSpare=null;
@@ -1963,7 +1973,7 @@ function tryGame(g){
 }
 function adult(){
   const col=s=>['#ffc2cc','#ffd9b3','#ffe9a8','#fff2a8','#d4f5b5','#9fe58a'][s];
-  const voiceTxt=!synth?'Den här webbläsaren saknar talsyntes.':voice?`Röst: ${esc(vLabel(voice))}`:'Ingen svensk röst hittades. Installera svensk röst i enhetens inställningar (Hjälpmedel → Uppläst innehåll → Röster på iPad).';
+  const voiceTxt=window.__aggNative?`Röst: ${esc(window.__aggNative.voice)} (iPad-appen använder iPadens egen uppläsning)`:!synth?'Den här webbläsaren saknar talsyntes.':voice?`Röst: ${esc(vLabel(voice))}`:'Ingen svensk röst hittades. Installera svensk röst i enhetens inställningar (Hjälpmedel → Uppläst innehåll → Röster på iPad).';
   $('ovCard').innerHTML=`<h2>För vuxna</h2><div class="adult">
   <p>Spelet väljer oftare de bokstäver som barnet inte kan än. Spelet lär sig av svaren. Allt sparas bara på den här enheten.</p>
   <h3>Bokstäver (rött = övas mest, grönt = sitter)</h3>
@@ -1980,7 +1990,7 @@ function adult(){
   <h3>Talhastighet</h3>
   <label><span>Långsam</span><input type="range" id="rate" min="0.5" max="1.2" step="0.05" value="${S.rate}"><span>Snabb</span></label>
   <p class="note">${voiceTxt}</p>
-  ${SVV.length>1?`<label><span>Välj röst</span><select id="vSel" style="flex:1;font:inherit;padding:8px;border-radius:12px;border:2px solid #dde3ff">${SVV.map(v=>`<option value="${esc(v.voiceURI)}" ${voice&&v.voiceURI===voice.voiceURI?'selected':''}>${esc(vLabel(v))}</option>`).join('')}</select></label>`:''}
+  ${SVV.length>1&&!window.__aggNative?`<label><span>Välj röst</span><select id="vSel" style="flex:1;font:inherit;padding:8px;border-radius:12px;border:2px solid #dde3ff">${SVV.map(v=>`<option value="${esc(v.voiceURI)}" ${voice&&v.voiceURI===voice.voiceURI?'selected':''}>${esc(vLabel(v))}</option>`).join('')}</select></label>`:''}
   <div><button class="btn alt" id="testV">Testa rösten</button><button class="btn alt" id="infoB">Visa startinfo</button><button class="btn alt" id="logB">Vad är nytt?</button><button class="btn alt" id="statB">Statistik</button></div>
   <h3>Säkerhetskopia</h3>
   <p class="note">Spara koden någonstans (t.ex. i Anteckningar). Klistra in den här för att få tillbaka ägg, djur, stjärnor och pynt, även i en annan webbläsare eller hemskärmsappen.</p>

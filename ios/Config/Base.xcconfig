@@ -1,0 +1,6 @@
+// Gemensamma inställningar. Inget om signering eller team här.
+// Signering läggs i Signing.local.xcconfig (ignoreras av git), se Signing.example.xcconfig.
+PRODUCT_BUNDLE_IDENTIFIER = io.github.ullstrm.aggspelet
+CODE_SIGN_STYLE = Automatic
+
+#include? "Signing.local.xcconfig"
