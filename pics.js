@@ -209,6 +209,14 @@ window.PICS = (() => {
       <ellipse cx="50" cy="48" rx="19" ry="20" fill="#c98b4f"/><ellipse cx="50" cy="59" rx="10" ry="8" fill="#f3dcc0"/>
       <ellipse cx="50" cy="55" rx="4.5" ry="3.2" fill="#1d2340"/><path d="M50 58 Q47 62 44 61 M50 58 Q53 62 56 61" stroke="#7a4a24" stroke-width="1.6" fill="none"/>
       ${eye(42,45,3.8)}${eye(58,45,3.8)}<circle cx="36" cy="53" r="3.5" fill="#ff9eb5" opacity=".6"/><circle cx="64" cy="53" r="3.5" fill="#ff9eb5" opacity=".6"/>`;
+  P['ekorre'] = `${sh}<path d="M66 86 Q96 84 92 50 Q90 22 72 18 Q86 34 80 52 Q76 66 62 72Z" fill="#c85a1e"/><path d="M74 26 Q86 38 82 54" stroke="#e8884a" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <ellipse cx="38" cy="90" rx="8" ry="4" fill="#a8461a"/><ellipse cx="56" cy="90" rx="8" ry="4" fill="#a8461a"/>
+      <ellipse cx="46" cy="72" rx="20" ry="18" fill="#e0702c"/><ellipse cx="46" cy="76" rx="11" ry="11" fill="#ffe2c2"/>
+      <path d="M30 30 L28 14 L40 24Z" fill="#e0702c"/><path d="M62 30 L64 14 L52 24Z" fill="#e0702c"/><path d="M31 27 L30 18 L37 24Z" fill="#ffc2a0"/><path d="M61 27 L62 18 L55 24Z" fill="#ffc2a0"/>
+      <circle cx="46" cy="44" r="19" fill="#e0702c"/><ellipse cx="46" cy="53" rx="10" ry="7" fill="#ffe2c2"/>
+      <ellipse cx="46" cy="50" rx="3.5" ry="2.6" fill="#5a2a10"/><path d="M46 52 Q43 56 40 55 M46 52 Q49 56 52 55" stroke="#5a2a10" stroke-width="1.6" fill="none"/>
+      ${eye(39,42,3.6)}${eye(53,42,3.6)}<circle cx="33" cy="50" r="3.2" fill="#ff9eb5" opacity=".6"/><circle cx="59" cy="50" r="3.2" fill="#ff9eb5" opacity=".6"/>
+      <ellipse cx="38" cy="72" rx="5" ry="6" fill="#8a5528"/><path d="M33 68 Q38 63 43 68Z" fill="#5a3a1a"/>`;
   return P;
 })();
 window.pic = (w, emoji) => window.PICS && window.PICS[w]
