@@ -333,7 +333,7 @@ body.forest{background:linear-gradient(#ffc8ea,#c6e9ff 60%)}body.forest .sun{dis
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-19_15:41"></script>
+<script src="pics.js?v=2026-12-19_15:44"></script>
 <script>
 {
 // ---------- data ----------
@@ -362,7 +362,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-19 15:41';
+const VERSION = '2026-12-19 15:44';
 const START = {};
 
 // ---------- state ----------
@@ -627,7 +627,6 @@ function restoreAsk(i,label){
 // ---------- vad är nytt ----------
 const CHANGELOG=[
   ['19 december',[
-    'Säkerhetskopia som fil: Spara som fil och Läs in fil under kugghjulet. Säkrare än att kopiera koden när den är lång.',
     'Rubriken Äggspelet uppe till vänster i skogen är borttagen. I iPad-appen ligger knapparna högre upp.',
     'Läs in kod tål nu radbrytningar och mellanslag i koden, till exempel om den legat i Anteckningar.',
     'I iPad-appen sparas framsteg och statistik också som filer på iPaden (syns i Filer-appen), och läses tillbaka om lagringen skulle tömmas.',
@@ -2006,8 +2005,6 @@ function adult(){
   <h3>Säkerhetskopia</h3>
   <p class="note">Spara koden någonstans (t.ex. i Anteckningar). Klistra in den här för att få tillbaka ägg, djur, stjärnor och pynt, även i en annan webbläsare eller hemskärmsappen.</p>
   <div><button class="btn alt" id="bkCopy">Kopiera kod</button><button class="btn alt" id="bkLoad">Läs in kod</button></div>
-  <p class="note">Säkrast för att flytta mellan Safari, hemskärmsappen och iPad-appen: spara en fil (t.ex. i Filer) och läs in den på andra stället.</p>
-  <div><button class="btn alt" id="bkSave">Spara som fil</button><button class="btn alt" id="bkOpen">Läs in fil</button><input type="file" id="bkFileIn" accept=".json,application/json,text/plain" style="display:none"></div>
   <textarea id="bkTxt" rows="3" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" style="width:100%;font:12px monospace;border-radius:12px;border:2px solid #dde3ff;padding:8px;user-select:text;-webkit-user-select:text;-webkit-touch-callout:default" placeholder="Klistra in en kod här och tryck Läs in kod"></textarea>
   <p class="note" id="bkMsg"></p>
   <h3>Automatiska säkerhetskopior</h3>
@@ -2033,18 +2030,6 @@ function adult(){
   $('bkCopy').onclick=async()=>{const c=bkCode();bk.value=c;bk.select();
     try{await navigator.clipboard.writeText(c);msg('Koden är kopierad! Klistra in den i t.ex. Anteckningar.')}catch(e){msg('Markera koden ovan och kopiera den.')}};
   let sure2=false;
-  $('bkSave').onclick=async()=>{
-    if(window.__aggNative){natD=JSON.stringify(S);natFlush();msg('iPad-appen sparar redan filen själv: Filer › På min iPad › Äggspelet › framsteg.json. Den är nu uppdaterad.');return}const t=new Date().toISOString().slice(0,10),f=new File([JSON.stringify(S)],`aggspelet-${t}.json`,{type:'application/json'});
-    try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});msg('Filen är sparad/delad.');return}}catch(e){if(e&&e.name==='AbortError')return}
-    const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);msg('Filen laddas ner.')};
-  $('bkOpen').onclick=()=>$('bkFileIn').click();
-  $('bkFileIn').onchange=async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;let d;
-    try{const t=(await f.text()).trim();if(/^agg1:/i.test(t))d=JSON.parse(decodeURIComponent(escape(atob(t.replace(/\s+/g,'').slice(5)))));else d=JSON.parse(t);if(!d||!d.scores)throw 0}
-    catch(x){msg('Filen gick inte att läsa. Välj en fil som sparats med Spara som fil.');return}
-    const n=Object.values(d.pet?.pets||{}).filter(p=>p.stage==='grow'||p.stage==='egg').length;
-    e.target.value='';
-    $('bkMsg').innerHTML=`Filen innehåller ${d.stars||0} ★, ${n} djur och ${(d.album||[]).length} i albumet. Det som finns nu ersätts. <button class="btn alt" id="bkFileOk">Ersätt allt med filen</button>`;
-    $('bkFileOk').onclick=()=>{try{autoBackup('före')}catch(x){}S={...fresh(),...d};save();setStars();msg('Klart! Allt är inläst från filen.');setTimeout(adult,900)}};
   $('bkLoad').onclick=e=>{
     // tål radbrytningar/mellanslag (t.ex. från Anteckningar) och text runt koden
     const raw=bk.value,m=raw.replace(/\s+/g,'').match(/AGG1:([A-Za-z0-9+/=_-]+)/i);let d;
