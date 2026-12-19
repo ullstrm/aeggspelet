@@ -376,7 +376,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-19_19:46"></script>
+<script src="pics.js?v=2026-12-19_19:49"></script>
 <script>
 {
 // ---------- data ----------
@@ -405,7 +405,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-19 19:46';
+const VERSION = '2026-12-19 19:49';
 const START = {};
 
 // ---------- state ----------
@@ -1682,7 +1682,7 @@ function world(){TRY=null;
   draw();
   if(window._wr)window.removeEventListener('resize',window._wr);
   window._wr=()=>{if(main.classList.contains('full'))draw()};window.addEventListener('resize',window._wr);
-  clearInterval(window._wt);window._wt=setInterval(()=>{if(main.classList.contains('full')&&$('world')&&!hideDrag){if(bed!==bedOn())return world();draw()}},20000);
+  clearInterval(window._wt);window._wt=setInterval(()=>{if(main.classList.contains('full')&&$('world')&&!hideDrag){if(bed!==bedOn())return world();if(bed){const c=main.querySelector('.bedclock');if(c)c.outerHTML=bedClock();return}draw()}},20000);
   if(stPend.length)newSticker(stPend.splice(0));
   if(bed){if(!bedSeen||Date.now()-bedSeen>60000){bedSeen=Date.now();return speak(`Nu har vi lekt länge!|Alla djuren är trötta och har somnat i sina hus.|Vi kan leka igen ${bedLeft()}.|God natt!`,{force:1})}return}
   if(nNew){const n=nightLeft().length;return speak(`Djuren har vaknat, men det är fortfarande natt!|${n===1?'Ungen har smugit iväg och gömt sig.':'Alla ungar har smugit iväg och gömt sig.'}|Kan du hjälpa till att hitta ${n===1?'den':'dem'}?|Tryck på mamman eller pappan, så får du veta var.`)}
