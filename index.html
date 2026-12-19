@@ -188,7 +188,7 @@ header{position:relative;z-index:2}
 .meter{display:flex;align-items:center;gap:6px;background:var(--card);border-radius:999px;padding:4px 10px 4px 4px;box-shadow:0 3px 0 #0002}
 .meter span{width:34px;height:34px;display:block}.meter b{width:clamp(40px,9vw,80px);height:12px;border-radius:6px;background:#e9ecff;overflow:hidden;display:block}.meter i{display:block;height:100%;background:#43b05c}
 .meter.low i{background:#ff4d6d}.meter.low{animation:shake .8s 2}
-.petbig{height:clamp(130px,min(36vw,30vh),260px);position:relative;width:min(100%,520px)}
+.petbig{height:clamp(130px,min(36vw,30vh),260px);position:relative;width:min(100%,520px)}.petbig.small{height:clamp(70px,min(16vw,13vh),120px)}
 .homebg{position:absolute;left:0;bottom:0;height:100%;opacity:.95}
 .petbig #pp{position:relative;margin:0 auto}
 body.forest{background:linear-gradient(#ffc8ea,#c6e9ff 60%)}body.forest .sun{display:none}
@@ -287,8 +287,8 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 .stkm .rstk{pointer-events:auto;touch-action:none;cursor:grab;outline:3px dashed #ffffffcc;outline-offset:2px;border-radius:12px}
 .stkm .rstk.drag{outline-color:#ffb703;z-index:4}
 .rbtn2{right:calc(max(14px,env(safe-area-inset-right)) + 96px)!important}
-.stray{position:absolute;left:max(14px,env(safe-area-inset-left));right:calc(max(14px,env(safe-area-inset-right)) + 100px);bottom:max(14px,env(safe-area-inset-bottom));height:80px;background:#ffffffe6;border-radius:22px;box-shadow:0 5px 0 #0002;display:flex;gap:6px;overflow-x:auto;align-items:center;padding:0 8px;z-index:3}
-.stray button{flex:0 0 64px;height:64px;padding:4px;border-radius:14px;background:#f3efff}
+.stray{position:absolute;left:max(14px,env(safe-area-inset-left));right:calc(max(14px,env(safe-area-inset-right)) + 100px);bottom:calc(max(14px,env(safe-area-inset-bottom)) + 34px);height:104px;background:#ffffffe6;border-radius:22px;box-shadow:0 5px 0 #0002;display:flex;gap:6px;overflow-x:auto;align-items:center;padding:0 8px;z-index:3}
+.stray button{flex:0 0 86px;height:86px;padding:4px;border-radius:14px;background:#f3efff}
 .stray button.on{background:#ffe9a8;outline:3px solid #ffb703}
 .stray p{margin:0 8px;font-weight:700}
 .stray.trash{background:#ffd6dd}
@@ -344,7 +344,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-19_17:09"></script>
+<script src="pics.js?v=2026-12-19_17:16"></script>
 <script>
 {
 // ---------- data ----------
@@ -373,7 +373,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-19 17:09';
+const VERSION = '2026-12-19 17:16';
 const START = {};
 
 // ---------- state ----------
@@ -653,6 +653,11 @@ const CHANGELOG=[
     'En förälder kan få högst sex barn, sedan måste nästa generation ta över.',
     'Regnbågsfärgen har fått rosa.',
     'Klistermärkesraden i husen går att scrolla igen.',
+    'Bokstavsuppgifterna hos djuren: djuret är mindre så att högtalarna under bokstäverna syns utan att scrolla.',
+    'Bygg ordet: sista bokstaven sägs först, sedan hela ordet.',
+    'Bygg ordet: bokstäverna kan också dras till rutorna.',
+    'Klistermärkesraden i husen är större, ligger lite högre upp och behåller var man scrollat.',
+    'När ett minispel är klart firar familjen i stället för det gamla monstret.',
     'Alla djur inne i huset har sitt namn under sig, och rubriken uppe till vänster i huset är borttagen.',
     'Natt i skogen: när klockan passerar en halvtimme (till exempel 16.30) blir det natt. Upp till fyra ungar smyger iväg och gömmer sig bakom buskar med bokstäver eller i andras hus. Tryck på mamman eller pappan för att höra var, och dra dit. När alla är hittade går solen upp.',
     'Kurragömma: först gömmer sig djuret, sedan byter buskarna plats och sist syns bokstäverna.',
@@ -896,7 +901,7 @@ function build(n=0){
       if(pos===letters.length){
         statWord(letters.join(''),!miss,'build');if(!miss){S.stars++;letters.forEach(x=>mark(x,true));setStars()}else save();
         confetti();
-        await speak(`${letters.map(nameOf).join('|')}|${w}!|${rnd(PRAISE)}`,{rate:.9,pause:400});
+        await speak(`${nameOf(l)}.|${letters.map(nameOf).join('|')}|${w}!|${rnd(PRAISE)}`,{rate:.9,pause:400});
         build(n+1);
       }else speak(nameOf(l));
     }else{
@@ -904,6 +909,7 @@ function build(n=0){
       speak(`${nameOf(l)}.|Nej, vi behöver ${nameOf(letters[pos])}.`);
     }
   });
+  tileDrag(main);
 }
 
 // --- 4. Bokstavsboken: tryck och lyssna
@@ -1867,6 +1873,17 @@ function petFeed(k){
   });
 }
 // bokstavsjobb: ett kort ord att bygga, ger mer växt
+// bokstavsbrickor kan också dras till rutorna (släpp över rutorna = samma som att trycka)
+function tileDrag(root){root.querySelectorAll('.tile').forEach(b=>{b.style.touchAction='none';
+  b.addEventListener('pointerdown',e=>{if(b.classList.contains('used'))return;const sx=e.clientX,sy=e.clientY;let gh=null;
+    const mv=ev=>{const dx=ev.clientX-sx,dy=ev.clientY-sy;
+      if(!gh&&Math.hypot(dx,dy)>12){const r=b.getBoundingClientRect();gh=b.cloneNode(true);Object.assign(gh.style,{position:'fixed',left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',margin:0,zIndex:50,pointerEvents:'none'});document.body.appendChild(gh);b.style.opacity=.3}
+      if(gh)gh.style.transform=`translate(${dx}px,${dy}px) scale(1.08)`};
+    const up=ev=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);if(!gh)return;gh.remove();b.style.opacity='';b._dr=Date.now();
+      const sl=root.querySelector('.slots'),r=sl&&sl.getBoundingClientRect();
+      if(ev.type==='pointerup'&&r&&ev.clientX>r.left-20&&ev.clientX<r.right+20&&ev.clientY>r.top-40&&ev.clientY<r.bottom+40&&b.onclick)b.onclick()};
+    addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up)});
+  b.addEventListener('click',e=>{if(b._dr&&Date.now()-b._dr<400)e.stopImmediatePropagation()},true)})}
 function petWord(k){
   const list=BUILD.slice(0,14).filter(([w])=>[...w].every(isOn));
   if(!list.length)return quiz($('qz'),'Bokstavsjobb!',()=>cared(k,null,'Superbra!',2));
@@ -1881,9 +1898,10 @@ function petWord(k){
     if(pos>=letters.length||b.classList.contains('used'))return;const l=b.dataset.l;
     if(l===letters[pos]){b.classList.add('used');const s=$('sl'+pos);s.textContent=cs(l);s.classList.add('on');s.classList.remove('next');pos++;
       if(pos<letters.length){$('sl'+pos).classList.add('next');speak(nameOf(l))}
-      else{statWord(letters.join(''),!miss,'petWord');if(!miss){S.stars++;letters.forEach(x=>mark(x,true));setStars()}save();speak(`${letters.map(nameOf).join('|')}|${w}!`,{pause:350}).then(()=>cared(k,null,'Superbra jobbat!',2))}}
+      else{statWord(letters.join(''),!miss,'petWord');if(!miss){S.stars++;letters.forEach(x=>mark(x,true));setStars()}save();speak(`${nameOf(l)}.|${letters.map(nameOf).join('|')}|${w}!`,{pause:350}).then(()=>cared(k,null,'Superbra jobbat!',2))}}
     else{miss=true;coolDown();b.classList.add('wrong');setTimeout(()=>b.classList.remove('wrong'),450);speak(`${nameOf(l)}.|Vi behöver ${nameOf(letters[pos])}.`)}
   });
+  tileDrag($('qz'));
 }
 
 // ================= DJURENS HEM =================
@@ -2005,7 +2023,7 @@ function room(k,edit=false,quiet=false){
     if($('walker3'))$('walker3').onclick=()=>{if(edit)return;stopWalk();menu(k)};
     if($('walker2'))$('walker2').onclick=()=>{if(edit)return;stopWalk();menu(k)};
     $('pyntBtn').onclick=()=>{stopWalk();room(k,!edit)};
-    if($('stkBtn'))$('stkBtn').onclick=()=>{stopWalk();room(k,'stk')};
+    if($('stkBtn'))$('stkBtn').onclick=()=>{stopWalk();trayX=0;room(k,'stk')};
     const top=main.querySelector('.rmeters').getBoundingClientRect().bottom-main.getBoundingClientRect().top+8;
     $('room').outerHTML=roomSvg(k,w,h,edit===true,top);
     if(stk)stkEdit(k,w,h,ssz,top);
@@ -2022,13 +2040,16 @@ function room(k,edit=false,quiet=false){
 }
 // klistermärken i husen: S.rs = {djur: [{s, x, y}]} där x och y är andelar av skärmen
 function roomStk(k){S.rs=S.rs||{};return (S.rs[k]||[]).filter(o=>STICKS.indexOf(o.s)>=0&&STICKS.indexOf(o.s)<nSticks())}
+let trayX=0;
 function stkEdit(k,w,h,ssz,top){
   const tray=$('stray'),clampX=x=>Math.min(w-ssz*.5,Math.max(ssz*.5,x)),clampY=y=>Math.min(h-ssz*.5,Math.max(top+ssz*.5,y));
   const set=list=>{S.rs[k]=list;save()};
   tray.querySelectorAll('button').forEach(b=>b.onclick=()=>{const x=b.dataset.s,cur=roomStk(k);
     if(cur.some(o=>o.s===x)){set(cur.filter(o=>o.s!==x));speak('Bort!')}
     else{set([...cur,{s:x,x:(.2+Math.random()*.6),y:clampY(h*(.35+Math.random()*.3))/h}]);speak(x+'!')}
-    room(k,'stk',1)});
+    trayX=tray.scrollLeft;room(k,'stk',1)});
+  // behåll var man scrollat i raden när rummet ritas om
+  if(trayX)tray.scrollLeft=trayX;
   main.querySelectorAll('.rstk').forEach(el=>{
     el.onpointerdown=e=>{e.preventDefault();el.setPointerCapture(e.pointerId);el.classList.add('drag');const r=main.getBoundingClientRect();
       const mv=ev=>{el.style.left=clampX(ev.clientX-r.left)+'px';el.style.top=Math.min(h,Math.max(top,ev.clientY-r.top))+'px';
@@ -2077,7 +2098,8 @@ function actAt(k,a){
   main.classList.remove('full');
   const P=petState();
   const sc=(.6+.4*Math.min(1,P.p/GROWW)).toFixed(2);
-  main.innerHTML=`${meters(P)}<div class="petbox petbig"><div class="pic" id="pp" style="width:clamp(130px,min(36vw,30vh),260px);transform:scale(${sc});animation:none"><div>${apic(k,hueOf(k))}</div></div></div>
+  const sm=a==='ord'||a==='mat'; // bokstavsuppgifter behöver höjden: då blir djuret mindre
+  main.innerHTML=`${meters(P)}<div class="petbox petbig${sm?' small':''}"><div class="pic" id="pp" style="width:${sm?'clamp(70px,min(16vw,13vh),120px)':'clamp(130px,min(36vw,30vh),260px)'};transform:scale(${sc});animation:none"><div>${apic(k,hueOf(k))}</div></div></div>
   <div class="grow"><b style="width:${Math.min(1,P.p/GROWW)*100}%"></b></div><div id="qz" class="qz"></div>`;
   ({kel:petPat,lek:petPlay,mat:petFeed,ord:petWord})[a](k);
 }
@@ -2089,10 +2111,12 @@ function done(g){
   S.seen++;save();
   const earned=Math.floor(S.stars/5);
   const newSticker=earned>0&&earned<=STICK.length?STICK[earned-1]:null;
-  main.innerHTML=`${monster('happy')}<div class="bubble"><span>Mums! Jag är mätt! Du har <b>${S.stars}</b> stjärnor.</span></div>
+  // familjen firar (i stället för det gamla monstret): alla djur som växer just nu
+  const fam=KINDS.map(K=>K.k).filter(k=>{const p=petOf(k);return p&&p.stage==='grow'});
+  main.innerHTML=`<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">${(fam.length?fam:[petAll().cur||'katt']).slice(0,6).map(k=>`<div class="pic happyhop" style="width:clamp(70px,14vw,130px)">${apic(k,hueOf(k))}</div>`).join('')}</div><div class="bubble"><span>${g==='build'?'Vad många ord!':'Bra jobbat!'} Du har <b>${S.stars}</b> stjärnor.</span></div>
 
   <div><button class="btn" id="again">Spela igen</button><button class="btn alt" id="toHome">Hem</button></div>`;
-  speak(`Mums! Jag är mätt!|Du har ${S.stars} stjärnor.${newSticker?'|Varje fem stjärnor ger ett klistermärke!':''}`);
+  speak(`${g==='build'?'Vad många ord du byggde!':'Bra jobbat!'}|Familjen blev jätteglad!|Du har ${S.stars} stjärnor.${newSticker?'|Varje fem stjärnor ger ett klistermärke!':''}`);
   if(g==='build')buildLevel=Math.min(4,buildLevel+1);
   $('again').onclick=()=>start(g);$('toHome').onclick=home;
 }
