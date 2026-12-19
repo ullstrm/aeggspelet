@@ -120,6 +120,7 @@ main{flex:1;display:flex;flex-direction:column;align-items:center;justify-conten
 .adult h3{margin:16px 0 4px;font-size:18px}
 .linkbtn{background:none;border:0;color:#8a90b0;text-decoration:underline;font:14px Fredoka,sans-serif;padding:8px}
 .btn.danger{background:#e0304f}.btn.danger:disabled{background:#d6d9e6;color:#fff;box-shadow:none}
+.stats table{border-collapse:collapse;font-size:14px;width:100%}.stats th,.stats td{padding:4px 8px;border-bottom:1px solid #e6e9f5;text-align:left;white-space:nowrap}.stats td.L{font-size:18px}.stats .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .info .steps{background:#eef3ff;border-radius:14px;padding:10px 14px;font-weight:600}
 .adult label{display:flex;align-items:center;gap:10px;min-height:44px}
 .adult input[type=range]{flex:1}
@@ -268,7 +269,7 @@ body.forest{background:linear-gradient(#ffc8ea,#c6e9ff 60%)}body.forest .sun{dis
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-19_12:24"></script>
+<script src="pics.js?v=2026-12-19_12:30"></script>
 <script>
 {
 // ---------- data ----------
@@ -297,7 +298,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-19 12:24';
+const VERSION = '2026-12-19 12:30';
 const START = {};
 
 // ---------- state ----------
@@ -336,6 +337,51 @@ function distract(t,n){
   const on=ABC.filter(l=>l!==t&&isOn(l)), pool=on.length>=n?on:ABC.filter(l=>l!==t);
   let g=0;while(out.size<n&&g++<500){const l=rnd(pool);if(l!=='q'&&l!=='w'||pool.length<6)out.add(l)}
   return [...out].slice(0,n);
+}
+// ---------- statistik för vuxna (rådata) ----------
+// S.stats: L = per bokstav, D = per dag, A = aktiviteter, log = senaste händelserna
+const LOGMAX=4000;
+function st(){if(!S.stats||!S.stats.L)S.stats={since:Date.now(),L:{},D:{},A:{},log:[]};return S.stats}
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function stL(l){const L=st().L;return L[l]||(L[l]={task:0,ok1:0,wrong:0,spk:0,book:0,word:0,conf:{}})}
+function stD(){const D=st().D,t=today();return D[t]||(D[t]={ms:0,task:0,ok1:0,wrong:0,spk:0,book:0,act:0})}
+function statEv(type,a,b,c){const X=st();X.log.push([Math.round(Date.now()/1000),type,a??null,b??null,c??null]);if(X.log.length>LOGMAX)X.log.splice(0,X.log.length-LOGMAX);
+  if(type==='s'&&a){stL(a).spk++;stD().spk++}
+  if(type==='b'&&a){stL(a).book++;stD().book++}
+  if(type==='a'){X.A[a]=(X.A[a]||0)+1;stD().act++}
+  save()}
+function statRight(t,first,ctx){if(!first)return statEv('r',t,0,ctx);const L=stL(t),D=stD();L.task++;L.ok1++;D.task++;D.ok1++;statEv('r',t,1,ctx)}
+function statWrong(t,l,ctx,firstMiss){const L=stL(t),D=stD();if(firstMiss){L.task++;D.task++}L.wrong++;D.wrong++;if(l&&l!==t)L.conf[l]=(L.conf[l]||0)+1;statEv('w',t,l,ctx)}
+function statWord(w,first,ctx){[...w].forEach(l=>stL(l).word++);statEv('o',w,first?1:0,ctx)}
+// speltid: räknas i 15-sekunderssteg när spelet syns
+setInterval(()=>{if(!document.hidden){stD().ms+=15000;save()}},15000);
+
+function statsView(){
+  const X=st(),L=X.L,days=Object.keys(X.D).sort().reverse();
+  const pct=(a,b)=>b?Math.round(100*a/b)+' %':'–';
+  const mins=ms=>Math.round(ms/60000)+' min';
+  const tot=days.reduce((a,d)=>{const v=X.D[d];a.ms+=v.ms;a.task+=v.task;a.ok1+=v.ok1;a.spk+=v.spk;return a},{ms:0,task:0,ok1:0,spk:0});
+  const conf=l=>Object.entries(L[l]?.conf||{}).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([x,n])=>`${x.toUpperCase()}${x} ×${n}`).join(', ')||'';
+  const rows=ABC.map(l=>{const v=L[l]||{};return `<tr><td class="L">${l.toUpperCase()}${l}</td><td>${S.scores[l]}</td><td>${v.task||0}</td><td>${pct(v.ok1||0,v.task||0)}</td><td>${v.wrong||0}</td><td>${v.spk||0}</td><td>${v.book||0}</td><td>${conf(l)}</td></tr>`}).join('');
+  const drows=days.map(d=>{const v=X.D[d];return `<tr><td>${d}</td><td>${mins(v.ms)}</td><td>${v.task}</td><td>${pct(v.ok1,v.task)}</td><td>${v.wrong}</td><td>${v.spk}</td><td>${v.book}</td><td>${v.act}</td></tr>`}).join('');
+  $('ovCard').innerHTML=`<h2>Statistik</h2><div class="adult stats">
+  <p>Sedan ${new Date(X.since).toLocaleDateString('sv-SE')}: <b>${mins(tot.ms)}</b> speltid, <b>${tot.task}</b> bokstavsuppgifter, <b>${pct(tot.ok1,tot.task)}</b> rätt på första försöket, <b>${tot.spk}</b> tryck på högtalaren.</p>
+  <h3>Per bokstav</h3><div class="scroll"><table><tr><th>Bokstav</th><th>Nivå 0–5</th><th>Uppgifter</th><th>Rätt direkt</th><th>Fel svar</th><th>Högtalare</th><th>I boken</th><th>Förväxlas med</th></tr>${rows}</table></div>
+  <p class="note">Uppgifter = gånger bokstaven var rätt svar. Fel svar = alla felaktiga tryck. Förväxlas med = vilka bokstäver som valdes i stället.</p>
+  <h3>Per dag</h3><div class="scroll"><table><tr><th>Dag</th><th>Speltid</th><th>Uppgifter</th><th>Rätt direkt</th><th>Fel svar</th><th>Högtalare</th><th>I boken</th><th>Aktiviteter</th></tr>${drows||'<tr><td colspan="8">Inget än</td></tr>'}</table></div>
+  <h3>Aktiviteter</h3><p>${Object.entries(X.A).map(([a,n])=>`${({kel:'Klappa',lek:'Leka',mat:'Mata',abc:'Bokstäver'})[a]||a}: ${n}`).join(' · ')||'Inget än'}</p>
+  <h3>Rådata</h3><p class="note">Kopiera och klistra in i t.ex. Numbers, Excel eller en anteckning. Händelseloggen sparar de senaste ${LOGMAX} händelserna.</p>
+  <div><button class="btn alt" id="csvL">Kopiera bokstäver (CSV)</button><button class="btn alt" id="csvD">Kopiera dagar (CSV)</button><button class="btn alt" id="csvE">Kopiera händelselogg (CSV)</button></div><p class="note" id="stMsg"></p>
+  </div><button class="btn" id="stBack">Tillbaka</button>`;
+  $('ov').classList.remove('hidden');
+  const cp=async t=>{try{await navigator.clipboard.writeText(t);$('stMsg').textContent='Kopierat!'}catch(e){$('stMsg').textContent='Det gick inte att kopiera.'}};
+  const q=v=>/[;"\n]/.test(String(v))?'"'+String(v).replace(/"/g,'""')+'"':v;
+  const csv=a=>a.map(r=>r.map(q).join(';')).join('\n');
+  $('csvL').onclick=()=>cp(csv([['bokstav','niva','uppgifter','ratt_direkt','fel_svar','hogtalare','boken','i_ord','forvaxlingar'],...ABC.map(l=>{const v=L[l]||{};return [l,S.scores[l],v.task||0,v.ok1||0,v.wrong||0,v.spk||0,v.book||0,v.word||0,Object.entries(v.conf||{}).map(([x,n])=>x+':'+n).join(' ')]})]));
+  $('csvD').onclick=()=>cp(csv([['dag','speltid_min','uppgifter','ratt_direkt','fel_svar','hogtalare','boken','aktiviteter'],...days.map(d=>{const v=X.D[d];return [d,Math.round(v.ms/60000),v.task,v.ok1,v.wrong,v.spk,v.book,v.act]})]));
+  const TYPES={r:'ratt',w:'fel',s:'hogtalare',b:'boken',a:'aktivitet',h:'klackt',m:'blev_mamma',x:'overraskning',o:'ord'};
+  $('csvE').onclick=()=>cp(csv([['tid','typ','a','b','sammanhang'],...X.log.map(([t,ty,a,b,c])=>[new Date(t*1000).toLocaleString('sv-SE'),TYPES[ty]||ty,a??'',b??'',c??''])]));
+  $('stBack').onclick=adult;
 }
 function mark(l,ok){S.scores[l]=Math.max(0,Math.min(5,S.scores[l]+(ok?1:-1)));save()}
 
@@ -377,7 +423,7 @@ async function speak(text,opt={}){
 const nameOf=l=>l.toUpperCase();
 // liten högtalare under en bokstav: säger bokstaven och ett ord som börjar på den
 const spk=l=>`<button class="spk" data-say="${l}" aria-label="Lyssna på ${l.toUpperCase()}"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z" fill="currentColor"/></svg></button>`;
-document.addEventListener('click',e=>{const b=e.target.closest('.spk');if(!b)return;e.stopPropagation();e.preventDefault();const l=b.dataset.say;speak(`${nameOf(l)}.|${nameOf(l)}, som i ${WORDS[l][0][0]}.`)},true);
+document.addEventListener('click',e=>{const b=e.target.closest('.spk');if(!b)return;e.stopPropagation();e.preventDefault();const l=b.dataset.say;statEv('s',l,null,$('title').textContent);speak(`${nameOf(l)}.|${nameOf(l)}, som i ${WORDS[l][0][0]}.`)},true);
 const soundPhrase=l=>{const w=WORDS[l][0][0];return `${nameOf(l)}. ${nameOf(l)}, som i ${w}.`};
 
 // ---------- ui helpers ----------
@@ -444,7 +490,7 @@ function isApp(){return location.hostname.endsWith('github.io')&&(navigator.stan
 // ---------- radera allt: kräver att en vuxen skriver RADERA ----------
 function wipe(){
   $('ovCard').innerHTML=`<h2>Radera alla framsteg?</h2><div class="adult">
-  <p>Alla ägg, djur, stjärnor, pynt och klistermärken försvinner och spelet börjar om från början. Det går inte att ångra.</p>
+  <p>Alla ägg, djur, stjärnor, pynt, klistermärken och all statistik försvinner och spelet börjar om från början. Det går inte att ångra.</p>
   <p>Kopiera gärna framstegskoden först, så kan du läsa in den igen under kugghjulet.</p>
   <p><button class="btn alt" id="wCopy">Kopiera framstegskod</button></p><p class="note" id="wMsg"></p>
   <p>Skriv <b>RADERA</b> för att bekräfta:</p>
@@ -459,6 +505,9 @@ function wipe(){
 // ---------- vad är nytt ----------
 const CHANGELOG=[
   ['19 december',[
+    'Statistik för vuxna under kugghjulet: per bokstav, per dag, förväxlingar, högtalartryck och en händelselogg som kan kopieras.',
+    'Hundens koja står på marken i stället för att sväva.',
+    'Vid husen i skogen syns de fyra senaste ungarna.',
     'Hem-knappen ligger uppe till vänster i hemskärmsappen.',
     'Skogen pratar inte varje gång man kommer tillbaka, och säger olika saker.',
     'Bokstavsboken ligger i skogen (Aa-knappen) så man kan träna själv.',
@@ -560,11 +609,11 @@ function feed(n=0){
     const l=b.dataset.l;
     if(l===t){
       lock=true;b.classList.add('right');monAnim('eat');
-      if(!miss){mark(t,true);S.stars++;save();setStars()}
+      statRight(t,!miss,'feed');if(!miss){mark(t,true);S.stars++;save();setStars()}
       await speak(`${rnd(PRAISE)}|${nameOf(t)}, som i ${WORDS[t][0][0]}.`);
       feed(n+1);
     }else{
-      miss=true;mark(t,false);mark(l,false);b.classList.add('wrong');monAnim('sad');
+      statWrong(t,l,'feed',!miss);miss=true;mark(t,false);mark(l,false);b.classList.add('wrong');monAnim('sad');
       speak(`Det där är ${nameOf(l)}.|Jag vill ha ${nameOf(t)}.`);
     }
   });
@@ -587,12 +636,12 @@ function first(n=0){
     const l=b.dataset.l;
     if(l===t){
       lock=true;b.classList.add('right');
-      if(!miss){mark(t,true);S.stars++;save();setStars()}
+      statRight(t,!miss,'first');if(!miss){mark(t,true);S.stars++;save();setStars()}
       $('btext').innerHTML=`<span class="L">${esc(showPair(t))}</span> &nbsp;som i ${esc(w)}`;
       await speak(`${rnd(PRAISE)}|${w} börjar på ${nameOf(t)}.`);
       first(n+1);
     }else{
-      miss=true;mark(t,false);b.classList.add('wrong');
+      statWrong(t,l,'first',!miss);miss=true;mark(t,false);b.classList.add('wrong');
       speak(`Det där är ${nameOf(l)}.|Lyssna.|${w}.`);
     }
   });
@@ -622,7 +671,7 @@ function build(n=0){
       const s=$('sl'+pos);s.textContent=cs(l);s.classList.add('on');s.classList.remove('next');
       pos++; if(pos<letters.length)$('sl'+pos).classList.add('next');
       if(pos===letters.length){
-        if(!miss){S.stars++;letters.forEach(x=>mark(x,true));setStars()}else save();
+        statWord(letters.join(''),!miss,'build');if(!miss){S.stars++;letters.forEach(x=>mark(x,true));setStars()}else save();
         confetti();
         await speak(`${letters.map(nameOf).join('|')}|${w}!|${rnd(PRAISE)}`,{rate:.9,pause:400});
         build(n+1);
@@ -639,6 +688,7 @@ function book(sel){
   const lv=l=>'★'.repeat(Math.min(5,S.scores[l]));
   main.innerHTML=`<div id="bigWrap"></div><div class="abc">${ABC.map(l=>`<button class="L" data-l="${l}">${l.toUpperCase()}${l}<i>${lv(l)}</i></button>`).join('')}</div>`;
   const pickB=l=>{
+    statEv('b',l);
     const [w,pic]=rnd(WORDS[l]);
     $('bigWrap').innerHTML=`<div class="big"><span class="L">${l.toUpperCase()}${l}</span><span class="pic" style="width:clamp(90px,18vw,150px)">${window.pic(w,pic)}</span></div>`;
     speak(`${nameOf(l)}.|${nameOf(l)}, som i ${w}.`);
@@ -698,9 +748,9 @@ function quiz(el,lead,ok){
   el.querySelectorAll('.cookie').forEach(b=>b.onclick=async()=>{
     if(lock||b.classList.contains('wrong'))return;
     const l=b.dataset.l;
-    if(l===t){lock=true;b.classList.add('right');if(!miss){mark(t,true);S.stars++;setStars()}save();
+    if(l===t){lock=true;b.classList.add('right');statRight(t,!miss,'quiz');if(!miss){mark(t,true);S.stars++;setStars()}save();
       await speak(`${rnd(PRAISE)}|${mode==='hear'?`${nameOf(t)}, som i ${w}.`:`${w} börjar på ${nameOf(t)}.`}`);ok()}
-    else{miss=true;mark(t,false);b.classList.add('wrong');
+    else{statWrong(t,l,'quiz',!miss);miss=true;mark(t,false);b.classList.add('wrong');
       speak(mode==='hear'?`Det där är ${nameOf(l)}.|Lyssna.|${nameOf(t)}.`:`Det där är ${nameOf(l)}.|Lyssna.|${w}.`)}
   });
 }
@@ -739,9 +789,9 @@ function petHunt(){
   main.querySelectorAll('.hunt button').forEach(b=>b.onclick=async()=>{
     if(lock||b.classList.contains('wrong'))return;
     const l=b.dataset.l;
-    if(l===t){lock=true;b.classList.add('found');if(!miss){mark(t,true);S.stars++;setStars()}confetti();
+    if(l===t){lock=true;b.classList.add('found');statRight(t,!miss,'petHunt');if(!miss){mark(t,true);S.stars++;setStars()}confetti();
       P.stage='egg';P.p=0;save();await speak(`Du hittade ägget!|${nameOf(t)}.|Nu ska vi ta hand om det.`);eggAt(P.kind)}
-    else{miss=true;mark(t,false);b.classList.add('wrong');speak(`Det ägget har ${nameOf(l)}.|Vi letar efter ${nameOf(t)}.`)}
+    else{statWrong(t,l,'petHunt',!miss);miss=true;mark(t,false);b.classList.add('wrong');speak(`Det ägget har ${nameOf(l)}.|Vi letar efter ${nameOf(t)}.`)}
   });
 }
 function petEgg(){
@@ -944,7 +994,7 @@ function forest(w,h){
     else if(p.stage==='egg')who=`<svg x="${x-s*.22}" y="${y-s*.5}" width="${s*.44}" height="${s*.44}" viewBox="0 0 100 100">${eggSvg(K.k,Math.round(p.p/HATCH*4)).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg>`;
     else{const sc=.24+.18*Math.min(1,p.p/GROWW),ax=x+s*.42;who=`<g class="bobber"><svg x="${ax-s*sc}" y="${y-s*sc*2+s*.12}" width="${s*sc*2}" height="${s*sc*2}" viewBox="0 0 100 100">${ainner(K.k,p.hue)}</svg></g>`;
       const n=worst(p);if(n)bub=`<g class="needb"><circle cx="${ax+s*.1}" cy="${y-s*sc*2-s*.12}" r="${s*.17}" fill="#fff" stroke="#ff4d6d" stroke-width="4"/><svg x="${ax+s*.1-s*.12}" y="${y-s*sc*2-s*.24}" width="${s*.24}" height="${s*.24}" viewBox="0 0 100 100">${NEEDIC[n]().replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg></g>`}
-    const kids=(p&&p.gen)?Array.from({length:Math.min(4,p.gen)},(_,i)=>`<svg x="${x-s*.5+i*s*.16}" y="${y-s*.12}" width="${s*.2}" height="${s*.2}" viewBox="0 0 100 100">${ainner(K.k,(p.kh||[])[i]||0)}</svg>`).join(''):'';
+    const kids=(p&&p.gen)?Array.from({length:Math.min(4,p.gen)},(_,i)=>`<svg x="${x-s*.5+i*s*.16}" y="${y-s*.12}" width="${s*.2}" height="${s*.2}" viewBox="0 0 100 100">${ainner(K.k,(p.kh||[]).slice(-Math.min(4,p.gen))[i]||0)}</svg>`).join(''):'';
     return `<g class="home" data-k="${K.k}" role="button" aria-label="${esc(nm(K.k))}"><ellipse cx="${x}" cy="${y+4}" rx="${s*.7}" ry="${s*.12}" fill="#0000001a"/>${HOME[K.k](x,y,s)}${decorSvg(K.k,x,y,s)}${who}${kids}${bub}<rect x="${x-s*.7}" y="${y-s*1.3}" width="${s*1.4}" height="${s*1.4}" fill="transparent"/></g>`;
   }).join('');
   return `<svg id="world" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">
@@ -982,7 +1032,7 @@ function surpHtml(w,h){
   return `<button class="surp" id="surp" style="width:${sz}px;height:${sz}px;left:${fx*w-sz/2}px;top:${fy*h-sz}px" aria-label="Överraskning"><svg viewBox="0 0 100 100">${surp.it.svg()}<circle cx="78" cy="22" r="17" fill="#fff" stroke="#ffd23f" stroke-width="4"/><text x="78" y="30" text-anchor="middle" font-family="Andika,sans-serif" font-weight="700" font-size="24" fill="#1d2340">${esc(surp.sh)}</text></svg></button>`;
 }
 async function surpTap(){
-  const {it,l}=surp;surp=null;S.surpT=Date.now();
+  const {it,l}=surp;surp=null;S.surpT=Date.now();statEv('x',l,it.k);
   const n=2+Math.floor(Math.random()*2);S.stars+=n;save();setStars();confetti();
   const b=$('surp');if(b){b.classList.add('surpgone');setTimeout(()=>b.remove(),500)}
   const [w]=rnd(WORDS[l]);
@@ -1042,7 +1092,7 @@ function eggAt(k){
 }
 async function hatchAt(k){
   const P=petState();
-  P.hue=rnd(HUES.filter(h=>h!==(P.hue||0)));
+  P.hue=rnd(HUES.filter(h=>h!==(P.hue||0)));statEv('h',k,P.hue);
   P.stage='grow';P.p=0;P.need={mat:90,lek:90,kel:90};P.t=Date.now();P.tt=null;save();confetti();
   main.innerHTML=`<div class="pic" style="width:clamp(110px,28vw,200px)"><div class="happyhop" style="transform:scale(.6)">${apic(k,P.hue)}</div></div>
   <div class="bubble"><span>Ägget kläcktes! Vilken fin färg!</span></div>`;
@@ -1072,7 +1122,7 @@ async function cared(k,need,msg,extra=1){
   if(need)setNeed(P,need,100);
   P.p+=extra;save();
   if(P.p>=GROWW){
-    P.gen=(P.gen||0)+1;petAll().family.push(k);P.kh=[...(P.kh||[]),P.hue||0];P.stage='egg';P.p=0;save();confetti();
+    P.gen=(P.gen||0)+1;petAll().family.push(k);P.kh=[...(P.kh||[]),P.hue||0];statEv('m',k);P.stage='egg';P.p=0;save();confetti();
     main.innerHTML=`<div class="pic" style="width:clamp(130px,30vw,230px)"><div class="happyhop">${apic(k,P.hue)}</div></div><div class="nest"><div class="pic" style="width:clamp(70px,16vw,110px)">${eggSvg(k)}</div>${nestSvg}</div>
     <div class="bubble"><span>${esc(Nm(k))} är vuxen och har blivit mamma! Här är ett nytt ägg.</span></div>`;
     await speak(`Titta!|${Nm(k)} är vuxen och har blivit mamma!|Här är ett nytt ägg.`);
@@ -1134,8 +1184,8 @@ function petFeed(k){
   let miss=false,lock=false;
   $('qz').querySelectorAll('.food').forEach(b=>b.onclick=()=>{
     if(lock||b.classList.contains('wrong'))return;const l=b.dataset.l;
-    if(l===t){lock=true;b.classList.add('right');if(!miss){mark(t,true);S.stars++;setStars()}save();cared(k,'mat',`Så gott! ${FOOD[t]} börjar på ${nameOf(t)}!`,2)}
-    else{miss=true;mark(t,false);b.classList.add('wrong');speak(`${FOOD[l]} börjar på ${nameOf(l)}.|Vi letar efter ${nameOf(t)}.`)}
+    if(l===t){lock=true;b.classList.add('right');statRight(t,!miss,'petFeed');if(!miss){mark(t,true);S.stars++;setStars()}save();cared(k,'mat',`Så gott! ${FOOD[t]} börjar på ${nameOf(t)}!`,2)}
+    else{statWrong(t,l,'petFeed',!miss);miss=true;mark(t,false);b.classList.add('wrong');speak(`${FOOD[l]} börjar på ${nameOf(l)}.|Vi letar efter ${nameOf(t)}.`)}
   });
 }
 // bokstavsjobb: ett kort ord att bygga, ger mer växt
@@ -1153,7 +1203,7 @@ function petWord(k){
     if(pos>=letters.length||b.classList.contains('used'))return;const l=b.dataset.l;
     if(l===letters[pos]){b.classList.add('used');const s=$('sl'+pos);s.textContent=cs(l);s.classList.add('on');s.classList.remove('next');pos++;
       if(pos<letters.length){$('sl'+pos).classList.add('next');speak(nameOf(l))}
-      else{if(!miss){S.stars++;letters.forEach(x=>mark(x,true));setStars()}save();speak(`${letters.map(nameOf).join('|')}|${w}!`,{pause:350}).then(()=>cared(k,null,'Superbra jobbat!',2))}}
+      else{statWord(letters.join(''),!miss,'petWord');if(!miss){S.stars++;letters.forEach(x=>mark(x,true));setStars()}save();speak(`${letters.map(nameOf).join('|')}|${w}!`,{pause:350}).then(()=>cared(k,null,'Superbra jobbat!',2))}}
     else{miss=true;b.classList.add('wrong');setTimeout(()=>b.classList.remove('wrong'),450);speak(`${nameOf(l)}.|Vi behöver ${nameOf(letters[pos])}.`)}
   });
 }
@@ -1172,7 +1222,7 @@ const ROOM={
     ${tree(w*.12,h*f,h*.42,'#3aa57a')}${tree(w*.92,h*f,h*.36,'#2e9e6a')}
     <rect y="${h*f}" width="${w}" height="${h}" fill="#7cc96b"/>${Array.from({length:40},(_,i)=>`<path d="M${(i*97)%w} ${h*f+((i*53)%100)/100*h*(1-f)} l3 -10 l3 10" stroke="#5fb355" stroke-width="2" fill="none"/>`).join('')}
     <path d="M0 ${h*(f-.12)} H${w}" stroke="#fff" stroke-width="8"/>${Array.from({length:Math.ceil(w/40)},(_,i)=>`<rect x="${i*40+10}" y="${h*(f-.18)}" width="18" height="${h*.18}" fill="#fff"/>`).join('')}
-    <g transform="translate(${w*.3-h*.15} ${h*f-h*.3}) scale(${h*.003})"><rect x="12" y="34" width="76" height="46" fill="#ff7a3d"/><path d="M2 40 L50 2 L98 40Z" fill="#2b59ff"/><path d="M34 80 V60 Q50 40 66 60 V80Z" fill="#5a2a10"/></g>`},
+    <g transform="translate(${w*.28-50*Math.min(w,h)*.0032} ${h*f+h*.015-80*Math.min(w,h)*.0032}) scale(${Math.min(w,h)*.0032})"><rect x="12" y="34" width="76" height="46" fill="#ff7a3d"/><path d="M2 40 L50 2 L98 40Z" fill="#2b59ff"/><path d="M34 80 V60 Q50 40 66 60 V80Z" fill="#5a2a10"/></g>`},
   kanin:{f:.64,bg:(w,h,f)=>`<rect width="${w}" height="${h}" fill="#8a5a36"/><path d="M0 ${h*.12} Q${w*.5} ${-h*.05} ${w} ${h*.12} V0 H0Z" fill="#5fb355"/>
     <ellipse cx="${w*.5}" cy="${h*.48}" rx="${w*.55}" ry="${h*.42}" fill="#b07a4f"/>
     ${Array.from({length:7},(_,i)=>`<path d="M${w*(.1+i*.13)} ${h*.08} q${(i%2?1:-1)*20} ${h*.08} ${(i%2?-1:1)*10} ${h*.16}" stroke="#6b4426" stroke-width="5" fill="none" stroke-linecap="round"/>`).join('')}
@@ -1280,6 +1330,7 @@ function menu(k){
 }
 // lekskärmen: djuret stort och uppgiften under
 function actAt(k,a){
+  statEv('a',a,k);
   stopWalk();
   main.classList.remove('full');
   const P=petState();
@@ -1322,7 +1373,7 @@ function adult(){
   <h3>Talhastighet</h3>
   <label><span>Långsam</span><input type="range" id="rate" min="0.5" max="1.2" step="0.05" value="${S.rate}"><span>Snabb</span></label>
   <p class="note">${voiceTxt}</p>
-  <div><button class="btn alt" id="testV">Testa rösten</button><button class="btn alt" id="infoB">Visa startinfo</button><button class="btn alt" id="logB">Vad är nytt?</button></div>
+  <div><button class="btn alt" id="testV">Testa rösten</button><button class="btn alt" id="infoB">Visa startinfo</button><button class="btn alt" id="logB">Vad är nytt?</button><button class="btn alt" id="statB">Statistik</button></div>
   <h3>Säkerhetskopia</h3>
   <p class="note">Spara koden någonstans (t.ex. i Anteckningar). Klistra in den här för att få tillbaka ägg, djur, stjärnor och pynt, även i en annan webbläsare eller hemskärmsappen.</p>
   <div><button class="btn alt" id="bkCopy">Kopiera kod</button><button class="btn alt" id="bkLoad">Läs in kod</button></div>
@@ -1352,6 +1403,7 @@ function adult(){
   $('infoB').onclick=info;
   $('reset').onclick=wipe;
   $('logB').onclick=changelog;
+  $('statB').onclick=statsView;
   $('closeOv').onclick=()=>{$('ov').classList.add('hidden');if($('world'))world()};
 }
 
