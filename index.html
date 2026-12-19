@@ -376,7 +376,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-19_20:15"></script>
+<script src="pics.js?v=2026-12-19_20:18"></script>
 <script>
 {
 // ---------- data ----------
@@ -405,7 +405,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-19 20:15';
+const VERSION = '2026-12-19 20:18';
 const START = {};
 
 // ---------- state ----------
@@ -717,6 +717,7 @@ const CHANGELOG=[
     'Testfamilj under kugghjulet: visar en påhittad stor familj utan att spara något.',
     'Rita bokstaven: spelet väntar en och en halv sekund efter att fingret släppts innan det bedömer, så man hinner rita fler streck.',
     'Ägget: mätaren medan ägget vilar börjar där den är i stället för att rusa från noll, och ägget säger inte längre schh.',
+    'På natten sover äggen också: de går inte att ta hand om, och man letar inte nya ägg förrän solen har gått upp.',
     'Slutar en mening på "bokstaven r" säger rösten bokstaven en gång till för sig själv: "bokstaven r. r."',
     'Musikknappen sitter uppe till höger bredvid kugghjulet. Klistermärkesboken finns bara nere till vänster i skogen, utan siffra.',
     'När djuren sover visas en klocka mitt i skogen. Svaga blinkande visare visar när man kan leka igen, och spelet säger till exempel "Vi kan leka igen om 10 minuter". Speltiden börjar om när solen går upp efter nattleken.',
@@ -1452,7 +1453,7 @@ function forest(w,h){
     const [x,y]=P[K.k], p=petOf(K.k);
     let who='', bub='';
     if(!p||p.stage==='hunt')who=`<g class="spark"><circle cx="${x}" cy="${y-s*.25}" r="${s*.18}" fill="#fff" opacity=".85"/><text x="${x}" y="${y-s*.16}" text-anchor="middle" font-size="${s*.26}" font-family="Fredoka,sans-serif" font-weight="700" fill="#9b7bff">?</text></g>`;
-    else if(p.stage==='egg'){const rdy=!eggWait(p)&&!bedOn();who=`<g class="${rdy?'eggw':''}"><svg x="${x-s*.22}" y="${y-s*.5}" width="${s*.44}" height="${s*.44}" viewBox="0 0 100 100">${eggSvg(K.k,Math.round(p.p/HATCH*4)).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg></g>`;
+    else if(p.stage==='egg'){const rdy=!eggWait(p)&&!bedOn()&&nightMode!=='night';who=`<g class="${rdy?'eggw':''}"><svg x="${x-s*.22}" y="${y-s*.5}" width="${s*.44}" height="${s*.44}" viewBox="0 0 100 100">${eggSvg(K.k,Math.round(p.p/HATCH*4)).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg></g>`;
       // ägget vill ha omsorg: ett hjärta i en bubbla, som när djuren behöver något
       if(rdy)bub=`<g class="needb"><circle cx="${x+s*.2}" cy="${y-s*.58}" r="${s*.15}" fill="#fff" stroke="#ff4d6d" stroke-width="4"/><svg x="${x+s*.2-s*.1}" y="${y-s*.68}" width="${s*.2}" height="${s*.2}" viewBox="0 0 100 100">${NEEDIC.kel().replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg></g>`;
       else who+=`<text class="ff" x="${x+s*.24}" y="${y-s*.46}" text-anchor="middle" font-size="${s*.18}">💤</text>`}
@@ -1675,7 +1676,9 @@ function world(){TRY=null;
   main.classList.add('full');
   const draw=()=>{const r=main.getBoundingClientRect(),W=Math.max(300,r.width),H=Math.max(300,r.height);surpMaybe();main.innerHTML=forest(W,H)+surpHtml(W,H)+(bedOn()?bedClock():'');
     if($('surp'))$('surp').onclick=surpTap;
-    main.querySelectorAll('.home').forEach(g=>g.addEventListener('click',()=>{if(Date.now()-dragEnd<500)return;if(bedOn()){bedSay();return}if(hideHomeTap(g.dataset.k))return;main.classList.remove('full');visit(g.dataset.k)}));
+    main.querySelectorAll('.home').forEach(g=>g.addEventListener('click',()=>{if(Date.now()-dragEnd<500)return;if(bedOn()){bedSay();return}
+      // på natten sover äggen också, och man letar inte nya ägg förrän det blir dag
+      if(nightMode==='night'){const q=petOf(g.dataset.k);if(q&&q.stage==='egg'){speak(`Ägget sover.|Hitta ungarna först, så blir det morgon.`);return}if(!q||q.stage==='hunt'){speak(`Det är natt.|Vi letar ägg när det blir morgon.`);return}}if(hideHomeTap(g.dataset.k))return;main.classList.remove('full');visit(g.dataset.k)}));
     hideWire(draw);
     $('wbook').onclick=stickerBook;
     $('walb').onclick=album;
