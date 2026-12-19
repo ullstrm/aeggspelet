@@ -200,6 +200,15 @@ window.PICS = (() => {
       <circle cx="44" cy="30" r="8" fill="#fff"/>${eye(45,30,3.5)}
       <path d="M56 28 Q74 28 70 46 Q66 40 58 40Z" fill="#ffd23f"/><path d="M58 40 Q64 40 66 44 Q62 46 58 44Z" fill="#2b2f45"/>
       <path d="M42 82 l-2 6 M58 82 l2 6" stroke="#7a8296" stroke-width="3" stroke-linecap="round"/>`;
+  P['rådjur'] = `${sh}<ellipse cx="38" cy="90" rx="8" ry="4" fill="#7a4a24"/><ellipse cx="62" cy="90" rx="8" ry="4" fill="#7a4a24"/>
+      <ellipse cx="50" cy="74" rx="24" ry="17" fill="#c98b4f"/><ellipse cx="50" cy="76" rx="11" ry="10" fill="#f3dcc0"/>
+      <circle cx="33" cy="70" r="2.6" fill="#fff6e8"/><circle cx="38" cy="80" r="2.2" fill="#fff6e8"/><circle cx="66" cy="69" r="2.6" fill="#fff6e8"/><circle cx="63" cy="80" r="2.2" fill="#fff6e8"/>
+      <path d="M41 30 L37 14 M38.5 20 L32 16 M59 30 L63 14 M61.5 20 L68 16" stroke="#8a5528" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+      <ellipse cx="28" cy="36" rx="12" ry="6.5" fill="#c98b4f" transform="rotate(-25 28 36)"/><ellipse cx="28" cy="36" rx="7" ry="3.5" fill="#f3b7c6" transform="rotate(-25 28 36)"/>
+      <ellipse cx="72" cy="36" rx="12" ry="6.5" fill="#c98b4f" transform="rotate(25 72 36)"/><ellipse cx="72" cy="36" rx="7" ry="3.5" fill="#f3b7c6" transform="rotate(25 72 36)"/>
+      <ellipse cx="50" cy="48" rx="19" ry="20" fill="#c98b4f"/><ellipse cx="50" cy="59" rx="10" ry="8" fill="#f3dcc0"/>
+      <ellipse cx="50" cy="55" rx="4.5" ry="3.2" fill="#1d2340"/><path d="M50 58 Q47 62 44 61 M50 58 Q53 62 56 61" stroke="#7a4a24" stroke-width="1.6" fill="none"/>
+      ${eye(42,45,3.8)}${eye(58,45,3.8)}<circle cx="36" cy="53" r="3.5" fill="#ff9eb5" opacity=".6"/><circle cx="64" cy="53" r="3.5" fill="#ff9eb5" opacity=".6"/>`;
   return P;
 })();
 window.pic = (w, emoji) => window.PICS && window.PICS[w]
