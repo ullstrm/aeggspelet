@@ -388,7 +388,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-19_21:12"></script>
+<script src="pics.js?v=2026-12-19_21:13"></script>
 <script>
 {
 // ---------- data ----------
@@ -417,7 +417,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-19 21:12';
+const VERSION = '2026-12-19 21:13';
 const START = {};
 
 // ---------- state ----------
@@ -579,6 +579,8 @@ async function speak(text,opt={}){
   if(HUSH&&!opt.force){HUSHED=[text,opt];return}
   const id=++speakId;musDuck(1);
   try{if(NAT)NAT.postMessage({cmd:'stop'});else synth.cancel()}catch(e){}
+  // ord som rösten läser konstigt: ett bindestreck hjälper den att dela ordet rätt (bara uppläsningen, inte texten på skärmen)
+  text=text.replace(/(r)ådjur/gi,'$1å-djur').replace(/(e)nhörning/gi,'$1n-hörning');
   const parts0=text.split('|').map(t=>t.trim()).filter(Boolean),parts=[];
   // slutar en mening på "bokstaven r" säger vi bokstaven en gång till för sig själv: "Bokstaven r. r."
   parts0.forEach((t,i)=>{parts.push(t);const m=t.match(/bokstaven ([a-zåäö])[.!?]?$/i);if(m&&(parts0[i+1]||'').replace(/[.!?]/g,'').toLowerCase()!==m[1].toLowerCase())parts.push(m[1].toLowerCase()+'.')});
@@ -733,6 +735,7 @@ const CHANGELOG=[
     'Inne i husen går alla syskon att ta hand om, inte bara ungen. De delar mätare och framsteg.',
     'Rita bokstaven: klotter räknas inte längre. Det mesta av strecket måste ligga på bokstaven, och ritar man alldeles för mycket eller mest utanför suddas det och man får försöka igen.',
     'I skogen syns ungen och ett syskon i taget, och syskonet byts var åttonde sekund. Får de inte plats bredvid huset står de framför det.',
+    'Uppläsning: "rådjur" och "enhörning" läses som "rå-djur" och "en-hörning", så att rösten delar orden rätt.',
     'Musiken: när skärmen släcks eller appen går i bakgrunden stängs ljudet av helt, och musiken startar om när man kommer tillbaka. Det ska ta bort tystnaden och tjutet efteråt.',
     'Sovklockan: spelet säger också vad klockan är när man får leka igen, till exempel "Vi kan leka igen om nio minuter. Då är klockan 13 minuter över 9."',
     'I huset: väljer man ett syskon är det syskonet som syns och nämns i lekarna. Mätare och framsteg delas fortfarande.',
