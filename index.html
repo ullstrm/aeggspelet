@@ -311,7 +311,7 @@ body.forest{background:linear-gradient(#ffc8ea,#c6e9ff 60%)}body.forest .sun{dis
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-19_13:05"></script>
+<script src="pics.js?v=2026-12-19_13:09"></script>
 <script>
 {
 // ---------- data ----------
@@ -340,7 +340,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-19 13:05';
+const VERSION = '2026-12-19 13:09';
 const START = {};
 
 // ---------- state ----------
@@ -547,6 +547,7 @@ function wipe(){
 // ---------- vad är nytt ----------
 const CHANGELOG=[
   ['19 december',[
+    'När tvillingar blir vuxna får man välja vem av dem som får nästa ägg.',
     'Nytt djur: rådjuret, med en egen lövkoja i skogen och en egen glänta inne.',
     'Bokstäver i såpbubblorna och på buskarna i kurragömma. Spelet säger bokstaven när man trycker.',
     'Tydligare när man får en stjärna: en stor stjärna snurrar upp och flyger till stjärnräknaren.',
@@ -1331,13 +1332,23 @@ async function cared(k,need,msg,extra=1){
   if(need)setNeed(P,need,100);
   P.p+=extra;save();
   if(P.p>=GROWW){
+    // tvillingar: barnet väljer vem som får nästa ägg. Den valda blir huvudlinjen i albumet.
+    if(P.tw){
+      const A={name:P.name||newName().name,g:P.g||'f',hue:P.hue||0},B={name:P.tw.name,g:P.tw.g||'f',hue:P.tw.hue||0};
+      const pick=await new Promise(res=>{
+        main.innerHTML=`<div class="bubble"><span>${esc(A.name)} och ${esc(B.name)} är vuxna! Vem ska få ett ägg?</span></div>
+        <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">${[A,B].map((x,i)=>`<button class="albc twp" data-i="${i}" style="width:clamp(120px,26vw,200px)"><span class="pic" style="width:80%;margin:0 auto">${apic(k,x.hue)}</span><b style="font-size:22px">${esc(x.name)}</b><i>blir ${parent(x.g)}</i></button>`).join('')}</div>`;
+        speak(`Titta!|${A.name} och ${B.name} är vuxna!|Vem ska få ett ägg?|Tryck på ${A.name} eller ${B.name}.`);
+        main.querySelectorAll('.twp').forEach(b=>b.onclick=()=>res(+b.dataset.i))});
+      const C=pick?B:A,O=pick?A:B;P.name=C.name;P.g=C.g;P.hue=C.hue;P.tw={name:O.name,g:O.g,hue:O.hue};
+    }
     const who=P.name||Nm(k),gg=P.g,tw=P.tw;
     P.gen=(P.gen||0)+1;petAll().family.push(k);P.kh=[...(P.kh||[]),P.hue||0];S.album.push({k,hue:P.hue||0,name:P.name||newName().name,g:P.g||'f',t:Date.now()});
     if(tw)S.album.push({k,hue:tw.hue||0,name:tw.name,g:tw.g||'f',t:Date.now(),tw:1});
     statEv('m',k,P.name);P.stage='egg';P.p=0;P.ep=0;delete P.name;delete P.g;delete P.tw;save();confetti();
     main.innerHTML=`<div class="pic" style="width:clamp(130px,30vw,230px)"><div class="happyhop">${apic(k,P.hue)}</div></div><div class="nest"><div class="pic" style="width:clamp(70px,16vw,110px)">${eggSvg(k)}</div>${nestSvg}</div>
     <div class="bubble"><span>${esc(who)} är vuxen och har blivit ${parent(gg)}!${tw?` ${esc(tw.name)} är också vuxen.`:''} Här är ett nytt ägg.</span></div>`;
-    await speak(`Titta!|${who} är vuxen och har blivit ${parent(gg)}!|${tw?tw.name+' är också vuxen.|':''}Här är ett nytt ägg.|${tw?'De':who} finns nu i familjealbumet.`);
+    await speak(`${tw?'':'Titta!|'}${who} är vuxen och har blivit ${parent(gg)}!|${tw?tw.name+' är också vuxen.|':''}Här är ett nytt ägg.|${tw?'De':who} finns nu i familjealbumet.`);
     return eggAt(k);
   }
   const box=main.querySelector('#pp>div');if(box){box.classList.remove('happyhop');void box.offsetWidth;box.classList.add('happyhop')}
