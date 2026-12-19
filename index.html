@@ -344,7 +344,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-19_17:06"></script>
+<script src="pics.js?v=2026-12-19_17:07"></script>
 <script>
 {
 // ---------- data ----------
@@ -373,7 +373,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-19 17:06';
+const VERSION = '2026-12-19 17:07';
 const START = {};
 
 // ---------- state ----------
@@ -652,6 +652,7 @@ const CHANGELOG=[
     'Syskonen bor kvar hemma och syns inne i huset. När ett av barnen tar över huset flyttar föräldern och de andra syskonen ut (de finns kvar i albumet).',
     'En förälder kan få högst sex barn, sedan måste nästa generation ta över.',
     'Regnbågsfärgen har fått rosa.',
+    'Klistermärkesraden i husen går att scrolla igen.',
     'Natt i skogen: när klockan passerar en halvtimme (till exempel 16.30) blir det natt. Upp till fyra ungar smyger iväg och gömmer sig bakom buskar med bokstäver eller i andras hus. Tryck på mamman eller pappan för att höra var, och dra dit. När alla är hittade går solen upp.',
     'Kurragömma: först gömmer sig djuret, sedan byter buskarna plats och sist syns bokstäverna.',
     'Såpbubblor: bara bubblorna med bokstaven som sägs går att spräcka.',
@@ -2227,7 +2228,7 @@ document.addEventListener('pointerdown',e=>{const m=$('mon');if(!m)return;const 
  const app=isApp();
  if(app||!req||d.fullscreenEnabled===false&&d.webkitFullscreenEnabled!==true)b.classList.add('hidden');
  b.onclick=async()=>{try{if(cur())await ex.call(d);else await req.call(el)}catch(e){b.classList.add('hidden')}};}
-document.addEventListener('touchmove',e=>{if(!e.target.closest('.card,.abc,main:not(.full)'))e.preventDefault()},{passive:false});
+document.addEventListener('touchmove',e=>{if(!e.target.closest('.card,.abc,.stray,.sheetc,main:not(.full)'))e.preventDefault()},{passive:false});
 document.addEventListener('gesturestart',e=>e.preventDefault());
 $('home').onclick=()=>{if($('world'))return;home()};
 // hemknappen göms i skogen (man är redan hemma)
