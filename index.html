@@ -20,6 +20,7 @@ html,body{height:100%;margin:0;overscroll-behavior:none}
 html{background:#7cc96b}
 :root{--top:max(10px,env(safe-area-inset-top))}
 html.app{--top:max(36px,calc(env(safe-area-inset-top) + 14px))}
+html.app.native{--top:10px} /* iPad-appen döljer statusraden, så knapparna kan ligga högre */
 html.app #home{order:-1}
 @media (display-mode: standalone){html,body{height:100vh}}
 body{background:linear-gradient(var(--sky1),var(--sky2) 70%);color:var(--ink);font:18px/1.4 Fredoka,system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
@@ -304,7 +305,7 @@ body.forest{background:linear-gradient(#ffc8ea,#c6e9ff 60%)}body.forest .sun{dis
     <svg class="hills" viewBox="0 0 1000 300" preserveAspectRatio="none"><path d="M0 120 Q200 40 420 110 T1000 90 V300 H0Z" fill="var(--hill2)"/><path d="M0 190 Q260 110 520 180 T1000 160 V300 H0Z" fill="var(--hill)"/></svg>
   </div>
   <header>
-    <h1 id="title">Äggspelet</h1>
+    <h1 id="title"></h1>
     <button class="pill round" id="home" aria-label="Hem"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z" fill="currentColor"/></svg></button>
     <button class="pill round" id="bookBtn" aria-label="Klistermärkesbok"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M5 3h11a3 3 0 0 1 3 3v15H7a2 2 0 0 1-2-2z" fill="#ff7ab8"/><path d="M5 19a2 2 0 0 1 2-2h12v4H7a2 2 0 0 1-2-2z" fill="#ffd6ea"/><path d="M12 6l1.2 2.5 2.8.4-2 2 .5 2.7L12 12.3 9.5 13.6l.5-2.7-2-2 2.8-.4z" fill="#ffd23f"/></svg></button>
     <span class="pill" aria-label="Stjärnor"><span class="star">★</span><span id="stars">0</span></span>
@@ -626,6 +627,7 @@ function restoreAsk(i,label){
 // ---------- vad är nytt ----------
 const CHANGELOG=[
   ['19 december',[
+    'Rubriken Äggspelet uppe till vänster i skogen är borttagen. I iPad-appen ligger knapparna högre upp.',
     'Läs in kod tål nu radbrytningar och mellanslag i koden, till exempel om den legat i Anteckningar.',
     'I iPad-appen sparas framsteg och statistik också som filer på iPaden (syns i Filer-appen), och läses tillbaka om lagringen skulle tömmas.',
     'Förberett för en egen iPad-app (som bara visar spelet) där uppläsningen kan använda Alva (Premium).',
@@ -1403,7 +1405,7 @@ function world(){TRY=null;
   if(newV&&askedV!==newV)setTimeout(checkVersion,800);
   const hid=hideRoll();
   document.body.classList.add('forest');
-  $('title').textContent='Äggspelet';
+  $('title').textContent='';
   main.classList.add('full');
   const draw=()=>{const r=main.getBoundingClientRect(),W=Math.max(300,r.width),H=Math.max(300,r.height);surpMaybe();main.innerHTML=forest(W,H)+surpHtml(W,H);
     if($('surp'))$('surp').onclick=surpTap;
@@ -2058,6 +2060,7 @@ new MutationObserver(()=>{const hb=$('home');if(hb)hb.style.display=$('world')?'
 $('adultBtn').onclick=adult;
 $('bookBtn').onclick=stickerBook;
 if(isApp())document.documentElement.classList.add('app');
+if(window.__aggNative)document.documentElement.classList.add('native');
 setStars();
 home();
 if(!S.info)info();
