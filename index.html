@@ -94,6 +94,7 @@ main{flex:1;display:flex;flex-direction:column;align-items:center;justify-conten
 .slot{width:clamp(64px,16vw,110px);aspect-ratio:.85;border-radius:18px;border:5px dashed #ffffffcc;background:#ffffff40;display:grid;place-items:center;font-size:clamp(48px,11vw,84px);color:var(--ink)}
 .slot.on{border-style:solid;border-color:var(--accent);background:var(--card)}
 .how{padding-left:20px;margin:4px 0}.how li{margin:6px 0}
+.booknote{max-width:760px;margin:18px auto 0;font-size:clamp(13px,1.8vw,16px);line-height:1.4;color:#1d2340b0;background:#ffffffa0;border-radius:14px;padding:10px 14px;text-align:left}
 .gmi{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eef}.gmi .btn{flex:none;margin:0}
 .slot.pos{cursor:pointer}.slot.pos.wrong{animation:shake .4s;opacity:.45}.slot.done{background:#ffffffaa;border-style:solid}
 .slot.next{border-color:#ffb703;animation:pulse 1s infinite}
@@ -330,7 +331,7 @@ body.forest{background:linear-gradient(#ffc8ea,#c6e9ff 60%)}body.forest .sun{dis
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-19_14:29"></script>
+<script src="pics.js?v=2026-12-19_14:31"></script>
 <script>
 {
 // ---------- data ----------
@@ -359,7 +360,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-19 14:29';
+const VERSION = '2026-12-19 14:31';
 const START = {};
 
 // ---------- state ----------
@@ -603,6 +604,8 @@ function restoreAsk(i,label){
 // ---------- vad är nytt ----------
 const CHANGELOG=[
   ['19 december',[
+    'Bokstavsboken förklarar för vuxna vad stjärnorna under bokstäverna betyder.',
+    'När man drar mamman eller pappan i skogen hamnar den framför eller bakom husen beroende på var den står. Zzz sitter lägre ner.',
     'Ny meny under inställningar: Spel och utmaningar. Där listas alla lekar och bokstavsuppgifter, när de dyker upp, och man kan testa dem direkt. Mata monstret är borttaget.',
     'Nytt bokstavsspel: "Var i ordet?" Man ser en bild och tomma rutor, hör ordet och väljer rutan där bokstaven finns. Det blandas in bland de andra bokstavsuppgifterna.',
     'Regnbåge: en ny, ovanlig färg (ungefär 1 på 12). Har man 10 djur eller fler och ingen regnbåge än blir nästa unge regnbågsfärgad.',
@@ -827,7 +830,8 @@ function build(n=0){
 // --- 4. Bokstavsboken: tryck och lyssna
 function book(sel){
   const lv=l=>'★'.repeat(Math.min(5,S.scores[l]));
-  main.innerHTML=`<div id="bigWrap"></div><div class="abc">${ABC.map(l=>`<button class="L" data-l="${l}">${l.toUpperCase()}${l}<i>${lv(l)}</i></button>`).join('')}</div>`;
+  main.innerHTML=`<div id="bigWrap"></div><div class="abc">${ABC.map(l=>`<button class="L" data-l="${l}">${l.toUpperCase()}${l}<i>${lv(l)}</i></button>`).join('')}</div>
+  <p class="booknote"><b>För vuxna:</b> Stjärnorna under bokstäverna visar hur säkert barnet kan varje bokstav, från ingen till fem. Ett rätt svar på första försöket ger en stjärna till, ett fel tar bort en. Bokstäver med få stjärnor kommer oftare i spelet, så de övas mest. De här stjärnorna är inte samma sak som stjärnorna man samlar uppe till höger och betalar pynt med.</p>`;
   const pickB=l=>{
     statEv('b',l);
     const [w,pic]=rnd(WORDS[l]);
@@ -1235,7 +1239,8 @@ function forest(w,h){
   const P=Object.fromEntries(Object.entries(L).map(([k,[a,b]])=>[k,[a*w,b*h]]));
   const path=`M${P['enhörning'][0]} ${P['enhörning'][1]} Q${(P['enhörning'][0]+P.katt[0])/2} ${h*.62} ${P.katt[0]} ${P.katt[1]} Q${(P.katt[0]+P.ekorre[0])/2} ${h*.62} ${P.ekorre[0]} ${P.ekorre[1]} Q${(P.ekorre[0]+P.papegoja[0])/2} ${h*.6} ${P.papegoja[0]} ${P.papegoja[1]} M${P.katt[0]} ${P.katt[1]} Q${w*.4} ${h*.75} ${P.hund[0]} ${P.hund[1]} M${P.katt[0]} ${P.katt[1]} Q${w*.6} ${h*.75} ${P.kanin[0]} ${P.kanin[1]} M${P.katt[0]} ${P.katt[1]} Q${w*(tall?.55:.47)} ${h*.72} ${P['rådjur'][0]} ${P['rådjur'][1]}`;
   const needK=neediest();
-  const homes=KINDS.map(K=>{
+  // husen ritas bakifrån och fram (efter y), så att det som står längre ner hamnar framför
+  const homes=KINDS.slice().sort((a,b)=>P[a.k][1]-P[b.k][1]).map(K=>{
     const [x,y]=P[K.k], p=petOf(K.k);
     let who='', bub='';
     if(!p||p.stage==='hunt')who=`<g class="spark"><circle cx="${x}" cy="${y-s*.25}" r="${s*.18}" fill="#fff" opacity=".85"/><text x="${x}" y="${y-s*.16}" text-anchor="middle" font-size="${s*.26}" font-family="Fredoka,sans-serif" font-weight="700" fill="#9b7bff">?</text></g>`;
@@ -1245,7 +1250,7 @@ function forest(w,h){
       const n=K.k===needK?worst(p):null;if(n)bub=`<g class="needb"><circle cx="${ax+s*.1}" cy="${y-s*sc*2-s*.12}" r="${s*.17}" fill="#fff" stroke="#ff4d6d" stroke-width="4"/><svg x="${ax+s*.1-s*.12}" y="${y-s*sc*2-s*.24}" width="${s*.24}" height="${s*.24}" viewBox="0 0 100 100">${NEEDIC[n]().replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg></g>`}
     // senaste vuxna (mamma/pappa) står alltid större än ungen bredvid huset
     const kids=(p&&p.gen)?`<g class="par${HIDE&&HIDE.k===K.k?' drag':''}" data-k="${K.k}"><svg x="${x-s*.46-s*.4}" y="${y-s*.8+s*.12}" width="${s*.8}" height="${s*.8}" viewBox="0 0 100 100">${ainner(K.k,(parOf(K.k)||{}).hue||0)}</svg></g>`:'';
-    return `<g class="home" data-k="${K.k}" role="button" aria-label="${esc(nm(K.k))}"><ellipse cx="${x}" cy="${y+4}" rx="${s*.7}" ry="${s*.12}" fill="#0000001a"/>${HOME[K.k](x,y,s)}${decorSvg(K.k,x,y,s)}${who}${bub}<rect x="${x-s*.7}" y="${y-s*1.3}" width="${s*1.4}" height="${s*1.4}" fill="transparent"/>${kids}</g>`;
+    return `<g class="home" data-k="${K.k}" data-y="${y}" role="button" aria-label="${esc(nm(K.k))}"><ellipse cx="${x}" cy="${y+4}" rx="${s*.7}" ry="${s*.12}" fill="#0000001a"/>${HOME[K.k](x,y,s)}${decorSvg(K.k,x,y,s)}${who}${bub}<rect x="${x-s*.7}" y="${y-s*1.3}" width="${s*1.4}" height="${s*1.4}" fill="transparent"/>${kids}</g>`;
   }).join('');
   const hideG=hideSvg(w,h,s,tall,P);
   return `<svg id="world" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">
@@ -1347,13 +1352,18 @@ function hideWire(draw){
   const par=svg.querySelector('.par.drag');if(!par||!hk)return;
   par.style.touchAction='none';par.style.cursor='grab';
   par.addEventListener('click',e=>e.stopPropagation());
-  par.onpointerdown=e=>{e.preventDefault();e.stopPropagation();par.setPointerCapture(e.pointerId);hideDrag=true;const r=svg.getBoundingClientRect(),sx=e.clientX,sy=e.clientY;
-    const bb=par.getBBox(),cx0=bb.x+bb.width/2,cy0=bb.y+bb.height/2;
-    par.onpointermove=ev=>{par.setAttribute('transform',`translate(${ev.clientX-sx} ${ev.clientY-sy})`)};
-    par.onpointerup=par.onpointercancel=ev=>{par.onpointermove=null;hideDrag=false;
+  par.onpointerdown=e=>{e.preventDefault();e.stopPropagation();hideDrag=true;const r=svg.getBoundingClientRect(),sx=e.clientX,sy=e.clientY;
+    const bb=par.getBBox(),cx0=bb.x+bb.width/2,cy0=bb.y+bb.height/2,foot=bb.y+bb.height*.92;
+    // under dragningen ligger mamman/pappan framför eller bakom husen beroende på var fötterna är
+    const hs=[...svg.querySelectorAll('.home')];
+    const layer=dy=>{const f=foot+dy,nx=hs.find(g=>+g.dataset.y>f);if(nx){if(par.nextSibling!==nx)svg.insertBefore(par,nx)}else if(par.previousSibling!==hs[hs.length-1])hs[hs.length-1].after(par)};
+    // lyssna på hela fönstret: att flytta elementet i DOM:en tappar annars pekarfångsten
+    const mv=ev=>{par.setAttribute('transform',`translate(${ev.clientX-sx} ${ev.clientY-sy})`);layer(ev.clientY-sy)};
+    const up=ev=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);hideDrag=false;
       const cx=cx0+ev.clientX-sx,cy=cy0+ev.clientY-sy,tx=+hk.dataset.x,ty=+hk.dataset.y,d=Math.hypot(cx-tx,cy-ty);
       if(d<Math.max(bb.width*.9,60)){hideFound('par');draw();return}
-      par.setAttribute('transform','');if(Math.hypot(ev.clientX-sx,ev.clientY-sy)>30)speak(rnd(['Inte här.|Leta mer!','Nej, inte där.','Hmm, var kan '+kidName(HIDE.k)+' vara?']))}};
+      par.setAttribute('transform','');layer(0);if(Math.hypot(ev.clientX-sx,ev.clientY-sy)>30)speak(rnd(['Inte här.|Leta mer!','Nej, inte där.','Hmm, var kan '+kidName(HIDE.k)+' vara?']))};
+    addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up);layer(0)};
 }
 function world(){TRY=null;
   if(newV&&askedV!==newV)setTimeout(checkVersion,800);
