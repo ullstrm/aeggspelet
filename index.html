@@ -404,7 +404,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-19_22:26"></script>
+<script src="pics.js?v=2026-12-19_22:29"></script>
 <script>
 {
 // ---------- data ----------
@@ -433,7 +433,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-19 22:26';
+const VERSION = '2026-12-19 22:29';
 const START = {};
 
 // ---------- state ----------
@@ -1895,7 +1895,7 @@ function nameFacts(k,c){
   if(same.length){const a=rnd(same);fun.push(`${N} börjar på samma bokstav som ${a.name}!`)}
   if(n>1&&lo[n-1]===f)fun.push(`${N} börjar och slutar med samma bokstav!`);
   if(n<=3)fun.push(`Det är ett kort och fint namn!`);
-  if(n>=6)fun.push(`Det är ett långt namn!`);
+  if(n>=7)fun.push(`Det är ett långt namn!`);
   fun.push(`${N} börjar på bokstaven ${nameOf(f)}.`);
   return `${N}.|${N} har ${cnt} ${n===1?'bokstav':'bokstäver'}.|${lo.map(nameOf).join(', ')}.|${N}!|${fun[0]}`;
 }
