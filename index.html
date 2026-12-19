@@ -237,6 +237,17 @@ body.forest{background:linear-gradient(#ffc8ea,#c6e9ff 60%)}body.forest .sun{dis
 #room{display:block;width:100%;height:100%}
 #room .slot{cursor:pointer}
 .rmeters{position:absolute;top:calc(var(--top) + 66px);left:0;right:0;display:flex;justify-content:center;pointer-events:none}
+.rstk{position:absolute;transform:translate(-50%,-50%);pointer-events:none;filter:drop-shadow(0 3px 0 #0002)}
+.rstk>div,.rstk svg{width:100%;height:auto;display:block}
+.stkm .rhint{display:none}
+.stkm .rstk{pointer-events:auto;touch-action:none;cursor:grab;outline:3px dashed #ffffffcc;outline-offset:2px;border-radius:12px}
+.stkm .rstk.drag{outline-color:#ffb703;z-index:4}
+.rbtn2{right:calc(max(14px,env(safe-area-inset-right)) + 96px)!important}
+.stray{position:absolute;left:max(14px,env(safe-area-inset-left));right:calc(max(14px,env(safe-area-inset-right)) + 100px);bottom:max(14px,env(safe-area-inset-bottom));height:80px;background:#ffffffe6;border-radius:22px;box-shadow:0 5px 0 #0002;display:flex;gap:6px;overflow-x:auto;align-items:center;padding:0 8px;z-index:3}
+.stray button{flex:0 0 64px;height:64px;padding:4px;border-radius:14px;background:#f3efff}
+.stray button.on{background:#ffe9a8;outline:3px solid #ffb703}
+.stray p{margin:0 8px;font-weight:700}
+.stray.trash{background:#ffd6dd}
 .walker{position:absolute;transition:left 2.2s ease-in-out,top 2.2s ease-in-out;padding:0}
 .walker .wb{transition:transform .3s}.walker .wb svg{animation:bob2 .5s ease-in-out infinite;width:100%;height:auto;display:block}
 .wneed{position:absolute;top:-30%;right:-20%;width:44%;aspect-ratio:1;background:#fff;border-radius:50%;border:4px solid #ff4d6d;padding:6%;animation:bob2 1s infinite}
@@ -287,7 +298,7 @@ body.forest{background:linear-gradient(#ffc8ea,#c6e9ff 60%)}body.forest .sun{dis
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-19_12:42"></script>
+<script src="pics.js?v=2026-12-19_12:44"></script>
 <script>
 {
 // ---------- data ----------
@@ -316,7 +327,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-19 12:42';
+const VERSION = '2026-12-19 12:44';
 const START = {};
 
 // ---------- state ----------
@@ -523,6 +534,7 @@ function wipe(){
 // ---------- vad är nytt ----------
 const CHANGELOG=[
   ['19 december',[
+    'Klistermärken kan klistras i husen. Tryck på Klistra i ett hus och dra dem dit du vill. Varje hus kan ha alla klistermärken.',
     'Ägget kläcks av tre saker: klappa, sjunga (tryck på tonerna) och bokstäver. Minst en av de tre är alltid bokstäver.',
     'Lekarna ger ibland en stjärna, men inte varje gång.',
     'Vid huset står mamman eller pappan, alltid större än ungen. Hela släkten syns i familjealbumet, från första generationen.',
@@ -1407,7 +1419,7 @@ function roomSvg(k,w,h,edit,top=0){
   return `<svg id="room" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">${R.bg(w,h,R.f)}${items}</svg>`;
 }
 let walkT=0;
-function room(k,edit=false){
+function room(k,edit=false,quiet=false){
   const P=petState();
   document.body.classList.add('forest');
   main.classList.add('full');
@@ -1416,15 +1428,22 @@ function room(k,edit=false){
     const r=main.getBoundingClientRect(),w=Math.max(300,r.width),h=Math.max(300,r.height),f=ROOM[k].f;
     const size=Math.min(w,h)*(.22+.14*Math.min(1,P.p/GROWW));
     const n=worst(P);
-    main.innerHTML=`${roomSvg(k,w,h,edit)}
+    const stk=edit==='stk',ssz=Math.min(w,h)*.13,mine=roomStk(k);
+    main.classList.toggle('stkm',stk);
+    main.innerHTML=`${roomSvg(k,w,h,edit===true)}
+    ${mine.map(o=>`<div class="rstk" data-s="${o.s}" style="width:${ssz}px;left:${o.x*w}px;top:${o.y*h}px">${window.pic(o.s)}</div>`).join('')}
     <div class="rmeters">${meters(P)}</div>
     <button class="walker" id="walker" style="width:${size}px;left:${w*.45}px;top:${h*(f+.12)-size}px" aria-label="${esc(nm(k))}"><div class="wb">${apic(k,hueOf(k))}</div>${n?`<span class="wneed">${NEEDIC[n]()}</span>`:''}</button>
-    <div class="rhint" id="rhint">${edit?`Tryck på en ring för att pynta! Du har ${spare()} ★`:`Tryck på ${esc(nm(k))} för att leka!`}</div>
-    <button class="rbtn" id="pyntBtn">${edit?'Klar':`<svg viewBox="0 0 100 100" width="40" height="40">${star(50,52,40,'#ffd23f')}</svg><span>Pynta</span>`}</button>`;
+    <div class="rhint" id="rhint">${stk?'Tryck på ett klistermärke och flytta det dit du vill!':edit?`Tryck på en ring för att pynta! Du har ${spare()} ★`:`Tryck på ${esc(nm(k))} för att leka!`}</div>
+    <button class="rbtn" id="pyntBtn">${edit?'Klar':`<svg viewBox="0 0 100 100" width="40" height="40">${star(50,52,40,'#ffd23f')}</svg><span>Pynta</span>`}</button>
+    ${edit?'':`<button class="rbtn rbtn2" id="stkBtn"><svg viewBox="0 0 24 24" width="40" height="40"><path d="M5 3h11a3 3 0 0 1 3 3v15H7a2 2 0 0 1-2-2z" fill="#ff7ab8"/><path d="M5 19a2 2 0 0 1 2-2h12v4H7a2 2 0 0 1-2-2z" fill="#ffd6ea"/><path d="M12 6l1.2 2.5 2.8.4-2 2 .5 2.7L12 12.3 9.5 13.6l.5-2.7-2-2 2.8-.4z" fill="#ffd23f"/></svg><span>Klistra</span></button>`}
+    ${stk?`<div class="stray" id="stray">${nSticks()?STICKS.slice(0,nSticks()).map(x=>`<button data-s="${x}" class="${mine.some(o=>o.s===x)?'on':''}" aria-label="${x}">${window.pic(x)}</button>`).join(''):'<p>Inga klistermärken än. Samla stjärnor!</p>'}</div>`:''}`;
     $('walker').onclick=()=>{if(edit)return;stopWalk();menu(k)};
     $('pyntBtn').onclick=()=>{stopWalk();room(k,!edit)};
+    if($('stkBtn'))$('stkBtn').onclick=()=>{stopWalk();room(k,'stk')};
     const top=main.querySelector('.rmeters').getBoundingClientRect().bottom-main.getBoundingClientRect().top+8;
-    $('room').outerHTML=roomSvg(k,w,h,edit,top);
+    $('room').outerHTML=roomSvg(k,w,h,edit===true,top);
+    if(stk)stkEdit(k,w,h,ssz,top);
     main.querySelectorAll('.slot').forEach(g=>g.addEventListener('click',()=>buy(k,g.dataset.id)));
     startWalk(w,h,f,size);
   };
@@ -1432,7 +1451,30 @@ function room(k,edit=false){
   if(window._wr)window.removeEventListener('resize',window._wr);
   window._wr=()=>{if($('room'))draw()};window.addEventListener('resize',window._wr);
   const n=worst(P);
+  if(quiet)return;
+  if(edit==='stk'){speak(nSticks()?'Klistra klistermärken!|Tryck på ett klistermärke nere, och flytta det dit du vill.':'Du har inga klistermärken än.|Samla stjärnor så får du klistermärken.');return}
   speak(edit?(spare()>=COST?'Var ska pyntet stå?|Tryck på en ring.':`Du behöver ${COST} stjärnor för att pynta.`):(n?NEEDTXT[n](k):`${snd(k,.5)}|Tryck på ${nm(k)} för att leka.`));
+}
+// klistermärken i husen: S.rs = {djur: [{s, x, y}]} där x och y är andelar av skärmen
+function roomStk(k){S.rs=S.rs||{};return (S.rs[k]||[]).filter(o=>STICKS.indexOf(o.s)>=0&&STICKS.indexOf(o.s)<nSticks())}
+function stkEdit(k,w,h,ssz,top){
+  const tray=$('stray'),clampX=x=>Math.min(w-ssz*.5,Math.max(ssz*.5,x)),clampY=y=>Math.min(h-ssz*.5,Math.max(top+ssz*.5,y));
+  const set=list=>{S.rs[k]=list;save()};
+  tray.querySelectorAll('button').forEach(b=>b.onclick=()=>{const x=b.dataset.s,cur=roomStk(k);
+    if(cur.some(o=>o.s===x)){set(cur.filter(o=>o.s!==x));speak('Bort!')}
+    else{set([...cur,{s:x,x:(.2+Math.random()*.6),y:clampY(h*(.35+Math.random()*.3))/h}]);speak(x+'!')}
+    room(k,'stk',1)});
+  main.querySelectorAll('.rstk').forEach(el=>{
+    el.onpointerdown=e=>{e.preventDefault();el.setPointerCapture(e.pointerId);el.classList.add('drag');const r=main.getBoundingClientRect();
+      const mv=ev=>{el.style.left=clampX(ev.clientX-r.left)+'px';el.style.top=Math.min(h,Math.max(top,ev.clientY-r.top))+'px';
+        const tr=tray.getBoundingClientRect();tray.classList.toggle('trash',ev.clientY>tr.top)};
+      el.onpointermove=mv;
+      el.onpointerup=el.onpointercancel=ev=>{el.onpointermove=null;el.classList.remove('drag');const tr=tray.getBoundingClientRect();
+        const cur=roomStk(k).filter(o=>o.s!==el.dataset.s);
+        if(ev.clientY>tr.top){set(cur);speak('Bort!');room(k,'stk',1);return}
+        const x=clampX(parseFloat(el.style.left)),y=clampY(parseFloat(el.style.top));el.style.top=y+'px';
+        set([...cur,{s:el.dataset.s,x:x/w,y:y/h}]);tray.classList.remove('trash')}};
+  });
 }
 function stopWalk(){clearTimeout(walkT)}
 function startWalk(w,h,f,size){
