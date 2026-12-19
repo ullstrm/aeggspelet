@@ -20,12 +20,14 @@
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0;overscroll-behavior:none}
 html{background:#7cc96b}
+:root{--top:max(10px,env(safe-area-inset-top))}
+html.app{--top:max(36px,calc(env(safe-area-inset-top) + 14px))}
 @media (display-mode: standalone){html,body{height:100vh}}
 body{background:linear-gradient(var(--sky1),var(--sky2) 70%);color:var(--ink);font:18px/1.4 Fredoka,system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
 button:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
 .L{font-family:Andika,"Comic Sans MS",sans-serif;font-weight:700}
-#app{position:relative;height:100%;display:flex;flex-direction:column;padding:max(10px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+#app{position:relative;height:100%;display:flex;flex-direction:column;padding:var(--top) max(16px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
 #scene{position:absolute;inset:0;z-index:-1;pointer-events:none}
 #scene .hills{position:absolute;bottom:0;left:0;width:100%;height:45%}
 .sun{position:absolute;top:6%;right:7%;width:min(18vw,110px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 40%,#fff6b0,#ffd23f 60%,#ffb703);box-shadow:0 0 0 14px #ffe9784d,0 0 0 30px #ffe97826}
@@ -95,7 +97,7 @@ main{flex:1;display:flex;flex-direction:column;align-items:center;justify-conten
 .dots b{width:16px;height:16px;border-radius:50%;background:#ffffff80;border:2px solid #fff}
 .dots b.ok{background:#ffb703}
 /* overlays */
-.ov{position:fixed;inset:0;background:#0d1330b3;display:grid;place-items:center;padding:16px;z-index:10}
+.ov{position:fixed;inset:0;background:#0d1330b3;display:grid;place-items:center;padding:16px;padding-top:max(16px,var(--top));z-index:10}
 .card{background:var(--card);border-radius:28px;padding:20px;max-width:640px;width:100%;max-height:92%;overflow:auto;text-align:center}
 .card h2{font-size:32px;line-height:1.05;margin:4px 0 10px}
 .card p{margin:6px 0}
@@ -205,7 +207,7 @@ body.forest{background:linear-gradient(#ffc8ea,#c6e9ff 60%)}body.forest .sun{dis
 .wbook svg{width:46px;height:46px}.wbook span{position:absolute;top:-8px;right:-8px;background:#ff4d6d;color:#fff;border-radius:999px;min-width:28px;height:28px;font-weight:700;display:grid;place-items:center;font-size:16px}
 #room{display:block;width:100%;height:100%}
 #room .slot{cursor:pointer}
-.rmeters{position:absolute;top:calc(max(10px,env(safe-area-inset-top)) + 66px);left:0;right:0;display:flex;justify-content:center;pointer-events:none}
+.rmeters{position:absolute;top:calc(var(--top) + 66px);left:0;right:0;display:flex;justify-content:center;pointer-events:none}
 .walker{position:absolute;transition:left 2.2s ease-in-out,top 2.2s ease-in-out;padding:0}
 .walker .wb{transition:transform .3s}.walker .wb svg{animation:bob2 .5s ease-in-out infinite;width:100%;height:auto;display:block}
 .wneed{position:absolute;top:-30%;right:-20%;width:44%;aspect-ratio:1;background:#fff;border-radius:50%;border:4px solid #ff4d6d;padding:6%;animation:bob2 1s infinite}
@@ -283,7 +285,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-19 11:57';
+const VERSION = '2026-12-19 11:58';
 const START = {};
 
 // ---------- state ----------
@@ -1222,6 +1224,7 @@ document.addEventListener('gesturestart',e=>e.preventDefault());
 $('home').onclick=home;
 $('adultBtn').onclick=adult;
 $('bookBtn').onclick=stickerBook;
+if(isApp())document.documentElement.classList.add('app');
 setStars();
 home();
 if(!S.info)info();
