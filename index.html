@@ -295,7 +295,8 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 .wbook{position:absolute;left:max(14px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));width:72px;height:72px;border-radius:22px;background:#fff;box-shadow:0 5px 0 #0002;display:grid;place-items:center}
 .walb{left:calc(max(14px,env(safe-area-inset-left)) + 86px)}
 .wmus{left:calc(max(14px,env(safe-area-inset-left)) + 172px)}.wmus b{font-size:40px;color:#9b7bff;line-height:1}
-.musl{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:12px 0}.musb{background:#f4f6ff;border:3px solid transparent;border-radius:18px;padding:12px 6px;font:700 18px Fredoka,sans-serif;color:#1d2340;display:flex;flex-direction:column;align-items:center;gap:4px}.musb span{font-size:34px}.musb.on{border-color:#ffd23f;background:#fff8dc}
+.musv{display:flex;align-items:center;gap:10px;margin:4px 0 14px;font-size:26px}.musv input{flex:1;height:36px}
+.musl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}.musb{background:#f4f6ff;border:3px solid transparent;border-radius:18px;padding:12px 6px;font:700 18px Fredoka,sans-serif;color:#1d2340;display:flex;flex-direction:column;align-items:center;gap:4px}.musb span{font-size:34px}.musb.on{border-color:#ffd23f;background:#fff8dc}
 .alb{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;margin-bottom:8px}.albc{background:#f4f6ff;border-radius:18px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:2px}.albc .pic{width:70px}.albc b{font-size:16px}.albc i{font-style:normal;font-size:13px;color:#8a90b0}
 .wabc{left:auto;right:max(14px,env(safe-area-inset-right));background:#ffd98a}.wabc b{font:700 34px/1 Andika,sans-serif;color:#1d2340}
 .wbook svg{width:46px;height:46px}.wbook span{position:absolute;top:-8px;right:-8px;background:#ff4d6d;color:#fff;border-radius:999px;min-width:28px;height:28px;font-weight:700;display:grid;place-items:center;font-size:16px}
@@ -369,7 +370,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-19_19:27"></script>
+<script src="pics.js?v=2026-12-19_19:35"></script>
 <script>
 {
 // ---------- data ----------
@@ -398,7 +399,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-19 19:27';
+const VERSION = '2026-12-19 19:35';
 const START = {};
 
 // ---------- state ----------
@@ -708,8 +709,10 @@ const CHANGELOG=[
     'Testfamilj under kugghjulet: visar en påhittad stor familj utan att spara något.',
     'Rita bokstaven: spelet väntar en och en halv sekund efter att fingret släppts innan det bedömer, så man hinner rita fler streck.',
     'Ägget: mätaren medan ägget vilar börjar där den är i stället för att rusa från noll, och ägget säger inte längre schh.',
+    'Natten kommer inte längre varje halvtimme. I stället: när djuren vaknar efter sovtimern har ungarna gömt sig, och man hjälper föräldrarna att hitta dem innan solen går upp. Under kugghjulet väljer man hur länge djuren sover (10 till 60 minuter).',
+    'Musik: sju låtar (nya: Regnbåge, Snöflingor, Skogspromenad) och en volymkontroll.',
     'Vem lägger nästa ägg: mamman eller pappan är lite större än barnen i släktträdet. Har föräldern fått sex barn säger spelet det.',
-    'Musik: ny knapp i skogen med mjuka melodier som spelet spelar själv (Speldosa, Harpa, Stjärnnatt, Vaggvisa) eller ingen musik. Musiken sänks medan spelet pratar.',
+    'Musik: ny knapp i skogen med mjuka melodier som spelet spelar själv (Speldosa, Harpa, Stjärnnatt, Vaggvisa, Regnbåge, Snöflingor, Skogspromenad) eller ingen musik. Musiken sänks medan spelet pratar. Volymen ställs in under musikknappen.',
     'Rösten säger inte längre ensamma utrop som Sch!, Oj!, Wow! och Tittut!, som lät konstigt.',
     'Djurens mätare sjunker 20 gånger långsammare när appen är stängd eller ligger i bakgrunden, och när djuren sover.',
     'Gömmer sig en unge i någon annans hus drar man mamman eller pappan dit och letar inne i huset: ungen gömmer sig bakom en bubbla, och man trycker på bubblan med rätt bokstav.',
@@ -1500,16 +1503,16 @@ function surpTap(){
 // Man drar mamman/pappan dit (eller trycker). Inget av detta sparas, så framsteg påverkas inte.
 let HIDE=null,INSIDE={},hideDrag=false,hideTaps=0,dragEnd=0; // dragEnd: klicket som följer direkt efter en dragning ska inte öppna ett hus
 // ---------- natt i skogen: följer iPadens klocka ----------
-// Varje gång klockan passerar en halvtimme (xx:30) blir det natt. Alla ungar smyger iväg och gömmer sig,
+// När djuren vaknar efter sovtimern (S.bedWake) är det fortfarande natt. Alla ungar smyger iväg och gömmer sig,
 // i buskar och i andras hus. Natten håller i sig tills alla är hittade, sedan blir det dag igen.
 // Högst 4 ungar gömmer sig, de andra sover hemma. På natten har buskarna bokstäver: trycker man på en förälder
 // säger spelet "Elias gömmer sig bakom s", och så drar man föräldern till rätt buske.
 // Sparas i S.night = {d, hid:[...], found:[...], done, bl:[buskarnas bokstäver]}
 const nowD=()=>window._clock?new Date(window._clock):new Date();
 // sovtimer (slås på av en vuxen under kugghjulet, S.sleepT = minuter, 0 = av): när tiden är slut somnar alla djur nästa gång
-// man kommer till skogen, och man kan inte leka på en halvtimme. S.pt={s:start,l:senast aktiv}, S.bedDue = tiden är slut,
+// man kommer till skogen, och man kan inte leka på S.bedLen minuter (standard 30). S.pt={s:start,l:senast aktiv}, S.bedDue = tiden är slut,
 // S.bed = när man får leka igen. En paus på mer än tio minuter (appen stängd eller i bakgrunden) börjar om tiden.
-const BEDLEN=30*60*1000,PTGAP=10*60*1000;
+const PTGAP=10*60*1000;const bedLen=()=>(S.bedLen||30)*60000;
 function bedOn(){return !window._noBed&&!!S.bed&&Date.now()<S.bed}
 const bedTime=()=>new Date(S.bed).toLocaleTimeString('sv-SE',{hour:'2-digit',minute:'2-digit'});
 function bedSay(){return speak(`Alla djuren sover.|Vi kan leka igen klockan ${bedTime()}.`)}
@@ -1518,7 +1521,7 @@ function playTick(){if(document.hidden||window._noBed)return;const t=Date.now();
   if(S.sleepT&&!bedOn()&&!S.bedDue&&S.pt.s<=t&&t-S.pt.s>=S.sleepT*60000)S.bedDue=1;
   save()}
 // anropas från skogen: är tiden slut så somnar alla nu
-function bedStart(){if(!S.bedDue||!S.sleepT||window._noBed||bedOn())return;const t=Date.now();S.bedDue=0;S.bed=t+BEDLEN;S.pt={s:S.bed,l:S.bed};save()}
+function bedStart(){if(!S.bedDue||!S.sleepT||window._noBed||bedOn())return;const t=Date.now();S.bedDue=0;S.bed=t+bedLen();S.bedWake=1;S.pt={s:S.bed,l:S.bed};save()}
 setInterval(playTick,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)playTick()});
 const slotKey=d=>`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()} ${d.getHours()}:30`;
 function nightGrown(){return KINDS.map(K=>K.k).filter(k=>{const p=petOf(k);return p&&p.stage==='grow'&&p.name})}
@@ -1526,8 +1529,10 @@ let nightMode=null;
 function nightRoll(){
   nightMode=null;if(window._noNight)return false;
   if(S.night&&!S.night.done&&nightLeft().length){nightMode='night';return false}
+  // natten kommer inte längre efter klockan: när djuren vaknar efter sovtimern har ungarna smugit iväg och gömt sig
   const d=nowD(),key=slotKey(d),G=nightGrown();
-  if(d.getMinutes()<30||(S.night&&S.night.d===key)||!G.length)return false;
+  if(!S.bedWake||bedOn())return false;
+  S.bedWake=0;if(!G.length){save();return false}
   const ks=G.slice().sort(()=>Math.random()-.5).slice(0,4),bush=[0,1,2,3].sort(()=>Math.random()-.5),hid=[];
   ks.forEach(k=>{const used=hid.filter(o=>o.where==='house').map(o=>o.h),hs=G.filter(x=>x!==k&&!used.includes(x));
     if(bush.length&&(Math.random()<.5||!hs.length))hid.push({k,n:petOf(k).name,where:'bush',i:bush.pop()});
@@ -1663,7 +1668,7 @@ function world(){TRY=null;
   clearInterval(window._wt);window._wt=setInterval(()=>{if(main.classList.contains('full')&&$('world')&&!hideDrag){if(bed!==bedOn())return world();draw()}},20000);
   if(stPend.length)newSticker(stPend.splice(0));
   if(bed){if(!bedSeen||Date.now()-bedSeen>60000){bedSeen=Date.now();return speak(`Nu har vi lekt länge!|Alla djuren är trötta och har somnat i sina hus.|Vi kan leka igen klockan ${bedTime()}.|God natt!`,{force:1})}return}
-  if(nNew){const n=nightLeft().length;return speak(`Det har blivit natt!|${n===1?'Ungen har smugit iväg och gömt sig.':'Alla ungar har smugit iväg och gömt sig.'}|Kan du hjälpa till att hitta ${n===1?'den':'dem'}?|Tryck på mamman eller pappan, så får du veta var.`)}
+  if(nNew){const n=nightLeft().length;return speak(`Djuren har vaknat, men det är fortfarande natt!|${n===1?'Ungen har smugit iväg och gömt sig.':'Alla ungar har smugit iväg och gömt sig.'}|Kan du hjälpa till att hitta ${n===1?'den':'dem'}?|Tryck på mamman eller pappan, så får du veta var.`)}
   if(nightMode==='night'){const n=nightLeft().length;if(!worldSeen||Math.random()<.4){worldSeen=true;return speak(`Det är natt.|${n===1?'En unge gömmer':n+' ungar gömmer'} sig fortfarande.|Kan du hitta ${n===1?'den':'dem'}?`)}return}
   if(hid)return hideSay();
   const nk=neediest(),needy=nk?[[nk,worst(petOf(nk))]].filter(x=>x[1]):[];
@@ -1781,6 +1786,15 @@ const SONGS=(()=>{
     {inst:'piano',vol:.85,notes:W([[7,2],[9,1],[7,2],[4,1],[5,2],[7,1],[4,3],[2,2],[4,1],[5,2],[2,1],[0,3],[null,3],
                                  [7,2],[12,1],[11,2],[9,1],[7,2],[5,1],[4,3],[5,2],[4,1],[2,2],[4,1],[0,3],[null,3]])},
     {inst:'pianolo',vol:.45,notes:W([[-12,3],[-12,3],[-7,3],[-12,3],[-5,3],[-7,3],[-12,3],[-12,3],[-12,3],[-8,3],[-7,3],[-12,3],[-7,3],[-5,3],[-12,3],[-12,3]])}]},
+  regnbage:{name:'Regnbåge',ic:'🌈',bpm:108,root:74,tracks:[
+    {inst:'box',vol:.85,notes:W([[0,1],[4,1],[7,1],[9,1],[7,2],[4,2],[5,1],[9,1],[12,1],[9,1],[7,4],[4,1],[7,1],[12,1],[11,1],[9,2],[7,2],[5,1],[4,1],[2,1],[4,1],[0,4]])},
+    {inst:'harp',vol:.5,notes:W([].concat(...[[0,7,12,7],[0,7,12,7],[5,9,12,9],[0,7,12,7],[-3,4,9,4],[5,9,12,9],[-5,2,7,2],[0,7,12,7]].map(c=>c.map(n=>[n-24,1]))))}]},
+  snoflingor:{name:'Snöflingor',ic:'❄️',bpm:66,root:76,tracks:[
+    {inst:'pad',vol:.3,notes:W([[-12,4],[-15,4],[-19,4],[-17,4],[-12,4],[-15,4],[-20,4],[-17,4]])},
+    {inst:'bell',vol:.75,notes:W([[12,1],[7,1],[10,1],[7,1],[5,2],[3,2],[5,1],[7,1],[3,1],[0,1],[-2,4],[0,1],[3,1],[7,1],[10,1],[12,2],[10,1],[7,1],[5,1],[3,1],[5,1],[7,1],[0,4]])}]},
+  skogen:{name:'Skogspromenad',ic:'🌲',bpm:92,root:67,tracks:[
+    {inst:'piano',vol:.8,notes:W([[4,1],[7,1],[9,2],[7,1],[4,1],[2,2],[0,1],[2,1],[4,1],[7,1],[4,4],[9,1],[12,1],[14,2],[12,1],[9,1],[7,2],[9,1],[7,1],[4,1],[2,1],[0,4]])},
+    {inst:'pianolo',vol:.45,notes:W([[-12,2],[-5,2],[-7,2],[-3,2],[-12,2],[-5,2],[-12,2],[-5,2],[-7,2],[-3,2],[-12,2],[-8,2],[-5,2],[-7,2],[-12,2],[-12,2]])}]},
   }})();
 let musG=null,musT=0,musCur='',musSt=null;
 function musCtx(){actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(!musG){musG=actx.createGain();musG.gain.value=0;musG.connect(actx.destination)}return actx}
@@ -1801,15 +1815,16 @@ function musPlay(id){S.mus=id||'';save();clearInterval(musT);musCur='';
   const t=actx.currentTime+.15;musCur=id;musSt=SONGS[id].tracks.map(()=>({t,i:0}));musG.gain.cancelScheduledValues(t);musG.gain.setValueAtTime(musG.gain.value,actx.currentTime);musG.gain.setTargetAtTime(musVol(),actx.currentTime,.5);
   musTick();musT=setInterval(musTick,120)}
 window._mus=()=>[musCur,actx&&actx.state,musG&&+musG.gain.value.toFixed(3)];window._musNode=()=>({ctx:actx,g:musG}); // för tester
-let musDucked=0;const musVol=()=>musDucked?.09:.28;
+let musDucked=0;const musVol=()=>{const v=(S.musv??.55)*.9;return musDucked?v*.33:v};
 function musDuck(on){musDucked=on?1:0;if(musG&&musCur&&actx){musG.gain.setTargetAtTime(musVol(),actx.currentTime,on?.08:.6)}}
 // webbläsaren tillåter ljud först efter ett tryck: starta vald musik vid första trycket
 document.addEventListener('pointerdown',()=>{if(S.mus&&!musCur&&!document.hidden&&SONGS[S.mus])musPlay(S.mus)},true);
 document.addEventListener('visibilitychange',()=>{if(!actx||!musCur)return;if(document.hidden)actx.suspend();else actx.resume()});
 function musMenu(){
   const L=[['','🔇','Ingen musik'],...Object.entries(SONGS).map(([id,so])=>[id,so.ic,so.name])];
-  $('ovCard').innerHTML=`<h2>Musik</h2><div class="musl">${L.map(([id,ic,n])=>`<button class="musb ${(S.mus||'')===id?'on':''}" data-id="${id}"><span>${ic}</span>${esc(n)}</button>`).join('')}</div><button class="btn" id="closeOv">Klar</button>`;
+  $('ovCard').innerHTML=`<h2>Musik</h2><div class="musl">${L.map(([id,ic,n])=>`<button class="musb ${(S.mus||'')===id?'on':''}" data-id="${id}"><span>${ic}</span>${esc(n)}</button>`).join('')}</div><label class="musv"><span>🔈</span><input type="range" id="musV" min="0.1" max="1" step="0.05" value="${S.musv??.55}"><span>🔊</span></label><button class="btn" id="closeOv">Klar</button>`;
   $('ov').classList.remove('hidden');
+  $('musV').oninput=e=>{S.musv=+e.target.value;if(musG&&musCur&&actx)musG.gain.setTargetAtTime(musVol(),actx.currentTime,.1)};$('musV').onchange=()=>save();
   $('ovCard').querySelectorAll('.musb').forEach(b=>b.onclick=()=>{musPlay(b.dataset.id);$('ovCard').querySelectorAll('.musb').forEach(x=>x.classList.toggle('on',x===b))});
   $('closeOv').onclick=()=>$('ov').classList.add('hidden');
 }
@@ -2389,8 +2404,10 @@ function adult(){
   <div class="grid" id="offG">${ABC.map(l=>`<button class="L ${isOn(l)?'':'off'}" data-l="${l}">${l.toUpperCase()}${l}</button>`).join('')}</div>
   <div class="seg"><button id="allOn">Välj alla</button><button id="vowOff">Bara konsonanter</button><button id="consOff">Bara vokaler</button></div>
   <h3>Sovtimer</h3>
-  <p class="note">Välj hur länge man får spela i sträck. När tiden är slut somnar alla djuren nästa gång man kommer ut i skogen, och sedan går det inte att leka på en halvtimme. En paus på mer än tio minuter börjar om tiden.</p>
+  <p class="note">Välj hur länge man får spela i sträck. När tiden är slut somnar alla djuren nästa gång man kommer ut i skogen, och sedan går det inte att leka på ett tag. En paus på mer än tio minuter börjar om tiden.</p>
   <div class="seg" id="sleepT">${[[0,'Av'],[5,'5 min'],[10,'10 min'],[15,'15 min'],[30,'30 min'],[45,'45 min'],[60,'1 tim'],[90,'1,5 tim']].map(([m,t])=>`<button data-m="${m}" class="${(S.sleepT||0)===m?'on':''}">${t}</button>`).join('')}</div>
+  <p class="note">Hur länge djuren sover. När de vaknar har ungarna smugit iväg och gömt sig, och man hjälper föräldrarna att hitta dem innan solen går upp.</p>
+  <div class="seg" id="bedL">${[10,15,30,45,60].map(m=>`<button data-m="${m}" class="${(S.bedLen||30)===m?'on':''}">${m} min</button>`).join('')}</div>
   ${S.sleepT||bedOn()?`<p class="note">${bedOn()?`<b>Djuren sover nu, till klockan ${bedTime()}.</b>`:S.bedDue?'<b>Tiden är slut. Djuren somnar när man kommer ut i skogen.</b>':S.pt&&S.pt.s<=Date.now()?`Har spelat ${Math.max(0,Math.round((Date.now()-S.pt.s)/60000))} av ${S.sleepT} minuter.`:''}</p>
   <div><button class="btn alt" id="wakeB">${bedOn()?'Väck djuren nu':'Börja om tiden'}</button></div>`:''}
   <h3>Testfamilj</h3>
@@ -2433,6 +2450,7 @@ function adult(){
   $('demoB').onclick=()=>{location.hash=DEMO?'':'demo=familj';location.reload()};
   const ptReset=()=>{const t=Date.now();S.bed=0;S.bedDue=0;S.pt={s:t,l:t};bedSeen=0};
   if($('wakeB'))$('wakeB').onclick=()=>{ptReset();save();adult()};
+  $('bedL').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.bedLen=+b.dataset.m;if(bedOn())S.bed=Math.min(S.bed,Date.now()+bedLen());save();adult()});
   $('sleepT').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.sleepT=+b.dataset.m;ptReset();save();adult()});
   $('rate').oninput=e=>{S.rate=+e.target.value;save()};
   $('testV').onclick=()=>speak(VTEST);
