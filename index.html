@@ -139,7 +139,7 @@ main{flex:1;display:flex;flex-direction:column;align-items:center;justify-conten
 .note{font-size:14px;opacity:.8}
 .confetti{position:fixed;top:-20px;width:12px;height:18px;border-radius:3px;z-index:20;pointer-events:none;animation:fall 1.8s linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
-.choose{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;width:min(100%,800px)}
+.choose{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:min(100%,800px)}
 .choose button,.needs button{background:var(--card);border-radius:24px;box-shadow:0 5px 0 #0002;padding:8px;font-weight:700;font-size:20px}
 .choose button:active,.needs button:active,.hunt button:active{transform:translateY(3px)}
 .hunt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,2vw,20px);width:min(100%,760px)}
@@ -170,7 +170,7 @@ main{justify-content:safe center;overflow-y:auto}
 .grid button.off{background:#eee;color:#999;text-decoration:line-through}
 .choose button em{display:block;font-style:normal;font-size:15px;opacity:.75}
 .mini{display:block;height:10px;border-radius:5px;background:#e9ecff;margin:4px 6px 0;overflow:hidden}.mini b{display:block;height:100%;background:#ffb703}
-@media(max-width:600px){.choose{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(max-width:600px){.choose{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
 .fam{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}.fam span{width:44px;display:block}
 .games .game:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:min(100%,360px)}
 main.full{position:absolute;inset:0;padding:0;display:block;z-index:0}
@@ -333,7 +333,7 @@ body.forest{background:linear-gradient(#ffc8ea,#c6e9ff 60%)}body.forest .sun{dis
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-19_16:13"></script>
+<script src="pics.js?v=2026-12-19_16:20"></script>
 <script>
 {
 // ---------- data ----------
@@ -347,7 +347,7 @@ const WORDS = {
   g:[['gris','🐷'],['get','🐐']], h:[['hus','🏠'],['hund','🐶'],['häst','🐴']], i:[['is','🧊'],['igelkott','🦔']],
   j:[['jordgubbe','🍓'],['jul','🎄']], k:[['katt','🐱'],['kanin','🐰'],['ko','🐄'],['krona','👑']], l:[['lejon','🦁'],['lök','🧅']],
   m:[['mus','🐭'],['måne','🌙']], n:[['nyckel','🔑'],['näsa','👃']], o:[['orm','🐍'],['ost','🧀']],
-  p:[['pingvin','🐧'],['papegoja','🦜'],['päron','🍐']], q:[['quiz','❓']], r:[['ros','🌹'],['räv','🦊'],['regn','🌧️']],
+  p:[['pingvin','🐧'],['papegoja','🦜'],['päron','🍐']], q:[['quiz','❓']], r:[['ros','🌹'],['räv','🦊'],['regn','🌧️'],['ren','🦌']],
   s:[['sol','☀️'],['sko','👟'],['snögubbe','⛄']], t:[['tåg','🚂'],['tomat','🍅']], u:[['uggla','🦉'],['ufo','🛸']],
   v:[['val','🐋'],['vulkan','🌋']], w:[['wok','🥘']], x:[['xylofon','🎶']], y:[['yxa','🪓']], z:[['zebra','🦓']],
   å:[['åska','⛈️']], ä:[['ägg','🥚'],['äpple','🍎']], ö:[['öga','👁️'],['öra','👂']]
@@ -362,7 +362,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-19 16:13';
+const VERSION = '2026-12-19 16:20';
 const START = {};
 
 // ---------- state ----------
@@ -525,7 +525,7 @@ function bubble(text,sayFn){return `<div class="bubble"><button class="say" id="
 function dots(n,total){return `<div class="dots">${Array.from({length:total},(_,i)=>`<b class="${i<n?'ok':''}"></b>`).join('')}</div>`}
 // ---------- klistermärkesbok ----------
 // Var femte stjärna ger ett klistermärke, i en fast ordning bland spelets egna teckningar
-const STICKS=['enhörning','katt','hund','kanin','papegoja','sol','drake','uggla','lejon','pingvin','måne','regn','ufo','jordgubbe','krona','snögubbe','val','räv','gris','fisk','elefant','igelkott','jul','båt','tåg','bil','hus','ros','äpple','banan','päron','citron','tomat','ost','apa','orm','mus','get','ko','docka','åska','ö','bok','sko','nyckel','is','ägg','öga','öra','lök'];
+const STICKS=['enhörning','katt','hund','kanin','papegoja','sol','drake','uggla','lejon','pingvin','måne','regn','ufo','jordgubbe','krona','snögubbe','val','räv','gris','fisk','elefant','igelkott','jul','båt','tåg','bil','hus','ros','äpple','banan','päron','citron','tomat','ost','apa','orm','mus','get','ko','docka','åska','ö','bok','sko','nyckel','is','ägg','öga','öra','lök','ren'];
 const PER=5;
 const nSticks=()=>Math.min(STICKS.length,Math.floor(S.stars/PER));
 let shownSticks=null;
@@ -631,6 +631,8 @@ function restoreAsk(i,label){
 // ---------- vad är nytt ----------
 const CHANGELOG=[
   ['19 december',[
+    'Nytt djur: renen, med en egen röd stuga med snö på taket och ett mysigt rum med brasa.',
+    'Regnbågsfärg: nytt pynt i alla hus. Köp det så blir huset regnbågsfärgat i skogen och en regnbåge hänger i rummet.',
     'När man får ett nytt klistermärke pratar inget annat samtidigt, förrän man tryckt Toppen!.',
     'Startinfon om rösten är kortare. Under kugghjulet finns ett tekniskt avsnitt om rösten och iPad-appen.',
     'Rubriken Äggspelet uppe till vänster i skogen är borttagen. I iPad-appen ligger knapparna högre upp.',
@@ -893,6 +895,7 @@ const KINDS=[
   {k:'papegoja',name:'papegojan',c1:'#ffd23f',c2:'#ff3b3b'},
   {k:'rådjur',name:'rådjuret',c1:'#f3dcc0',c2:'#c98b4f'},
   {k:'ekorre',name:'ekorren',c1:'#ffc2a0',c2:'#e0702c'},
+  {k:'ren',name:'renen',c1:'#e8dccb',c2:'#8a6040'},
 ];
 const HATCH=3, GROW=6;
 const kindOf=k=>KINDS.find(x=>x.k===k)||KINDS[0];
@@ -1107,6 +1110,7 @@ const SOUND={
   hund:['Hunden viftar på svansen!','Hunden hoppar runt!','Hunden skäller glatt.','Hunden vill pussas!','Hunden rullar runt i gräset.','Hunden springer ett varv.','Hunden lägger huvudet på sned.'],
   kanin:['Kaninen skuttar!','Kaninen nosar nyfiket.','Kaninen viftar med öronen.','Kaninen gör ett glädjeskutt.','Kaninen myser.','Kaninen tuggar och tuggar.'],
   ekorre:['Ekorren hoppar!','Ekorren gömmer en kotte.','Ekorren viftar med sin yviga svans.','Ekorren knaprar på en nöt.','Ekorren klättrar upp och ner.','Ekorren tittar nyfiket på dig.'],
+  ren:['Renen skakar på hornen!','Renen nosar i snön.','Renen tuggar på renlav.','Renen gör ett glädjeskutt.','Renen travar ett varv.','Renen tittar nyfiket på dig.'],
   'rådjur':['Rådjuret skuttar!','Rådjuret spetsar öronen.','Rådjuret nosar på en blomma.','Rådjuret gör ett glädjeskutt.','Rådjuret viftar på svansen.','Rådjuret tittar nyfiket på dig.'],
   papegoja:['Papegojan sjunger!','Papegojan säger hej!','Papegojan flaxar med vingarna.','Papegojan dansar på grenen.','Papegojan visslar en låt.','Papegojan blinkar med ögat.'],
   'enhörning':['Enhörningen glittrar!','Enhörningen gör en piruett.','Enhörningen strör stjärnor omkring sig.','Enhörningens man skimrar i regnbågens färger.','Enhörningen skuttar på molnen.','Enhörningen nickar glatt.']
@@ -1183,6 +1187,15 @@ const HOME={
     <path d="M55 6 Q40 22 28 50 Q40 40 55 36 Q70 40 82 50 Q70 22 55 6Z" fill="#6cdc7a"/>
     <path d="M40 95 V74 Q55 56 70 74 V95Z" fill="#5a2a10"/><circle cx="66" cy="84" r="2.5" fill="#ffd23f"/>
     <circle cx="20" cy="88" r="5" fill="#ff7ab8"/><circle cx="92" cy="88" r="5" fill="#ffd23f"/><circle cx="20" cy="88" r="2" fill="#fff"/><circle cx="92" cy="88" r="2" fill="#fff"/></g>`,
+  ren:(x,y,s)=>`<g transform="translate(${x-s/2} ${y-s}) scale(${s/100})">
+    <rect x="66" y="18" width="10" height="24" fill="#7a4a1f"/><rect x="64" y="15" width="14" height="6" rx="3" fill="#fff"/><circle cx="72" cy="6" r="6" fill="#fff" opacity=".7" class="smoke"/>
+    <rect x="14" y="48" width="72" height="52" fill="#c0392b"/><rect x="14" y="48" width="5" height="52" fill="#fff"/><rect x="81" y="48" width="5" height="52" fill="#fff"/>
+    <path d="M6 54 L50 16 L94 54Z" fill="#5a3a30"/>
+    <path d="M2 55 L50 12 L98 55 Q92 50 86 54 Q80 49 74 54 Q68 49 62 54 Q56 49 50 54 Q44 49 38 54 Q32 49 26 54 Q20 49 14 54 Q8 50 2 55Z" fill="#fff"/><path d="M14 54 l2 6 l2 -6 M40 54 l2 7 l2 -7 M70 54 l2 5 l2 -5" fill="#dff3ff" stroke="#dff3ff" stroke-width="1.5"/>
+    <rect x="41" y="70" width="18" height="30" fill="#fff"/><rect x="43.5" y="72.5" width="13" height="27.5" fill="#3a6ea5"/><circle cx="54" cy="87" r="1.8" fill="#ffd23f"/>
+    <rect x="21" y="62" width="14" height="14" fill="#ffe9a8" stroke="#fff" stroke-width="2.5"/><path d="M28 62 v14 M21 69 h14" stroke="#fff" stroke-width="2"/>
+    <rect x="65" y="62" width="14" height="14" fill="#ffe9a8" stroke="#fff" stroke-width="2.5"/><path d="M72 62 v14 M65 69 h14" stroke="#fff" stroke-width="2"/>
+    <ellipse cx="50" cy="100" rx="54" ry="6" fill="#fff"/><ellipse cx="22" cy="98" rx="14" ry="5" fill="#fff"/><ellipse cx="80" cy="98" rx="16" ry="5" fill="#fff"/></g>`,
   papegoja:(x,y,s)=>`<g transform="translate(${x-s*.6} ${y-s*1.6}) scale(${s/100})">
     <path d="M52 160 Q56 110 54 70 L74 70 Q72 110 80 160Z" fill="#a0662f"/>
     <circle cx="30" cy="56" r="34" fill="#2e9e6a"/><circle cx="94" cy="52" r="34" fill="#2e9e6a"/><circle cx="62" cy="30" r="38" fill="#3fb87a"/>
@@ -1240,6 +1253,12 @@ const DECOR={
     {id:'flaggor',name:'Lövgirlang',d:(x,y,s)=>bunting(x-s*.55,y-s*.75,x+s*.55,y-s*.75,s,['#43b05c','#ffb347','#ff7a3d','#ffd23f'])},
     {id:'lykta',name:'Lykta',d:(x,y,s)=>lantern(x+s*.72,y,s,'#ffb347')}
   ],
+  ren:[
+    {id:'slade',name:'Släde',d:(x,y,s)=>`<path d="M${x+s*.46} ${y-s*.1} h${s*.26} l${s*.04} ${-s*.12} h${-s*.08} l${-s*.04} ${s*.06} h${-s*.14}Z" fill="#e0453a"/><path d="M${x+s*.42} ${y-s*.02} h${s*.32} q${s*.06} 0 ${s*.06} ${-s*.06}" stroke="#7a4a1f" stroke-width="${s*.015}" fill="none" stroke-linecap="round"/><path d="M${x+s*.5} ${y-s*.1} v${s*.08} M${x+s*.68} ${y-s*.1} v${s*.08}" stroke="#7a4a1f" stroke-width="${s*.012}"/>`},
+    {id:'lavar',name:'Renlav',d:(x,y,s)=>[[-.66,0,.06],[-.56,.01,.05],[-.6,-.05,.045],[-.5,-.03,.04]].map(([a,b,r])=>`<circle cx="${x+s*a}" cy="${y+s*b-s*.02}" r="${s*r}" fill="${b<0?'#e8f0d6':'#cfdcae'}"/>`).join('')},
+    {id:'flaggor',name:'Vimplar',d:(x,y,s)=>bunting(x-s*.52,y-s*.62,x+s*.52,y-s*.62,s,['#e0453a','#fff','#3a6ea5','#ffd23f'])},
+    {id:'lykta',name:'Lykta',d:(x,y,s)=>lantern(x-s*.78,y,s,'#ffd23f')}
+  ],
   'enhörning':[
     {id:'stjarnor',name:'Stjärnor',d:(x,y,s)=>star(x-s*.55,y-s*.95,s*.06,'#ffd23f')+star(x+s*.6,y-s*1.0,s*.05,'#fff')+star(x,y-s*1.25,s*.07,'#ffe34d')},
     {id:'kristall',name:'Kristaller',d:(x,y,s)=>`<path d="M${x+s*.62} ${y} l${s*.04} ${-s*.18} l${s*.04} ${s*.18}Z M${x+s*.7} ${y} l${s*.03} ${-s*.12} l${s*.03} ${s*.12}Z" fill="#9fdcff"/><path d="M${x-s*.75} ${y} l${s*.04} ${-s*.15} l${s*.04} ${s*.15}Z" fill="#f6c8ff"/>`},
@@ -1247,8 +1266,17 @@ const DECOR={
     {id:'hjartan',name:'Hjärtan',d:(x,y,s)=>[[-.35,-.5],[.38,-.6],[.0,-.85]].map(([a,b])=>`<path transform="translate(${x+s*a} ${y+s*b}) scale(${s/900})" d="M50 86 Q10 58 14 34 Q18 14 38 16 Q48 18 50 30 Q52 18 62 16 Q82 14 86 34 Q90 58 50 86Z" fill="#ff7ab8"/>`).join('')}
   ]
 };
+// regnbågsfärgat hus: samma teknik som regnbågsdjuren, en diagonal regnbåge som färgar huset men lämnar mörka detaljer
+let rhN=0;
+function rbHome(k,x,y,s){const id='rh'+(++rhN),H=HOME[k](x,y,s);
+  return `<defs><linearGradient id="${id}g" gradientUnits="userSpaceOnUse" x1="${x-s*.8}" y1="${y-s*1.5}" x2="${x+s*.8}" y2="${y}">${RBC.map((c,i)=>`<stop offset="${i/(RBC.length-1)}" stop-color="${c}"/>`).join('')}</linearGradient>
+  <filter id="${id}l" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".2 .4 .08 0 .45  .2 .4 .08 0 .45  .2 .4 .08 0 .45  0 0 0 1 0"/></filter>
+  <filter id="${id}m" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  2.4 4.8 1 0 -2.6"/></filter>
+  <mask id="${id}k" maskUnits="userSpaceOnUse" x="${x-s}" y="${y-s*1.8}" width="${s*2}" height="${s*1.95}"><g filter="url(#${id}m)">${H}</g></mask></defs>${H}<g mask="url(#${id}k)"><g filter="url(#${id}l)">${H}</g><rect x="${x-s}" y="${y-s*1.8}" width="${s*2}" height="${s*1.95}" fill="url(#${id}g)" style="mix-blend-mode:multiply"/></g>`}
+KINDS.forEach(K=>DECOR[K.k].push({id:'regnbage',name:'Regnbågsfärg',d:(x,y,s)=>rbHome(K.k,x,y,s)}));
+const homeSvg=(k,x,y,s)=>owned(k).includes('regnbage')?rbHome(k,x,y,s):HOME[k](x,y,s);
 const owned=k=>((S.decor||{})[k]||[]);
-const decorSvg=(k,x,y,s)=>DECOR[k].filter(it=>owned(k).includes(it.id)).map(it=>it.d(x,y,s)).join('');
+const decorSvg=(k,x,y,s)=>DECOR[k].filter(it=>it.id!=='regnbage'&&owned(k).includes(it.id)).map(it=>it.d(x,y,s)).join('');
 const spare=()=>S.stars-(S.spent||0);
 function decorate(k){
   const list=DECOR[k];
@@ -1266,8 +1294,8 @@ function decorate(k){
 }
 
 const LAY={
-  wide:{'enhörning':[.13,.52],katt:[.38,.5],ekorre:[.63,.5],papegoja:[.87,.5],hund:[.22,.83],'rådjur':[.5,.87],kanin:[.78,.84]},
-  tall:{'enhörning':[.27,.33],papegoja:[.77,.33],katt:[.27,.52],ekorre:[.75,.52],hund:[.5,.67],kanin:[.22,.82],'rådjur':[.76,.83]}
+  wide:{'enhörning':[.13,.52],katt:[.38,.5],ekorre:[.63,.5],papegoja:[.87,.5],hund:[.18,.84],'rådjur':[.41,.88],kanin:[.64,.85],ren:[.87,.87]},
+  tall:{'enhörning':[.27,.33],papegoja:[.77,.33],katt:[.27,.52],ekorre:[.75,.52],hund:[.25,.68],ren:[.76,.68],kanin:[.22,.84],'rådjur':[.76,.85]}
 };
 function tree(x,y,s,c){return `<g><rect x="${x-s*.06}" y="${y-s*.4}" width="${s*.12}" height="${s*.4}" fill="#8a5528"/><circle cx="${x}" cy="${y-s*.6}" r="${s*.32}" fill="${c}"/><circle cx="${x-s*.2}" cy="${y-s*.42}" r="${s*.22}" fill="${c}"/><circle cx="${x+s*.2}" cy="${y-s*.44}" r="${s*.24}" fill="${c}"/><circle cx="${x-s*.1}" cy="${y-s*.72}" r="${s*.1}" fill="#fff" opacity=".18"/></g>`}
 function pine(x,y,s,c){return `<g><rect x="${x-s*.05}" y="${y-s*.2}" width="${s*.1}" height="${s*.2}" fill="#7a4a1f"/><path d="M${x} ${y-s} L${x+s*.32} ${y-s*.45} L${x-s*.32} ${y-s*.45}Z M${x} ${y-s*.75} L${x+s*.4} ${y-s*.15} L${x-s*.4} ${y-s*.15}Z" fill="${c}"/></g>`}
@@ -1279,7 +1307,7 @@ function forest(w,h){
   let fl='';for(let i=0;i<26;i++){fl+=`<circle cx="${w*r(i+30)}" cy="${h*(.42+r(i+60)*.55)}" r="${3+r(i)*3}" fill="${['#ff7ab8','#ffd23f','#fff','#a88bff'][i%4]}"/>`}
   let ff='';for(let i=0;i<14;i++){ff+=`<circle class="ff" style="animation-delay:-${(r(i+7)*4).toFixed(2)}s" cx="${w*r(i+11)}" cy="${h*(.15+r(i+21)*.7)}" r="${3+r(i+3)*2}" fill="#fff59a"/>`}
   const P=Object.fromEntries(Object.entries(L).map(([k,[a,b]])=>[k,[a*w,b*h]]));
-  const path=`M${P['enhörning'][0]} ${P['enhörning'][1]} Q${(P['enhörning'][0]+P.katt[0])/2} ${h*.62} ${P.katt[0]} ${P.katt[1]} Q${(P.katt[0]+P.ekorre[0])/2} ${h*.62} ${P.ekorre[0]} ${P.ekorre[1]} Q${(P.ekorre[0]+P.papegoja[0])/2} ${h*.6} ${P.papegoja[0]} ${P.papegoja[1]} M${P.katt[0]} ${P.katt[1]} Q${w*.4} ${h*.75} ${P.hund[0]} ${P.hund[1]} M${P.katt[0]} ${P.katt[1]} Q${w*.6} ${h*.75} ${P.kanin[0]} ${P.kanin[1]} M${P.katt[0]} ${P.katt[1]} Q${w*(tall?.55:.47)} ${h*.72} ${P['rådjur'][0]} ${P['rådjur'][1]}`;
+  const path=`M${P['enhörning'][0]} ${P['enhörning'][1]} Q${(P['enhörning'][0]+P.katt[0])/2} ${h*.62} ${P.katt[0]} ${P.katt[1]} Q${(P.katt[0]+P.ekorre[0])/2} ${h*.62} ${P.ekorre[0]} ${P.ekorre[1]} Q${(P.ekorre[0]+P.papegoja[0])/2} ${h*.6} ${P.papegoja[0]} ${P.papegoja[1]} M${P.katt[0]} ${P.katt[1]} Q${w*.4} ${h*.75} ${P.hund[0]} ${P.hund[1]} M${P.katt[0]} ${P.katt[1]} Q${w*.6} ${h*.75} ${P.kanin[0]} ${P.kanin[1]} M${P.katt[0]} ${P.katt[1]} Q${w*(tall?.55:.47)} ${h*.72} ${P['rådjur'][0]} ${P['rådjur'][1]} M${P.kanin[0]} ${P.kanin[1]} Q${(P.kanin[0]+P.ren[0])/2} ${tall?h*.76:h*.93} ${P.ren[0]} ${P.ren[1]}`;
   const needK=neediest();
   // husen ritas bakifrån och fram (efter y), så att det som står längre ner hamnar framför
   const homes=KINDS.slice().sort((a,b)=>P[a.k][1]-P[b.k][1]).map(K=>{
@@ -1292,7 +1320,7 @@ function forest(w,h){
       const n=K.k===needK?worst(p):null;if(n)bub=`<g class="needb"><circle cx="${ax+s*.1}" cy="${y-s*sc*2-s*.12}" r="${s*.17}" fill="#fff" stroke="#ff4d6d" stroke-width="4"/><svg x="${ax+s*.1-s*.12}" y="${y-s*sc*2-s*.24}" width="${s*.24}" height="${s*.24}" viewBox="0 0 100 100">${NEEDIC[n]().replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg></g>`}
     // senaste vuxna (mamma/pappa) står alltid större än ungen bredvid huset
     const kids=(p&&p.gen)?`<g class="par${HIDE&&HIDE.k===K.k?' drag':''}" data-k="${K.k}"><svg x="${x-s*.46-s*.4}" y="${y-s*.8+s*.12}" width="${s*.8}" height="${s*.8}" viewBox="0 0 100 100">${ainner(K.k,(parOf(K.k)||{}).hue||0)}</svg></g>`:'';
-    return `<g class="home" data-k="${K.k}" data-y="${y}" role="button" aria-label="${esc(nm(K.k))}"><ellipse cx="${x}" cy="${y+4}" rx="${s*.7}" ry="${s*.12}" fill="#0000001a"/>${HOME[K.k](x,y,s)}${decorSvg(K.k,x,y,s)}${who}${bub}<rect x="${x-s*.7}" y="${y-s*1.3}" width="${s*1.4}" height="${s*1.4}" fill="transparent"/>${kids}</g>`;
+    return `<g class="home" data-k="${K.k}" data-y="${y}" role="button" aria-label="${esc(nm(K.k))}"><ellipse cx="${x}" cy="${y+4}" rx="${s*.7}" ry="${s*.12}" fill="#0000001a"/>${homeSvg(K.k,x,y,s)}${decorSvg(K.k,x,y,s)}${who}${bub}<rect x="${x-s*.7}" y="${y-s*1.3}" width="${s*1.4}" height="${s*1.4}" fill="transparent"/>${kids}</g>`;
   }).join('');
   const hideG=hideSvg(w,h,s,tall,P);
   return `<svg id="world" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">
@@ -1303,9 +1331,9 @@ function forest(w,h){
   <path d="M0 ${h*.3} Q${w*.15} ${h*.12} ${w*.3} ${h*.26} Q${w*.5} ${h*.08} ${w*.7} ${h*.24} Q${w*.85} ${h*.14} ${w} ${h*.26} V${h} H0Z" fill="#cdb8f5"/>
   ${back}
   <path d="M0 ${h*.36} Q${w*.5} ${h*.28} ${w} ${h*.36} V${h} H0Z" fill="url(#grG)"/>
-  ${tall?'':`<ellipse cx="${w*(tall?.5:.63)}" cy="${h*(tall?.68:.7)}" rx="${s*.55}" ry="${s*.16}" fill="#7fd3ff"/><ellipse cx="${w*(tall?.48:.61)}" cy="${h*(tall?.675:.695)}" rx="${s*.2}" ry="${s*.04}" fill="#fff" opacity=".6"/>`}
+  ${tall?'':`<ellipse cx="${w*(tall?.5:.525)}" cy="${h*(tall?.68:.7)}" rx="${s*.55}" ry="${s*.16}" fill="#7fd3ff"/><ellipse cx="${w*(tall?.48:.505)}" cy="${h*(tall?.675:.695)}" rx="${s*.2}" ry="${s*.04}" fill="#fff" opacity=".6"/>`}
   <path d="${path}" stroke="#f6e2b3" stroke-width="${s*.14}" fill="none" stroke-linecap="round" opacity=".9"/>
-  ${fl}${mush(w*.06,h*.7,s*.35)}${mush(w*.93,h*.95,s*.3)}${mush(w*(tall?.5:.64),h*.98,s*.25)}${tall?'':pine(w*.04,h*.98,s*1.1,'#2b8a63')+tree(w*.97,h*.72,s*.9,'#3aa57a')}
+  ${fl}${mush(w*.06,h*.7,s*.35)}${mush(w*.93,h*.95,s*.3)}${mush(w*(tall?.5:.64),h*.98,s*.25)}${tall?'':pine(w*.03,h*.99,s*1.1,'#2b8a63')}
   ${homes}${hideG}${ff}</svg><button class="wbook wabc" id="wabc" aria-label="Bokstavsboken"><b>Aa</b></button><button class="wbook walb" id="walb" aria-label="Familjealbum"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3" fill="#ffb347"/><rect x="5.5" y="6.5" width="13" height="11" rx="2" fill="#fff"/><circle cx="10" cy="11" r="2" fill="#ff7ab8"/><circle cx="14.5" cy="12" r="1.6" fill="#5fc2ff"/><path d="M7 17 q3-4 5 0 q2-3 5 0z" fill="#6cdc7a"/></svg></button><button class="wbook" id="wbook" aria-label="Klistermärkesbok"><svg viewBox="0 0 24 24"><path d="M5 3h11a3 3 0 0 1 3 3v15H7a2 2 0 0 1-2-2z" fill="#ff7ab8"/><path d="M5 19a2 2 0 0 1 2-2h12v4H7a2 2 0 0 1-2-2z" fill="#ffd6ea"/><path d="M12 6l1.2 2.5 2.8.4-2 2 .5 2.7L12 12.3 9.5 13.6l.5-2.7-2-2 2.8-.4z" fill="#ffd23f"/></svg><span>${nSticks()}</span></button>${S.extra?`<div class="extra">${GAMES.filter(g=>g.id!=='pet').map(g=>`<button class="game" data-g="${g.id}"><span class="ic" style="background:${g.bg}">${pic(g.ic)}</span>${g.name}</button>`).join('')}</div>`:''}`;
 }
 // ---------- överraskningar i skogen: dyker upp ibland och ger stjärnor ----------
@@ -1316,7 +1344,7 @@ const SURP=[
   {k:'kista',name:'en skattkista',svg:l=>`<rect x="14" y="44" width="72" height="44" rx="6" fill="#a0662f"/><path d="M14 46 Q14 22 50 22 Q86 22 86 46Z" fill="#c07a38"/><rect x="14" y="42" width="72" height="8" fill="#ffd23f"/><rect x="44" y="40" width="12" height="16" rx="3" fill="#ffd23f"/>${[24,50,76].map(x=>`<circle cx="${x}" cy="20" r="5" fill="#ffe34d"/>`).join('')}`},
   {k:'fjaril',name:'en fjäril',svg:l=>`<ellipse cx="32" cy="38" rx="20" ry="22" fill="#a88bff"/><ellipse cx="68" cy="38" rx="20" ry="22" fill="#a88bff"/><ellipse cx="34" cy="68" rx="14" ry="16" fill="#ff7ab8"/><ellipse cx="66" cy="68" rx="14" ry="16" fill="#ff7ab8"/><rect x="46" y="28" width="8" height="52" rx="4" fill="#1d2340"/><path d="M48 30 Q40 14 34 12 M52 30 Q60 14 66 12" stroke="#1d2340" stroke-width="2.5" fill="none"/>`}
 ];
-const SPOTS={wide:[[.6,.42],[.93,.78],[.36,.68],[.09,.62]],tall:[[.5,.45],[.07,.64],[.53,.93],[.93,.7]]};
+const SPOTS={wide:[[.6,.42],[.95,.68],[.3,.68],[.09,.62]],tall:[[.5,.45],[.07,.64],[.53,.93],[.93,.7]]};
 let surp=null;
 function surpMaybe(){
   if(surp)return;
@@ -1767,6 +1795,15 @@ const ROOM={
     <g fill="#8fd18a">${Array.from({length:12},(_,i)=>`<circle cx="${(i*131)%w}" cy="${h*.06+(i%3)*h*.05}" r="${h*.09}"/>`).join('')}</g>
     <rect y="${h*f}" width="${w}" height="${h}" fill="#7cc96b"/>${Array.from({length:8},(_,i)=>`<path d="M${w*(.05+i*.13)} ${h*f+8} q${-14} ${-Math.min(w,h)*.08} ${-30} ${-Math.min(w,h)*.06} M${w*(.05+i*.13)} ${h*f+8} q${14} ${-Math.min(w,h)*.08} ${30} ${-Math.min(w,h)*.06} M${w*(.05+i*.13)} ${h*f+8} v${-Math.min(w,h)*.1}" stroke="#3a9b4f" stroke-width="5" fill="none" stroke-linecap="round"/>`).join('')}
     ${Array.from({length:18},(_,i)=>`<circle cx="${(i*97)%w}" cy="${h*f+((i*61)%100)/100*h*(1-f)}" r="5" fill="${['#ff7ab8','#fff','#ffd23f'][i%3]}"/>`).join('')}`},
+  ren:{f:.66,bg:(w,h,f)=>{const m=Math.min(w,h);return `<rect width="${w}" height="${h}" fill="#b5794a"/>${Array.from({length:Math.ceil(h*f/34)},(_,i)=>`<path d="M0 ${i*34+17} H${w}" stroke="#9c6538" stroke-width="4"/>`).join('')}
+    <rect x="${w*.56}" y="${h*.14}" width="${w*.26}" height="${h*.3}" rx="8" fill="#cfe6ff" stroke="#fff" stroke-width="10"/><path d="M${w*.56} ${h*.4} Q${w*.65} ${h*.32} ${w*.72} ${h*.38} Q${w*.77} ${h*.34} ${w*.82} ${h*.37} V${h*.44} H${w*.56}Z" fill="#fff"/>
+    ${pine(w*.62,h*.4,m*.12,'#2b8a63')}${pine(w*.76,h*.41,m*.09,'#2b8a63')}${Array.from({length:9},(_,i)=>`<circle class="ff" style="animation-delay:-${i*.5}s" cx="${w*(.58+((i*37)%24)/100)}" cy="${h*(.17+((i*29)%20)/100)}" r="3" fill="#fff"/>`).join('')}
+    <path d="M${w*.69} ${h*.14} v${h*.3} M${w*.56} ${h*.29} h${w*.26}" stroke="#fff" stroke-width="7"/>
+    <rect x="${w*.06}" y="${h*f-m*.42}" width="${m*.36}" height="${m*.42}" fill="#9aa3b5"/><rect x="${w*.06-m*.03}" y="${h*f-m*.46}" width="${m*.42}" height="${m*.06}" fill="#7a8296"/>
+    <path d="M${w*.06+m*.08} ${h*f} V${h*f-m*.2} Q${w*.06+m*.18} ${h*f-m*.3} ${w*.06+m*.28} ${h*f-m*.2} V${h*f}Z" fill="#2b2f45"/>
+    <rect x="${w*.06+m*.1}" y="${h*f-m*.035}" width="${m*.16}" height="${m*.03}" rx="${m*.015}" fill="#7a4a1f"/>${[[.13,.07,'#ff8a1f'],[.23,.06,'#ff8a1f'],[.18,.09,'#ff5a1f'],[.18,.05,'#ffd23f']].map(([a,r,c])=>`<path class="ff" d="M${w*.06+m*a} ${h*f-m*.03} Q${w*.06+m*a-m*r} ${h*f-m*.03-m*r} ${w*.06+m*a} ${h*f-m*.03-m*r*2.6} Q${w*.06+m*a+m*r} ${h*f-m*.03-m*r} ${w*.06+m*a} ${h*f-m*.03}Z" fill="${c}"/>`).join('')}
+    <rect y="${h*f}" width="${w}" height="${h}" fill="#d9a06a"/>${Array.from({length:8},(_,i)=>`<path d="M0 ${h*f+i*h*.05} H${w}" stroke="#c48a55" stroke-width="3"/>`).join('')}
+    <ellipse cx="${w*.5}" cy="${h*(f+.17)}" rx="${w*.3}" ry="${h*.07}" fill="#c0392b"/><ellipse cx="${w*.5}" cy="${h*(f+.17)}" rx="${w*.24}" ry="${h*.05}" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="14 10"/>`}},
   'enhörning':{f:.66,bg:(w,h,f)=>`<defs><linearGradient id="uni" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9c4ff"/><stop offset="1" stop-color="#ffd6ef"/></linearGradient></defs><rect width="${w}" height="${h}" fill="url(#uni)"/>
     ${['#ff5a5a','#ffb347','#ffe34d','#6cdc7a','#5fc2ff','#a88bff'].map((c,i)=>`<path d="M${w*.1+i*14} ${h*f} A${w*.4-i*14} ${h*.5-i*14} 0 0 1 ${w*.9-i*14} ${h*f}" stroke="${c}" stroke-width="14" fill="none" opacity=".8"/>`).join('')}
     <g fill="#fff">${Array.from({length:Math.ceil(w/70)+1},(_,i)=>`<circle cx="${i*70}" cy="${h*f+20}" r="${45+(i%3)*12}"/>`).join('')}</g><rect y="${h*f+30}" width="${w}" height="${h}" fill="#fff"/>
@@ -1774,16 +1811,20 @@ const ROOM={
 };
 // pyntplatser i rummet: [x, y] som andel av bredd/höjd (y = där saken står)
 const SLOTS={
-  katt:{blommor:[.82,.47],flaggor:[.5,.24],garn:[.3,.86],lykta:[.08,.66]},
-  hund:{skal:[.18,.88],staket:[.75,.62],flaggor:[.5,.24],kudde:[.62,.9]},
-  kanin:{morot:[.8,.86],svamp:[.12,.8],blommor:[.5,.64],lykta:[.9,.66]},
-  papegoja:{gunga:[.78,.42],lyktor:[.5,.06],blommor:[.15,.92],flaggor:[.5,.6]},
-  ekorre:{ekollon:[.2,.9],svamp:[.85,.88],flaggor:[.5,.5],lykta:[.1,.72]},
-  'rådjur':{svamp:[.86,.86],blommor:[.2,.9],flaggor:[.5,.24],lykta:[.1,.7]},
-  'enhörning':{stjarnor:[.5,.1],kristall:[.85,.8],moln:[.2,.9],hjartan:[.15,.35]}
+  katt:{blommor:[.82,.47],flaggor:[.5,.24],garn:[.3,.86],lykta:[.08,.66],regnbage:[.3,.4]},
+  hund:{skal:[.18,.88],staket:[.75,.62],flaggor:[.5,.24],kudde:[.62,.9],regnbage:[.5,.42]},
+  kanin:{morot:[.8,.86],svamp:[.12,.8],blommor:[.5,.64],lykta:[.9,.66],regnbage:[.5,.36]},
+  papegoja:{gunga:[.78,.42],lyktor:[.5,.06],blommor:[.15,.92],flaggor:[.5,.6],regnbage:[.82,.36]},
+  ekorre:{ekollon:[.2,.9],svamp:[.85,.88],flaggor:[.5,.5],lykta:[.1,.72],regnbage:[.85,.4]},
+  'rådjur':{svamp:[.86,.86],blommor:[.2,.9],flaggor:[.5,.24],lykta:[.1,.7],regnbage:[.5,.42]},
+  ren:{slade:[.78,.9],lavar:[.3,.9],flaggor:[.5,.08],lykta:[.93,.66],regnbage:[.32,.4]},
+  'enhörning':{stjarnor:[.5,.1],kristall:[.85,.8],moln:[.2,.9],hjartan:[.15,.35],regnbage:[.86,.5]}
 };
 // pyntet ritat i rummet, s = storlek i pixlar
 const ITEM={
+  regnbage:(x,y,s)=>RBC.map((c,i)=>`<path d="M${x-s*(.7-i*.08)} ${y} A${s*(.7-i*.08)} ${s*(.7-i*.08)} 0 0 1 ${x+s*(.7-i*.08)} ${y}" stroke="${c}" stroke-width="${s*.08}" fill="none"/>`).join('')+`<g fill="#fff"><circle cx="${x-s*.62}" cy="${y}" r="${s*.14}"/><circle cx="${x-s*.46}" cy="${y+s*.02}" r="${s*.11}"/><circle cx="${x+s*.62}" cy="${y}" r="${s*.14}"/><circle cx="${x+s*.46}" cy="${y+s*.02}" r="${s*.11}"/></g>`,
+  slade:(x,y,s)=>`<path d="M${x-s*.5} ${y-s*.22} h${s*.75} l${s*.12} ${-s*.35} h${-s*.2} l${-s*.1} ${s*.18} h${-s*.57}Z" fill="#e0453a"/><path d="M${x-s*.5} ${y-s*.22} h${s*.75}" stroke="#ffd23f" stroke-width="4"/><path d="M${x-s*.62} ${y} h${s*.95} q${s*.16} 0 ${s*.16} ${-s*.16}" stroke="#7a4a1f" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M${x-s*.35} ${y-s*.22} v${s*.22} M${x+s*.15} ${y-s*.22} v${s*.22}" stroke="#7a4a1f" stroke-width="5"/>`,
+  lavar:(x,y,s)=>`<path d="M${x-s*.45} ${y-s*.2} h${s*.9} l${-s*.1} ${s*.2} h${-s*.7}Z" fill="#8a5528"/>${[[-.28,-.28,.17],[0,-.34,.2],[.27,-.28,.16],[-.12,-.44,.13],[.14,-.46,.12]].map(([a,b,r],i)=>`<circle cx="${x+s*a}" cy="${y+s*b}" r="${s*r}" fill="${i%2?'#e8f0d6':'#cfdcae'}"/>`).join('')}`,
   ekollon:(x,y,s)=>[[-.3,0,1],[0,.02,1.2],[.3,0,1],[-.12,-.18,.9],[.16,-.17,.9]].map(([a,b,c])=>`<ellipse cx="${x+s*a}" cy="${y+s*b-s*.12*c}" rx="${s*.1*c}" ry="${s*.13*c}" fill="#a0662f"/><path d="M${x+s*a-s*.12*c} ${y+s*b-s*.2*c} q${s*.12*c} ${-s*.12*c} ${s*.24*c} 0Z" fill="#6b4426"/>`).join(''),
   blommor:(x,y,s)=>`<path d="M${x-s*.35} ${y-s*.25} h${s*.7} l${-s*.08} ${s*.25} h${-s*.54}Z" fill="#ff7a3d"/>${flowers(x,y-s*.25,s*2.2,['#ff7ab8','#fff','#a88bff','#ffd23f'])}`,
   flaggor:(x,y,s,w)=>bunting(w*.03,y,w*.97,y,s*1.4,['#ff4d6d','#ffd23f','#2b59ff','#43b05c','#a88bff']),
