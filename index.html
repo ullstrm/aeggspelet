@@ -361,7 +361,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-19_17:53"></script>
+<script src="pics.js?v=2026-12-19_18:57"></script>
 <script>
 {
 // ---------- data ----------
@@ -390,7 +390,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-19 17:53';
+const VERSION = '2026-12-19 18:57';
 const START = {};
 
 // ---------- state ----------
@@ -700,7 +700,7 @@ const CHANGELOG=[
     'Mamman eller pappan står lugnt vid sidan inne i huset.',
     'Sovtimer under kugghjulet: en vuxen väljer hur länge man får spela. När tiden är slut och man kommer ut i skogen blir det natt, alla djur och föräldrar sover i sina hus och det går inte att leka på en halvtimme. Där kan man också väcka djuren.',
     'När allt är grått en stund efter ett fel säger spelet ingenting om man trycker.',
-    'Nattens kurragömma: större yta att släppa mamman eller pappan på vid busken.',
+    'Nattens kurragömma: mamman eller pappan räknas som framme när antingen den eller fingret är nära rätt buske (lagom stor yta).',
     'Ruts idé: ägget ligger inne i djurets hus, med mamman eller pappan bredvid. Ägget vickar och knackar när man trycker på det, och ibland av sig självt.',
     'Pyntläget säger bara att stjärnorna inte räcker när man försöker köpa något.',
     'Ordet ben är utbytt mot ren, eftersom rösten läste det konstigt.',
@@ -1602,7 +1602,7 @@ function hideWire(draw){
       const cx=cx0+ev.clientX-sx,cy=cy0+ev.clientY-sy,tx=+hk.dataset.x,ty=+hk.dataset.y,d=Math.hypot(cx-tx,cy-ty);
       // generös släppyta: räcker att mamman/pappan eller fingret är nära busken, så länge det är den närmaste busken
       let fx=cx,fy=cy;try{const pt=svg.createSVGPoint();pt.x=ev.clientX;pt.y=ev.clientY;const q=pt.matrixTransform(svg.getScreenCTM().inverse());fx=q.x;fy=q.y}catch(e){}
-      const R=Math.max(bb.width*1.5,110),df=Math.hypot(fx-tx,fy-ty),dd=Math.min(d,df);
+      const R=Math.max(bb.width*.85,70),df=Math.hypot(fx-tx,fy-ty),dd=Math.min(d,df);
       const near=[...svg.querySelectorAll('.hidek,.nbush')].filter(b=>b.dataset.x).every(b=>b===hk||Math.min(Math.hypot(cx-b.dataset.x,cy-b.dataset.y),Math.hypot(fx-b.dataset.x,fy-b.dataset.y))>=dd);
       if(dd<R&&near){dragEnd=Date.now();hideFound(k,'par');draw();return}
       par.setAttribute('transform','');layer(0);const mvd=Math.hypot(ev.clientX-sx,ev.clientY-sy);if(mvd<12){const o=hideOf(k);if(o)hideHint(o);return}if(mvd>30)speak(rnd(['Inte här.|Leta mer!','Nej, inte där.','Hmm, var kan '+kidName(k)+' vara?']))};
