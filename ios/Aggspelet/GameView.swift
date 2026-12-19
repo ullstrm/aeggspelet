@@ -83,7 +83,7 @@ final class Bridge: NSObject, WKScriptMessageHandler, WKNavigationDelegate {
     }
 }
 
-final class Speech: NSObject, AVSpeechSynthesizerDelegate {
+final class Speech: NSObject, AVSpeechSynthesizerDelegate, @unchecked Sendable {
     private let synth = AVSpeechSynthesizer()
     private var ids: [ObjectIdentifier: Int] = [:]
     weak var web: WKWebView?
@@ -116,7 +116,7 @@ final class Speech: NSObject, AVSpeechSynthesizerDelegate {
         let u = AVSpeechUtterance(string: text)
         u.voice = voice
         // webbens hastighet 1 motsvarar ungefär iPadens normala hastighet
-        let r = Float(rate) * AVSpeechUtteranceDefaultRate
+        let r = Float(rate) * AVSpeechUtteranceDefaultSpeechRate
         u.rate = min(max(r, AVSpeechUtteranceMinimumSpeechRate), AVSpeechUtteranceMaximumSpeechRate)
         u.pitchMultiplier = Float(min(max(pitch, 0.5), 2.0))
         ids[ObjectIdentifier(u)] = id
