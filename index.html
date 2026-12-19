@@ -392,7 +392,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-19_21:47"></script>
+<script src="pics.js?v=2026-12-19_22:03"></script>
 <script>
 {
 // ---------- data ----------
@@ -421,7 +421,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-19 21:47';
+const VERSION = '2026-12-19 22:03';
 const START = {};
 
 // ---------- state ----------
@@ -613,8 +613,6 @@ document.addEventListener('click',e=>{const b=e.target.closest('.spk');if(!b)ret
 const soundPhrase=l=>{const w=WORDS[l][0][0];return `${nameOf(l)}. ${nameOf(l)}, som i ${w}.`};
 
 // ---------- ui helpers ----------
-function monster(cls=''){return `<div class="mon ${cls}" id="mon">${$('monTpl').innerHTML}</div>`}
-function monAnim(c){const m=$('mon');if(!m)return;m.classList.remove('eat','sad','happy');void m.offsetWidth;m.classList.add(c);setTimeout(()=>m.classList.remove(c),1100)}
 const sayIcon='<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z" fill="currentColor"/></svg>';
 function bubble(text,sayFn){return `<div class="bubble"><button class="say" id="sayBtn" aria-label="Lyssna igen">${sayIcon}</button><span id="btext">${text}</span></div>`}
 function dots(n,total){return `<div class="dots">${Array.from({length:total},(_,i)=>`<b class="${i<n?'ok':''}"></b>`).join('')}</div>`}
@@ -674,6 +672,15 @@ try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}ca
 const bkCode=()=>'AGG1:'+btoa(unescape(encodeURIComponent(JSON.stringify(S))));
 // ---------- ny version? (bara på GitHub-adressen) ----------
 let newV=null,askedV=null;
+// knappen under kugghjulet: fråga GitHub direkt (utan cache) om det finns en nyare version
+async function forceVersion(){const m=$('verMsg');if(!m)return;
+  if(!location.hostname.endsWith('github.io')||VERSION==='dev'){m.textContent='Det går bara att leta efter ny version i den riktiga appen.';return}
+  m.textContent='Letar …';
+  try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const d=await r.json();
+    if(d.version&&d.version!==VERSION){newV=d.version;askedV=null;askUpdate();return}
+    m.innerHTML=`Du har den senaste versionen (${esc(VERSION)}). <button class="linkbtn" id="verReload">Ladda om ändå</button>`;
+    $('verReload').onclick=()=>{save();location.replace(location.pathname+'?v='+Date.now())}}
+  catch(e){m.textContent='Det gick inte att nå GitHub. Är iPaden ansluten till internet?'}}
 async function checkVersion(){
   if(!location.hostname.endsWith('github.io')||VERSION==='dev')return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const d=await r.json();if(d.version&&d.version!==VERSION)newV=d.version}catch(e){}
@@ -749,6 +756,9 @@ const CHANGELOG=[
     'Inne i husen går alla syskon att ta hand om, inte bara ungen. De delar mätare och framsteg.',
     'Rita bokstaven: klotter räknas inte längre. Det mesta av strecket måste ligga på bokstaven, och ritar man alldeles för mycket eller mest utanför suddas det och man får försöka igen.',
     'I skogen syns ungen och ett syskon i taget, och syskonet byts var åttonde sekund. Får de inte plats bredvid huset står de framför det.',
+    'Sjön i skogen har flyttat till höger, så att ingen gång går över den. Ungarna får också stå längre ut till höger nu när Aa-knappen sitter till vänster.',
+    'Under kugghjulet finns knappen Leta efter ny version. Den frågar GitHub direkt, utan cache, och erbjuder omstart om det finns en nyare version.',
+    'De gamla minispelen är borttagna: Mata monstret, Första ljudet, den långa Bygg ordet och den gamla skärmen Välj ditt djur. Inget av dem gick att nå i spelet längre (bara de två första gick att testa under kugghjulet). Bokstavsboken (Aa) finns kvar.',
     'Hjälptexterna under Spel och utmaningar stämmer nu: ägget (fem gånger med vila) och nattleken i stället för den gamla kurragömman i skogen.',
     'Kurragömman på dagen (en unge som gömde sig bakom en buske eller i ett annat hus mitt på dagen) är borttagen. Nu gömmer sig ungarna bara i nattleken.',
     'Flyt i skogen: allt som rör sig (ungarna, syskonen, eldflugorna och ungarna som kikar ut på natten) ligger i ett eget lager som iPad kan flytta utan att rita om hela skogen. Skogen ritas bara om när något faktiskt har ändrats. Ungarna ställer sig framför huset om de annars skulle hamna i grannhusets förälder.',
@@ -940,109 +950,10 @@ const GAMES=[
   {id:'pet',name:'Äggjakten',ic:'_agg',bg:'#d9f2c4'}
 ];
 function home(){world()}
-// De första minispelen finns kvar och kan slås på under kugghjulet
-function oldHome(){
-  $('title').textContent='Bokstavsmonstret';
-  main.innerHTML=`${monster()}<div class="bubble"><span>Hej! Jag är hungrig på bokstäver!</span></div>
-  <div class="games">${GAMES.map(g=>`<button class="game" data-g="${g.id}"><span class="ic" style="background:${g.bg}">${pic(g.ic)}</span>${g.name}</button>`).join('')}</div>`;
-  main.querySelectorAll('.game').forEach(b=>b.onclick=()=>start(b.dataset.g));
-}
 function start(g){
   main.classList.remove('full');document.body.classList.remove('forest');
   $('title').textContent=GAMES.find(x=>x.id===g).name;
-  ({feed,first,build,book,pet})[g]();
-}
-
-// --- 1. Mata monstret: hör bokstaven, välj rätt kaka
-const ROUND=8;
-function feed(n=0){
-  if(n>=ROUND)return done('feed');
-  const t=pickLetter();
-  const opts=shuffle([t,...distract(t,S.scores[t]>=3?3:2)]);
-  const shown=Object.fromEntries(opts.map(l=>[l,show(l)]));
-  main.innerHTML=`${dots(n,ROUND)}${monster()}${bubble(`Vilken bokstav vill jag ha?`)}
-  <div class="opts">${opts.map(l=>`<div class="optw"><button class="cookie L" data-l="${l}" aria-label="${esc(shown[l])}">${esc(shown[l])}</button>${spk(l)}</div>`).join('')}</div>`;
-  const ask=()=>speak(`Ge mig bokstaven ${nameOf(t)}!|${nameOf(t)}, som i ${WORDS[t][0][0]}.`);
-  $('sayBtn').onclick=ask;ask();
-  let miss=false,lock=false;
-  main.querySelectorAll('.cookie').forEach(b=>b.onclick=async()=>{
-    if(lock||b.classList.contains('wrong'))return;
-    const l=b.dataset.l;
-    if(l===t){
-      lock=true;b.classList.add('right');monAnim('eat');
-      statRight(t,!miss,'feed');if(!miss){mark(t,true);S.stars++;save();setStars()}
-      await speak(`${rnd(PRAISE)}|${nameOf(t)}, som i ${WORDS[t][0][0]}.`);
-      feed(n+1);
-    }else{
-      statWrong(t,l,'feed',!miss);miss=true;mark(t,false);mark(l,false);b.classList.add('wrong');monAnim('sad');
-      speak(`Det där är bokstaven ${nameOf(l)}.|Jag vill ha bokstaven ${nameOf(t)}.`);
-    }
-  });
-}
-
-// --- 2. Första ljudet: bild + ord, välj första bokstaven
-function first(n=0){
-  if(n>=ROUND)return done('first');
-  const t=pickLetter(ABC.filter(l=>!'qwxz'.includes(l)));
-  const [w,pic]=rnd(WORDS[t]);
-  const opts=shuffle([t,...distract(t,2)]);
-  const shown=Object.fromEntries(opts.map(l=>[l,show(l)]));
-  main.innerHTML=`${dots(n,ROUND)}<div class="pic">${window.pic(w,pic)}</div>${bubble(`Vad börjar <b>${esc(w)}</b> på?`)}
-  <div class="opts">${opts.map(l=>`<div class="optw"><button class="cookie L" data-l="${l}">${esc(shown[l])}</button>${spk(l)}</div>`).join('')}</div>`;
-  const ask=()=>speak(`${w}.|Vad börjar ${w} på?`);
-  $('sayBtn').onclick=ask;ask();
-  let miss=false,lock=false;
-  main.querySelectorAll('.cookie').forEach(b=>b.onclick=async()=>{
-    if(lock||b.classList.contains('wrong'))return;
-    const l=b.dataset.l;
-    if(l===t){
-      lock=true;b.classList.add('right');
-      statRight(t,!miss,'first');if(!miss){mark(t,true);S.stars++;save();setStars()}
-      $('btext').innerHTML=`<span class="L">${esc(showPair(t))}</span> &nbsp;som i ${esc(w)}`;
-      await speak(`${rnd(PRAISE)}|${w} börjar på bokstaven ${nameOf(t)}.`);
-      first(n+1);
-    }else{
-      statWrong(t,l,'first',!miss);miss=true;mark(t,false);b.classList.add('wrong');
-      speak(`Det där är bokstaven ${nameOf(l)}.|Lyssna.|${w}.`);
-    }
-  });
-}
-
-// --- 3. Bygg ordet: tryck bokstäverna i rätt ordning
-let buildLevel=0;
-function build(n=0){
-  if(n>=6)return done('build');
-  const max=Math.min(BUILD.length,10+buildLevel*5);
-  const [w,pic]=rnd(BUILD.slice(0,max));
-  const letters=[...w];
-  const extra=buildLevel>0?distract(letters[0],1):[];
-  const UP=show('a')==='A';const cs=l=>UP?l.toUpperCase():l;
-  const tiles=shuffle([...letters,...extra]).map((l,i)=>({l,i,s:cs(l)}));
-  main.innerHTML=`${dots(n,6)}<div class="pic">${window.pic(w,pic)}</div>${bubble(`Bygg <b>${esc(cs(w))}</b>`)}
-  <div class="slots">${letters.map((_,i)=>`<div class="slot L ${i===0?'next':''}" id="sl${i}"></div>`).join('')}</div>
-  <div class="tiles">${tiles.map(t=>`<div class="optw"><button class="tile L" data-i="${t.i}" data-l="${t.l}">${esc(t.s)}</button>${spk(t.l)}</div>`).join('')}</div>`;
-  const ask=()=>speak(`${w}.|Bygg ordet ${w}.|${letters.map(nameOf).join('|')}`,{rate:.9,pause:450});
-  $('sayBtn').onclick=ask;ask();
-  let pos=0,miss=false;
-  main.querySelectorAll('.tile').forEach(b=>b.onclick=async()=>{
-    if(pos>=letters.length||b.classList.contains('used'))return;
-    const l=b.dataset.l;
-    if(l===letters[pos]){
-      b.classList.add('used');
-      const s=$('sl'+pos);s.textContent=cs(l);s.classList.add('on');s.classList.remove('next');
-      pos++; if(pos<letters.length)$('sl'+pos).classList.add('next');
-      if(pos===letters.length){
-        statWord(letters.join(''),!miss,'build');if(!miss){S.stars++;letters.forEach(x=>mark(x,true));setStars()}else save();
-        confetti();
-        await speak(`${nameOf(l)}.|${letters.map(nameOf).join('|')}|${w}!|${rnd(PRAISE)}`,{rate:.9,pause:400});
-        build(n+1);
-      }else speak(nameOf(l));
-    }else{
-      miss=true;coolDown();b.classList.add('wrong');setTimeout(()=>b.classList.remove('wrong'),450);
-      speak(`${nameOf(l)}.|Nej, vi behöver bokstaven ${nameOf(letters[pos])}.`);
-    }
-  });
-  tileDrag(main);
+  ({book})[g]();
 }
 
 // --- 4. Bokstavsboken: tryck och lyssna
@@ -1197,26 +1108,6 @@ function quiz(el,lead,ok,t0,fm){
 }
 function familyRow(){const f=petAll().family;return f.length?`<div class="fam">${f.map(k=>`<span>${window.pic(k)}</span>`).join('')}</div>`:''}
 
-function pet(){
-  const P=petState();
-  if(!P.kind)return petChoose();
-  if(P.stage==='hunt')return petHunt();
-  if(P.stage==='egg')return petEgg();
-  return petGrow();
-}
-function petChoose(){
-  const A=petAll();
-  const tag=K=>{const p=A.pets[K.k];if(!p)return '<em>Nytt ägg</em>';
-    if(p.stage==='grow')return `<span class="mini"><b style="width:${p.p/GROW*100}%"></b></span>`;
-    return '<em>Ägg</em>'};
-  const img=K=>{const p=A.pets[K.k];return p&&p.stage!=='grow'?eggSvg(K.k,p.stage==='egg'?Math.round(p.p/HATCH*4):0):window.pic(K.k)};
-  main.innerHTML=`<div class="bubble"><span>Välj ditt djur!</span></div>
-  <div class="choose">${KINDS.map(K=>`<button data-k="${K.k}"><span class="pic" style="width:100%">${img(K)}</span>${tag(K)}</button>`).join('')}</div>${familyRow()}
-  ${S.extra?`<div class="games">${GAMES.filter(g=>g.id!=='pet').map(g=>`<button class="game" data-g="${g.id}"><span class="ic" style="background:${g.bg}">${pic(g.ic)}</span>${g.name}</button>`).join('')}</div>`:''}`;
-  speak('Välj ditt djur!');
-  main.querySelectorAll('.choose button').forEach(b=>b.onclick=()=>{A.cur=b.dataset.k;save();pet()});
-  main.querySelectorAll('.game').forEach(b=>b.onclick=()=>start(b.dataset.g));
-}
 function petHunt(){
   const P=petState(),K=kindOf(P.kind);
   const t=pickLetter(ABC.filter(l=>!'qwxz'.includes(l)));
@@ -1235,56 +1126,6 @@ function petHunt(){
     else{statWrong(t,l,'petHunt',!miss);miss=true;mark(t,false);b.classList.add('wrong');speak(`Det ägget har bokstaven ${nameOf(l)}.|Vi letar efter bokstaven ${nameOf(t)}.`)}
   });
 }
-function petEgg(){
-  const P=petState(),K=kindOf(P.kind);
-  const cr=Math.min(4,Math.round(P.p/HATCH*4));
-  main.innerHTML=`<div class="nest"><div class="pic wob" style="width:clamp(100px,min(26vw,22vh),180px)">${eggSvg(P.kind,cr)}</div>${nestSvg}</div>
-  ${dots(P.p,HATCH)}<div id="qz" class="qz"></div>`;
-  if(P.p>=HATCH)return hatch();
-  const leads=['Värm ägget!','Sjung för ägget!','Ge ägget en kram!','Ägget rör sig!','Snart kläcks det!'];
-  quiz($('qz'),leads[P.p%leads.length],()=>{P.p++;save();petEgg()});
-}
-async function hatch(){
-  const P=petState(),K=kindOf(P.kind);
-  P.stage='grow';P.p=0;save();
-  confetti();
-  main.innerHTML=`<div class="pic" style="width:clamp(110px,28vw,200px);transform:scale(.6)">${window.pic(P.kind)}</div>
-  <div class="bubble"><span>Ägget kläcktes! Ta hand om ${esc(K.name)} så att den växer.</span></div>`;
-  await speak(`Titta!|Ägget kläcktes!|Ta hand om ${K.name} så att den växer.`);
-  petGrow();
-}
-function petGrow(){
-  const P=petState(),K=kindOf(P.kind);
-  const sc=(.55+.45*P.p/GROW).toFixed(2);
-  main.innerHTML=`<div class="petbox"><div class="pic" id="pp" style="width:clamp(110px,min(30vw,24vh),210px);transform:scale(${sc});animation:none">${window.pic(P.kind)}</div></div>
-  <div class="grow"><b style="width:${P.p/GROW*100}%"></b></div>
-  <div id="qz" class="qz"><div class="bubble"><span>Vad behöver ${esc(K.name)}?</span></div>
-  <div class="needs">${NEEDS.map(n=>`<button data-n="${n.id}"><span>${n.svg()}</span>${n.name}</button>`).join('')}</div></div>${familyRow()}`;
-  speak(`Vad behöver ${K.name}?|Mat, vatten eller lek?`);
-  $('pp').onclick=()=>{const e=$('pp').firstElementChild;e.classList.remove('happyhop');void e.offsetWidth;e.classList.add('happyhop');speak(rnd(['Det kittlas!','Jag gillar dig!','Mer bokstäver!','Vad mysigt!']))};
-  main.querySelectorAll('.needs button').forEach(b=>b.onclick=()=>{
-    const n=b.dataset.n;
-    const lead={mat:`${K.name} är hungrig!`,vatten:`${K.name} är törstig!`,lek:`${K.name} vill leka!`}[n];
-    quiz($('qz'),lead,async()=>{
-      P.p++;save();
-      if(P.p>=GROW){
-        petAll().family.push(P.kind);P.stage='egg';P.p=0;P.ep=0;save();confetti();
-        main.innerHTML=`<div class="pic" style="width:clamp(120px,30vw,220px)">${window.pic(P.kind)}</div><div class="nest"><div class="pic" style="width:clamp(70px,16vw,110px)">${eggSvg(P.kind)}</div>${nestSvg}</div>
-        <div class="bubble"><span>${esc(K.name[0].toUpperCase()+K.name.slice(1))} är vuxen och har blivit mamma! Här är ett nytt ägg.</span></div>
-        <div><button class="btn" id="goEgg">Ta hand om ägget</button><button class="btn alt" id="newKind">Välj nytt djur</button></div>`;
-        speak(`Titta!|${K.name} är vuxen och har blivit mamma!|Här är ett nytt ägg.`);
-        $('goEgg').onclick=petEgg;$('newKind').onclick=petChoose;
-        return;
-      }
-      // visa att djuret blir glatt: saken flyger till djuret, hjärtan och ett skutt
-      main.innerHTML=`<div class="petbox"><div class="pic" style="width:clamp(110px,min(30vw,24vh),210px);transform:scale(${sc});animation:none"><div class="happyhop">${window.pic(P.kind)}</div></div></div>
-        <div class="treat">${NEEDS.find(x=>x.id===n).svg()}</div><div class="hearts">${'<i>♥</i>'.repeat(5)}</div>`;
-      await speak(rnd({mat:['Så gott!','Tack för maten!'],vatten:['Tack, vad skönt!','Gott vatten!'],lek:['Vad roligt!','Mer lek, mer lek!']}[n])+(P.p%2===0?`|Titta, ${K.name} växer!`:''));
-      petGrow();
-    });
-  });
-}
-
 // ================= SKOGEN (Äggspelet) =================
 // Varje djur bor på en egen plats i skogen. Behoven (mat, lek, kel) sjunker med tiden.
 // Efter att ett behov fyllts håller det sig fullt i GRACE sekunder (20 min), sedan sjunker det till noll på 45, 40 och 35 minuter
@@ -1512,7 +1353,7 @@ function forest(w,h){
     const [x,y]=P[K.k], p=petOf(K.k);
     let who='', bub='', front=0;
     // gemensamt för ungar och syskon ute i skogen (ritas i ett eget lager ovanpå skogen)
-    const lim=Math.min(w-(y>h*.72?100:s*.08),...KINDS.filter(o=>o.k!==K.k&&P[o.k][0]>x&&Math.abs(P[o.k][1]-y)<s*.6).map(o=>P[o.k][0]-s*.9));
+    const lim=Math.min(w-s*.08,...KINDS.filter(o=>o.k!==K.k&&P[o.k][0]>x&&Math.abs(P[o.k][1]-y)<s*.6).map(o=>P[o.k][0]-s*.9));
     const box=(X,Y,S2)=>`left:${X.toFixed(1)}px;top:${Y.toFixed(1)}px;width:${S2.toFixed(1)}px;height:${S2.toFixed(1)}px`;
     const kid=(hue,cx,by,r,i)=>`<div class="wand fk" style="${box(cx-r,by-r*2,r*2)};--wx:${(s*(i?.05:.08)).toFixed(1)}px;animation-duration:${(11+i*1.7).toFixed(1)}s;animation-delay:-${((K.k.length*1.3+i*2.9)%11).toFixed(1)}s"><div class="bobber" style="animation-delay:-${(i*.7).toFixed(1)}s"><svg viewBox="0 0 100 100">${ainner(K.k,hue)}</svg></div></div>`;
     // syskonen: först till höger, sedan i rader framför huset
@@ -1551,7 +1392,7 @@ function forest(w,h){
   <path d="M0 ${h*.3} Q${w*.15} ${h*.12} ${w*.3} ${h*.26} Q${w*.5} ${h*.08} ${w*.7} ${h*.24} Q${w*.85} ${h*.14} ${w} ${h*.26} V${h} H0Z" fill="#cdb8f5"/>
   ${back}
   <path d="M0 ${h*.36} Q${w*.5} ${h*.28} ${w} ${h*.36} V${h} H0Z" fill="url(#grG)"/>
-  ${tall?'':`<ellipse cx="${w*(tall?.5:.525)}" cy="${h*(tall?.68:.7)}" rx="${s*.55}" ry="${s*.16}" fill="#7fd3ff"/><ellipse cx="${w*(tall?.48:.505)}" cy="${h*(tall?.675:.695)}" rx="${s*.2}" ry="${s*.04}" fill="#fff" opacity=".6"/>`}
+  ${tall?'':`<ellipse cx="${w*.695}" cy="${h*.665}" rx="${s*.55}" ry="${s*.16}" fill="#7fd3ff"/><ellipse cx="${w*.675}" cy="${h*.66}" rx="${s*.2}" ry="${s*.04}" fill="#fff" opacity=".6"/>`}
   <path d="${path}" stroke="#f6e2b3" stroke-width="${s*.14}" fill="none" stroke-linecap="round" opacity=".9"/>
   ${fl}${mush(w*.06,h*.7,s*.35)}${mush(w*.93,h*.95,s*.3)}${mush(w*(tall?.5:.64),h*.98,s*.25)}${tall?'':pine(w*.03,h*.99,s*1.1,'#2b8a63')}
   ${nightMode==='night'?`<rect width="${w}" height="${h}" fill="#1b2459" opacity=".55"/>${Array.from({length:30},(_,i)=>`<circle opacity="${(.5+r(i+40)*.5).toFixed(2)}" cx="${w*r(i+50)}" cy="${h*r(i+70)*.3}" r="${1.5+r(i+9)*2}" fill="#fff"/>`).join('')}<circle cx="${w*.12}" cy="${h*.1}" r="${s*.22}" fill="#fff6c2"/><circle cx="${w*.12+s*.09}" cy="${h*.1-s*.05}" r="${s*.2}" fill="#3a4378"/>`:''}
@@ -1649,7 +1490,7 @@ const nightOn=()=>nightMode&&S.night;
 // alla gömmor som gäller just nu: nattens, annars dagens vanliga kurragömma
 function hides(){if(bedOn())return [];return nightOn()?nightLeft():(HIDE?[HIDE]:[])}
 const hideOf=k=>hides().find(o=>o.k===k);
-const HSPOT={wide:[[.5,.65],[.75,.64],[.95,.64],[.29,.63]],tall:[[.93,.42],[.5,.79],[.5,.6],[.5,.42]]};
+const HSPOT={wide:[[.5,.65],[.7,.555],[.95,.64],[.29,.63]],tall:[[.93,.42],[.5,.79],[.5,.6],[.5,.42]]};
 function hideRoll(){
   // kurragömman på dagen är borttagen: nu gömmer sig ungarna bara i nattleken (window._hide finns kvar för tester)
   if(!window._dayHide){HIDE=null;INSIDE={};if(S.hs&&S.hs.hide){S.hs.hide=null;save()}return false}
@@ -2485,23 +2326,6 @@ function actAt(k,a){
   ({kel:petPat,lek:petPlay,mat:petFeed,ord:petWord})[a](k);
 }
 
-// --- klar med en runda
-function done(g){
-  if(TRY){confetti();return tryEnd()}
-  confetti();
-  S.seen++;save();
-  const earned=Math.floor(S.stars/5);
-  const newSticker=earned>0&&earned<=STICK.length?STICK[earned-1]:null;
-  // familjen firar (i stället för det gamla monstret): alla djur som växer just nu
-  const fam=KINDS.map(K=>K.k).filter(k=>{const p=petOf(k);return p&&p.stage==='grow'});
-  main.innerHTML=`<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">${(fam.length?fam:[petAll().cur||'katt']).slice(0,6).map(k=>`<div class="pic happyhop" style="width:clamp(70px,14vw,130px)">${apic(k,hueOf(k))}</div>`).join('')}</div><div class="bubble"><span>${g==='build'?'Vad många ord!':'Bra jobbat!'} Du har <b>${S.stars}</b> stjärnor.</span></div>
-
-  <div><button class="btn" id="again">Spela igen</button><button class="btn alt" id="toHome">Hem</button></div>`;
-  speak(`${g==='build'?'Vad många ord du byggde!':'Bra jobbat!'}|Familjen blev jätteglad!|Du har ${S.stars} stjärnor.${newSticker?'|Varje fem stjärnor ger ett klistermärke!':''}`);
-  if(g==='build')buildLevel=Math.min(4,buildLevel+1);
-  $('again').onclick=()=>start(g);$('toHome').onclick=home;
-}
-
 // ---------- vuxenläge ----------
 // ---- Spel och utmaningar: lista över alla spel, när de dyker upp, och testläge.
 // I testläget (TRY) ändras inte djurens mätare eller växande; stjärnor kan man fortfarande få.
@@ -2522,9 +2346,7 @@ const GLIST=[
     ['hide','Kurragömma','Hitta ungen bakom busken med rätt bokstav.','Knappen Leka.'],
     ['pat','Klappa','Klappa eller stryk djuret.','Knappen Klappa, och vid ägget.'],
     ['','Nattleken','Ungarna gömmer sig bakom buskar och i andras hus. Dra mamman eller pappan till rätt buske eller hus. I huset trycker man på bubblan med rätt bokstav.','När djuren vaknar efter sovtimern (bara om sovtimern är på).']]],
-  ['Gamla minispel',[
-    ['g:first','Första ljudet','Åtta rundor: bild och ord, välj första bokstaven.','Bara härifrån.'],
-    ['g:build','Bygg ordet (lång)','Åtta ord att bygga.','Bara härifrån.'],
+  ['Övrigt',[
     ['g:book','Bokstavsboken','Alla bokstäver med ord och ljud.','Aa-knappen i skogen.']]]
 ];
 function gamesMenu(){
@@ -2607,6 +2429,7 @@ function adult(){
   <p class="note">Bättre röst går att få genom att köra spelet i en egen liten iPad-app som skickar uppläsningen till iPadens riktiga talsyntes (då fungerar t.ex. Alva Premium). En sådan app finns som exempel i spelets källkod (mappen ios), men den måste byggas själv i Xcode på en Mac och kan inte delas ut till andra.${window.__aggNative?' <b>Du kör den appen just nu.</b>':''}</p>
   <p class="note">Talsyntesen läser bokstaven och ett exempelord (”M, som i mus”), inte det rena ljudet ”mmm”.</p>
   <p class="note" style="text-align:center;opacity:.7">Version ${VERSION}</p>
+  <p style="text-align:center"><button class="btn alt" id="verChk">Leta efter ny version</button></p><p class="note" id="verMsg" style="text-align:center"></p>
   <p style="text-align:center;margin-top:28px"><button class="linkbtn" id="reset">Radera alla framsteg …</button></p>
   </div><button class="btn" id="closeOv">Stäng</button>`;
   $('ov').classList.remove('hidden');
@@ -2640,6 +2463,7 @@ function adult(){
   $('infoB').onclick=info;
   $('reset').onclick=wipe;
   $('logB').onclick=changelog;
+  if($('verChk'))$('verChk').onclick=forceVersion;
   $('statB').onclick=statsView;
   $('closeOv').onclick=()=>{$('ov').classList.add('hidden');if($('world'))world()};
 }
