@@ -268,7 +268,7 @@ body.forest{background:linear-gradient(#ffc8ea,#c6e9ff 60%)}body.forest .sun{dis
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-19_12:23"></script>
+<script src="pics.js?v=2026-12-19_12:24"></script>
 <script>
 {
 // ---------- data ----------
@@ -297,7 +297,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-19 12:23';
+const VERSION = '2026-12-19 12:24';
 const START = {};
 
 // ---------- state ----------
@@ -460,6 +460,7 @@ function wipe(){
 const CHANGELOG=[
   ['19 december',[
     'Hem-knappen ligger uppe till vänster i hemskärmsappen.',
+    'Skogen pratar inte varje gång man kommer tillbaka, och säger olika saker.',
     'Bokstavsboken ligger i skogen (Aa-knappen) så man kan träna själv.',
     'Djuren får en egen färg när de kläcks.',
     'Ungefär var tionde minut dyker något spännande upp i skogen: en ballong, en present, en skattkista eller en fjäril. Tryck på den för att få stjärnor.',
@@ -1003,8 +1004,14 @@ function world(){
   window._wr=()=>{if(main.classList.contains('full'))draw()};window.addEventListener('resize',window._wr);
   clearInterval(window._wt);window._wt=setInterval(()=>{if(main.classList.contains('full')&&$('world'))draw()},20000);
   const needy=KINDS.map(K=>[K.k,worst(petOf(K.k))]).filter(x=>x[1]);
-  speak(needy.length?NEEDTXT[needy[0][1]](needy[0][0]):'Välkommen till skogen!|Tryck på ett hem.');
+  // pratar inte varje gång: första besöket hälsar, sedan bara ibland
+  const first=!worldSeen;worldSeen=true;
+  if(needy.length&&Math.random()<(first?1:.5))return speak(NEEDTXT[needy[0][1]](needy[0][0]));
+  if(first||Math.random()<.3)speak(rndNew(FOREST_SAY));
 }
+let worldSeen=false,lastSay='';
+const rndNew=a=>{let x;do{x=rnd(a)}while(a.length>1&&x===lastSay);lastSay=x;return x};
+const FOREST_SAY=['Välkommen till skogen!|Tryck på ett hem.','Hej igen!|Vem vill du hälsa på?','Vad fint det är i skogen idag.','Vilket djur vill du hälsa på?','Djuren har saknat dig!','Lyssna, fåglarna sjunger.|Vem vill du träffa?','Hej hej!|Tryck på ett hem.','Vad vill du göra nu?','Titta så många fina hem!'];
 
 // --- besök hemma hos ett djur
 function visit(k){
