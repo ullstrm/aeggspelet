@@ -331,7 +331,7 @@ body.forest{background:linear-gradient(#ffc8ea,#c6e9ff 60%)}body.forest .sun{dis
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-19_14:31"></script>
+<script src="pics.js?v=2026-12-19_14:35"></script>
 <script>
 {
 // ---------- data ----------
@@ -360,7 +360,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-19 14:31';
+const VERSION = '2026-12-19 14:35';
 const START = {};
 
 // ---------- state ----------
@@ -831,7 +831,7 @@ function build(n=0){
 function book(sel){
   const lv=l=>'★'.repeat(Math.min(5,S.scores[l]));
   main.innerHTML=`<div id="bigWrap"></div><div class="abc">${ABC.map(l=>`<button class="L" data-l="${l}">${l.toUpperCase()}${l}<i>${lv(l)}</i></button>`).join('')}</div>
-  <p class="booknote"><b>För vuxna:</b> Stjärnorna under bokstäverna visar hur säkert barnet kan varje bokstav, från ingen till fem. Ett rätt svar på första försöket ger en stjärna till, ett fel tar bort en. Bokstäver med få stjärnor kommer oftare i spelet, så de övas mest. De här stjärnorna är inte samma sak som stjärnorna man samlar uppe till höger och betalar pynt med.</p>`;
+  <p class="booknote"><b>För vuxna:</b> Stjärnorna under bokstäverna visar hur säkert barnet kan varje bokstav, från ingen till fem. Ett rätt svar på första försöket ger en stjärna till, ett fel tar bort en. Bokstäver med få stjärnor kommer oftare i spelet, så de övas mest. De här stjärnorna är inte samma sak som stjärnorna man samlar uppe till höger och betalar pynt med.<br><br><b>Bokstäver som valts bort i inställningarna</b> visas fortfarande här, och man kan trycka på dem. Men spelet frågar inte efter dem, så deras stjärnor står still tills de slås på igen. Det enda undantaget är namnbokstaven när en unge kläcks, eftersom namnet bestämmer bokstaven. Färgerna i inställningarna (rött till grönt) visar samma sak som stjärnorna här.</p>`;
   const pickB=l=>{
     statEv('b',l);
     const [w,pic]=rnd(WORDS[l]);
@@ -922,11 +922,11 @@ function petState(){const A=petAll(),k=A.cur;if(!k)return {kind:null};if(!A.pets
 
 // En liten bokstavsuppgift. Anropar ok() vid rätt svar.
 // var i ordet? korta ord där bokstaven bara finns en gång
-const posWords=t0=>BUILD.filter(([w])=>w.length>=2&&w.length<=4&&(t0?w.split(t0).length===2:true));
+const posOK=w=>[...w].filter(l=>w.split(l).length===2&&isOn(l));
+const posWords=t0=>BUILD.filter(([w])=>w.length>=2&&w.length<=4&&(t0?w.split(t0).length===2:posOK(w).length>0));
 function wordPos(el,lead,ok,t0){
   const c=posWords(t0);const [w,pc]=rnd(c);
-  const idx=[...w].map((l,i)=>i).filter(i=>w.split(w[i]).length===2);
-  const at=t0?w.indexOf(t0):rnd(idx),t=w[at];
+  const at=t0?w.indexOf(t0):w.indexOf(rnd(posOK(w))),t=w[at];
   el.innerHTML=`<div class="pic" style="width:clamp(80px,min(20vw,16vh),140px)">${window.pic(w,pc)}</div>
     ${bubble(`Var i ordet hör du <b class="L">${esc(show(t))}</b>?`)}
     <div class="slots">${[...w].map((l,i)=>`<button class="slot pos" data-i="${i}" aria-label="Ruta ${i+1}"></button>`).join('')}</div>`;
@@ -1953,7 +1953,7 @@ function adult(){
   <h3>Bokstäver (rött = övas mest, grönt = sitter)</h3>
   <div class="grid">${ABC.map(l=>`<div class="L" style="background:${col(S.scores[l])};text-align:center">${l.toUpperCase()}${l}</div>`).join('')}</div>
   <h3>Bokstäver att öva på</h3>
-  <p class="note">Tryck för att välja bort en bokstav. Överstrukna bokstäver kommer inte med i spelet.</p>
+  <p class="note">Tryck för att välja bort en bokstav. Överstrukna bokstäver frågas inte efter i spelet, men de syns fortfarande i Bokstavsboken och behåller sina stjärnor. Minst tre bokstäver behöver vara påslagna. Färgerna ovanför och stjärnorna i Bokstavsboken visar samma sak: hur säkert barnet kan bokstaven.</p>
   <div class="grid" id="offG">${ABC.map(l=>`<button class="L ${isOn(l)?'':'off'}" data-l="${l}">${l.toUpperCase()}${l}</button>`).join('')}</div>
   <div class="seg"><button id="allOn">Välj alla</button><button id="vowOff">Bara konsonanter</button><button id="consOff">Bara vokaler</button></div>
   <h3>Spel och utmaningar</h3>
