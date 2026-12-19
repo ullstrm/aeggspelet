@@ -272,6 +272,16 @@ body.forest{background:linear-gradient(#ffc8ea,#c6e9ff 60%)}body.forest .sun{dis
 .hbush{position:relative;width:28%;background:none;border:0;padding:0}
 .hbush svg{position:relative;z-index:1}
 .hbush .hl{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);z-index:2;background:#fff;border-radius:50%;width:1.7em;height:1.7em;line-height:1.7em;font-size:clamp(22px,4vw,34px);color:#1d2340;box-shadow:0 3px 0 #0002}
+.nbrow{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.nbi{position:relative;display:grid;place-items:center}
+.nbl{font-weight:700;color:var(--ink);opacity:0;transform:scale(.4);transition:opacity .3s,transform .3s}
+.nbi.shown .nbl{opacity:1;transform:none}
+.nbrow.all{gap:0}.nbrow.all .nbi{width:auto!important}
+.nbrow.all .nbl{color:var(--accent);animation:pulse .8s 2}
+.sbub.nbub{position:absolute;inset:0;animation:bob 2.4s ease-in-out infinite;cursor:pointer}
+.sbub.nbub.next{border-color:#ffd23f;box-shadow:0 0 0 5px #ffd23f66,0 0 18px #fff}
+.sbub.nbub.nope2{animation:shake .4s}
+.sbub.nbub.popped{pointer-events:none;animation:none}
 .sbub .L{color:#1d2340;font-weight:700;pointer-events:none;text-shadow:0 0 6px #fff}
 .hbush .hpet{position:absolute;left:20%;width:60%;bottom:30%;transition:transform .4s;transform:translateY(40%);opacity:0}
 .hbush.peek .hpet,.hbush.found .hpet{opacity:1;transform:translateY(-35%)}
@@ -394,7 +404,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-19_22:16"></script>
+<script src="pics.js?v=2026-12-19_22:22"></script>
 <script>
 {
 // ---------- data ----------
@@ -423,7 +433,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-19 22:16';
+const VERSION = '2026-12-19 22:22';
 const START = {};
 
 // ---------- state ----------
@@ -451,7 +461,7 @@ function demoFam(){const al=[];let t=1,h=0;const add=(k,name,g,par,tw)=>al.push(
   return {info:1,scores:{a:2,b:1,m:2,s:1},stars:30,decor:{},album:al,pet:{cur:'ren',family:al.map(a=>a.k),pets:{
     ren:{stage:'grow',p:7,gen:4,hue:200,name:'Lova',g:'f',tw:{name:'Malte',g:'m',hue:30},tw2:{name:'Nora',g:'f',hue:300},par:{name:'Kaja',g:'f',hue:(37*21)%360},need:nd,t:T},
     katt:{stage:'grow',p:3,gen:2,hue:120,name:'Tyra',g:'f',par:{name:'Siri',g:'f',hue:(37*20)%360},need:nd,t:T},
-    hund:{stage:'egg',p:2,gen:1,par:{name:'Bella',g:'f',hue:0},need:nd,t:T},
+    hund:{stage:'egg',p:3,gen:1,par:{name:'Bella',g:'f',hue:0},need:nd,t:T},
     kanin:{stage:'grow',p:2,gen:1,hue:250,name:'Molly',g:'f',par:{name:'Kim',g:'m',hue:H('Kim')},need:nd,t:T},
     papegoja:{stage:'grow',p:4,gen:1,hue:160,name:'Rio',g:'m',tw:{name:'Sol',g:'f',hue:60},par:{name:'Kiwi',g:'f',hue:H('Kiwi')},need:nd,t:T},
     'rådjur':{stage:'grow',p:5,gen:1,hue:20,name:'Hjort',g:'m',par:{name:'Bambi',g:'f',hue:H('Bambi')},need:{mat:25,lek:80,kel:80},t:T},
@@ -761,6 +771,7 @@ const CHANGELOG=[
     'Sjön i skogen har flyttat till höger, så att ingen gång går över den. Ungarna får också stå längre ut till höger nu när Aa-knappen sitter till vänster.',
     'Under kugghjulet finns knappen Leta efter ny version. Den frågar GitHub direkt, utan cache, och erbjuder omstart om det finns en nyare version.',
     'De gamla minispelen är borttagna: Mata monstret, Första ljudet, den långa Bygg ordet och den gamla skärmen Välj ditt djur. Inget av dem gick att nå i spelet längre (bara de två första gick att testa under kugghjulet). Bokstavsboken (Aa) finns kvar.',
+    'Nytt spel när en unge kläcks: namnet står i såpbubblor på rad. Man spräcker dem en i taget, och sen läses hela namnet upp. Det ersätter frågan om vilken bokstav namnet börjar på.',
     'Rutorna i Var i ordet-leken syns nu tydligt i husen, även på enhörningens molngolv.',
     'Ägget har en enklare regel: varje gång det vill ha omsorg kan man göra två saker innan det vilar. Högst en av dem får vara klapp eller sång (de blir gråa efteråt), bokstavslekarna går alltid.',
     'Hjälptexterna under Spel och utmaningar stämmer nu: ägget (fem gånger med vila) och nattleken i stället för den gamla kurragömman i skogen.',
@@ -1865,24 +1876,30 @@ async function hatchAt(k){
   if(P.tw2)await speak(`Titta!|Ägget kläcktes!|Det kom tre ungar!|Trillingar!|De heter ${P.name}, ${P.tw.name} och ${P.tw2.name}.`);
   else if(P.tw)await speak(`Titta!|Ägget kläcktes!|Det kom två ungar!|Tvillingar!|De heter ${P.name} och ${P.tw.name}.`);
   else await speak(`Titta!|Ägget kläcktes!|${P.g==='m'?'Han':'Hon'} heter ${P.name}.|${P.hue===RB?'Titta!|'+pron(P.g)+' är regnbågsfärgad!':rnd(['Vilken fin färg!','Så fin färg '+pron(P.g)+' fick!','Titta vilken färg!'])}`);
-  // ungen får sitt namn: barnet väljer namnets första bokstav (tvillingar en i taget)
+  // ungen får sitt namn: barnet spräcker en såpbubbla per bokstav, i ordning (tvillingar en i taget)
   const kids=[{name:P.name,hue:P.hue},...[P.tw,P.tw2].filter(Boolean).map(t=>({name:t.name,hue:t.hue}))];
-  for(const c of kids)if($('world')==null&&ABC.includes(c.name[0].toLowerCase()))await nameLetter(k,c);
+  for(const c of kids)if($('world')==null&&c.name)await nameBubbles(k,c);
   homeAt(k);
 }
-function nameLetter(k,c){return new Promise(res=>{
-  const t=c.name[0].toLowerCase(),opts=shuffle([t,...distract(t,2)]),sh=Object.fromEntries(opts.map(l=>[l,show(l)]));
-  main.innerHTML=`<div class="pic" style="width:clamp(110px,26vw,190px)"><div style="transform:scale(.85)">${apic(k,c.hue)}</div></div>
-    ${bubble(`Vad börjar <b>${esc(c.name)}</b> på?`)}
-    <div class="opts">${opts.map(l=>`<div class="optw"><button class="cookie L" data-l="${l}">${esc(sh[l])}</button>${spk(l)}</div>`).join('')}</div>`;
-  const ask=()=>speak(`${c.name}.|Vad börjar ${c.name} på?`);
+function nameBubbles(k,c){return new Promise(res=>{
+  // en bubbla per bokstav i namnet. Bara nästa bubbla går att spräcka, så det går inte att göra fel.
+  const ch=[...c.name],n=ch.length,W=Math.max(300,main.getBoundingClientRect().width),sz=Math.round(Math.max(54,Math.min(120,(W-30)/n-14)));
+  main.innerHTML=`<div class="pic" style="width:clamp(110px,24vw,180px)"><div style="transform:scale(.85)">${apic(k,c.hue)}</div></div>
+    ${bubble('Spräck bubblorna en i taget!')}
+    <div class="nbrow">${ch.map((l,i)=>`<div class="nbi" style="width:${sz}px;height:${sz}px"><span class="nbl" style="font-size:${sz*.62}px">${esc(l)}</span>${/\p{L}/u.test(l)?`<button class="sbub nbub" data-i="${i}" style="width:${sz}px;height:${sz}px;font-size:${sz*.45}px;animation-delay:-${i*.37}s" aria-label="Bubbla ${i+1}"></button>`:''}</div>`).join('')}</div>`;
+  const bs=[...main.querySelectorAll('.nbub')];let at=0,busy=false;
+  const mark=()=>bs.forEach((b,i)=>b.classList.toggle('next',i===at));mark();
+  const ask=()=>speak(`${c.name}.|Spräck bubblorna en i taget, så får du se hur ${c.name} skrivs.`);
   main.querySelector('#sayBtn').onclick=ask;ask();
-  let miss=false,lock=false;
-  main.querySelectorAll('.cookie').forEach(b=>b.onclick=async()=>{
-    if(lock||b.classList.contains('wrong'))return;const l=b.dataset.l;
-    if(l===t){lock=true;b.classList.add('right');statRight(t,!miss,'namn');if(!miss){mark(t,true);S.stars++;setStars()}save();
-      await speak(`${rnd(PRAISE)}|${c.name} börjar på bokstaven ${nameOf(t)}.`);res()}
-    else{statWrong(t,l,'namn',!miss);miss=true;mark(t,false);b.classList.add('wrong');speak(`Det där är bokstaven ${nameOf(l)}.|Lyssna.|${c.name}.`)}
+  bs.forEach((b,i)=>b.onpointerdown=async e=>{e.preventDefault();if(busy)return;
+    if(i!==at){const nb=bs[at];nb.classList.remove('nope2');void nb.offsetWidth;nb.classList.add('nope2');tock();return}
+    b.classList.add('popped');b.parentNode.classList.add('shown');heartsAt(e.clientX,e.clientY);at++;mark();
+    const l=ch[+b.dataset.i];
+    if(at<bs.length){speak(nameOf(l));return}
+    busy=true;await speak(nameOf(l));await new Promise(r=>setTimeout(r,350));
+    main.querySelector('.nbrow').classList.add('all');$('btext').innerHTML=`<b>${esc(c.name)}</b>!`;
+    main.querySelector('#sayBtn').onclick=()=>speak(c.name);
+    await speak(`${c.name}!|${rnd(PRAISE)}`);setTimeout(res,600);
   });
 })}
 // gnugga/klappa: dra eller tryck på saken, hjärtan dyker upp
@@ -2345,7 +2362,7 @@ const GLIST=[
     ['food','Mata: något som börjar på …','Man ser en bokstav och väljer maten som börjar på den.','När man trycker Mata (ibland blir det i stället en av de tre översta).'],
     ['word','Bygg ordet','Man bygger ett kort ord med bokstavsbrickor.','Knappen Bokstäver hos ett djur som växer.'],
     ['trace','Rita bokstaven','Man följer bokstaven med fingret.','Knappen Rita vid ägget.'],
-    ['name','Namnbokstaven','Man väljer vilken bokstav ungens namn börjar på.','När en unge kläcks.'],
+    ['name','Namnbubblorna','Ungens namn står i såpbubblor på rad. Man spräcker dem en i taget i ordning, och sen läses hela namnet upp. Man kan inte göra fel.','När en unge kläcks.'],
     ['','Hitta ägget','Man letar upp ägget bakom rätt bokstav.','När ett nytt ägg ska hittas.']]],
   ['Lekar',[
     ['ball','Bollen','Fånga bollen sex gånger.','Knappen Leka (slumpas, aldrig samma två gånger i rad).'],
@@ -2386,7 +2403,7 @@ function tryGame(g){
   const qz=$('qz'),back=()=>tryEnd();
   ({hear:()=>quiz(qz,'',back,null,'hear'),first:()=>quiz(qz,'',back,null,'first'),pos:()=>quiz(qz,'',back,null,'pos'),
     food:()=>petFeed(k),word:()=>petWord(k),trace:()=>traceLetter(qz,'Rita bokstaven!',back),
-    name:()=>nameLetter(k,{name:newName().name,hue:hueOf(k)}).then(back),
+    name:()=>nameBubbles(k,{name:newName().name,hue:hueOf(k)}).then(back),
     ball:()=>petBall(k),bubbles:()=>petBubbles(k),hide:()=>petHide(k),pat:()=>petPat(k)})[g]();
 }
 function adult(){
