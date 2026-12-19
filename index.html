@@ -380,7 +380,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-19_20:26"></script>
+<script src="pics.js?v=2026-12-19_20:38"></script>
 <script>
 {
 // ---------- data ----------
@@ -409,7 +409,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-19 20:26';
+const VERSION = '2026-12-19 20:38';
 const START = {};
 
 // ---------- state ----------
@@ -723,6 +723,9 @@ const CHANGELOG=[
     'Ägget: mätaren medan ägget vilar börjar där den är i stället för att rusa från noll, och ägget säger inte längre schh.',
     'Valet av vem som lägger nästa ägg går att trycka på först efter två sekunder, så att man inte väljer av misstag.',
     'Inne i husen går alla syskon att ta hand om, inte bara ungen. De delar mätare och framsteg.',
+    'Rita bokstaven: klotter räknas inte längre. Det mesta av strecket måste ligga på bokstaven, och ritar man alldeles för mycket eller mest utanför suddas det och man får försöka igen.',
+    'I skogen syns ungen och ett syskon i taget, och syskonet byts ungefär varje minut. Får de inte plats bredvid huset står de framför det.',
+    'Byter man sovtimer mitt i nattleken börjar den nya timern räkna först när solen gått upp.',
     'Ägget ligger i boet inne i huset, med mamman eller pappan och syskonen runt omkring. Man trycker på ägget för att ta hand om det, och medan det vilar sover det i boet. I skogen visas ett ägg i bubblan när ett ägg vill ha omsorg, och det går före djurens behov.',
     'På natten sover äggen också: de går inte att ta hand om, och man letar inte nya ägg förrän solen har gått upp.',
     'Slutar en mening på "bokstaven r" säger rösten bokstaven en gång till för sig själv: "bokstaven r. r."',
@@ -1460,21 +1463,24 @@ function forest(w,h){
   // husen ritas bakifrån och fram (efter y), så att det som står längre ner hamnar framför
   const homes=KINDS.slice().sort((a,b)=>P[a.k][1]-P[b.k][1]).map(K=>{
     const [x,y]=P[K.k], p=petOf(K.k);
-    let who='', bub='';
+    let who='', bub='', front=0;
     if(!p||p.stage==='hunt')who=`<g class="spark"><circle cx="${x}" cy="${y-s*.25}" r="${s*.18}" fill="#fff" opacity=".85"/><text x="${x}" y="${y-s*.16}" text-anchor="middle" font-size="${s*.26}" font-family="Fredoka,sans-serif" font-weight="700" fill="#9b7bff">?</text></g>`;
     else if(p.stage==='egg'){const rdy=!eggWait(p)&&!bedOn()&&nightMode!=='night';who=`<g class="${rdy?'eggw':''}"><svg x="${x-s*.22}" y="${y-s*.5}" width="${s*.44}" height="${s*.44}" viewBox="0 0 100 100">${eggSvg(K.k,Math.round(p.p/HATCH*4)).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg></g>`;
       // ägget vill ha omsorg: ett hjärta i en bubbla, som när djuren behöver något
       if(rdy&&K.k===eggK)bub=`<g class="needb"><circle cx="${x+s*.2}" cy="${y-s*.58}" r="${s*.15}" fill="#fff" stroke="#ff4d6d" stroke-width="4"/><svg x="${x+s*.2-s*.1}" y="${y-s*.68}" width="${s*.2}" height="${s*.2}" viewBox="0 0 100 100">${eggSvg(K.k,0).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg></g>`;
       else who+=`<text class="ff" x="${x+s*.24}" y="${y-s*.46}" text-anchor="middle" font-size="${s*.18}">💤</text>`}
     else if(bedOn()||hideOf(K.k)||INSIDE[K.k]||nightMode==='night'){who=bedOn()||INSIDE[K.k]||(nightMode==='night'&&!hideOf(K.k))?`<text class="ff" x="${x+s*.3}" y="${y-s*.3}" text-anchor="middle" font-size="${s*.22}">💤</text>`:''}
-    else{const par=p.gen>0,sc=par?.17+.11*Math.min(1,p.p/GROWW):.24+.18*Math.min(1,p.p/GROWW),ax=x+s*.42;who=`<g class="bobber"><svg x="${ax-s*sc}" y="${y-s*sc*2+s*.12}" width="${s*sc*2}" height="${s*sc*2}" viewBox="0 0 100 100">${ainner(K.k,p.hue)}</svg></g>`
+    else{const par=p.gen>0,sibs=[p.tw,p.tw2,...homeSibs(K.k)].filter(Boolean);let sc=par?.17+.11*Math.min(1,p.p/GROWW):.24+.18*Math.min(1,p.p/GROWW),ax=x+s*.42,yy=y;
       // ett syskon (tvilling eller storasyskon i huset) står bredvid, och byts ut ibland om det finns fler
-      const sibs=[p.tw,p.tw2,...homeSibs(K.k)].filter(Boolean);
-      if(sibs.length){const sb=sibs[Math.floor(Date.now()/50000+K.k.length)%sibs.length],sc2=sc*.82,bx=ax+s*sc+s*sc2*.7;who=`<g class="bobber sib2" style="animation-delay:-1.3s"><svg x="${bx-s*sc2}" y="${y-s*sc2*2+s*.14}" width="${s*sc2*2}" height="${s*sc2*2}" viewBox="0 0 100 100">${ainner(K.k,sb.hue||0)}</svg></g>`+who}
-      const n=K.k===needK?worst(p):null;if(n)bub=`<g class="needb"><circle cx="${ax+s*.1}" cy="${y-s*sc*2-s*.12}" r="${s*.17}" fill="#fff" stroke="#ff4d6d" stroke-width="4"/><svg x="${ax+s*.1-s*.12}" y="${y-s*sc*2-s*.24}" width="${s*.24}" height="${s*.24}" viewBox="0 0 100 100">${NEEDIC[n]().replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg></g>`}
+      const need=()=>s*sc+(sibs.length?s*sc*.82*1.55:0);
+      // får de inte plats till höger (huset längst ut, eller bokstavsknappen i hörnet), så står de lite mindre framför huset i stället
+      const lim=w-(y>h*.72?100:s*.08);if(ax+need()>lim){sc*=.85;ax=Math.min(x-s*.2,lim-need());yy=y+s*.18;front=1}
+      who=`<g class="bobber"><svg x="${ax-s*sc}" y="${yy-s*sc*2+s*.12}" width="${s*sc*2}" height="${s*sc*2}" viewBox="0 0 100 100">${ainner(K.k,p.hue)}</svg></g>`;
+      if(sibs.length){const sb=sibs[Math.floor(Date.now()/50000+K.k.length)%sibs.length],sc2=sc*.82,bx=ax+s*sc+s*sc2*.7;who=`<g class="bobber sib2" style="animation-delay:-1.3s"><svg x="${bx-s*sc2}" y="${yy-s*sc2*2+s*.14}" width="${s*sc2*2}" height="${s*sc2*2}" viewBox="0 0 100 100">${ainner(K.k,sb.hue||0)}</svg></g>`+who}
+      const n=K.k===needK?worst(p):null;if(n)bub=`<g class="needb"><circle cx="${ax+s*.1}" cy="${yy-s*sc*2-s*.12}" r="${s*.17}" fill="#fff" stroke="#ff4d6d" stroke-width="4"/><svg x="${ax+s*.1-s*.12}" y="${yy-s*sc*2-s*.24}" width="${s*.24}" height="${s*.24}" viewBox="0 0 100 100">${NEEDIC[n]().replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg></g>`}
     // senaste vuxna (mamma/pappa) står alltid större än ungen bredvid huset
     const kids=(p&&p.gen&&!bedOn())?`<g class="par${hideOf(K.k)?' drag':''}" data-k="${K.k}"><svg x="${x-s*.46-s*.4}" y="${y-s*.8+s*.12}" width="${s*.8}" height="${s*.8}" viewBox="0 0 100 100">${ainner(K.k,(parOf(K.k)||{}).hue||0)}</svg></g>`:'';
-    return `<g class="home" data-k="${K.k}" data-y="${y}" role="button" aria-label="${esc(nm(K.k))}"><ellipse cx="${x}" cy="${y+4}" rx="${s*.7}" ry="${s*.12}" fill="#0000001a"/>${homeSvg(K.k,x,y,s)}${decorSvg(K.k,x,y,s)}${who}${bub}<rect x="${x-s*.7}" y="${y-s*(HITH[K.k]||1.05)}" width="${s*1.4}" height="${s*((HITH[K.k]||1.05)+.1)}" fill="transparent"/>${kids}</g>`;
+    return `<g class="home" data-k="${K.k}" data-y="${y}" role="button" aria-label="${esc(nm(K.k))}"><ellipse cx="${x}" cy="${y+4}" rx="${s*.7}" ry="${s*.12}" fill="#0000001a"/>${homeSvg(K.k,x,y,s)}${decorSvg(K.k,x,y,s)}${front?'':who+bub}<rect x="${x-s*.7}" y="${y-s*(HITH[K.k]||1.05)}" width="${s*1.4}" height="${s*((HITH[K.k]||1.05)+.1)}" fill="transparent"/>${kids}${front?who+bub:''}</g>`;
   }).join('');
   const hideG=hideSvg(w,h,s,tall,P);
   return `<svg id="world" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">
@@ -1550,7 +1556,7 @@ function bedClock(){const hand=(d,cls)=>{const h=d.getHours()%12+d.getMinutes()/
 function bedSay(){return speak(`Alla djuren sover.|Vi kan leka igen ${bedLeft()}.`)}
 function playTick(){if(document.hidden||window._noBed)return;const t=Date.now();
   if(!S.pt||t-S.pt.l>PTGAP)S.pt={s:Math.max(t,S.pt&&S.pt.l>t?S.pt.l:0),l:t};else S.pt.l=Math.max(S.pt.l,t);
-  if(S.sleepT&&!bedOn()&&!S.bedDue&&S.pt.s<=t&&t-S.pt.s>=S.sleepT*60000)S.bedDue=1;
+  if(S.sleepT&&!bedOn()&&!S.bedDue&&!(S.night&&!S.night.done)&&S.pt.s<=t&&t-S.pt.s>=S.sleepT*60000)S.bedDue=1;
   save()}
 // anropas från skogen: är tiden slut så somnar alla nu
 function bedStart(){if(!S.bedDue||!S.sleepT||window._noBed||bedOn())return;const t=Date.now();S.bedDue=0;S.bed=t+bedLen();S.bedWake=1;S.pt={s:S.bed,l:S.bed};save()}
@@ -1794,7 +1800,7 @@ function eggAt(k){
 // rita bokstaven: följ den ljusa bokstaven med fingret. Klart när det mesta av bokstaven är täckt
 // och det mesta man ritat ligger på bokstaven (så att klotter överallt inte räknas).
 function traceLetter(el,lead,ok){
-  const l=pickLetter(ABC.filter(x=>!'qwxz'.includes(x))),L=show(l),[w]=rnd(WORDS[l]);
+  const l=window._trL||pickLetter(ABC.filter(x=>!'qwxz'.includes(x))),L=show(l),[w]=rnd(WORDS[l]);
   const sz=Math.round(Math.min(innerWidth*.8,innerHeight*.42,420));
   el.innerHTML=`${bubble('Rita <b>'+esc(L)+'</b> med fingret!')}<div class="trace" style="width:${sz}px;height:${sz}px"><canvas id="trC" width="${sz*2}" height="${sz*2}" style="width:${sz}px;height:${sz}px"></canvas></div><button class="btn alt" id="trClr">Börja om</button>`;
   const ask=()=>speak(`${lead}|Rita bokstaven ${nameOf(l)}.|${nameOf(l)}, som i ${w}.`);el.querySelector('#sayBtn').onclick=ask;ask();
@@ -1804,23 +1810,31 @@ function traceLetter(el,lead,ok){
   o.fillStyle='#000';o.font=`700 ${W*.78}px Andika, sans-serif`;o.textAlign='center';o.textBaseline='middle';o.fillText(L,W/2,W*.54);
   const px=o.getImageData(0,0,W,W).data,tgt=[];const st=Math.max(4,Math.round(W/60));
   for(let y=0;y<W;y+=st)for(let x=0;x<W;x+=st)if(px[(y*W+x)*4+3]>128)tgt.push([x,y]);
-  const R=W*.06,pts=[];let done=false,drawing=false,last=null;
+  // bokstaven lite förstorad: en punkt räknas som "på bokstaven" om den ligger här inne
+  const dil=document.createElement('canvas');dil.width=dil.height=W;const dg=dil.getContext('2d');dg.font=o.font;dg.textAlign='center';dg.textBaseline='middle';dg.lineWidth=W*.07;dg.lineJoin='round';dg.fillText(L,W/2,W*.54);dg.strokeText(L,W/2,W*.54);
+  const dpx=dg.getImageData(0,0,W,W).data,onL=([a,b])=>{a=Math.round(a);b=Math.round(b);return a>=0&&b>=0&&a<W&&b<W&&dpx[(b*W+a)*4+3]>128};
+  // ungefär hur långt det är att rita bokstaven en gång (yta delat med strecktjocklek)
+  const LEN=tgt.length*st*st/(W*.12);
+  const R=W*.06,pts=[];let done=false,drawing=false,last=null,ink=0;
   const paint=()=>{g.clearRect(0,0,W,W);g.globalAlpha=1;g.fillStyle='#e7e2ff';g.font=o.font;g.textAlign='center';g.textBaseline='middle';g.fillText(L,W/2,W*.54);
     g.setLineDash([W*.02,W*.02]);g.lineWidth=W*.008;g.strokeStyle='#b7a6f5';g.strokeText(L,W/2,W*.54);g.setLineDash([])};
   paint();g.lineCap=g.lineJoin='round';
   const pos=e=>{const r=c.getBoundingClientRect();return [(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*W/r.height]};
   const check=()=>{if(done||pts.length<8||!document.body.contains(c))return;
     let cov=0;for(const [x,y] of tgt){for(const [a,b] of pts){if((a-x)*(a-x)+(b-y)*(b-y)<R*R){cov++;break}}}
-    let on=0;for(const [a,b] of pts){if(tgt.some(([x,y])=>(a-x)*(a-x)+(b-y)*(b-y)<(R*1.4)**2))on++}
-    if(cov/tgt.length>.72&&on/pts.length>.6){done=true;statRight(l,true,'trace');mark(l,true);S.stars++;save();setStars();confetti();
-      speak(`${rnd(PRAISE)}|Du ritade bokstaven ${nameOf(l)}!|${nameOf(l)}, som i ${w}.`).then(ok)}};
+    let on=0;for(const q of pts)if(onL(q))on++;
+    const prec=on/pts.length,much=ink>LEN*2.5;
+    if(cov/tgt.length>.72&&prec>.8&&!much){done=true;statRight(l,true,'trace');mark(l,true);S.stars++;save();setStars();confetti();
+      speak(`${rnd(PRAISE)}|Du ritade bokstaven ${nameOf(l)}!|${nameOf(l)}, som i ${w}.`).then(ok)}
+    // klottrat för mycket, eller mest utanför: sudda och be om ett nytt försök
+    else if(much||(ink>LEN*.5&&prec<.6)){pts.length=0;ink=0;paint();speak(`Försök igen!|Rita försiktigt på bokstaven ${nameOf(l)}.`)}};
   c.style.touchAction='none';
   c.onpointerdown=e=>{e.preventDefault();clearTimeout(chkT);c.setPointerCapture(e.pointerId);drawing=true;last=pos(e);pts.push(last)};
   c.onpointermove=e=>{if(!drawing)return;e.preventDefault();const p=pos(e);g.strokeStyle='#ff5fa2';g.lineWidth=W*.07;g.beginPath();g.moveTo(last[0],last[1]);g.lineTo(p[0],p[1]);g.stroke();
-    const d=Math.hypot(p[0]-last[0],p[1]-last[1]),n=Math.ceil(d/(R*.5));for(let i=1;i<=n;i++)pts.push([last[0]+(p[0]-last[0])*i/n,last[1]+(p[1]-last[1])*i/n]);last=p};
+    const d=Math.hypot(p[0]-last[0],p[1]-last[1]);ink+=d;const n=Math.ceil(d/(R*.5));for(let i=1;i<=n;i++)pts.push([last[0]+(p[0]-last[0])*i/n,last[1]+(p[1]-last[1])*i/n]);last=p};
   // vänta en stund efter att fingret släppts, så hinner man rita fler streck innan det bedöms
   let chkT=0;c.onpointerup=c.onpointercancel=()=>{drawing=false;clearTimeout(chkT);chkT=setTimeout(check,1500)};
-  $('trClr').onclick=()=>{pts.length=0;paint();speak('Försök igen!|Rita bokstaven '+nameOf(l)+'.')};
+  $('trClr').onclick=()=>{pts.length=0;ink=0;paint();speak('Försök igen!|Rita bokstaven '+nameOf(l)+'.')};
 }
 // sjunga för ägget: tryck på tonerna som svävar runt ägget
 let actx=null;
@@ -2517,7 +2531,8 @@ function adult(){
   $('allOn').onclick=()=>setOff([]);$('vowOff').onclick=()=>setOff(V);$('consOff').onclick=()=>setOff(ABC.filter(l=>!V.includes(l)));
   $('gmB').onclick=gamesMenu;
   $('demoB').onclick=()=>{location.hash=DEMO?'':'demo=familj';location.reload()};
-  const ptReset=()=>{const t=Date.now();S.bed=0;S.bedDue=0;S.pt={s:t,l:t};bedSeen=0};
+  // under nattleken står speltiden still; den nya timern börjar räkna när solen går upp
+  const ptReset=()=>{const t=Date.now(),nt=S.night&&!S.night.done,far=t+365*864e5;S.bed=0;S.bedDue=0;S.pt=nt?{s:far,l:far}:{s:t,l:t};bedSeen=0};
   if($('wakeB'))$('wakeB').onclick=()=>{ptReset();save();adult()};
   $('bedL').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.bedLen=+b.dataset.m;if(bedOn())S.bed=Math.min(S.bed,Date.now()+bedLen());save();adult()});
   $('sleepT').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.sleepT=+b.dataset.m;ptReset();save();adult()});
