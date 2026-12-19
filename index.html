@@ -404,7 +404,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-19_22:25"></script>
+<script src="pics.js?v=2026-12-19_22:26"></script>
 <script>
 {
 // ---------- data ----------
@@ -433,7 +433,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-19 22:25';
+const VERSION = '2026-12-19 22:26';
 const START = {};
 
 // ---------- state ----------
@@ -771,6 +771,7 @@ const CHANGELOG=[
     'Sjön i skogen har flyttat till höger, så att ingen gång går över den. Ungarna får också stå längre ut till höger nu när Aa-knappen sitter till vänster.',
     'Under kugghjulet finns knappen Leta efter ny version. Den frågar GitHub direkt, utan cache, och erbjuder omstart om det finns en nyare version.',
     'De gamla minispelen är borttagna: Mata monstret, Första ljudet, den långa Bygg ordet och den gamla skärmen Välj ditt djur. Inget av dem gick att nå i spelet längre (bara de två första gick att testa under kugghjulet). Bokstavsboken (Aa) finns kvar.',
+    'Efter namnbubblorna upprepas namnet, bokstäverna räknas och sägs, och man får höra något roligt om namnet (till exempel att det blir likadant baklänges).',
     'Nytt spel när en unge kläcks: namnet står i såpbubblor på rad. Man spräcker dem en i taget, och namnet avslöjas och läses upp först när alla är spräckta. Det ersätter frågan om vilken bokstav namnet börjar på.',
     'Rutorna i Var i ordet-leken syns nu tydligt i husen, även på enhörningens molngolv.',
     'Ägget har en enklare regel: varje gång det vill ha omsorg kan man göra två saker innan det vilar. Högst en av dem får vara klapp eller sång (de blir gråa efteråt), bokstavslekarna går alltid.',
@@ -1882,6 +1883,22 @@ async function hatchAt(k){
   $('title').textContent=petTitle(k);
   homeAt(k);
 }
+// efter namnbubblorna: upprepa namnet, räkna bokstäverna, säg dem, och en rolig sak om namnet
+function nameFacts(k,c){
+  const N=c.name,L=[...N].filter(l=>/\p{L}/u.test(l)),lo=L.map(l=>l.toLowerCase()),n=L.length;
+  const TAL=['noll','en','två','tre','fyra','fem','sex','sju','åtta','nio','tio','elva','tolv'];
+  const cnt=n<TAL.length?TAL[n]:String(n);
+  const fun=[],f=lo[0];
+  if(n>2&&lo.join('')===[...lo].reverse().join(''))fun.push(`${N} blir likadant baklänges!`);
+  const dbl=lo.find((l,i)=>lo.indexOf(l)!==i);if(dbl)fun.push(`Det finns ${lo.filter(l=>l===dbl).length===2?'två':'flera'} ${nameOf(dbl)} i ${N}!`);
+  const same=(S.album||[]).filter(a=>a.name&&a.name!==N&&a.name[0].toLowerCase()===f);
+  if(same.length){const a=rnd(same);fun.push(`${N} börjar på samma bokstav som ${a.name}!`)}
+  if(n>1&&lo[n-1]===f)fun.push(`${N} börjar och slutar med samma bokstav!`);
+  if(n<=3)fun.push(`Det är ett kort och fint namn!`);
+  if(n>=6)fun.push(`Det är ett långt namn!`);
+  fun.push(`${N} börjar på bokstaven ${nameOf(f)}.`);
+  return `${N}.|${N} har ${cnt} ${n===1?'bokstav':'bokstäver'}.|${lo.map(nameOf).join(', ')}.|${N}!|${fun[0]}`;
+}
 function nameBubbles(k,c){return new Promise(res=>{
   // en bubbla per bokstav i namnet. Bara nästa bubbla går att spräcka, så det går inte att göra fel.
   const ch=[...c.name],n=ch.length,W=Math.max(300,main.getBoundingClientRect().width),sz=Math.round(Math.max(54,Math.min(120,(W-30)/n-14)));
@@ -1901,7 +1918,7 @@ function nameBubbles(k,c){return new Promise(res=>{
     busy=true;await speak(nameOf(l));await new Promise(r=>setTimeout(r,350));
     main.querySelector('.nbrow').classList.add('all');const Pr=c.g?(c.g==='m'?'Han':'Hon'):'Ungen';$('btext').innerHTML=`${Pr} heter <b>${esc(c.name)}</b>!`;
     main.querySelector('#sayBtn').onclick=()=>speak(c.name);
-    await speak(`${Pr} heter ${c.name}!|${c.name}.`);setTimeout(res,600);
+    await speak(`${Pr} heter ${c.name}!|${nameFacts(k,c)}`);setTimeout(res,600);
   });
 })}
 // gnugga/klappa: dra eller tryck på saken, hjärtan dyker upp
