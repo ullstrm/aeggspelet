@@ -332,7 +332,7 @@ body.forest{background:linear-gradient(#ffc8ea,#c6e9ff 60%)}body.forest .sun{dis
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-19_14:53"></script>
+<script src="pics.js?v=2026-12-19_14:56"></script>
 <script>
 {
 // ---------- data ----------
@@ -361,7 +361,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-19 14:53';
+const VERSION = '2026-12-19 14:56';
 const START = {};
 
 // ---------- state ----------
@@ -611,9 +611,10 @@ function restoreAsk(i,label){
 // ---------- vad är nytt ----------
 const CHANGELOG=[
   ['19 december',[
+    'Startinfon förklarar att Safari bara låter webbsidor använda de vanliga rösterna, inte Premium.',
     'Röst: visar om rösten är Premium, Förbättrad eller Standard, och under kugghjulet kan man välja bland alla svenska röster som finns.',
     'Bokstavsboken: den stora bokstaven högst upp har fast storlek och hoppar inte längre runt.',
-    'Startinfon har en knapp för att testa rösten och rekommenderar Alva (Premium), som spelet är byggt med. Spelet väljer Alva (Premium) automatiskt om den finns.',
+    'Startinfon har en knapp för att testa rösten och rekommenderar Alva, som spelet är byggt med.',
     'Mörkt läge på telefonen eller plattan gör inte längre texter svåra att läsa. Spelet är alltid ljust.',
     'Bokstavsboken förklarar för vuxna vad stjärnorna under bokstäverna betyder.',
     'När man drar mamman eller pappan i skogen hamnar den framför eller bakom husen beroende på var den står. Zzz sitter lägre ner.',
@@ -694,8 +695,8 @@ function info(){
   <p class="steps">📐 Spelet är gjort för att spelas på iPad i liggande läge (landskap).</p>
   <h3>🔊 Ljud</h3>
   <p>Spelet pratar och säger bokstäver och ord. Skruva upp ljudet. Om rösten låter konstig eller inte hörs, lägg till en svensk röst på iPad eller iPhone:</p>
-  <p class="steps">Inställningar › Hjälpmedel › Uppläst innehåll › Röster › Svenska<br>Ladda ner <b>Alva (Premium)</b>.</p>
-  <p>Spelet är byggt och testat med rösten <b>Alva (Premium)</b>, så den rekommenderas. Andra svenska röster bör också fungera, men de är inte testade.</p>
+  <p class="steps">Inställningar › Hjälpmedel › Uppläst innehåll › Röster › Svenska<br>Ladda ner <b>Alva</b>.</p>
+  <p>Spelet är byggt och testat med rösten <b>Alva</b>. Andra svenska röster bör också fungera, men de är inte testade. Obs: Safari på iPad och iPhone låter inte webbsidor använda Premium- eller Förbättrade röster, så det är den vanliga Alva som hörs även om Premium är nedladdad.</p>
   <p style="text-align:center"><button class="btn alt" id="infoV">🔊 Testa rösten</button></p>
   <p class="note" id="infoVt" style="text-align:center"></p>
   ${app?'':`<h3>📱 Gör det till en app</h3>
@@ -705,7 +706,7 @@ function info(){
   </div><button class="btn" id="closeOv">Börja spela!</button>`;
   $('ov').classList.remove('hidden');
   $('closeOv').onclick=()=>{S.info=1;save();$('ov').classList.add('hidden');speak('Välkommen till Ägg-spelet!')};
-  $('infoV').onclick=()=>{pickVoice&&pickVoice();$('infoVt').textContent=!synth?'Den här webbläsaren kan inte prata.':voice?`Röst som används nu: ${vLabel(voice)}${vQual(voice)==='Premium'?' 👍':''}`:'Ingen svensk röst hittades. Ladda ner Alva (Premium) enligt stegen ovan.';speak(VTEST)};
+  $('infoV').onclick=()=>{pickVoice&&pickVoice();$('infoVt').textContent=!synth?'Den här webbläsaren kan inte prata.':voice?`Röst som används nu: ${vLabel(voice)}`:'Ingen svensk röst hittades. Ladda ner Alva enligt stegen ovan.';speak(VTEST)};
 }
 
 let lastSpare=null;
