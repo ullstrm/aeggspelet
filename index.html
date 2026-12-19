@@ -190,7 +190,8 @@ header{position:relative;z-index:2}
 .wand{animation:wander 11s ease-in-out infinite}@keyframes wander{0%,100%{transform:translateX(0)}25%{transform:translateX(calc(var(--wx)*-1))}50%{transform:translateX(calc(var(--wx)*.4))}75%{transform:translateX(var(--wx))}}
 .sibm{transform-box:fill-box;transform-origin:50% 100%}
 .wover{position:absolute;left:0;top:0;pointer-events:none;overflow:hidden}.wover>*{position:absolute}
-.fk svg{width:100%;height:100%;display:block}.fk,.fk .bobber,.fk .sibm{will-change:transform}
+.fk svg{width:100%;height:100%;display:block}.fk,.fk .bobber{will-change:transform}
+/* syskonet krymper när det går in i huset: inget will-change här, annars ritar iPad det i den lilla storleken och förstorar sedan (pixligt) */
 .ffd{border-radius:50%;background:#fff59a;animation:blink 4s ease-in-out infinite;will-change:opacity}
 .npeek{filter:brightness(.8);transform-origin:50% 95%;animation:nightpeek 25s ease-in-out infinite;opacity:0}@keyframes nightpeek{0%,91%{opacity:0;transform:scale(.3)}93.5%,97.5%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.3)}}@keyframes bob2{50%{transform:translateY(-6px)}}
 .needb{animation:bob2 1s ease-in-out infinite}
@@ -391,7 +392,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-19_21:33"></script>
+<script src="pics.js?v=2026-12-19_21:36"></script>
 <script>
 {
 // ---------- data ----------
@@ -420,7 +421,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-19 21:33';
+const VERSION = '2026-12-19 21:36';
 const START = {};
 
 // ---------- state ----------
@@ -1498,10 +1499,10 @@ setInterval(()=>{document.querySelectorAll('.wover .sib2').forEach(g=>{const hs=
   // skogen ritas alltid med det första syskonet; första gången byts det direkt till det som står på tur
   if(first){g.dataset.i=i;if(i)g.querySelector('.sibm svg').innerHTML=ainner(g.dataset.k,hs[i]);return}g.dataset.i=i;
   // syskonet går in mot huset och tonas ut, och nästa kommer ut från huset
-  const m=g.querySelector('.sibm'),sv=m.querySelector('svg'),inn=`translate(${g.dataset.dx*.6}px,-4px) scale(.45)`;
+  const m=g.querySelector('.sibm'),sv=m.querySelector('svg'),inn=`translate(${g.dataset.dx*.6}px,-4px) scale(.6)`;
   m.style.transition='transform .7s ease-in,opacity .7s ease-in';m.style.transform=inn;m.style.opacity=0;
   setTimeout(()=>{sv.innerHTML=ainner(g.dataset.k,hs[i]);m.style.transition='none';m.style.transform=inn;void m.getBoundingClientRect();
-    m.style.transition='transform .8s ease-out,opacity .8s ease-out';m.style.transform='none';m.style.opacity=1},750)})},1000);
+    m.style.transition='transform .8s ease-out,opacity .8s ease-out';m.style.transform='none';m.style.opacity=1;setTimeout(()=>{m.style.transition='';m.style.transform='';m.style.opacity=''},900)},750)})},1000);
 function forest(w,h){
   const tall=h>w*1.1, L=tall?LAY.tall:LAY.wide, s=Math.min(w,h)*(tall?.26:.24);
   const r=(i)=>((Math.sin(i*99.7)+1)/2);
