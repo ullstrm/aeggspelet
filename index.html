@@ -228,6 +228,7 @@ body.forest{background:linear-gradient(#ffc8ea,#c6e9ff 60%)}body.forest .sun{dis
 .eggtree{display:flex;flex-direction:column;align-items:center;width:100%}
 .eggtree .etc{width:clamp(78px,15vw,150px);flex:0 1 auto;position:relative}.eggtree .etc .pic{width:78%}.eggtree .etc b{font-size:clamp(14px,2.2vw,20px)}
 .eggtree .etop .etc{width:clamp(100px,19vw,190px)}.eggtree .etop .etc b{font-size:clamp(16px,2.6vw,24px)}
+.eggtree.wait button.etc{opacity:.6;transition:opacity .3s}
 .eggtree button.etc{box-shadow:0 5px 0 #0002;border:3px solid #ffd23f;background:#fff}.eggtree .etc.dim>*{opacity:.55}
 .etop{position:relative;padding-bottom:22px}.etop::after{content:'';position:absolute;left:50%;bottom:0;height:22px;border-left:4px solid #c9a27a}
 .ekids{display:flex;gap:10px;justify-content:center;flex-wrap:nowrap;position:relative;padding-top:22px;max-width:100%}
@@ -323,6 +324,9 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 .bedclock{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(28vw,36vh);pointer-events:none;z-index:2;filter:drop-shadow(0 6px 10px #0004)}
 .bedclock svg{display:block;width:100%}.bedclock .now line{stroke:#1d2340;stroke-linecap:round}.bedclock .ghost line{stroke:#ff7ab8;stroke-linecap:round;animation:ghostb 2.2s ease-in-out infinite}
 @keyframes ghostb{0%,100%{opacity:.12}50%{opacity:.5}}
+.regg{position:absolute;padding:0;background:none;border:0;z-index:2;display:flex;flex-direction:column;align-items:center}.regg .pic{width:78%}.regg .ez{position:absolute;top:-4%;right:4%;font-size:clamp(24px,3.4vw,40px);animation:bob2 2.4s ease-in-out infinite}
+.regg .wneed{top:-12%;right:-4%;width:36%}
+.rmeters .dots{background:#fffc;border-radius:999px;padding:6px 12px}
 .rpar{position:absolute;padding:0;background:none;border:0}.rpar .wb svg{width:100%;height:auto;display:block;animation:breathe 4s ease-in-out infinite;transform-origin:50% 100%}
 @keyframes breathe{50%{transform:scale(1.025,.985)}}
 .walker{position:absolute;transition:left 2.2s ease-in-out,top 2.2s ease-in-out;padding:0}
@@ -376,7 +380,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-19_20:18"></script>
+<script src="pics.js?v=2026-12-19_20:26"></script>
 <script>
 {
 // ---------- data ----------
@@ -405,7 +409,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-19 20:18';
+const VERSION = '2026-12-19 20:26';
 const START = {};
 
 // ---------- state ----------
@@ -717,6 +721,9 @@ const CHANGELOG=[
     'Testfamilj under kugghjulet: visar en påhittad stor familj utan att spara något.',
     'Rita bokstaven: spelet väntar en och en halv sekund efter att fingret släppts innan det bedömer, så man hinner rita fler streck.',
     'Ägget: mätaren medan ägget vilar börjar där den är i stället för att rusa från noll, och ägget säger inte längre schh.',
+    'Valet av vem som lägger nästa ägg går att trycka på först efter två sekunder, så att man inte väljer av misstag.',
+    'Inne i husen går alla syskon att ta hand om, inte bara ungen. De delar mätare och framsteg.',
+    'Ägget ligger i boet inne i huset, med mamman eller pappan och syskonen runt omkring. Man trycker på ägget för att ta hand om det, och medan det vilar sover det i boet. I skogen visas ett ägg i bubblan när ett ägg vill ha omsorg, och det går före djurens behov.',
     'På natten sover äggen också: de går inte att ta hand om, och man letar inte nya ägg förrän solen har gått upp.',
     'Slutar en mening på "bokstaven r" säger rösten bokstaven en gång till för sig själv: "bokstaven r. r."',
     'Musikknappen sitter uppe till höger bredvid kugghjulet. Klistermärkesboken finns bara nere till vänster i skogen, utan siffra.',
@@ -1291,6 +1298,7 @@ function needs(P){
 }
 function setNeed(P,n,v){needs(P);P.need[n]=Math.min(100,v);P.tt[n]=vnow();save()}
 // i skogen visas bara en pratbubbla åt gången: hos det djur som behöver mest, och först när det är riktigt lågt
+function readyEgg(){if(bedOn()||nightMode==='night')return null;const K=KINDS.find(K=>{const p=petOf(K.k);return p&&p.stage==='egg'&&!eggWait(p)});return K?K.k:null}
 function neediest(){let best=null,bv=30;KINDS.forEach(K=>{const p=petOf(K.k);if(!p||p.stage!=='grow')return;const c=needs(p);if(!c)return;const v=Math.min(...Object.values(c));if(v<bv){bv=v;best=K.k}});return best}
 function worst(P){const c=needs(P);if(!c)return null;const n=Object.keys(c).sort((a,b)=>c[a]-c[b])[0];return c[n]<NEEDY?n:null}
 const NEEDIC={mat:()=>window.pic('äpple'),lek:()=>NEEDS[2].svg(),kel:()=>`<svg viewBox="0 0 100 100" class="art"><path d="M50 86 Q10 58 14 34 Q18 14 38 16 Q48 18 50 30 Q52 18 62 16 Q82 14 86 34 Q90 58 50 86Z" fill="#ff4d6d"/><ellipse cx="32" cy="32" rx="7" ry="5" fill="#fff" opacity=".5"/></svg>`};
@@ -1447,7 +1455,8 @@ function forest(w,h){
   let ff='';for(let i=0;i<14;i++){ff+=`<circle class="ff" style="animation-delay:-${(r(i+7)*4).toFixed(2)}s" cx="${w*r(i+11)}" cy="${h*(.15+r(i+21)*.7)}" r="${3+r(i+3)*2}" fill="#fff59a"/>`}
   const P=Object.fromEntries(Object.entries(L).map(([k,[a,b]])=>[k,[a*w,b*h]]));
   const path=`M${P['enhörning'][0]} ${P['enhörning'][1]} Q${(P['enhörning'][0]+P.katt[0])/2} ${h*.62} ${P.katt[0]} ${P.katt[1]} Q${(P.katt[0]+P.ekorre[0])/2} ${h*.62} ${P.ekorre[0]} ${P.ekorre[1]} Q${(P.ekorre[0]+P.papegoja[0])/2} ${h*.6} ${P.papegoja[0]} ${P.papegoja[1]} M${P.katt[0]} ${P.katt[1]} Q${w*.4} ${h*.75} ${P.hund[0]} ${P.hund[1]} M${P.katt[0]} ${P.katt[1]} Q${w*.6} ${h*.75} ${P.kanin[0]} ${P.kanin[1]} M${P.katt[0]} ${P.katt[1]} Q${w*(tall?.55:.47)} ${h*.72} ${P['rådjur'][0]} ${P['rådjur'][1]} M${P.kanin[0]} ${P.kanin[1]} Q${(P.kanin[0]+P.ren[0])/2} ${tall?h*.76:h*.93} ${P.ren[0]} ${P.ren[1]}`;
-  const needK=neediest();
+  // ett ägg som vill ha omsorg går före djurens behov: då visas bara äggets bubbla
+  const eggK=readyEgg(),needK=eggK?null:neediest();
   // husen ritas bakifrån och fram (efter y), så att det som står längre ner hamnar framför
   const homes=KINDS.slice().sort((a,b)=>P[a.k][1]-P[b.k][1]).map(K=>{
     const [x,y]=P[K.k], p=petOf(K.k);
@@ -1455,10 +1464,13 @@ function forest(w,h){
     if(!p||p.stage==='hunt')who=`<g class="spark"><circle cx="${x}" cy="${y-s*.25}" r="${s*.18}" fill="#fff" opacity=".85"/><text x="${x}" y="${y-s*.16}" text-anchor="middle" font-size="${s*.26}" font-family="Fredoka,sans-serif" font-weight="700" fill="#9b7bff">?</text></g>`;
     else if(p.stage==='egg'){const rdy=!eggWait(p)&&!bedOn()&&nightMode!=='night';who=`<g class="${rdy?'eggw':''}"><svg x="${x-s*.22}" y="${y-s*.5}" width="${s*.44}" height="${s*.44}" viewBox="0 0 100 100">${eggSvg(K.k,Math.round(p.p/HATCH*4)).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg></g>`;
       // ägget vill ha omsorg: ett hjärta i en bubbla, som när djuren behöver något
-      if(rdy)bub=`<g class="needb"><circle cx="${x+s*.2}" cy="${y-s*.58}" r="${s*.15}" fill="#fff" stroke="#ff4d6d" stroke-width="4"/><svg x="${x+s*.2-s*.1}" y="${y-s*.68}" width="${s*.2}" height="${s*.2}" viewBox="0 0 100 100">${NEEDIC.kel().replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg></g>`;
+      if(rdy&&K.k===eggK)bub=`<g class="needb"><circle cx="${x+s*.2}" cy="${y-s*.58}" r="${s*.15}" fill="#fff" stroke="#ff4d6d" stroke-width="4"/><svg x="${x+s*.2-s*.1}" y="${y-s*.68}" width="${s*.2}" height="${s*.2}" viewBox="0 0 100 100">${eggSvg(K.k,0).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg></g>`;
       else who+=`<text class="ff" x="${x+s*.24}" y="${y-s*.46}" text-anchor="middle" font-size="${s*.18}">💤</text>`}
     else if(bedOn()||hideOf(K.k)||INSIDE[K.k]||nightMode==='night'){who=bedOn()||INSIDE[K.k]||(nightMode==='night'&&!hideOf(K.k))?`<text class="ff" x="${x+s*.3}" y="${y-s*.3}" text-anchor="middle" font-size="${s*.22}">💤</text>`:''}
-    else{const par=p.gen>0,sc=par?.17+.11*Math.min(1,p.p/GROWW):.24+.18*Math.min(1,p.p/GROWW),ax=x+s*.42;who=`<g class="bobber"><svg x="${ax-s*sc}" y="${y-s*sc*2+s*.12}" width="${s*sc*2}" height="${s*sc*2}" viewBox="0 0 100 100">${ainner(K.k,p.hue)}</svg></g>`;
+    else{const par=p.gen>0,sc=par?.17+.11*Math.min(1,p.p/GROWW):.24+.18*Math.min(1,p.p/GROWW),ax=x+s*.42;who=`<g class="bobber"><svg x="${ax-s*sc}" y="${y-s*sc*2+s*.12}" width="${s*sc*2}" height="${s*sc*2}" viewBox="0 0 100 100">${ainner(K.k,p.hue)}</svg></g>`
+      // ett syskon (tvilling eller storasyskon i huset) står bredvid, och byts ut ibland om det finns fler
+      const sibs=[p.tw,p.tw2,...homeSibs(K.k)].filter(Boolean);
+      if(sibs.length){const sb=sibs[Math.floor(Date.now()/50000+K.k.length)%sibs.length],sc2=sc*.82,bx=ax+s*sc+s*sc2*.7;who=`<g class="bobber sib2" style="animation-delay:-1.3s"><svg x="${bx-s*sc2}" y="${y-s*sc2*2+s*.14}" width="${s*sc2*2}" height="${s*sc2*2}" viewBox="0 0 100 100">${ainner(K.k,sb.hue||0)}</svg></g>`+who}
       const n=K.k===needK?worst(p):null;if(n)bub=`<g class="needb"><circle cx="${ax+s*.1}" cy="${y-s*sc*2-s*.12}" r="${s*.17}" fill="#fff" stroke="#ff4d6d" stroke-width="4"/><svg x="${ax+s*.1-s*.12}" y="${y-s*sc*2-s*.24}" width="${s*.24}" height="${s*.24}" viewBox="0 0 100 100">${NEEDIC[n]().replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg></g>`}
     // senaste vuxna (mamma/pappa) står alltid större än ungen bredvid huset
     const kids=(p&&p.gen&&!bedOn())?`<g class="par${hideOf(K.k)?' drag':''}" data-k="${K.k}"><svg x="${x-s*.46-s*.4}" y="${y-s*.8+s*.12}" width="${s*.8}" height="${s*.8}" viewBox="0 0 100 100">${ainner(K.k,(parOf(K.k)||{}).hue||0)}</svg></g>`:'';
@@ -1694,6 +1706,7 @@ function world(){TRY=null;
   if(nNew){const n=nightLeft().length;return speak(`Djuren har vaknat, men det är fortfarande natt!|${n===1?'Ungen har smugit iväg och gömt sig.':'Alla ungar har smugit iväg och gömt sig.'}|Kan du hjälpa till att hitta ${n===1?'den':'dem'}?|Tryck på mamman eller pappan, så får du veta var.`)}
   if(nightMode==='night'){const n=nightLeft().length;if(!worldSeen||Math.random()<.4){worldSeen=true;return speak(`Det är natt.|${n===1?'En unge gömmer':n+' ungar gömmer'} sig fortfarande.|Kan du hitta ${n===1?'den':'dem'}?`)}return}
   if(hid)return hideSay();
+  const ek=readyEgg();if(ek&&(!worldSeen||Math.random()<.5)){worldSeen=true;return speak(`Ägget hos ${nm(ek)} vill ha omsorg!`)}
   const nk=neediest(),needy=nk?[[nk,worst(petOf(nk))]].filter(x=>x[1]):[];
   // pratar inte varje gång: första besöket hälsar, sedan bara ibland
   const first=!worldSeen;worldSeen=true;
@@ -1710,16 +1723,38 @@ function visit(k){
   const P=petState();
   $('title').textContent=petTitle(k);
   if(P.stage==='hunt'||!P.stage)return huntAt(k);
-  if(P.stage==='egg')return eggAt(k);
+  if(P.stage==='egg')return eggRoom(k);
   return homeAt(k);
 }
 function huntAt(k){
   petHunt();
   // när ägget är hittat går vi tillbaka till hemmet
 }
+// ägget ligger i boet inne i huset, med mamman eller pappan och syskonen. Trycker man på ägget får man ta hand om det.
+function eggRoom(k){
+  const P=petState();if(P.stage!=='egg')return visit(k);if(P.p>=HATCH)return hatchAt(k);
+  document.body.classList.add('forest');main.classList.add('full');$('title').textContent='';stopWalk();
+  const r=main.getBoundingClientRect(),w=Math.max(300,r.width),h=Math.max(300,r.height),f=ROOM[k].f,wait=eggWait(P)>4000?eggWait(P):0,pa=P.gen>0&&parOf(k);
+  const cr=Math.min(4,Math.round(P.p/HATCH*4)),ew=Math.min(w,h)*.26,pw=Math.min(w,h)*.38,ssz=Math.min(w,h)*.13;
+  main.innerHTML=`${roomSvg(k,w,h,false)}
+    ${roomStk(k).map(o=>`<div class="rstk" data-s="${o.s}" style="width:${ssz}px;left:${o.x*w}px;top:${o.y*h}px">${window.pic(o.s)}</div>`).join('')}
+    <div class="rmeters">${dots(P.p,HATCH)}${wait?`<div class="eggrest"><i style="animation-duration:${EGGREST}ms;animation-delay:-${EGGREST-wait}ms"></i></div>`:''}</div>
+    ${pa?`<button class="rpar" id="rpar" style="width:${pw}px;left:${w*.01}px;top:${h*(f+.06)-pw}px" aria-label="${esc(pa.name)}"><div class="wb">${apic(k,pa.hue||0)}</div><span class="sibn">${esc(pa.name)}</span></button>`:''}
+    ${homeSibs(k).map((a,i)=>{const sw=Math.min(w,h)*.19,xs=[.86,.72,.3,.6,.18,.08][i%6];return `<button class="walker sibw" data-n="${esc(a.name)}" data-g="${a.g||'f'}" style="width:${sw}px;left:${Math.min(w-sw-6,w*xs)}px;top:${h*(f+.1)-sw}px" aria-label="${esc(a.name)}"><div class="wb">${apic(k,a.hue||0)}</div><span class="sibn">${esc(a.name)}</span></button>`}).join('')}
+    <button class="regg${wait?' rest':''}" id="regg" style="width:${ew}px;left:${w*.47-ew/2}px;top:${h*(f+.16)-ew}px" aria-label="Ägget"><div class="pic ${wait?'':'wob'}" id="egg">${eggSvg(k,cr)}</div>${nestSvg}${wait?'<span class="ez">💤</span>':`<span class="wneed">${eggSvg(k,0)}</span>`}</button>
+    <div class="rhint" id="rhint">${wait?'Ägget vilar en stund.':'Tryck på ägget!'}</div>`;
+  const egg=$('egg');
+  $('regg').onclick=()=>{if(wait){egg.classList.remove('eggjig');void egg.offsetWidth;egg.classList.add('eggjig');tock();speak(rnd(['Ägget vilar en stund.|Kom tillbaka snart!','Ägget behöver vila.|Lek med de andra djuren så länge!']));return}eggAt(k)};
+  if($('rpar'))$('rpar').onclick=()=>speak(`${pa.name} längtar tills ungen kläcks.|Tryck på ägget!`);
+  main.querySelectorAll('.sibw').forEach(b=>b.onclick=()=>speak(`${b.dataset.n} längtar tills ${b.dataset.g==='m'?'hans':'hennes'} syskon kläcks.`));
+  clearTimeout(window._eggW);if(wait)window._eggW=setTimeout(()=>{if($('regg'))eggRoom(k)},wait+300);
+  if(window._wr)window.removeEventListener('resize',window._wr);window._wr=()=>{if($('regg'))eggRoom(k)};window.addEventListener('resize',window._wr);
+  speak(wait?rnd(['Ägget vilar en stund.|Kom tillbaka snart!','Ägget vilar lite.|Snart vill det ha mer omsorg.']):rnd(['Ägget vill ha omsorg!|Tryck på ägget.','Titta, ägget!|Tryck på det och ta hand om det.']));
+}
 function eggAt(k){
   const P=petState();
   if(P.p>=HATCH)return hatchAt(k);
+  if(eggWait(P)>4000)return eggRoom(k);
   const ep=Math.min(P.ep||0,P.p); // klapp/sång gjorda för detta ägg (äldre ägg saknar fältet)
   const onlyAbc=ep>=Math.ceil(HATCH/2)&&P.p<HATCH; // högst hälften lekar, resten bokstäver
   const wait=eggWait(P)>4000?eggWait(P):0; // nästan klart räknas som klart, så mätaren inte rusar
@@ -1954,7 +1989,9 @@ async function cared(k,need,msg,extra=1){
         <div class="eggtree">${prev?`<div class="etop">${card(prev,pi,pi>=0?'får en unge till':`har fått ${nbarn} barn`,pi>=0?'':'dim')}</div>`:''}
         <div class="ekids${prev?' line':''}">${sibs.map(a=>card(a,-1,'syskon','dim')).join('')}${litter.map((x,i)=>card(x,i,'blir '+parent(x.g),'new')).join('')}</div></div>`;
         speak(`Titta!|${nmL} ${litter.length>1?'är vuxna':'är vuxen'}!|${prev&&!prevOk?`${parent(prev.g)[0].toUpperCase()+parent(prev.g).slice(1)} ${prev.name} har fått ${nbarn} barn, och det räcker.|`:''}Vem ska lägga nästa ägg?|${opts.map(x=>x.old?nm(k)+' '+x.name+' kan få en unge till':x.name).join('|')}`);
-        main.querySelectorAll('.twp').forEach(b=>b.onclick=()=>res(+b.dataset.i))});
+        // Jonas ville ha en kort spärr: valet dyker upp direkt efter ett klapp, så ett extra tryck ska inte välja av misstag
+        const t0=Date.now();main.querySelector('.eggtree').classList.add('wait');setTimeout(()=>{const e=main.querySelector('.eggtree');if(e)e.classList.remove('wait')},2000);
+        main.querySelectorAll('.twp').forEach(b=>b.onclick=()=>{if(Date.now()-t0<2000)return;res(+b.dataset.i)})});
       C=opts[pick];
     }
     const mainK=litter.includes(C)?C:A,rest=litter.filter(x=>x!==mainK),par=prev?prev.name:'',oldSibs=prev?S.album.filter(a=>a.k===k&&a.par===prev.name):[];
@@ -2262,9 +2299,10 @@ function room(k,edit=false,quiet=false){
       statRight(L,!o.miss,'gombubbla');b.classList.add('found');stopWalk();heartsAt(e.clientX,e.clientY);const how=SEEK&&SEEK.k===o.k?'par':'tap';SEEK=null;
       hideFound(b.dataset.k,how).then(()=>room(k,false,true))});
     if(!nightR&&$('rpar'))$('rpar').onclick=()=>{if(edit)return;const pa=parOf(k)||{};speak(`${pa.name}.|${rnd([`Jag är ${pa.g==='m'?'pappa':'mamma'}.`,'Jag vilar lite.','Vad fint ni leker!','Mina ungar är så duktiga.'])}`)};
-    if(!nightR)main.querySelectorAll('.sibw').forEach(b=>b.onclick=()=>{if(edit)return;speak(`${b.dataset.n}.|${rnd(['Hej!','Jag bor här också.','Jag är storasyskon!'])}`)});
-    if(!nightR&&$('walker3'))$('walker3').onclick=()=>{if(edit)return;stopWalk();menu(k)};
-    if(!nightR&&$('walker2'))$('walker2').onclick=()=>{if(edit)return;stopWalk();menu(k)};
+    // alla syskon går att ta hand om; de delar mätare och framsteg med ungen i huset
+    if(!nightR)main.querySelectorAll('.sibw').forEach(b=>b.onclick=()=>{if(edit)return;stopWalk();menu(k,`${nm(k)} ${b.dataset.n}`)});
+    if(!nightR&&$('walker3'))$('walker3').onclick=()=>{if(edit)return;stopWalk();menu(k,`${nm(k)} ${P.tw2.name}`)};
+    if(!nightR&&$('walker2'))$('walker2').onclick=()=>{if(edit)return;stopWalk();menu(k,`${nm(k)} ${P.tw.name}`)};
     $('pyntBtn').onclick=()=>{stopWalk();room(k,!edit)};
     if($('stkBtn'))$('stkBtn').onclick=()=>{stopWalk();trayX=0;room(k,'stk')};
     const top=main.querySelector('.rmeters').getBoundingClientRect().bottom-main.getBoundingClientRect().top+8;
@@ -2325,13 +2363,13 @@ function buy(k,id){
   S.spent=(S.spent||0)+COST;S.decor=S.decor||{};S.decor[k]=[...owned(k),id];save();confetti();setStars();
   speak(`Vad fint!|${it.name}.`);room(k,true);
 }
-function menu(k){
+function menu(k,who){
   const d=document.createElement('div');d.className='sheet';d.id='sheet';
-  d.innerHTML=`<div class="sheetc"><div class="bubble"><span>Vad vill ${esc(nmF(k))} göra?</span></div>
+  d.innerHTML=`<div class="sheetc"><div class="bubble"><span>Vad vill ${esc(who||nmF(k))} göra?</span></div>
   <div class="needs four"><button data-a="kel"><span>${NEEDIC.kel()}</span>Klappa</button><button data-a="lek"><span>${NEEDIC.lek()}</span>Leka</button><button data-a="mat"><span>${NEEDIC.mat()}</span>Mata</button><button data-a="ord"><span>${window.pic('_klossar')}</span>Bokstäver</button></div>
   <button class="btn alt" id="sheetX">Tillbaka</button></div>`;
   main.appendChild(d);
-  speak(`Vad vill ${nmF(k)} göra?`);
+  speak(`Vad vill ${who||nmF(k)} göra?`);
   $('sheetX').onclick=()=>{d.remove();room(k)};
   d.querySelectorAll('.needs button').forEach(b=>b.onclick=()=>actAt(k,b.dataset.a));
 }
