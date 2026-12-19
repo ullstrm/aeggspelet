@@ -292,7 +292,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 .stray button.on{background:#ffe9a8;outline:3px solid #ffb703}
 .stray p{margin:0 8px;font-weight:700}
 .stray.trash{background:#ffd6dd}
-.sibw .wb svg{animation-duration:.9s}.sibn{display:block;font-size:13px;font-weight:700;color:#1d2340;background:#fffc;border-radius:10px;padding:0 6px;margin:2px auto 0;width:max-content;max-width:100%}
+.sibw .wb svg{animation-duration:.9s}.sibn{display:block;font-size:clamp(13px,1.8vw,17px);font-weight:700;color:#1d2340;background:#fffc;border-radius:10px;padding:0 6px;margin:2px auto 0;width:max-content;max-width:100%}
 .walker{position:absolute;transition:left 2.2s ease-in-out,top 2.2s ease-in-out;padding:0}
 .walker .wb{transition:transform .3s}.walker .wb svg{animation:bob2 .5s ease-in-out infinite;width:100%;height:auto;display:block}
 .wneed{position:absolute;top:-30%;right:-20%;width:44%;aspect-ratio:1;background:#fff;border-radius:50%;border:4px solid #ff4d6d;padding:6%;animation:bob2 1s infinite}
@@ -344,7 +344,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-19_17:07"></script>
+<script src="pics.js?v=2026-12-19_17:08"></script>
 <script>
 {
 // ---------- data ----------
@@ -373,7 +373,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-19 17:07';
+const VERSION = '2026-12-19 17:08';
 const START = {};
 
 // ---------- state ----------
@@ -653,6 +653,7 @@ const CHANGELOG=[
     'En förälder kan få högst sex barn, sedan måste nästa generation ta över.',
     'Regnbågsfärgen har fått rosa.',
     'Klistermärkesraden i husen går att scrolla igen.',
+    'Alla djur inne i huset har sitt namn under sig.',
     'Natt i skogen: när klockan passerar en halvtimme (till exempel 16.30) blir det natt. Upp till fyra ungar smyger iväg och gömmer sig bakom buskar med bokstäver eller i andras hus. Tryck på mamman eller pappan för att höra var, och dra dit. När alla är hittade går solen upp.',
     'Kurragömma: först gömmer sig djuret, sedan byter buskarna plats och sist syns bokstäverna.',
     'Såpbubblor: bara bubblorna med bokstaven som sägs går att spräcka.',
@@ -1990,10 +1991,10 @@ function room(k,edit=false,quiet=false){
     ${mine.map(o=>`<div class="rstk" data-s="${o.s}" style="width:${ssz}px;left:${o.x*w}px;top:${o.y*h}px">${window.pic(o.s)}</div>`).join('')}
     <div class="rmeters">${meters(P)}</div>
     ${edit?'':hides().filter(o=>o.where==='house'&&o.h===k).map(o=>`<button class="rhide" data-k="${o.k}" style="left:${o.rx*w}px;top:${o.ry*h}px;width:${Math.min(w,h)*.2}px" aria-label="Någon gömmer sig"><span class="hpk">${apic(o.k,(petOf(o.k)||{}).hue||0)}</span>${bushSvg}</button>`).join('')}
-    <button class="walker" id="walker" style="width:${size}px;left:${w*.45}px;top:${h*(f+.12)-size}px" aria-label="${esc(nmF(k))}"><div class="wb">${apic(k,hueOf(k))}</div>${n?`<span class="wneed">${NEEDIC[n]()}</span>`:''}</button>
+    <button class="walker" id="walker" style="width:${size}px;left:${w*.45}px;top:${h*(f+.12)-size}px" aria-label="${esc(nmF(k))}"><div class="wb">${apic(k,hueOf(k))}</div>${n?`<span class="wneed">${NEEDIC[n]()}</span>`:''}${(petOf(k)||{}).name?`<span class="sibn">${esc(petOf(k).name)}</span>`:''}</button>
     ${homeSibs(k).map((a,i)=>{const sw=Math.min(w,h)*.19,xs=[.02,.86,.14,.74,.56,.32][i%6];return `<button class="walker sibw" data-n="${esc(a.name)}" style="width:${sw}px;left:${Math.min(w-sw-6,w*xs)}px;top:${h*(f+.08)-sw}px" aria-label="${esc(a.name)}"><div class="wb">${apic(k,a.hue||0)}</div><span class="sibn">${esc(a.name)}</span></button>`}).join('')}
-    ${P.tw2?`<button class="walker" id="walker3" style="width:${size*.85}px;left:${w*.65}px;top:${h*(f+.14)-size*.85}px" aria-label="${esc(P.tw2.name)}"><div class="wb">${apic(k,P.tw2.hue||0)}</div></button>`:''}
-    ${P.tw?`<button class="walker" id="walker2" style="width:${size*.85}px;left:${w*.25}px;top:${h*(f+.14)-size*.85}px" aria-label="${esc(P.tw.name)}"><div class="wb">${apic(k,P.tw.hue||0)}</div></button>`:''}
+    ${P.tw2?`<button class="walker" id="walker3" style="width:${size*.85}px;left:${w*.65}px;top:${h*(f+.14)-size*.85}px" aria-label="${esc(P.tw2.name)}"><div class="wb">${apic(k,P.tw2.hue||0)}</div><span class="sibn">${esc(P.tw2.name)}</span></button>`:''}
+    ${P.tw?`<button class="walker" id="walker2" style="width:${size*.85}px;left:${w*.25}px;top:${h*(f+.14)-size*.85}px" aria-label="${esc(P.tw.name)}"><div class="wb">${apic(k,P.tw.hue||0)}</div><span class="sibn">${esc(P.tw.name)}</span></button>`:''}
     <div class="rhint" id="rhint">${stk?'Tryck på ett klistermärke och flytta det dit du vill!':edit?`Tryck på en ring för att pynta! Du har ${spare()} ★`:''}</div>
     <button class="rbtn" id="pyntBtn">${edit?'Klar':`<svg viewBox="0 0 100 100" width="40" height="40">${star(50,52,40,'#ffd23f')}</svg><span>Pynta</span>`}</button>
     ${edit?'':`<button class="rbtn rbtn2" id="stkBtn"><svg viewBox="0 0 24 24" width="40" height="40"><path d="M5 3h11a3 3 0 0 1 3 3v15H7a2 2 0 0 1-2-2z" fill="#ff7ab8"/><path d="M5 19a2 2 0 0 1 2-2h12v4H7a2 2 0 0 1-2-2z" fill="#ffd6ea"/><path d="M12 6l1.2 2.5 2.8.4-2 2 .5 2.7L12 12.3 9.5 13.6l.5-2.7-2-2 2.8-.4z" fill="#ffd23f"/></svg><span>Klistra</span></button>`}
