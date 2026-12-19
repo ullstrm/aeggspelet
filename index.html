@@ -325,7 +325,7 @@ body.forest{background:linear-gradient(#ffc8ea,#c6e9ff 60%)}body.forest .sun{dis
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-19_13:23"></script>
+<script src="pics.js?v=2026-12-19_13:25"></script>
 <script>
 {
 // ---------- data ----------
@@ -354,7 +354,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-19 13:23';
+const VERSION = '2026-12-19 13:25';
 const START = {};
 
 // ---------- state ----------
@@ -595,6 +595,9 @@ function restoreAsk(i,label){
 // ---------- vad är nytt ----------
 const CHANGELOG=[
   ['19 december',[
+    'Lugnare: djuren behöver uppmärksamhet mer sällan (mätarna sjunker ungefär fyra gånger långsammare), och i skogen visas bara en pratbubbla åt gången.',
+    'Djuren kallas vid namn, till exempel "hunden Elias".',
+    'Nytt riktigt släktträd i albumet, med linjer från förälder till barn.',
     'Syskon: när en unge blir vuxen kan man välja att mamman eller pappan lägger ett ägg till i stället. Albumet visar vem som är barn till vem.',
     'Automatiska säkerhetskopior: spelet sparar en kopia varje dag och när en ny version startar. Under kugghjulet kan en vuxen gå tillbaka till en kopia.',
     'Såpbubblorna dyker upp direkt i rutan i stället för att komma in underifrån.',
@@ -1011,8 +1014,8 @@ function petGrow(){
 
 // ================= SKOGEN (Äggspelet) =================
 // Varje djur bor på en egen plats i skogen. Behoven (mat, lek, kel) sjunker med tiden.
-// Efter att ett behov fyllts håller det sig fullt i GRACE sekunder, sedan sjunker det till noll på 10, 8 och 7 minuter
-const GRACE=180, RATE={mat:100/600,lek:100/480,kel:100/420};
+// Efter att ett behov fyllts håller det sig fullt i GRACE sekunder (20 min), sedan sjunker det till noll på 45, 40 och 35 minuter
+const GRACE=1200, RATE={mat:100/2700,lek:100/2400,kel:100/2100};
 const NEEDY=45, GROWW=8;
 // Varierade meningar om djuren. snd() väljer en som inte sades nyss, och bara ibland.
 const SOUND={
@@ -1025,9 +1028,12 @@ const SOUND={
   'enhörning':['Enhörningen glittrar!','Enhörningen gör en piruett.','Enhörningen strör stjärnor omkring sig.','Enhörningens man skimrar i regnbågens färger.','Enhörningen skuttar på molnen.','Enhörningen nickar glatt.']
 };
 let lastSnd='';
-const snd=(k,p=1)=>{if(Math.random()>p)return '';let t,g=0;do{t=rnd(SOUND[k])}while(t===lastSnd&&g++<5);lastSnd=t;return t};
+const snd=(k,p=1)=>{if(Math.random()>p)return '';let t,g=0;do{t=rnd(SOUND[k])}while(t===lastSnd&&g++<5);lastSnd=t;const N=Nm(k),q=petOf(k);return q&&q.name&&q.stage==='grow'&&t.startsWith(N)?t.replace(N,N+' '+q.name):t};
 const nm=k=>(S.names&&S.names[k])||kindOf(k).name;
 const Nm=k=>{const n=nm(k);return n[0].toUpperCase()+n.slice(1)};
+// art + namn när djuret har ett namn: "hunden Elias"
+const nmF=k=>{const p=petOf(k);return p&&p.name&&p.stage==='grow'?`${nm(k)} ${p.name}`:nm(k)};
+const NmF=k=>{const n=nmF(k);return n[0].toUpperCase()+n.slice(1)};
 function petOf(k){const A=petAll();return A.pets[k]}
 // djurens färger: varje kläckt djur får en egen färgton (0 = originalfärgen)
 const HUES=[0,95,150,200,255,310,335];
@@ -1048,9 +1054,11 @@ function needs(P){
   return Object.fromEntries(Object.keys(RATE).map(n=>{const dt=Math.max(0,(now-P.tt[n])/1000-GRACE);return [n,Math.max(0,P.need[n]-dt*RATE[n])]}));
 }
 function setNeed(P,n,v){needs(P);P.need[n]=Math.min(100,v);P.tt[n]=Date.now();save()}
+// i skogen visas bara en pratbubbla åt gången: hos det djur som behöver mest, och först när det är riktigt lågt
+function neediest(){let best=null,bv=30;KINDS.forEach(K=>{const p=petOf(K.k);if(!p||p.stage!=='grow')return;const c=needs(p);if(!c)return;const v=Math.min(...Object.values(c));if(v<bv){bv=v;best=K.k}});return best}
 function worst(P){const c=needs(P);if(!c)return null;const n=Object.keys(c).sort((a,b)=>c[a]-c[b])[0];return c[n]<NEEDY?n:null}
 const NEEDIC={mat:()=>window.pic('äpple'),lek:()=>NEEDS[2].svg(),kel:()=>`<svg viewBox="0 0 100 100" class="art"><path d="M50 86 Q10 58 14 34 Q18 14 38 16 Q48 18 50 30 Q52 18 62 16 Q82 14 86 34 Q90 58 50 86Z" fill="#ff4d6d"/><ellipse cx="32" cy="32" rx="7" ry="5" fill="#fff" opacity=".5"/></svg>`};
-const NEEDTXT={mat:k=>`${Nm(k)} är hungrig!`,lek:k=>`${Nm(k)} vill leka!`,kel:k=>`${Nm(k)} vill bli klappad!`};
+const NEEDTXT={mat:k=>`${NmF(k)} är hungrig!`,lek:k=>`${NmF(k)} vill leka!`,kel:k=>`${NmF(k)} vill bli klappad!`};
 
 // --- hemmen ritas med (x,y)=mitten av marken och s=storlek
 const HOME={
@@ -1177,6 +1185,7 @@ function forest(w,h){
   let ff='';for(let i=0;i<14;i++){ff+=`<circle class="ff" style="animation-delay:-${(r(i+7)*4).toFixed(2)}s" cx="${w*r(i+11)}" cy="${h*(.15+r(i+21)*.7)}" r="${3+r(i+3)*2}" fill="#fff59a"/>`}
   const P=Object.fromEntries(Object.entries(L).map(([k,[a,b]])=>[k,[a*w,b*h]]));
   const path=`M${P['enhörning'][0]} ${P['enhörning'][1]} Q${(P['enhörning'][0]+P.katt[0])/2} ${h*.62} ${P.katt[0]} ${P.katt[1]} Q${(P.katt[0]+P.ekorre[0])/2} ${h*.62} ${P.ekorre[0]} ${P.ekorre[1]} Q${(P.ekorre[0]+P.papegoja[0])/2} ${h*.6} ${P.papegoja[0]} ${P.papegoja[1]} M${P.katt[0]} ${P.katt[1]} Q${w*.4} ${h*.75} ${P.hund[0]} ${P.hund[1]} M${P.katt[0]} ${P.katt[1]} Q${w*.6} ${h*.75} ${P.kanin[0]} ${P.kanin[1]} M${P.katt[0]} ${P.katt[1]} Q${w*(tall?.55:.47)} ${h*.72} ${P['rådjur'][0]} ${P['rådjur'][1]}`;
+  const needK=neediest();
   const homes=KINDS.map(K=>{
     const [x,y]=P[K.k], p=petOf(K.k);
     let who='', bub='';
@@ -1184,7 +1193,7 @@ function forest(w,h){
     else if(p.stage==='egg')who=`<svg x="${x-s*.22}" y="${y-s*.5}" width="${s*.44}" height="${s*.44}" viewBox="0 0 100 100">${eggSvg(K.k,Math.round(p.p/HATCH*4)).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg>`;
     else if(HIDE&&HIDE.k===K.k||INSIDE[K.k]){who=INSIDE[K.k]?`<text class="ff" x="${x+s*.05}" y="${y-s*1.05}" text-anchor="middle" font-size="${s*.22}">💤</text>`:''}
     else{const par=p.gen>0,sc=par?.17+.11*Math.min(1,p.p/GROWW):.24+.18*Math.min(1,p.p/GROWW),ax=x+s*.42;who=`<g class="bobber"><svg x="${ax-s*sc}" y="${y-s*sc*2+s*.12}" width="${s*sc*2}" height="${s*sc*2}" viewBox="0 0 100 100">${ainner(K.k,p.hue)}</svg></g>`;
-      const n=worst(p);if(n)bub=`<g class="needb"><circle cx="${ax+s*.1}" cy="${y-s*sc*2-s*.12}" r="${s*.17}" fill="#fff" stroke="#ff4d6d" stroke-width="4"/><svg x="${ax+s*.1-s*.12}" y="${y-s*sc*2-s*.24}" width="${s*.24}" height="${s*.24}" viewBox="0 0 100 100">${NEEDIC[n]().replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg></g>`}
+      const n=K.k===needK?worst(p):null;if(n)bub=`<g class="needb"><circle cx="${ax+s*.1}" cy="${y-s*sc*2-s*.12}" r="${s*.17}" fill="#fff" stroke="#ff4d6d" stroke-width="4"/><svg x="${ax+s*.1-s*.12}" y="${y-s*sc*2-s*.24}" width="${s*.24}" height="${s*.24}" viewBox="0 0 100 100">${NEEDIC[n]().replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg></g>`}
     // senaste vuxna (mamma/pappa) står alltid större än ungen bredvid huset
     const kids=(p&&p.gen)?`<g class="par${HIDE&&HIDE.k===K.k?' drag':''}" data-k="${K.k}"><svg x="${x-s*.46-s*.4}" y="${y-s*.8+s*.12}" width="${s*.8}" height="${s*.8}" viewBox="0 0 100 100">${ainner(K.k,(parOf(K.k)||{}).hue||0)}</svg></g>`:'';
     return `<g class="home" data-k="${K.k}" role="button" aria-label="${esc(nm(K.k))}"><ellipse cx="${x}" cy="${y+4}" rx="${s*.7}" ry="${s*.12}" fill="#0000001a"/>${HOME[K.k](x,y,s)}${decorSvg(K.k,x,y,s)}${who}${bub}<rect x="${x-s*.7}" y="${y-s*1.3}" width="${s*1.4}" height="${s*1.4}" fill="transparent"/>${kids}</g>`;
@@ -1257,7 +1266,7 @@ window._hide=o=>{HIDE=o?{t:Date.now(),rx:.3,ry:.7,...o}:null;hideTaps=0};
 function kidName(k){return (petOf(k)||{}).name||nm(k)}
 // förälder till ungen som växer nu: P.par om den finns, annars senaste vuxna i albumet
 function parOf(k){const p=petOf(k);if(p&&p.par)return p.par;const a=S.album.filter(x=>x.k===k&&!x.tw).slice(-1)[0];return a?{name:a.name,g:a.g,hue:a.hue||0}:null}
-function parName(k){const a=parOf(k);return a?`${parent(a.g)} ${a.name}`:''}
+function parName(k){const a=parOf(k);return a?`${nm(k)} ${a.name}`:''}
 function hideSay(){const k=HIDE.k,n=kidName(k),pn=parName(k);
   speak(`Oj!|${n} har gömt sig!|${pn?`Kan du hjälpa ${pn} att hitta ${pron((petOf(k)||{}).g)==='han'?'honom':'henne'}?|Dra ${pn} dit med fingret.`:'Kan du hitta '+n+'?'}`)}
 function hideTarget(w,h,s,tall,P){if(!HIDE)return null;if(HIDE.where==='bush'){const [a,b]=HSPOT[tall?'tall':'wide'][HIDE.i];return [a*w,b*h]}const [x,y]=P[HIDE.h];return [x+s*.55,y-s*.3]}
@@ -1314,7 +1323,7 @@ function world(){
   window._wr=()=>{if(main.classList.contains('full'))draw()};window.addEventListener('resize',window._wr);
   clearInterval(window._wt);window._wt=setInterval(()=>{if(main.classList.contains('full')&&$('world')&&!hideDrag)draw()},20000);
   if(hid)return hideSay();
-  const needy=KINDS.map(K=>[K.k,worst(petOf(K.k))]).filter(x=>x[1]);
+  const nk=neediest(),needy=nk?[[nk,worst(petOf(nk))]].filter(x=>x[1]):[];
   // pratar inte varje gång: första besöket hälsar, sedan bara ibland
   const first=!worldSeen;worldSeen=true;
   if(needy.length&&Math.random()<(first?1:.5))return speak(NEEDTXT[needy[0][1]](needy[0][0]));
@@ -1418,7 +1427,7 @@ async function cared(k,need,msg,extra=1){
       const pick=await new Promise(res=>{
         main.innerHTML=`<div class="bubble"><span>${esc(A.name)}${B?' och '+esc(B.name)+' är vuxna':' är vuxen'}! Vem ska lägga nästa ägg?</span></div>
         <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">${opts.map((x,i)=>`<button class="albc twp" data-i="${i}" style="width:clamp(110px,24vw,200px)"><span class="pic" style="width:80%;margin:0 auto">${apic(k,x.hue)}</span><b style="font-size:22px">${esc(x.name)}</b><i>${x.old?'får en unge till':'blir '+parent(x.g)}</i></button>`).join('')}</div>`;
-        speak(`Titta!|${A.name}${B?' och '+B.name+' är vuxna':' är vuxen'}!|Vem ska lägga nästa ägg?|${opts.map(x=>x.old?parent(x.g)+' '+x.name+' kan få en unge till':x.name).join('|')}`);
+        speak(`Titta!|${A.name}${B?' och '+B.name+' är vuxna':' är vuxen'}!|Vem ska lägga nästa ägg?|${opts.map(x=>x.old?nm(k)+' '+x.name+' kan få en unge till':x.name).join('|')}`);
         main.querySelectorAll('.twp').forEach(b=>b.onclick=()=>res(+b.dataset.i))});
       C=opts[pick];
     }
@@ -1431,17 +1440,17 @@ async function cared(k,need,msg,extra=1){
     statEv('m',k,P.name);P.stage='egg';P.p=0;P.ep=0;delete P.name;delete P.g;delete P.tw;save();confetti();
     main.innerHTML=`<div class="pic" style="width:clamp(130px,30vw,230px)"><div class="happyhop">${apic(k,P.hue)}</div></div><div class="nest"><div class="pic" style="width:clamp(70px,16vw,110px)">${eggSvg(k)}</div>${nestSvg}</div>
     <div class="bubble"><span>${C.old?`${esc(C.name)} har lagt ett ägg till! Det blir ett syskon till ${esc(A.name)}.`:`${esc(who)} är vuxen och har blivit ${parent(gg)}!${tw?` ${esc(tw.name)} är också vuxen.`:''} Här är ett nytt ägg.`}</span></div>`;
-    await speak(C.old?`${parent(C.g)} ${C.name} har lagt ett ägg till!|Det blir ett syskon till ${A.name}.|${A.name} finns nu i familjealbumet.`:`${opts.length>1?'':'Titta!|'}${who} är vuxen och har blivit ${parent(gg)}!|${tw?tw.name+' är också vuxen.|':''}Här är ett nytt ägg.|${tw?'De':who} finns nu i familjealbumet.`);
+    await speak(C.old?`${Nm(k)} ${C.name} har lagt ett ägg till!|Det blir ett syskon till ${A.name}.|${A.name} finns nu i familjealbumet.`:`${opts.length>1?'':'Titta!|'}${who} är vuxen och har blivit ${parent(gg)}!|${tw?tw.name+' är också vuxen.|':''}Här är ett nytt ägg.|${tw?'De':who} finns nu i familjealbumet.`);
     return eggAt(k);
   }
   const box=main.querySelector('#pp>div');if(box){box.classList.remove('happyhop');void box.offsetWidth;box.classList.add('happyhop')}
-  await speak(`${msg}|${snd(k,.5)}`+(P.p%3===0?`|Titta, ${nm(k)} växer!`:''));
+  await speak(`${msg}|${snd(k,.5)}`+(P.p%3===0?`|Titta, ${nmF(k)} växer!`:''));
   homeAt(k);
 }
 function petPat(k){
-  $('qz').innerHTML=`<div class="bubble"><span>Klappa ${esc(nm(k))}! Tryck på djuret eller stryk fram och tillbaka.</span></div>`;
-  speak(`Klappa ${nm(k)}!`);
-  rubbing($('pp'),10,()=>cared(k,'kel',rnd([`${Nm(k)} tycker om dig!`,'Vad mysigt!','Mer kel, tack!',`${Nm(k)} blev jätteglad!`,'Så skönt!'])));
+  $('qz').innerHTML=`<div class="bubble"><span>Klappa ${esc(nmF(k))}! Tryck på djuret eller stryk fram och tillbaka.</span></div>`;
+  speak(`Klappa ${nmF(k)}!`);
+  rubbing($('pp'),10,()=>cared(k,'kel',rnd([`${NmF(k)} tycker om dig!`,'Vad mysigt!','Mer kel, tack!',`${NmF(k)} blev jätteglad!`,'Så skönt!'])));
 }
 // leka: slumpar mellan bollen, såpbubblor och kurragömma (aldrig samma två gånger i rad)
 let lastPlay='';
@@ -1479,7 +1488,7 @@ function petBubbles(k){
 // kurragömma: djuret gömmer sig bakom en buske, hitta det tre gånger
 function petHide(k){
   const ROUNDS=3,N=3;let r=0,lock=true;
-  $('qz').innerHTML=`<div class="bubble"><span>Kurragömma! Hitta ${esc(nm(k))}. <b id="bc">0</b> av ${ROUNDS}</span></div><div class="play hidep" id="play"></div>`;
+  $('qz').innerHTML=`<div class="bubble"><span>Kurragömma! Hitta ${esc(nmF(k))}. <b id="bc">0</b> av ${ROUNDS}</span></div><div class="play hidep" id="play"></div>`;
   const pb=main.querySelector('.petbig');if(pb)pb.style.display='none';
   const play=$('play'),name=(petOf(k)||{}).name||nm(k);
   const round=async()=>{
@@ -1537,11 +1546,11 @@ function petBall(k){
 const FOOD={f:'fisk',b:'banan',o:'ost',ä:'äpple',p:'päron',t:'tomat',c:'citron',r:'ris',j:'jordgubbe',l:'lök'};
 function petFeed(k){
   const pool=Object.keys(FOOD).filter(isOn);
-  if(pool.length<3||Math.random()<.35)return quiz($('qz'),`${Nm(k)} är hungrig!`,()=>cared(k,'mat','Så gott!',2));
+  if(pool.length<3||Math.random()<.35)return quiz($('qz'),`${NmF(k)} är hungrig!`,()=>cared(k,'mat','Så gott!',2));
   const t=pickLetter(pool), opts=shuffle([t,...shuffle(pool.filter(l=>l!==t)).slice(0,2)]), L=show(t);
   $('qz').innerHTML=`<div class="bubble"><button class="say" id="sayBtn" aria-label="Lyssna igen">${sayIcon}</button><span>Något som börjar på <b class="L" style="font-size:1.6em">${esc(L)}</b></span></div>
   <div class="opts">${opts.map(l=>`<button class="food" data-l="${l}">${window.pic(FOOD[l])}</button>`).join('')}</div>`;
-  const ask=()=>speak(`${Nm(k)} vill ha något som börjar på ${nameOf(t)}.|${nameOf(t)}.`);
+  const ask=()=>speak(`${NmF(k)} vill ha något som börjar på ${nameOf(t)}.|${nameOf(t)}.`);
   $('sayBtn').onclick=ask;ask();
   let miss=false,lock=false;
   $('qz').querySelectorAll('.food').forEach(b=>b.onclick=()=>{
@@ -1662,9 +1671,9 @@ function room(k,edit=false,quiet=false){
     ${mine.map(o=>`<div class="rstk" data-s="${o.s}" style="width:${ssz}px;left:${o.x*w}px;top:${o.y*h}px">${window.pic(o.s)}</div>`).join('')}
     <div class="rmeters">${meters(P)}</div>
     ${HIDE&&HIDE.where==='house'&&HIDE.h===k&&!edit?`<button class="rhide" id="rhide" style="left:${HIDE.rx*w}px;top:${HIDE.ry*h}px;width:${Math.min(w,h)*.2}px" aria-label="Någon gömmer sig"><span class="hpk">${apic(HIDE.k,(petOf(HIDE.k)||{}).hue||0)}</span>${bushSvg}</button>`:''}
-    <button class="walker" id="walker" style="width:${size}px;left:${w*.45}px;top:${h*(f+.12)-size}px" aria-label="${esc(nm(k))}"><div class="wb">${apic(k,hueOf(k))}</div>${n?`<span class="wneed">${NEEDIC[n]()}</span>`:''}</button>
+    <button class="walker" id="walker" style="width:${size}px;left:${w*.45}px;top:${h*(f+.12)-size}px" aria-label="${esc(nmF(k))}"><div class="wb">${apic(k,hueOf(k))}</div>${n?`<span class="wneed">${NEEDIC[n]()}</span>`:''}</button>
     ${P.tw?`<button class="walker" id="walker2" style="width:${size*.85}px;left:${w*.25}px;top:${h*(f+.14)-size*.85}px" aria-label="${esc(P.tw.name)}"><div class="wb">${apic(k,P.tw.hue||0)}</div></button>`:''}
-    <div class="rhint" id="rhint">${stk?'Tryck på ett klistermärke och flytta det dit du vill!':edit?`Tryck på en ring för att pynta! Du har ${spare()} ★`:`Tryck på ${esc(nm(k))} för att leka!`}</div>
+    <div class="rhint" id="rhint">${stk?'Tryck på ett klistermärke och flytta det dit du vill!':edit?`Tryck på en ring för att pynta! Du har ${spare()} ★`:`Tryck på ${esc(nmF(k))} för att leka!`}</div>
     <button class="rbtn" id="pyntBtn">${edit?'Klar':`<svg viewBox="0 0 100 100" width="40" height="40">${star(50,52,40,'#ffd23f')}</svg><span>Pynta</span>`}</button>
     ${edit?'':`<button class="rbtn rbtn2" id="stkBtn"><svg viewBox="0 0 24 24" width="40" height="40"><path d="M5 3h11a3 3 0 0 1 3 3v15H7a2 2 0 0 1-2-2z" fill="#ff7ab8"/><path d="M5 19a2 2 0 0 1 2-2h12v4H7a2 2 0 0 1-2-2z" fill="#ffd6ea"/><path d="M12 6l1.2 2.5 2.8.4-2 2 .5 2.7L12 12.3 9.5 13.6l.5-2.7-2-2 2.8-.4z" fill="#ffd23f"/></svg><span>Klistra</span></button>`}
     ${stk?`<div class="stray" id="stray">${nSticks()?STICKS.slice(0,nSticks()).map(x=>`<button data-s="${x}" class="${mine.some(o=>o.s===x)?'on':''}" aria-label="${x}">${window.pic(x)}</button>`).join(''):'<p>Inga klistermärken än. Samla stjärnor!</p>'}</div>`:''}`;
@@ -1685,7 +1694,7 @@ function room(k,edit=false,quiet=false){
   const n=worst(P);
   if(quiet)return;
   if(edit==='stk'){speak(nSticks()?'Klistra klistermärken!|Tryck på ett klistermärke nere, och flytta det dit du vill.':'Du har inga klistermärken än.|Samla stjärnor så får du klistermärken.');return}
-  speak(edit?(spare()>=COST?'Var ska pyntet stå?|Tryck på en ring.':`Du behöver ${COST} stjärnor för att pynta.`):(n?NEEDTXT[n](k):`${snd(k,.5)}|Tryck på ${nm(k)} för att leka.`));
+  speak(edit?(spare()>=COST?'Var ska pyntet stå?|Tryck på en ring.':`Du behöver ${COST} stjärnor för att pynta.`):(n?NEEDTXT[n](k):`${snd(k,.5)}|Tryck på ${nmF(k)} för att leka.`));
 }
 // klistermärken i husen: S.rs = {djur: [{s, x, y}]} där x och y är andelar av skärmen
 function roomStk(k){S.rs=S.rs||{};return (S.rs[k]||[]).filter(o=>STICKS.indexOf(o.s)>=0&&STICKS.indexOf(o.s)<nSticks())}
@@ -1729,11 +1738,11 @@ function buy(k,id){
 }
 function menu(k){
   const d=document.createElement('div');d.className='sheet';d.id='sheet';
-  d.innerHTML=`<div class="sheetc"><div class="bubble"><span>Vad vill ${esc(nm(k))} göra?</span></div>
+  d.innerHTML=`<div class="sheetc"><div class="bubble"><span>Vad vill ${esc(nmF(k))} göra?</span></div>
   <div class="needs four"><button data-a="kel"><span>${NEEDIC.kel()}</span>Klappa</button><button data-a="lek"><span>${NEEDIC.lek()}</span>Leka</button><button data-a="mat"><span>${NEEDIC.mat()}</span>Mata</button><button data-a="ord"><span>${window.pic('_klossar')}</span>Bokstäver</button></div>
   <button class="btn alt" id="sheetX">Tillbaka</button></div>`;
   main.appendChild(d);
-  speak(`Vad vill ${nm(k)} göra?`);
+  speak(`Vad vill ${nmF(k)} göra?`);
   $('sheetX').onclick=()=>{d.remove();room(k)};
   d.querySelectorAll('.needs button').forEach(b=>b.onclick=()=>actAt(k,b.dataset.a));
 }
