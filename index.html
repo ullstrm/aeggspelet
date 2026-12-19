@@ -215,8 +215,8 @@ body.forest{background:linear-gradient(#ffc8ea,#c6e9ff 60%)}body.forest .sun{dis
 @keyframes snf{50%{transform:translateY(-10px) rotate(8deg)}}
 .needs .note{font-size:64px;line-height:1;color:#9b7bff;font-weight:700}
 .ftree{overflow-x:auto;padding:4px 0 10px;margin-bottom:6px}.ftree>ul{padding-top:0}
-.ftree ul{position:relative;display:flex;justify-content:center;padding:16px 0 0;margin:0;min-width:max-content;margin-inline:auto}
-.ftree li{list-style:none;position:relative;padding:16px 3px 0;display:flex;flex-direction:column;align-items:center}
+.ftree ul{position:relative;display:flex;justify-content:safe center;padding:16px 0 0;margin:0;min-width:max-content;margin-inline:auto}
+.ftree li{list-style:none;position:relative;padding:16px 3px 0;display:flex;flex-direction:column;align-items:safe center}
 .ftree li::before,.ftree li::after{content:'';position:absolute;top:0;right:50%;width:50%;height:16px;border-top:3px solid #c9b6f5}
 .ftree li::after{right:auto;left:50%;border-left:3px solid #c9b6f5}
 .ftree li:only-child::before,.ftree li:only-child::after{display:none}.ftree li:only-child{padding-top:0}
@@ -232,6 +232,12 @@ body.forest{background:linear-gradient(#ffc8ea,#c6e9ff 60%)}body.forest .sun{dis
 .ekids{display:flex;gap:10px;justify-content:center;flex-wrap:nowrap;position:relative;padding-top:22px;max-width:100%}
 .ekids.line .etc::after{content:'';position:absolute;top:-22px;left:-9px;right:-9px;border-top:4px solid #c9a27a}.ekids.line .etc:first-child::after{left:50%}.ekids.line .etc:last-child::after{right:50%}.ekids.line .etc:only-child::after{display:none}
 .ekids.line .etc::before{content:'';position:absolute;top:-22px;left:50%;height:22px;border-left:4px solid #c9a27a}
+.albfull>.ovx{display:none}.demob{position:fixed;left:50%;transform:translateX(-50%);bottom:max(6px,env(safe-area-inset-bottom));z-index:20;background:#ff4d6d;color:#fff;border:0;border-radius:14px;padding:6px 12px;font:700 14px Fredoka,sans-serif}
+.card.albfull{max-width:none;width:100%;height:100%;max-height:none;border-radius:22px;padding:0 0 16px;display:flex;flex-direction:column}
+.ov.albov{padding:8px;padding-top:max(8px,var(--top))}
+.albhead{position:sticky;top:0;z-index:2;background:var(--card);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px 6px}.albhead h2{margin:0}.albhead .btn{margin:0}
+.albbody{flex:1;overflow:auto;padding:0 12px;-webkit-overflow-scrolling:touch}
+.albfull .ftree .albc{width:clamp(96px,10vw,124px)}.albfull .ftree .albc .pic{width:clamp(58px,6.5vw,80px)}
 .ftree .albc{width:96px}.ftree .albc .pic{width:58px}.ftree .albc b{font-size:15px}
 .albtree{display:flex;flex-wrap:wrap;align-items:center;gap:4px}.albtree .arr{font-size:22px;color:#9b7bff;font-weight:700}.albc i small{display:block;color:#888;font-style:normal;font-size:11px}
 .sbub{animation:bubin .25s ease-out;position:absolute;left:0;top:0;border-radius:50%;padding:0;border:3px solid #ffffffcc;background:radial-gradient(circle at 32% 30%,#fff 0 12%,#bfe9ff88 13% 55%,#ff9ee877 75%,#ffffff33);touch-action:none;z-index:2}
@@ -355,7 +361,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-19_17:48"></script>
+<script src="pics.js?v=2026-12-19_17:53"></script>
 <script>
 {
 // ---------- data ----------
@@ -384,7 +390,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-19 17:48';
+const VERSION = '2026-12-19 17:53';
 const START = {};
 
 // ---------- state ----------
@@ -394,12 +400,26 @@ let S = fresh();
 // iPad-appen sparar en kopia som fil på iPaden. Är webbvyns lagring tom, läs tillbaka kopian.
 try{const nv=window.__aggNative;if(nv&&nv.saved&&!localStorage.getItem(KEY)){localStorage.setItem(KEY,nv.saved);nv.restored=1}}catch(e){}
 try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&d.scores)S={...S,...d,scores:{...S.scores,...d.scores}}}catch(e){}
+// testläge för vuxna: #demo=familj visar en påhittad stor familj. Inget sparas, och riktiga framsteg rörs inte.
+const DEMO=/[#?&]demo=familj/.test(location.href);
+function demoFam(){const al=[];let t=1,h=0;const add=(k,name,g,par,tw)=>al.push({k,name,g,hue:(h+=37)%360,t:t++,...(par!==undefined?{par}:{}),...(tw?{tw:1}:{})});
+  add('ren','Rudolf','m');['Saga','Leo','Mira','Otto','Ines','Vide'].forEach((n,i)=>add('ren',n,i%2?'m':'f','Rudolf',i==2));
+  ['Alma','Bo','Cleo','Dante','Elsa','Folke'].forEach((n,i)=>add('ren',n,i%2?'m':'f','Saga',i>=3));
+  ['Gry','Hugo','Iris','Jon','Kaja'].forEach((n,i)=>add('ren',n,i%2?'m':'f','Elsa',i==1));
+  ['Vera','Nils','Siri','Ebbe'].forEach((n,i)=>add('katt',n,i==1?'m':'f',i?(i==3?'Siri':'Vera'):''));
+  ['Fido','Bella','Max'].forEach((n,i)=>add('hund',n,i==1?'f':'m',i?'Fido':'',i==2));
+  const nd={mat:80,lek:80,kel:80},T=Date.now();
+  return {info:1,scores:{a:2,b:1,m:2,s:1},stars:30,decor:{},album:al,pet:{cur:'ren',family:al.map(a=>a.k),pets:{
+    ren:{stage:'grow',p:7,gen:4,hue:200,name:'Lova',g:'f',tw:{name:'Malte',g:'m',hue:30},tw2:{name:'Nora',g:'f',hue:300},par:{name:'Kaja',g:'f',hue:(37*21)%360},need:nd,t:T},
+    katt:{stage:'grow',p:3,gen:2,hue:120,name:'Tyra',g:'f',par:{name:'Siri',g:'f',hue:(37*20)%360},need:nd,t:T},
+    hund:{stage:'egg',p:2,gen:1,par:{name:'Bella',g:'f',hue:0},need:nd,t:T}}}}}
+if(DEMO)S={...fresh(),...demoFam()};
 const hd=window.claude?.hot?.data; if(hd&&hd.scores&&!localStorage.getItem?.(KEY))S={...S,...hd};
 // om lagringen skulle bli full: släng gamla säkerhetskopior och halva loggen först, aldrig själva framstegen
 const natStore=()=>window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.store;
 let natT=null,natD=null;const natFlush=()=>{clearTimeout(natT);natT=null;const h=natStore();if(h&&natD){try{h.postMessage({cmd:'save',data:natD})}catch(e){}natD=null}};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)natFlush()});
-const save=()=>{const d=JSON.stringify(S);if(natStore()){natD=d;clearTimeout(natT);natT=setTimeout(natFlush,800)}try{localStorage.setItem(KEY,d)}catch(e){
+const save=()=>{if(DEMO)return;const d=JSON.stringify(S);if(natStore()){natD=d;clearTimeout(natT);natT=setTimeout(natFlush,800)}try{localStorage.setItem(KEY,d)}catch(e){
   try{const b=JSON.parse(localStorage.getItem('aggspelet.backups')||'[]');localStorage.setItem('aggspelet.backups',JSON.stringify(b.slice(-2)))}catch(x){try{localStorage.removeItem('aggspelet.backups')}catch(y){}}
   try{if(S.stats&&S.stats.log)S.stats.log.splice(0,Math.ceil(S.stats.log.length/2));localStorage.setItem(KEY,JSON.stringify(S))}catch(x){}}};
 window.claude?.hot?.snapshot?.(()=>S);
@@ -448,6 +468,8 @@ function statRight(t,first,ctx){if(!first)return statEv('r',t,0,ctx);const L=stL
 // efter ett fel svar går det inte att välja något på 3 sekunder, så att man lyssnar i stället för att trycka på allt
 let coolT=0;
 // under nedkylningen svälj alla tryck i spelytan helt tyst (inget "nej, inte där" när man trycker på något grått)
+// familjealbumets helskärm släpps så fort något annat visas i rutan
+new MutationObserver(()=>{const c=$('ovCard');if(c&&!c.querySelector('.albbody')){c.classList.remove('albfull');$('ov').classList.remove('albov')}}).observe(document.getElementById('ovCard')||document.body,{childList:true});
 ['click','pointerdown','pointerup','touchend'].forEach(t=>document.addEventListener(t,e=>{if(!document.body.classList.contains('cool'))return;const el=e.target&&e.target.closest&&e.target.closest('#main,#ov .qz');if(el){e.stopPropagation();if(e.cancelable&&t!=='pointerdown')e.preventDefault()}},true));
 function coolDown(){document.body.classList.add('cool');clearTimeout(coolT);coolT=setTimeout(()=>document.body.classList.remove('cool'),3000)}
 function statWrong(t,l,ctx,firstMiss){coolDown();const L=stL(t),D=stD();if(firstMiss){L.task++;D.task++}L.wrong++;D.wrong++;if(l&&l!==t)L.conf[l]=(L.conf[l]||0)+1;statEv('w',t,l,ctx)}
@@ -588,6 +610,7 @@ function stickerBook(){
 const BKEY='aggspelet.backups',BKMAX=12;
 function bkList(){try{return JSON.parse(localStorage.getItem(BKEY)||'[]')}catch(e){return []}}
 function autoBackup(why){
+  if(DEMO)return;
   try{if(!S.pet&&!(S.stars>0))return;
     const c={...S};if(c.stats)c.stats={...c.stats,log:[]};const d=JSON.stringify(c);
     let L=bkList();const last=L[L.length-1],day=new Date().toDateString();
@@ -672,6 +695,8 @@ const CHANGELOG=[
     'Inne i husen finns en äggmätare som visar hur långt det är kvar tills ungen är vuxen och det kommer ett nytt ägg.',
     'Regnbågsfärgade hus fångade tryck långt utanför huset (till exempel hundens hus över enhörningen). Det är rättat.',
     'Ägget kläcks inte direkt: man tar hand om det fem gånger, och efter varje gång vilar det två minuter. I skogen syns ett hjärta och ägget vickar när det vill ha omsorg.',
+    'Familjealbumet visas i helskärm, så att stora släktträd får plats. Breda träd krymps lite och scrollas till de som växer nu.',
+    'Testfamilj under kugghjulet: visar en påhittad stor familj utan att spara något.',
     'Mamman eller pappan står lugnt vid sidan inne i huset.',
     'Sovtimer under kugghjulet: en vuxen väljer hur länge man får spela. När tiden är slut och man kommer ut i skogen blir det natt, alla djur och föräldrar sover i sina hus och det går inte att leka på en halvtimme. Där kan man också väcka djuren.',
     'När allt är grått en stund efter ett fel säger spelet ingenting om man trycker.',
@@ -1023,8 +1048,13 @@ function album(){
       return `<li><button class="albc" data-n="${esc(a.name)}" data-g="${a.g}" data-c="${a.cur||0}" data-kid="${esc(kd.join(' och '))}" data-mom="${esc(mo.name||'')}" data-mg="${mo.g||''}"><span class="pic">${apic(a.k,a.hue)}</span><b>${esc(a.name)}</b><i>${a.cur?'växer':kd.length?parent(a.g):a.tw?'tvilling':'vuxen'}<small>Generation ${a.gn}</small></i></button>${kids.length?`<ul>${kids.map(node).join('')}</ul>`:''}</li>`};
     const roots=all.map((a,i)=>a.pi<0?i:-1).filter(i=>i>=0);
     return `<h3>${esc(Nm(K.k))} <span class="note">(${ng} ${ng===1?'generation':'generationer'})</span></h3><div class="ftree"><ul>${roots.map(node).join('')}</ul></div>`}).join('');
-  $('ovCard').innerHTML=`<h2>Familjealbum</h2>${sec||'<p>Här samlas alla djur du föder upp. Kläck ett ägg för att börja!</p>'}<button class="btn" id="closeOv">Stäng</button>`;
+  // helskärm, så att stora släktträd får plats (scrolla åt sidan och nedåt)
+  $('ovCard').innerHTML=`<div class="albhead"><h2>Familjealbum</h2><button class="btn" id="closeOv">Stäng</button></div><div class="albbody">${sec||'<p>Här samlas alla djur du föder upp. Kläck ett ägg för att börja!</p>'}</div>`;
+  $('ovCard').classList.add('albfull');$('ov').classList.add('albov');
   $('ov').classList.remove('hidden');
+  // breda träd krymps lite så att mer syns, och scrollas så att de som växer nu syns
+  $('ovCard').querySelectorAll('.ftree').forEach(f=>{const ul=f.firstElementChild;if(!ul)return;const sc=Math.max(.6,Math.min(1,(f.clientWidth-8)/ul.scrollWidth));if(sc<1)ul.style.zoom=sc;
+    const c=f.querySelector('.albc[data-c="1"]')||[...f.querySelectorAll('.albc')].pop();if(c&&f.scrollWidth>f.clientWidth){const r=c.getBoundingClientRect(),fr=f.getBoundingClientRect();f.scrollLeft+=r.left+r.width/2-(fr.left+fr.width/2)}});
   $('ovCard').querySelectorAll('.albc').forEach(b=>b.onclick=()=>{b.classList.remove('wig');void b.offsetWidth;b.classList.add('wig');{const P=pron(b.dataset.g),C=P[0].toUpperCase()+P.slice(1);const d=b.dataset;speak(`Det här är ${d.n}.|${d.c==='1'?C+' växer fortfarande.':d.kid?C+' är '+parent(d.g)+' till '+d.kid+'.':C+' är vuxen.'}${d.mom?'|'+(d.g==='m'?'Hans':'Hennes')+' '+parent(d.mg)+' heter '+d.mom+'.':''}`)}});
   $('closeOv').onclick=()=>$('ov').classList.add('hidden');
   const n=S.album.length;speak(n?`Du har fött upp ${n} djur!`:'Här samlas alla djur du föder upp.');
@@ -1579,6 +1609,7 @@ function hideWire(draw){
     addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up);layer(0)};});
 }
 let bedSeen=0;
+setTimeout(()=>{if(!DEMO)return;const b=document.createElement('button');b.className='demob';b.textContent='Testläge, inget sparas. Tryck för att avsluta.';b.onclick=()=>{location.hash='';location.reload()};document.body.appendChild(b)},0);
 function world(){TRY=null;
   if(newV&&askedV!==newV)setTimeout(checkVersion,800);
   bedStart();
@@ -2270,9 +2301,12 @@ function adult(){
   <div class="seg"><button id="allOn">Välj alla</button><button id="vowOff">Bara konsonanter</button><button id="consOff">Bara vokaler</button></div>
   <h3>Sovtimer</h3>
   <p class="note">Välj hur länge man får spela i sträck. När tiden är slut somnar alla djuren nästa gång man kommer ut i skogen, och sedan går det inte att leka på en halvtimme. En paus på mer än tio minuter börjar om tiden.</p>
-  <div class="seg" id="sleepT">${[[0,'Av'],[15,'15 min'],[30,'30 min'],[45,'45 min'],[60,'1 tim'],[90,'1,5 tim']].map(([m,t])=>`<button data-m="${m}" class="${(S.sleepT||0)===m?'on':''}">${t}</button>`).join('')}</div>
+  <div class="seg" id="sleepT">${[[0,'Av'],[5,'5 min'],[10,'10 min'],[15,'15 min'],[30,'30 min'],[45,'45 min'],[60,'1 tim'],[90,'1,5 tim']].map(([m,t])=>`<button data-m="${m}" class="${(S.sleepT||0)===m?'on':''}">${t}</button>`).join('')}</div>
   ${S.sleepT||bedOn()?`<p class="note">${bedOn()?`<b>Djuren sover nu, till klockan ${bedTime()}.</b>`:S.bedDue?'<b>Tiden är slut. Djuren somnar när man kommer ut i skogen.</b>':S.pt&&S.pt.s<=Date.now()?`Har spelat ${Math.max(0,Math.round((Date.now()-S.pt.s)/60000))} av ${S.sleepT} minuter.`:''}</p>
   <div><button class="btn alt" id="wakeB">${bedOn()?'Väck djuren nu':'Börja om tiden'}</button></div>`:''}
+  <h3>Testfamilj</h3>
+  <p class="note">Visa en påhittad stor familj med fem generationer renar, trillingar och syskon. Inget sparas i testläget, och de riktiga framstegen finns kvar när man avslutar.</p>
+  <div><button class="btn alt" id="demoB">${DEMO?'Avsluta testläget':'Visa testfamilj'}</button></div>
   <h3>Spel och utmaningar</h3>
   <p class="note">Alla lekar och bokstavsuppgifter, när de dyker upp, och en knapp för att testa dem.</p>
   <div><button class="btn alt" id="gmB">Visa alla spel</button></div>
@@ -2307,6 +2341,7 @@ function adult(){
   $('offG').querySelectorAll('button').forEach(b=>b.onclick=()=>{const l=b.dataset.l,o=S.off||[];setOff(o.includes(l)?o.filter(x=>x!==l):(ABC.length-o.length>3?[...o,l]:o))});
   $('allOn').onclick=()=>setOff([]);$('vowOff').onclick=()=>setOff(V);$('consOff').onclick=()=>setOff(ABC.filter(l=>!V.includes(l)));
   $('gmB').onclick=gamesMenu;
+  $('demoB').onclick=()=>{location.hash=DEMO?'':'demo=familj';location.reload()};
   const ptReset=()=>{const t=Date.now();S.bed=0;S.bedDue=0;S.pt={s:t,l:t};bedSeen=0};
   if($('wakeB'))$('wakeB').onclick=()=>{ptReset();save();adult()};
   $('sleepT').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.sleepT=+b.dataset.m;ptReset();save();adult()});
