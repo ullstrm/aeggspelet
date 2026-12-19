@@ -160,6 +160,7 @@ main{flex:1;display:flex;flex-direction:column;align-items:center;justify-conten
 @keyframes jig{0%{transform:rotate(0)}12%{transform:rotate(-16deg) translateY(-4%)}30%{transform:rotate(14deg)}48%{transform:rotate(-10deg) translateY(-2%)}66%{transform:rotate(6deg)}84%{transform:rotate(-3deg)}100%{transform:rotate(0)}}
 
 .qz{display:flex;flex-direction:column;align-items:center;gap:clamp(8px,2vh,16px);width:100%}
+.needs button.used{opacity:.4;filter:grayscale(1);box-shadow:none}
 .needs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:min(100%,520px)}
 .needs button span{display:block;width:min(70%,90px);margin:0 auto}
 main{justify-content:safe center;overflow-y:auto}
@@ -392,7 +393,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-19_22:03"></script>
+<script src="pics.js?v=2026-12-19_22:12"></script>
 <script>
 {
 // ---------- data ----------
@@ -421,7 +422,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-19 22:03';
+const VERSION = '2026-12-19 22:12';
 const START = {};
 
 // ---------- state ----------
@@ -759,6 +760,7 @@ const CHANGELOG=[
     'Sjön i skogen har flyttat till höger, så att ingen gång går över den. Ungarna får också stå längre ut till höger nu när Aa-knappen sitter till vänster.',
     'Under kugghjulet finns knappen Leta efter ny version. Den frågar GitHub direkt, utan cache, och erbjuder omstart om det finns en nyare version.',
     'De gamla minispelen är borttagna: Mata monstret, Första ljudet, den långa Bygg ordet och den gamla skärmen Välj ditt djur. Inget av dem gick att nå i spelet längre (bara de två första gick att testa under kugghjulet). Bokstavsboken (Aa) finns kvar.',
+    'Ägget har en enklare regel: varje gång det vill ha omsorg kan man göra två saker innan det vilar. Högst en av dem får vara klapp eller sång (de blir gråa efteråt), bokstavslekarna går alltid.',
     'Hjälptexterna under Spel och utmaningar stämmer nu: ägget (fem gånger med vila) och nattleken i stället för den gamla kurragömman i skogen.',
     'Kurragömman på dagen (en unge som gömde sig bakom en buske eller i ett annat hus mitt på dagen) är borttagen. Nu gömmer sig ungarna bara i nattleken.',
     'Flyt i skogen: allt som rör sig (ungarna, syskonen, eldflugorna och ungarna som kikar ut på natten) ligger i ett eget lager som iPad kan flytta utan att rita om hela skogen. Skogen ritas bara om när något faktiskt har ändrats. Ungarna ställer sig framför huset om de annars skulle hamna i grannhusets förälder.',
@@ -1122,7 +1124,7 @@ function petHunt(){
     if(lock||b.classList.contains('wrong'))return;
     const l=b.dataset.l;
     if(l===t){lock=true;b.classList.add('found');statRight(t,!miss,'petHunt');if(!miss){mark(t,true);S.stars++;setStars()}confetti();
-      P.stage='egg';P.p=0;save();await speak(`Du hittade ägget!|${nameOf(t)}.|Nu ska vi ta hand om det.`);eggAt(P.kind)}
+      P.stage='egg';P.p=0;P.rc=0;P.rp=0;save();await speak(`Du hittade ägget!|${nameOf(t)}.|Nu ska vi ta hand om det.`);eggAt(P.kind)}
     else{statWrong(t,l,'petHunt',!miss);miss=true;mark(t,false);b.classList.add('wrong');speak(`Det ägget har bokstaven ${nameOf(l)}.|Vi letar efter bokstaven ${nameOf(t)}.`)}
   });
 }
@@ -1673,18 +1675,18 @@ function eggAt(k){
   const P=petState();
   if(P.p>=HATCH)return hatchAt(k);
   if(eggWait(P)>4000)return eggRoom(k);
-  const ep=Math.min(P.ep||0,P.p); // klapp/sång gjorda för detta ägg (äldre ägg saknar fältet)
-  const onlyAbc=ep>=Math.ceil(HATCH/2)&&P.p<HATCH; // högst hälften lekar, resten bokstäver
+  // en omgång omsorg = två saker, högst en av dem klapp/sång. Sen vilar ägget. (rc/rp saknas i äldre sparningar = 0)
+  const rc=P.rc||0,rp=!!P.rp,onlyAbc=rp;
   const wait=eggWait(P)>4000?eggWait(P):0; // nästan klart räknas som klart, så mätaren inte rusar
   const cr=Math.min(4,Math.round(P.p/HATCH*4));
   // ägget ligger inne i djurets hus (Ruts idé), med mamman eller pappan bredvid
   document.body.classList.add('forest');main.classList.add('full');
   const mr=main.getBoundingClientRect(),par=parOf(k);
   main.innerHTML=`${roomSvg(k,Math.max(300,mr.width),Math.max(300,mr.height),false)}<div class="eggin"><div class="eggrow">${par?`<div class="eggpar"><div class="wb">${apic(k,par.hue||0)}</div><span class="sibn">${esc(par.name)}</span></div>`:''}<div class="nest"><div class="pic wob" id="egg" style="width:clamp(110px,min(26vw,24vh),200px)">${eggSvg(k,cr)}</div>${nestSvg}</div></div>
-  ${dots(P.p,HATCH)}<div id="qz" class="qz"><div class="bubble"><span>${onlyAbc?'Nu vill ägget höra bokstäver!':'Ta hand om ägget!'}</span></div>
-  <div class="needs">${onlyAbc?'':`<button id="pat"><span>${NEEDIC.kel()}</span>Klappa</button><button id="sing"><span class="note">♪</span>Sjunga</button>`}<button id="abc"><span>${window.pic('_klossar')}</span>Bokstäver</button><button id="draw"><span class="note">✏️</span>Rita</button></div></div></div>`;
-  if(!wait)speak(onlyAbc?'Nu vill ägget ha bokstäver!|Gör bokstäver eller rita en bokstav.':(P.p?'Ta hand om ägget!|Klappa, sjung, gör bokstäver eller rita.':'Ta hand om ägget!|Klappa det, sjung för det, och gör bokstäver eller rita.|Gör det några gånger, med lite vila emellan, så kläcks det!'));
-  const step=play=>{P.p++;P.et=Date.now();if(play)P.ep=ep+1;save()};
+  ${dots(P.p,HATCH)}<div id="qz" class="qz"><div class="bubble"><span>${onlyAbc?'Nu vill ägget ha en bokstavslek!':'Ta hand om ägget!'}</span></div>
+  <div class="needs"><button id="pat"${rp?' class="used"':''}><span>${NEEDIC.kel()}</span>Klappa</button><button id="sing"${rp?' class="used"':''}><span class="note">♪</span>Sjunga</button><button id="abc"><span>${window.pic('_klossar')}</span>Bokstäver</button><button id="draw"><span class="note">✏️</span>Rita</button></div></div></div>`;
+  if(!wait)speak(onlyAbc?'Nu vill ägget ha en bokstavslek!|Gör bokstäver eller rita en bokstav.':(rc?'Ägget vill ha en sak till!|Klappa, sjung, gör bokstäver eller rita.':(P.p?'Ta hand om ägget!|Klappa, sjung, gör bokstäver eller rita.':'Ta hand om ägget!|Klappa det, sjung för det, och gör bokstäver eller rita.|Gör det några gånger, med lite vila emellan, så kläcks det!')));
+  const step=play=>{P.p++;if(play){P.ep=(P.ep||0)+1;P.rp=1}P.rc=rc+1;if(P.rc>=2){P.et=Date.now();P.rc=0;P.rp=0}save()};
   // ägget vickar till och knackar när man trycker på det, och ibland av sig självt
   const egg=$('egg');let jigOk=true;
   const jig=()=>{if(!egg.isConnected)return;egg.classList.remove('wob','eggjig');void egg.offsetWidth;egg.classList.add('eggjig');tock();setTimeout(()=>{egg.classList.remove('eggjig');if(jigOk)egg.classList.add('wob')},800)};
@@ -1698,7 +1700,10 @@ function eggAt(k){
     clearTimeout(window._eggW);window._eggW=setTimeout(()=>{if(egg.isConnected){busy();eggAt(k)}},wait+300);
     return;
   }
-  if(!onlyAbc){
+  if(onlyAbc){
+    const no=()=>{tock();speak(rnd(['Ägget har fått en klapp eller en sång.|Nu vill det ha en bokstavslek!','Nu vill ägget ha bokstäver.|Gör bokstäver eller rita!']))};
+    $('pat').onclick=no;$('sing').onclick=no;
+  }else{
     $('pat').onclick=()=>{busy();
       $('qz').innerHTML=`<div class="bubble"><span>Klappa ägget! Tryck eller stryk fram och tillbaka.</span></div>`;
       speak('Klappa ägget!');
@@ -1936,7 +1941,7 @@ async function cared(k,need,msg,extra=1){
     const andL=l=>l.length===1?l[0]:l.slice(0,-1).join(', ')+' och '+l[l.length-1];
     const kidsOut=C.old?[]:[...oldSibs.map(a=>a.name),...rest.map(t=>t.name)],parOut=!C.old&&prev?`${parent(prev.g)} ${prev.name}`:'';
     const moveOut=kidsOut.length?`${andL(kidsOut)} flyttar ut${parOut?`, och ${parOut} också`:''}`:parOut?`${parOut} flyttar ut`:'';
-    statEv('m',k,P.name);P.stage='egg';P.p=0;P.ep=0;delete P.name;delete P.g;delete P.tw;delete P.tw2;save();confetti();
+    statEv('m',k,P.name);P.stage='egg';P.p=0;P.ep=0;P.rc=0;P.rp=0;delete P.name;delete P.g;delete P.tw;delete P.tw2;save();confetti();
     main.innerHTML=`<div class="pic" style="width:clamp(130px,30vw,230px)"><div class="happyhop">${apic(k,P.hue)}</div></div><div class="nest"><div class="pic" style="width:clamp(70px,16vw,110px)">${eggSvg(k)}</div>${nestSvg}</div>
     <div class="bubble"><span>${C.old?`${esc(C.name)} har lagt ett ägg till! Det blir ett syskon till ${esc(A.name)}, och syskonen bor kvar hemma.`:`${esc(who)} är vuxen och har blivit ${parent(gg)}!${moveOut?` Barnen är vuxna: ${esc(moveOut)}. ${esc(who)} tar över huset.`:''} Här är ett nytt ägg.`}</span></div>`;
     await speak(C.old?`${Nm(k)} ${C.name} har lagt ett ägg till!|Det blir ett syskon till ${A.name}.|Syskonen bor kvar hemma.`:`${opts.length>1?'':'Titta!|'}${who} är vuxen och har blivit ${parent(gg)}!|${moveOut?`Nu är barnen vuxna och flyttar hemifrån.|${moveOut}.|${who} tar över huset!|`:''}Här är ett nytt ägg.|Alla finns i familjealbumet.`);
@@ -2355,7 +2360,7 @@ function gamesMenu(){
   <ul class="note how">
   <li><b>Bokstäverna:</b> Varje uppgift slumpar en bokstav, men de som barnet inte kan än kommer upp mycket oftare (en röd bokstav ungefär sex gånger oftare än en grön). Samma bokstav kommer inte tillbaka direkt. Bortvalda bokstäver kommer inte med alls. Q, W, X och Z är ovanliga.</li>
   <li><b>Bokstavsuppgiften:</b> Där det står ”bokstavsuppgift” blir det Var i ordet ungefär var tredje gång. Annars blir det Vilken bokstav hör du eller Vad börjar ordet på, hälften var.</li>
-  <li><b>Ägget:</b> Ägget ligger i boet inne i huset. Det behöver omsorg fem gånger för att kläckas, och efter varje gång vilar det i två minuter (då visas en äggbubbla i skogen när det är redo igen). De första gångerna kan man välja Klappa, Sjunga, Bokstäver eller Rita. Efter tre lekar finns bara Bokstäver och Rita kvar.</li>
+  <li><b>Ägget:</b> Ägget ligger i boet inne i huset. Det behöver omsorg fem gånger för att kläckas. Varje omgång är två saker, och sen vilar ägget i två minuter (då visas en äggbubbla i skogen när det är redo igen). Av de två sakerna får högst en vara Klappa eller Sjunga; när man gjort en av dem blir de gråa. Bokstäver och Rita går alltid att välja.</li>
   <li><b>Djuren som växer:</b> Man väljer själv Klappa, Leka, Mata eller Bokstäver. Leka slumpar mellan bollen, såpbubblor och kurragömma, aldrig samma två gånger i rad, och ger en stjärna ungefär var tredje gång. Mata blir maten-uppgiften två gånger av tre och annars en bokstavsuppgift. Bokstäver blir Bygg ordet. Ett djur behöver åtta omsorger för att bli vuxet, och bokstavsuppgifter räknas dubbelt.</li>
   <li><b>Överraskningar i skogen:</b> En skattkista, fjäril eller liknande kan dyka upp tidigast tio minuter efter den förra. Man öppnar den med en bokstavsuppgift där bokstaven väljs på samma sätt som ovan.</li>
   <li><b>Nattleken:</b> Är sovtimern på blir det natt när djuren vaknar, och ungarna gömmer sig bakom buskar och i andras hus. Man drar mamman eller pappan till rätt buske eller hus. Ungar som gömmer sig i ett hus kikar ut ungefär var 25:e sekund. Tiden står still tills alla är hittade.</li>
