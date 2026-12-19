@@ -95,6 +95,7 @@ main{flex:1;display:flex;flex-direction:column;align-items:center;justify-conten
 .gmi{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eef}.gmi .btn{flex:none;margin:0}
 .slot.pos{cursor:pointer}.slot.pos.wrong{animation:shake .4s;opacity:.45}.slot.done{background:#ffffffaa;border-style:solid}
 .slot.next{border-color:#ffb703;animation:pulse 1s infinite}
+.card .slot{border-color:#b9c0e0;background:#f4f6ff}.card .slot.on{border-color:var(--accent);background:#fff}
 @keyframes pulse{50%{transform:scale(1.05)}}
 .tile{width:clamp(64px,16vw,110px);aspect-ratio:.85;border-radius:18px;background:var(--cookie);box-shadow:inset 0 -6px 0 #0000001f,0 6px 0 #00000026;font-size:clamp(48px,11vw,84px);color:#5a3412;display:grid;place-items:center}
 .tile.used{visibility:hidden}
@@ -198,7 +199,7 @@ body.forest{background:linear-gradient(#ffc8ea,#c6e9ff 60%)}body.forest .sun{dis
 #ball.gold svg circle:first-child{fill:#ffc93c}
 .runner{position:absolute;left:0;top:0;width:clamp(56px,10vw,80px)}
 .play{overflow:hidden}
-.sbub.popped{animation:none}
+.sbub.popped{animation:none}.sbub.nope{filter:grayscale(1);opacity:.55}
 @keyframes bubin{from{opacity:0;scale:.3}to{opacity:1;scale:1}}
 .sing{height:clamp(150px,30vh,240px)}
 .trace{margin:8px auto;background:#fff;border-radius:24px;box-shadow:0 4px 0 #0001}.trace canvas{display:block;border-radius:24px}
@@ -216,6 +217,13 @@ body.forest{background:linear-gradient(#ffc8ea,#c6e9ff 60%)}body.forest .sun{dis
 .ftree li:first-child::after{border-radius:10px 0 0 0}
 .ftree ul ul::before{content:'';position:absolute;top:0;left:50%;height:16px;border-left:3px solid #c9b6f5}
 .ftree>ul>li{padding-top:0}.ftree>ul>li::before,.ftree>ul>li::after{display:none}
+.eggtree{display:flex;flex-direction:column;align-items:center;width:100%}
+.eggtree .etc{width:clamp(78px,15vw,150px);flex:0 1 auto;position:relative}.eggtree .etc .pic{width:78%}.eggtree .etc b{font-size:clamp(14px,2.2vw,20px)}
+.eggtree button.etc{box-shadow:0 5px 0 #0002;border:3px solid #ffd23f;background:#fff}.eggtree .etc.dim>*{opacity:.55}
+.etop{position:relative;padding-bottom:22px}.etop::after{content:'';position:absolute;left:50%;bottom:0;height:22px;border-left:4px solid #c9a27a}
+.ekids{display:flex;gap:10px;justify-content:center;flex-wrap:nowrap;position:relative;padding-top:22px;max-width:100%}
+.ekids.line .etc::after{content:'';position:absolute;top:-22px;left:-9px;right:-9px;border-top:4px solid #c9a27a}.ekids.line .etc:first-child::after{left:50%}.ekids.line .etc:last-child::after{right:50%}.ekids.line .etc:only-child::after{display:none}
+.ekids.line .etc::before{content:'';position:absolute;top:-22px;left:50%;height:22px;border-left:4px solid #c9a27a}
 .ftree .albc{width:96px}.ftree .albc .pic{width:58px}.ftree .albc b{font-size:15px}
 .albtree{display:flex;flex-wrap:wrap;align-items:center;gap:4px}.albtree .arr{font-size:22px;color:#9b7bff;font-weight:700}.albc i small{display:block;color:#888;font-style:normal;font-size:11px}
 .sbub{animation:bubin .25s ease-out;position:absolute;left:0;top:0;border-radius:50%;padding:0;border:3px solid #ffffffcc;background:radial-gradient(circle at 32% 30%,#fff 0 12%,#bfe9ff88 13% 55%,#ff9ee877 75%,#ffffff33);touch-action:none;z-index:2}
@@ -236,6 +244,8 @@ body.forest{background:linear-gradient(#ffc8ea,#c6e9ff 60%)}body.forest .sun{dis
 .hbush .hpet{position:absolute;left:20%;width:60%;bottom:30%;transition:transform .4s;transform:translateY(40%);opacity:0}
 .hbush.peek .hpet,.hbush.found .hpet{opacity:1;transform:translateY(-35%)}
 .hbush.shuf{animation:shake .35s 3}
+body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #main button,body.cool #ov .qz button{filter:saturate(.5) brightness(.95);transition:filter .2s}
+.hidep .hl{transition:opacity .3s}.hidep.nol .hl{opacity:0}
 .boing{animation:hop .4s}
 .pop{position:fixed;font-style:normal;color:#ff4d6d;font-size:34px;pointer-events:none;z-index:30;transform:translate(-50%,-50%);animation:heart .9s ease-out forwards}
 .wig{animation:shake .3s}
@@ -333,7 +343,7 @@ body.forest{background:linear-gradient(#ffc8ea,#c6e9ff 60%)}body.forest .sun{dis
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-19_16:20"></script>
+<script src="pics.js?v=2026-12-19_16:47"></script>
 <script>
 {
 // ---------- data ----------
@@ -362,7 +372,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-19 16:20';
+const VERSION = '2026-12-19 16:47';
 const START = {};
 
 // ---------- state ----------
@@ -423,7 +433,10 @@ function statEv(type,a,b,c){const X=st();X.log.push([Math.round(Date.now()/1000)
   if(type==='a'){X.A[a]=(X.A[a]||0)+1;stD().act++}
   save()}
 function statRight(t,first,ctx){if(!first)return statEv('r',t,0,ctx);const L=stL(t),D=stD();L.task++;L.ok1++;D.task++;D.ok1++;statEv('r',t,1,ctx)}
-function statWrong(t,l,ctx,firstMiss){const L=stL(t),D=stD();if(firstMiss){L.task++;D.task++}L.wrong++;D.wrong++;if(l&&l!==t)L.conf[l]=(L.conf[l]||0)+1;statEv('w',t,l,ctx)}
+// efter ett fel svar går det inte att välja något på 3 sekunder, så att man lyssnar i stället för att trycka på allt
+let coolT=0;
+function coolDown(){document.body.classList.add('cool');clearTimeout(coolT);coolT=setTimeout(()=>document.body.classList.remove('cool'),3000)}
+function statWrong(t,l,ctx,firstMiss){coolDown();const L=stL(t),D=stD();if(firstMiss){L.task++;D.task++}L.wrong++;D.wrong++;if(l&&l!==t)L.conf[l]=(L.conf[l]||0)+1;statEv('w',t,l,ctx)}
 function statWord(w,first,ctx){[...w].forEach(l=>stL(l).word++);statEv('o',w,first?1:0,ctx)}
 // speltid: räknas i 15-sekunderssteg när spelet syns
 setInterval(()=>{if(!document.hidden){stD().ms+=15000;save()}},15000);
@@ -497,10 +510,10 @@ function say1(text,opt,id){
   });
 }
 // medan klistermärkesrutan är öppen hålls övrigt prat tillbaka, så att det inte pratas i mun
-let HUSH=0;
+let HUSH=0,HUSHED=null; // HUSHED: det senaste som skulle ha sagts, sägs när rutan stängs
 async function speak(text,opt={}){
   if(!synth&&!NAT)return;
-  if(HUSH&&!opt.force)return;
+  if(HUSH&&!opt.force){HUSHED=[text,opt];return}
   const id=++speakId;
   try{if(NAT)NAT.postMessage({cmd:'stop'});else synth.cancel()}catch(e){}
   const parts=text.split('|').map(t=>t.trim()).filter(Boolean);
@@ -537,7 +550,7 @@ function stickCheck(){
 function newSticker(k){
   const d=document.createElement('div');d.className='ov';d.innerHTML=`<div class="card"><h2>Nytt klistermärke!</h2><div class="sticker big" style="margin:10px auto">${window.pic(k)}</div><button class="btn" id="stOk">Toppen!</button><button class="btn alt" id="stBook">Öppna boken</button></div>`;
   document.body.appendChild(d);confetti();HUSH++;speak('Du fick ett nytt klistermärke!|Det sitter i din klistermärkesbok.',{force:1});
-  const close=()=>{d.remove();HUSH=Math.max(0,HUSH-1)};
+  const close=()=>{d.remove();HUSH=Math.max(0,HUSH-1);if(!HUSH&&HUSHED){const [t,o]=HUSHED;HUSHED=null;speak(t,o)}};
   d.querySelector('#stOk').onclick=close;
   d.querySelector('#stBook').onclick=()=>{close();stickerBook()};
 }
@@ -631,6 +644,16 @@ function restoreAsk(i,label){
 // ---------- vad är nytt ----------
 const CHANGELOG=[
   ['19 december',[
+    'Natt i skogen: när klockan passerar en halvtimme (till exempel 16.30) blir det natt. Upp till fyra ungar smyger iväg och gömmer sig bakom buskar med bokstäver eller i andras hus. Tryck på mamman eller pappan för att höra var, och dra dit. När alla är hittade går solen upp.',
+    'Kurragömma: först gömmer sig djuret, sedan byter buskarna plats och sist syns bokstäverna.',
+    'Såpbubblor: bara bubblorna med bokstaven som sägs går att spräcka.',
+    'Efter ett fel svar går det inte att välja något på 3 sekunder, så att man hinner lyssna.',
+    'Vem lägger nästa ägg visas som ett litet släktträd. En förälder kan få högst tre kullar.',
+    'Tvillingar: båda namnen står uppe till vänster.',
+    'Djuren sover bara på natten, inte längre inne i huset på dagen.',
+    'Husens tryckytor följer husen bättre, så att man inte råkar gå in hos renen när man trycker nära papegojan.',
+    'Uppläsning som skulle ha kommit medan klistermärkesrutan var öppen läses upp när man stänger den.',
+    'Var i ordet syns nu även i överraskningarna (rutorna var vita på vitt).',
     'Nytt djur: renen, med en egen röd stuga med snö på taket och ett mysigt rum med brasa.',
     'Regnbågsfärg: nytt pynt i alla hus. Köp det så blir huset regnbågsfärgat i skogen och en regnbåge hänger i rummet.',
     'När man får ett nytt klistermärke pratar inget annat samtidigt, förrän man tryckt Toppen!.',
@@ -865,7 +888,7 @@ function build(n=0){
         build(n+1);
       }else speak(nameOf(l));
     }else{
-      miss=true;b.classList.add('wrong');setTimeout(()=>b.classList.remove('wrong'),450);
+      miss=true;coolDown();b.classList.add('wrong');setTimeout(()=>b.classList.remove('wrong'),450);
       speak(`${nameOf(l)}.|Nej, vi behöver ${nameOf(letters[pos])}.`);
     }
   });
@@ -897,7 +920,7 @@ const KINDS=[
   {k:'ekorre',name:'ekorren',c1:'#ffc2a0',c2:'#e0702c'},
   {k:'ren',name:'renen',c1:'#e8dccb',c2:'#8a6040'},
 ];
-const HATCH=3, GROW=6;
+const HATCH=3, GROW=6, MAXKULL=3;
 const kindOf=k=>KINDS.find(x=>x.k===k)||KINDS[0];
 function eggSvg(k,cr=0,letter=''){
   const K=kindOf(k);
@@ -939,7 +962,7 @@ function albumInit(){
   save();
 }
 const pron=g=>g==='m'?'han':'hon', parent=g=>g==='m'?'pappa':'mamma';
-const petTitle=k=>{const p=petOf(k);return p&&p.name&&p.stage==='grow'?`${Nm(k)} ${p.name}`:Nm(k)};
+const petTitle=k=>{const p=petOf(k);return p&&p.name&&p.stage==='grow'?`${Nm(k)} ${p.name}${p.tw&&p.tw.name?' och '+p.tw.name:''}`:Nm(k)};
 function album(){
   petAll();
   const sec=KINDS.map(K=>{const grown=S.album.filter(a=>a.k===K.k),p=petOf(K.k),cur=p&&p.stage==='grow'&&p.name?[{k:K.k,hue:p.hue||0,name:p.name,g:p.g,cur:1},...(p.tw?[{k:K.k,hue:p.tw.hue||0,name:p.tw.name,g:p.tw.g,cur:1,tw:1}]:[])]:[];
@@ -1293,6 +1316,8 @@ function decorate(k){
   });
 }
 
+// hur högt upp husets tryckyta går (i husstorlekar), så att ett hus inte går att trycka på ovanför sig
+const HITH={papegoja:1.6,ekorre:1.35,'enhörning':1.1,ren:1.0,katt:1.0,hund:.85,kanin:.75,'rådjur':.95};
 const LAY={
   wide:{'enhörning':[.13,.52],katt:[.38,.5],ekorre:[.63,.5],papegoja:[.87,.5],hund:[.18,.84],'rådjur':[.41,.88],kanin:[.64,.85],ren:[.87,.87]},
   tall:{'enhörning':[.27,.33],papegoja:[.77,.33],katt:[.27,.52],ekorre:[.75,.52],hund:[.25,.68],ren:[.76,.68],kanin:[.22,.84],'rådjur':[.76,.85]}
@@ -1315,12 +1340,12 @@ function forest(w,h){
     let who='', bub='';
     if(!p||p.stage==='hunt')who=`<g class="spark"><circle cx="${x}" cy="${y-s*.25}" r="${s*.18}" fill="#fff" opacity=".85"/><text x="${x}" y="${y-s*.16}" text-anchor="middle" font-size="${s*.26}" font-family="Fredoka,sans-serif" font-weight="700" fill="#9b7bff">?</text></g>`;
     else if(p.stage==='egg')who=`<svg x="${x-s*.22}" y="${y-s*.5}" width="${s*.44}" height="${s*.44}" viewBox="0 0 100 100">${eggSvg(K.k,Math.round(p.p/HATCH*4)).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg>`;
-    else if(HIDE&&HIDE.k===K.k||INSIDE[K.k]){who=INSIDE[K.k]?`<text class="ff" x="${x+s*.3}" y="${y-s*.3}" text-anchor="middle" font-size="${s*.22}">💤</text>`:''}
+    else if(hideOf(K.k)||INSIDE[K.k]||nightMode==='night'){who=INSIDE[K.k]||(nightMode==='night'&&!hideOf(K.k))?`<text class="ff" x="${x+s*.3}" y="${y-s*.3}" text-anchor="middle" font-size="${s*.22}">💤</text>`:''}
     else{const par=p.gen>0,sc=par?.17+.11*Math.min(1,p.p/GROWW):.24+.18*Math.min(1,p.p/GROWW),ax=x+s*.42;who=`<g class="bobber"><svg x="${ax-s*sc}" y="${y-s*sc*2+s*.12}" width="${s*sc*2}" height="${s*sc*2}" viewBox="0 0 100 100">${ainner(K.k,p.hue)}</svg></g>`;
       const n=K.k===needK?worst(p):null;if(n)bub=`<g class="needb"><circle cx="${ax+s*.1}" cy="${y-s*sc*2-s*.12}" r="${s*.17}" fill="#fff" stroke="#ff4d6d" stroke-width="4"/><svg x="${ax+s*.1-s*.12}" y="${y-s*sc*2-s*.24}" width="${s*.24}" height="${s*.24}" viewBox="0 0 100 100">${NEEDIC[n]().replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg></g>`}
     // senaste vuxna (mamma/pappa) står alltid större än ungen bredvid huset
-    const kids=(p&&p.gen)?`<g class="par${HIDE&&HIDE.k===K.k?' drag':''}" data-k="${K.k}"><svg x="${x-s*.46-s*.4}" y="${y-s*.8+s*.12}" width="${s*.8}" height="${s*.8}" viewBox="0 0 100 100">${ainner(K.k,(parOf(K.k)||{}).hue||0)}</svg></g>`:'';
-    return `<g class="home" data-k="${K.k}" data-y="${y}" role="button" aria-label="${esc(nm(K.k))}"><ellipse cx="${x}" cy="${y+4}" rx="${s*.7}" ry="${s*.12}" fill="#0000001a"/>${homeSvg(K.k,x,y,s)}${decorSvg(K.k,x,y,s)}${who}${bub}<rect x="${x-s*.7}" y="${y-s*1.3}" width="${s*1.4}" height="${s*1.4}" fill="transparent"/>${kids}</g>`;
+    const kids=(p&&p.gen)?`<g class="par${hideOf(K.k)?' drag':''}" data-k="${K.k}"><svg x="${x-s*.46-s*.4}" y="${y-s*.8+s*.12}" width="${s*.8}" height="${s*.8}" viewBox="0 0 100 100">${ainner(K.k,(parOf(K.k)||{}).hue||0)}</svg></g>`:'';
+    return `<g class="home" data-k="${K.k}" data-y="${y}" role="button" aria-label="${esc(nm(K.k))}"><ellipse cx="${x}" cy="${y+4}" rx="${s*.7}" ry="${s*.12}" fill="#0000001a"/>${homeSvg(K.k,x,y,s)}${decorSvg(K.k,x,y,s)}${who}${bub}<rect x="${x-s*.7}" y="${y-s*(HITH[K.k]||1.05)}" width="${s*1.4}" height="${s*((HITH[K.k]||1.05)+.1)}" fill="transparent"/>${kids}</g>`;
   }).join('');
   const hideG=hideSvg(w,h,s,tall,P);
   return `<svg id="world" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">
@@ -1334,7 +1359,8 @@ function forest(w,h){
   ${tall?'':`<ellipse cx="${w*(tall?.5:.525)}" cy="${h*(tall?.68:.7)}" rx="${s*.55}" ry="${s*.16}" fill="#7fd3ff"/><ellipse cx="${w*(tall?.48:.505)}" cy="${h*(tall?.675:.695)}" rx="${s*.2}" ry="${s*.04}" fill="#fff" opacity=".6"/>`}
   <path d="${path}" stroke="#f6e2b3" stroke-width="${s*.14}" fill="none" stroke-linecap="round" opacity=".9"/>
   ${fl}${mush(w*.06,h*.7,s*.35)}${mush(w*.93,h*.95,s*.3)}${mush(w*(tall?.5:.64),h*.98,s*.25)}${tall?'':pine(w*.03,h*.99,s*1.1,'#2b8a63')}
-  ${homes}${hideG}${ff}</svg><button class="wbook wabc" id="wabc" aria-label="Bokstavsboken"><b>Aa</b></button><button class="wbook walb" id="walb" aria-label="Familjealbum"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3" fill="#ffb347"/><rect x="5.5" y="6.5" width="13" height="11" rx="2" fill="#fff"/><circle cx="10" cy="11" r="2" fill="#ff7ab8"/><circle cx="14.5" cy="12" r="1.6" fill="#5fc2ff"/><path d="M7 17 q3-4 5 0 q2-3 5 0z" fill="#6cdc7a"/></svg></button><button class="wbook" id="wbook" aria-label="Klistermärkesbok"><svg viewBox="0 0 24 24"><path d="M5 3h11a3 3 0 0 1 3 3v15H7a2 2 0 0 1-2-2z" fill="#ff7ab8"/><path d="M5 19a2 2 0 0 1 2-2h12v4H7a2 2 0 0 1-2-2z" fill="#ffd6ea"/><path d="M12 6l1.2 2.5 2.8.4-2 2 .5 2.7L12 12.3 9.5 13.6l.5-2.7-2-2 2.8-.4z" fill="#ffd23f"/></svg><span>${nSticks()}</span></button>${S.extra?`<div class="extra">${GAMES.filter(g=>g.id!=='pet').map(g=>`<button class="game" data-g="${g.id}"><span class="ic" style="background:${g.bg}">${pic(g.ic)}</span>${g.name}</button>`).join('')}</div>`:''}`;
+  ${nightMode==='night'?`<rect width="${w}" height="${h}" fill="#1b2459" opacity=".55"/>${Array.from({length:30},(_,i)=>`<circle class="ff" style="animation-delay:-${(r(i+40)*4).toFixed(2)}s" cx="${w*r(i+50)}" cy="${h*r(i+70)*.3}" r="${1.5+r(i+9)*2}" fill="#fff"/>`).join('')}<circle cx="${w*.86}" cy="${h*.1}" r="${s*.22}" fill="#fff6c2"/><circle cx="${w*.86+s*.09}" cy="${h*.1-s*.05}" r="${s*.2}" fill="#3a4378"/>`:''}
+  ${homes}${hideG}${nightMode==='night'?`<rect width="${w}" height="${h}" fill="#1b2459" opacity=".22" pointer-events="none"/>`:''}${ff}</svg><button class="wbook wabc" id="wabc" aria-label="Bokstavsboken"><b>Aa</b></button><button class="wbook walb" id="walb" aria-label="Familjealbum"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3" fill="#ffb347"/><rect x="5.5" y="6.5" width="13" height="11" rx="2" fill="#fff"/><circle cx="10" cy="11" r="2" fill="#ff7ab8"/><circle cx="14.5" cy="12" r="1.6" fill="#5fc2ff"/><path d="M7 17 q3-4 5 0 q2-3 5 0z" fill="#6cdc7a"/></svg></button><button class="wbook" id="wbook" aria-label="Klistermärkesbok"><svg viewBox="0 0 24 24"><path d="M5 3h11a3 3 0 0 1 3 3v15H7a2 2 0 0 1-2-2z" fill="#ff7ab8"/><path d="M5 19a2 2 0 0 1 2-2h12v4H7a2 2 0 0 1-2-2z" fill="#ffd6ea"/><path d="M12 6l1.2 2.5 2.8.4-2 2 .5 2.7L12 12.3 9.5 13.6l.5-2.7-2-2 2.8-.4z" fill="#ffd23f"/></svg><span>${nSticks()}</span></button>${S.extra?`<div class="extra">${GAMES.filter(g=>g.id!=='pet').map(g=>`<button class="game" data-g="${g.id}"><span class="ic" style="background:${g.bg}">${pic(g.ic)}</span>${g.name}</button>`).join('')}</div>`:''}`;
 }
 // ---------- överraskningar i skogen: dyker upp ibland och ger stjärnor ----------
 const SURP_GAP=10*60*1000;
@@ -1372,16 +1398,45 @@ function surpTap(){
 }
 // kurragömma i skogen: ibland gömmer sig en unge bakom en buske eller i ett annat djurs hus.
 // Man drar mamman/pappan dit (eller trycker). Inget av detta sparas, så framsteg påverkas inte.
-let HIDE=null,INSIDE={},hideDrag=false,hideTaps=0;
-const HSPOT={wide:[[.06,.76],[.64,.6],[.95,.64],[.31,.63]],tall:[[.93,.44],[.5,.79],[.07,.46],[.93,.6]]};
+let HIDE=null,INSIDE={},hideDrag=false,hideTaps=0,dragEnd=0; // dragEnd: klicket som följer direkt efter en dragning ska inte öppna ett hus
+// ---------- natt i skogen: följer iPadens klocka ----------
+// Varje gång klockan passerar en halvtimme (xx:30) blir det natt. Alla ungar smyger iväg och gömmer sig,
+// i buskar och i andras hus. Natten håller i sig tills alla är hittade, sedan blir det dag igen.
+// Högst 4 ungar gömmer sig, de andra sover hemma. På natten har buskarna bokstäver: trycker man på en förälder
+// säger spelet "Elias gömmer sig bakom s", och så drar man föräldern till rätt buske.
+// Sparas i S.night = {d, hid:[...], found:[...], done, bl:[buskarnas bokstäver]}
+const nowD=()=>window._clock?new Date(window._clock):new Date();
+const slotKey=d=>`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()} ${d.getHours()}:30`;
+function nightGrown(){return KINDS.map(K=>K.k).filter(k=>{const p=petOf(k);return p&&p.stage==='grow'&&p.name})}
+let nightMode=null;
+function nightRoll(){
+  nightMode=null;if(window._noNight)return false;
+  if(S.night&&!S.night.done&&nightLeft().length){nightMode='night';return false}
+  const d=nowD(),key=slotKey(d),G=nightGrown();
+  if(d.getMinutes()<30||(S.night&&S.night.d===key)||!G.length)return false;
+  const ks=G.slice().sort(()=>Math.random()-.5).slice(0,4),bush=[0,1,2,3].sort(()=>Math.random()-.5),hid=[];
+  ks.forEach(k=>{const used=hid.filter(o=>o.where==='house').map(o=>o.h),hs=G.filter(x=>x!==k&&!used.includes(x));
+    if(bush.length&&(Math.random()<.5||!hs.length))hid.push({k,n:petOf(k).name,where:'bush',i:bush.pop()});
+    else if(hs.length)hid.push({k,n:petOf(k).name,where:'house',h:rnd(hs),rx:.15+Math.random()*.6,ry:.55+Math.random()*.25});});
+  const bl=[];for(let g=0;bl.length<4&&g<40;g++){const l=pickLetter();if(!bl.some(x=>x.toLowerCase()===l.toLowerCase()))bl.push(show(l))}
+  S.night={d:key,hid,found:[],done:0,bl};save();nightMode='night';return true;
+}
+// gömda ungar som inte hittats, och som fortfarande är samma unge som gömde sig
+function nightLeft(){const N=S.night;if(!N)return [];return (N.hid||[]).filter(o=>!(N.found||[]).includes(o.k)&&(petOf(o.k)||{}).name===o.n&&petOf(o.k).stage==='grow')}
+const nightOn=()=>nightMode&&S.night;
+// alla gömmor som gäller just nu: nattens, annars dagens vanliga kurragömma
+function hides(){return nightOn()?nightLeft():(HIDE?[HIDE]:[])}
+const hideOf=k=>hides().find(o=>o.k===k);
+const HSPOT={wide:[[.5,.65],[.75,.64],[.95,.64],[.29,.63]],tall:[[.93,.42],[.5,.79],[.5,.6],[.5,.42]]};
 function hideRoll(){
   if(window._noHide){HIDE=null;INSIDE={};return false}
+  if(nightOn()){HIDE=null;INSIDE={};return false}
   // samma läge ligger kvar i 15 minuter, även om man går ut och in eller startar om (sparas i S.hs)
   const G=KINDS.map(K=>K.k).filter(k=>{const p=petOf(k);return p&&p.stage==='grow'});
   const hs=S.hs;
-  if(hs&&Date.now()-hs.t<15*60*1000){HIDE=hs.hide&&G.includes(hs.hide.k)?hs.hide:null;INSIDE=Object.fromEntries(Object.keys(hs.inside||{}).filter(k=>G.includes(k)).map(k=>[k,1]));return false}
+  if(hs&&Date.now()-hs.t<15*60*1000){HIDE=hs.hide&&G.includes(hs.hide.k)?hs.hide:null;INSIDE={};return false}
   HIDE=null;INSIDE={};const keep=()=>{S.hs={t:Date.now(),hide:HIDE,inside:INSIDE};save()};
-  G.forEach(k=>{if(Math.random()<.15)INSIDE[k]=1});
+  // djuren sover bara på natten (inte längre inne i huset på dagen)
   const cand=G.filter(k=>!INSIDE[k]);
   if(!cand.length||Math.random()>.3){keep();return false}
   const k=rnd(cand),others=G.filter(x=>x!==k&&!INSIDE[x]);
@@ -1393,36 +1448,55 @@ function kidName(k){return (petOf(k)||{}).name||nm(k)}
 // förälder till ungen som växer nu: P.par om den finns, annars senaste vuxna i albumet
 function parOf(k){const p=petOf(k);if(p&&p.par)return p.par;const a=S.album.filter(x=>x.k===k&&!x.tw).slice(-1)[0];return a?{name:a.name,g:a.g,hue:a.hue||0}:null}
 function parName(k){const a=parOf(k);return a?`${nm(k)} ${a.name}`:''}
-function hideSay(){const k=HIDE.k,n=kidName(k),pn=parName(k);
+function hideSay(){if(!HIDE)return;const k=HIDE.k,n=kidName(k),pn=parName(k);
   speak(`Oj!|${n} har gömt sig!|${pn?`Kan du hjälpa ${pn} att hitta ${pron((petOf(k)||{}).g)==='han'?'honom':'henne'}?|Dra ${pn} dit med fingret.`:'Kan du hitta '+n+'?'}`)}
-function hideTarget(w,h,s,tall,P){if(!HIDE)return null;if(HIDE.where==='bush'){const [a,b]=HSPOT[tall?'tall':'wide'][HIDE.i];return [a*w,b*h]}const [x,y]=P[HIDE.h];return [x+s*.55,y-s*.3]}
+function hideTarget(o,w,h,s,tall,P){if(o.where==='bush'){const [a,b]=HSPOT[tall?'tall':'wide'][o.i];return [a*w,b*h]}const [x,y]=P[o.h];return [x+s*.55,y-s*.3]}
 function hideSvg(w,h,s,tall,P){
-  if(!HIDE)return '';const t=hideTarget(w,h,s,tall,P),k=HIDE.k,p=petOf(k);if(!p)return '';const [x,y]=t,hu=p.hue||0;
-  if(HIDE.where==='bush')return `<g class="hidek" data-x="${x}" data-y="${y}"><g class="peeky"><svg x="${x-s*.22}" y="${y-s*.74}" width="${s*.44}" height="${s*.44}" viewBox="0 0 100 100">${ainner(k,hu)}</svg></g><g transform="translate(${x-s*.42} ${y-s*.5}) scale(${s*.0084})"><circle cx="28" cy="44" r="24" fill="#3a9b4f"/><circle cx="72" cy="44" r="24" fill="#3a9b4f"/><circle cx="50" cy="32" r="28" fill="#43b05c"/><circle cx="40" cy="22" r="6" fill="#7bd36c"/><circle cx="66" cy="40" r="3" fill="#ff5c8a"/><circle cx="34" cy="46" r="3" fill="#ff5c8a"/></g><rect x="${x-s*.45}" y="${y-s*.7}" width="${s*.9}" height="${s*.75}" fill="transparent"/></g>`;
-  return `<g class="hidek" data-x="${x}" data-y="${y}"><g class="peeky"><svg x="${x-s*.14}" y="${y-s*.2}" width="${s*.28}" height="${s*.28}" viewBox="0 0 100 100">${ainner(k,hu)}</svg></g></g>`;
+  if(nightMode==='night'&&S.night){const L=nightLeft(),bl=S.night.bl||[];
+    return [0,1,2,3].map(i=>{const o=L.find(x=>x.where==='bush'&&x.i===i),[a,b]=HSPOT[tall?'tall':'wide'][i],x=a*w,y=b*h,l=bl[i]||'';
+      return `<g class="${o?'hidek':'nbush'}" ${o?`data-k="${o.k}"`:''} data-i="${i}" data-x="${x}" data-y="${y}">${bushG(x,y,s)}${l?`<circle cx="${x}" cy="${y-s*.36}" r="${s*.16}" fill="#fff" opacity=".9"/><text x="${x}" y="${y-s*.27}" text-anchor="middle" font-family="Andika,sans-serif" font-weight="700" font-size="${s*.24}" fill="#1d2340">${esc(l)}</text>`:''}<rect x="${x-s*.45}" y="${y-s*.7}" width="${s*.9}" height="${s*.75}" fill="transparent"/></g>`}).join('')+L.filter(o=>o.where==='house').map(o=>hideSvg1(o,w,h,s,tall,P)).join('')}
+  return hides().map(o=>hideSvg1(o,w,h,s,tall,P)).join('')}
+const bushG=(x,y,s)=>`<g transform="translate(${x-s*.42} ${y-s*.5}) scale(${s*.0084})"><circle cx="28" cy="44" r="24" fill="#3a9b4f"/><circle cx="72" cy="44" r="24" fill="#3a9b4f"/><circle cx="50" cy="32" r="28" fill="#43b05c"/><circle cx="40" cy="22" r="6" fill="#7bd36c"/><circle cx="66" cy="40" r="3" fill="#ff5c8a"/><circle cx="34" cy="46" r="3" fill="#ff5c8a"/></g>`;
+// var gömmer sig ungen? för föräldern att lyssna på
+function hideHint(o){const n=kidName(o.k);if(o.where==='house')return speak(`${n} gömmer sig i ${nm(o.h)}s hus.|Gå in och leta!`);
+  const l=(S.night&&S.night.bl||[])[o.i];return speak(l?`${n} gömmer sig bakom ${nameOf(l)}.|Dra ${parName(o.k)||'mamman eller pappan'} till ${nameOf(l)}.`:`Var kan ${n} vara?`)}
+function hideSvg1(o,w,h,s,tall,P){
+  const t=hideTarget(o,w,h,s,tall,P),k=o.k,p=petOf(k);if(!p)return '';const [x,y]=t,hu=p.hue||0;
+  if(o.where==='bush')return `<g class="hidek" data-k="${k}" data-x="${x}" data-y="${y}"><g class="peeky"><svg x="${x-s*.22}" y="${y-s*.74}" width="${s*.44}" height="${s*.44}" viewBox="0 0 100 100">${ainner(k,hu)}</svg></g><g transform="translate(${x-s*.42} ${y-s*.5}) scale(${s*.0084})"><circle cx="28" cy="44" r="24" fill="#3a9b4f"/><circle cx="72" cy="44" r="24" fill="#3a9b4f"/><circle cx="50" cy="32" r="28" fill="#43b05c"/><circle cx="40" cy="22" r="6" fill="#7bd36c"/><circle cx="66" cy="40" r="3" fill="#ff5c8a"/><circle cx="34" cy="46" r="3" fill="#ff5c8a"/></g><rect x="${x-s*.45}" y="${y-s*.7}" width="${s*.9}" height="${s*.75}" fill="transparent"/></g>`;
+  return `<g class="hidek" data-k="${k}" data-x="${x}" data-y="${y}"><g class="peeky"><svg x="${x-s*.14}" y="${y-s*.2}" width="${s*.28}" height="${s*.28}" viewBox="0 0 100 100">${ainner(k,hu)}</svg></g></g>`;
 }
-function hideFound(how){
-  const k=HIDE.k,n=kidName(k),pn=parName(k);HIDE=null;if(S.hs){S.hs.hide=null;save()}confetti();
+function hideFound(k,how){
+  const n=kidName(k),pn=parName(k);confetti();
   let msg=how==='par'?`${pn[0].toUpperCase()+pn.slice(1)} hittade ${n}!|Vad glada de blev!`:rnd([`Tittut!|Där var du, ${n}!`,`Hittad!|${n} gömde sig där.`]);
-  if(Math.random()<.4){S.stars++;save();setStars();msg+='|Du fick en stjärna!'}
+  if(nightOn()){S.night.found=[...(S.night.found||[]),k];const left=nightLeft().length;
+    if(left)msg+=`|Nu kan ${n} sova hemma.`;else{S.night.done=1;nightMode=null;S.hs={t:Date.now(),hide:null,inside:{}};msg+='|Alla ungar är hittade!|Solen går upp. God morgon!'}
+    if(!left){S.stars++;msg+='|Du fick en stjärna!'}
+    else if(Math.random()<.3){S.stars++;msg+='|Du fick en stjärna!'}
+    save();setStars();
+  }else{HIDE=null;if(S.hs){S.hs.hide=null;save()}
+    if(Math.random()<.4){S.stars++;save();setStars();msg+='|Du fick en stjärna!'}}
   statEv('p','hide-found',k);return speak(msg);
 }
 function hideHomeTap(k){
-  if(!HIDE||HIDE.k!==k)return false;
+  if(nightMode==='night'&&!hideOf(k)&&nightGrown().includes(k)){if(++hideTaps>2)return false;speak(`Sch!|${kidName(k)} sover.|God natt!`);return true}
+  if(!hideOf(k))return false;
   if(++hideTaps>2)return false; // efter några tryck får man gå in ändå
   const n=kidName(k),pn=parName(k);speak(`${n} är inte hemma.|${n} gömmer sig någonstans!${pn?`|Dra ${pn} dit du tror att ${n} är.`:''}`);return true;
 }
 function hideWire(draw){
-  const svg=$('world');if(!svg||!HIDE)return;
-  const hk=svg.querySelector('.hidek');
-  if(hk)hk.addEventListener('click',e=>{e.stopPropagation();if(!HIDE)return;
-    if(HIDE.where==='house'){const h=HIDE.h;speak(`Kolla i ${nm(h)}s hus!`);return}
-    const pn=parName(HIDE.k);if(pn&&hideTaps++<1){speak(`Där!|Dra ${pn} hit, så hittar ${pron((parOf(HIDE.k)||{}).g)} sin unge.`);return}
-    hideFound('tap').then(draw);draw()});
-  const par=svg.querySelector('.par.drag');if(!par||!hk)return;
+  const svg=$('world');if(!svg||!hides().length)return;
+  const nl=i=>(S.night&&S.night.bl||[])[i];
+  svg.querySelectorAll('.nbush').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const l=nl(+b.dataset.i);if(l)speak(nameOf(l)+'.')}));
+  svg.querySelectorAll('.hidek').forEach(hk=>hk.addEventListener('click',e=>{e.stopPropagation();const o=hideOf(hk.dataset.k);if(!o)return;
+    // på natten säger busken bara sin bokstav, om ungen har en förälder att dra dit
+    if(nightMode==='night'&&o.where==='bush'&&parName(o.k)){speak(nameOf(nl(o.i))+'.');return}
+    if(o.where==='house'){speak(`Kolla i ${nm(o.h)}s hus!`);return}
+    const pn=parName(o.k);if(pn&&hideTaps++<1){speak(`Där!|Dra ${pn} hit, så hittar ${pron((parOf(o.k)||{}).g)} sin unge.`);return}
+    hideFound(o.k,'tap').then(draw);draw()}));
+  svg.querySelectorAll('.par.drag').forEach(par=>{const k=par.dataset.k,hk=svg.querySelector(`.hidek[data-k="${k}"]`);if(!hk)return;
   par.style.touchAction='none';par.style.cursor='grab';
   par.addEventListener('click',e=>e.stopPropagation());
-  par.onpointerdown=e=>{e.preventDefault();e.stopPropagation();hideDrag=true;const r=svg.getBoundingClientRect(),sx=e.clientX,sy=e.clientY;
+  par.onpointerdown=e=>{e.preventDefault();e.stopPropagation();hideDrag=true;const sx=e.clientX,sy=e.clientY;
     const bb=par.getBBox(),cx0=bb.x+bb.width/2,cy0=bb.y+bb.height/2,foot=bb.y+bb.height*.92;
     // under dragningen ligger mamman/pappan framför eller bakom husen beroende på var fötterna är
     const hs=[...svg.querySelectorAll('.home')];
@@ -1431,19 +1505,19 @@ function hideWire(draw){
     const mv=ev=>{par.setAttribute('transform',`translate(${ev.clientX-sx} ${ev.clientY-sy})`);layer(ev.clientY-sy)};
     const up=ev=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);hideDrag=false;
       const cx=cx0+ev.clientX-sx,cy=cy0+ev.clientY-sy,tx=+hk.dataset.x,ty=+hk.dataset.y,d=Math.hypot(cx-tx,cy-ty);
-      if(d<Math.max(bb.width*.9,60)){hideFound('par');draw();return}
-      par.setAttribute('transform','');layer(0);if(Math.hypot(ev.clientX-sx,ev.clientY-sy)>30)speak(rnd(['Inte här.|Leta mer!','Nej, inte där.','Hmm, var kan '+kidName(HIDE.k)+' vara?']))};
-    addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up);layer(0)};
+      if(d<Math.max(bb.width*.9,60)){dragEnd=Date.now();hideFound(k,'par');draw();return}
+      par.setAttribute('transform','');layer(0);const mvd=Math.hypot(ev.clientX-sx,ev.clientY-sy);if(mvd<12){const o=hideOf(k);if(o)hideHint(o);return}if(mvd>30)speak(rnd(['Inte här.|Leta mer!','Nej, inte där.','Hmm, var kan '+kidName(k)+' vara?']))};
+    addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up);layer(0)};});
 }
 function world(){TRY=null;
   if(newV&&askedV!==newV)setTimeout(checkVersion,800);
-  const hid=hideRoll();
+  const nNew=nightRoll(),hid=hideRoll();
   document.body.classList.add('forest');
   $('title').textContent='';
   main.classList.add('full');
   const draw=()=>{const r=main.getBoundingClientRect(),W=Math.max(300,r.width),H=Math.max(300,r.height);surpMaybe();main.innerHTML=forest(W,H)+surpHtml(W,H);
     if($('surp'))$('surp').onclick=surpTap;
-    main.querySelectorAll('.home').forEach(g=>g.addEventListener('click',()=>{if(hideHomeTap(g.dataset.k))return;main.classList.remove('full');visit(g.dataset.k)}));
+    main.querySelectorAll('.home').forEach(g=>g.addEventListener('click',()=>{if(Date.now()-dragEnd<500)return;if(hideHomeTap(g.dataset.k))return;main.classList.remove('full');visit(g.dataset.k)}));
     hideWire(draw);
     $('wbook').onclick=stickerBook;
     $('walb').onclick=album;
@@ -1453,6 +1527,8 @@ function world(){TRY=null;
   if(window._wr)window.removeEventListener('resize',window._wr);
   window._wr=()=>{if(main.classList.contains('full'))draw()};window.addEventListener('resize',window._wr);
   clearInterval(window._wt);window._wt=setInterval(()=>{if(main.classList.contains('full')&&$('world')&&!hideDrag)draw()},20000);
+  if(nNew){const n=nightLeft().length;return speak(`Det har blivit natt!|${n===1?'Ungen har smugit iväg och gömt sig.':'Alla ungar har smugit iväg och gömt sig.'}|Kan du hjälpa till att hitta ${n===1?'den':'dem'}?|Tryck på mamman eller pappan, så får du veta var.`)}
+  if(nightMode==='night'){const n=nightLeft().length;if(!worldSeen||Math.random()<.4){worldSeen=true;return speak(`Det är natt.|${n===1?'En unge gömmer':n+' ungar gömmer'} sig fortfarande.|Kan du hitta ${n===1?'den':'dem'}?`)}return}
   if(hid)return hideSay();
   const nk=neediest(),needy=nk?[[nk,worst(petOf(nk))]].filter(x=>x[1]):[];
   // pratar inte varje gång: första besöket hälsar, sedan bara ibland
@@ -1603,11 +1679,18 @@ async function cared(k,need,msg,extra=1){
   if(P.p>=GROWW){
     // vem lägger nästa ägg? Den nya vuxna (eller tvillingen) eller mamman/pappan igen (då blir det ett syskon).
     const A={name:P.name||newName().name,g:P.g||'f',hue:P.hue||0},B=P.tw?{name:P.tw.name,g:P.tw.g||'f',hue:P.tw.hue||0}:null,prev=parOf(k);
-    const opts=[A,...(B?[B]:[]),...(prev?[{...prev,old:1}]:[])];let C=A;
+    // en förälder kan få högst MAXKULL kullar (tvillingar räknas som en kull), sedan tar nästa generation över
+    const kull=prev?S.album.filter(a=>a.k===k&&a.par===prev.name&&!a.tw).length+1:0,prevOk=prev&&kull<MAXKULL;
+    const opts=[A,...(B?[B]:[]),...(prevOk?[{...prev,old:1}]:[])];let C=A;
     if(opts.length>1){
       const pick=await new Promise(res=>{
+        // visas som ett litet släktträd: föräldern överst, alla barn under, de nya vuxna går att välja
+        const card=(x,i,cap,cls='')=>`<${i>=0?'button':'div'} class="albc etc ${cls}${i>=0?' twp':''}" ${i>=0?`data-i="${i}"`:''}><span class="pic">${apic(k,x.hue||0)}</span><b>${esc(x.name)}</b><i>${cap}</i></${i>=0?'button':'div'}>`;
+        const sibs=prev?S.album.filter(a=>a.k===k&&a.par===prev.name):[];
+        const pi=opts.findIndex(x=>x.old);
         main.innerHTML=`<div class="bubble"><span>${esc(A.name)}${B?' och '+esc(B.name)+' är vuxna':' är vuxen'}! Vem ska lägga nästa ägg?</span></div>
-        <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">${opts.map((x,i)=>`<button class="albc twp" data-i="${i}" style="width:clamp(110px,24vw,200px)"><span class="pic" style="width:80%;margin:0 auto">${apic(k,x.hue)}</span><b style="font-size:22px">${esc(x.name)}</b><i>${x.old?'får en unge till':'blir '+parent(x.g)}</i></button>`).join('')}</div>`;
+        <div class="eggtree">${prev?`<div class="etop">${card(prev,pi,pi>=0?'får en unge till':`har fått ${MAXKULL} kullar`,pi>=0?'':'dim')}</div>`:''}
+        <div class="ekids${prev?' line':''}">${sibs.map(a=>card(a,-1,'syskon','dim')).join('')}${[A,...(B?[B]:[])].map((x,i)=>card(x,i,'blir '+parent(x.g),'new')).join('')}</div></div>`;
         speak(`Titta!|${A.name}${B?' och '+B.name+' är vuxna':' är vuxen'}!|Vem ska lägga nästa ägg?|${opts.map(x=>x.old?nm(k)+' '+x.name+' kan få en unge till':x.name).join('|')}`);
         main.querySelectorAll('.twp').forEach(b=>b.onclick=()=>res(+b.dataset.i))});
       C=opts[pick];
@@ -1644,21 +1727,24 @@ new MutationObserver(()=>{addX($('ovCard'));document.querySelectorAll('.sheetc')
 // ibland (inte varje gång) ger en lek en stjärna
 function playWon(k,msg){if(Math.random()<.35){S.stars++;statEv('s','play',k);save();setStars();msg+='|Och titta, du hittade en stjärna!'}return cared(k,'lek',msg)}
 function heartsAt(x,y,gold){for(let i=0;i<5;i++){const h=document.createElement('i');h.className='pop';h.textContent=gold?'★':'♥';if(gold)h.style.color='#ffb703';h.style.left=(x+(Math.random()*60-30))+'px';h.style.top=(y+(Math.random()*40-20))+'px';document.body.appendChild(h);setTimeout(()=>h.remove(),900)}}
-// såpbubblor: bubblor svävar uppåt, tryck för att spräcka dem
+// såpbubblor: bubblor svävar uppåt. Bara bubblorna med bokstaven som sägs går att spräcka.
 function petBubbles(k){
-  const NEED=8;
-  $('qz').innerHTML=`<div class="bubble"><span>Spräck bubblorna! <b id="bc">0</b> av ${NEED}</span></div>
+  const NEED=6,T=pickLetter();let miss=false;
+  $('qz').innerHTML=`<div class="bubble"><span>Spräck bubblorna med <b class="L">${esc(show(T))}</b>! <b id="bc">0</b> av ${NEED}</span>${spk(T)}</div>
   <div class="play" id="play"><div class="runner" id="run">${apic(k,hueOf(k))}</div></div>`;
-  speak(rnd(['Såpbubblor!|Tryck på bubblorna.','Titta, bubblor!|Spräck dem!']));
+  speak(rnd(['Såpbubblor!','Titta, bubblor!'])+`|Spräck bara bubblorna med ${nameOf(T)}.|${nameOf(T)}.`);
   const pb=main.querySelector('.petbig');if(pb)pb.style.display='none';
   const play=$('play'),run=$('run');let c=0,done=false,last=performance.now(),spawnT=0;const bubs=[];
   const spawn=()=>{const W=play.clientWidth,H=play.clientHeight,sz=Math.max(56,Math.min(90,W*.13)),gold=Math.random()<.15;
-    const bl=pickLetter(),b=document.createElement('button');b.className='sbub'+(gold?' gold':'');b.style.width=b.style.height=sz+'px';b.setAttribute('aria-label','Bubbla '+bl);b.innerHTML=`<b class="L">${esc(show(bl))}</b>`;b.style.fontSize=(sz*.45)+'px';play.appendChild(b);
+    let bl=T;if(!gold&&Math.random()>.45){for(let g=0;g<20&&bl.toLowerCase()===T.toLowerCase();g++)bl=pickLetter()}
+    const b=document.createElement('button');b.className='sbub'+(gold?' gold':'');b.style.width=b.style.height=sz+'px';b.setAttribute('aria-label','Bubbla '+bl);b.innerHTML=`<b class="L">${esc(show(bl))}</b>`;b.style.fontSize=(sz*.45)+'px';play.appendChild(b);
     const o={b,x:Math.random()*(W-sz),y:H-sz*1.05,sz,ph:Math.random()*6,gold,v:H/(5.5+Math.random()*2)};bubs.push(o);
-    b.onpointerdown=e=>{if(done)return;e.preventDefault();c+=gold?2:1;$('bc').textContent=Math.min(NEED,c);heartsAt(e.clientX,e.clientY,gold);b.classList.add('popped');bubs.splice(bubs.indexOf(o),1);setTimeout(()=>b.remove(),250);
+    b.onpointerdown=e=>{if(done)return;e.preventDefault();
+      if(bl.toLowerCase()!==T.toLowerCase()){b.classList.add('nope');statWrong(T,bl,'bubbla',!miss);miss=true;speak(`Det där är ${nameOf(bl)}.|Spräck ${nameOf(T)}.`);return}
+      c+=gold?2:1;$('bc').textContent=Math.min(NEED,c);heartsAt(e.clientX,e.clientY,gold);b.classList.add('popped');bubs.splice(bubs.indexOf(o),1);setTimeout(()=>b.remove(),250);
       run.firstElementChild.classList.remove('happyhop');void run.offsetWidth;run.firstElementChild.classList.add('happyhop');
       speak(gold?`${nameOf(bl)}!|En guldbubbla!`:nameOf(bl));
-      if(c>=NEED){done=true;bubs.forEach(q=>q.b.remove());playWon(k,rnd(['Vad roligt!','Bubblor är det bästa!','Så många bubblor!','Vilken rolig lek!']))}}};
+      if(c>=NEED){done=true;statRight(T,!miss,'bubbla');bubs.forEach(q=>q.b.remove());playWon(k,rnd(['Vad roligt!','Bubblor är det bästa!','Så många bubblor!','Vilken rolig lek!']))}}};
   const step=t=>{if(done||!document.body.contains(play))return;const dt=Math.min(.05,(t-last)/1000);last=t;const W=play.clientWidth,H=play.clientHeight;
     spawnT-=dt;if(spawnT<=0&&bubs.length<5){spawn();spawnT=.55+Math.random()*.4}
     for(const o of bubs.slice()){o.y-=o.v*dt;o.ph+=dt*2;if(o.y<-o.sz){o.b.remove();bubs.splice(bubs.indexOf(o),1);continue}o.b.style.transform=`translate(${o.x+Math.sin(o.ph)*14}px,${o.y}px)`}
@@ -1667,6 +1753,15 @@ function petBubbles(k){
   requestAnimationFrame(t=>{last=t;step(t)});
 }
 // kurragömma: djuret gömmer sig bakom en buske, hitta det tre gånger
+// byter plats på två buskar med en mjuk rörelse (djuret följer med sin buske)
+async function hideSwap(play){
+  const ch=[...play.children];if(ch.length<2)return;const a=Math.floor(Math.random()*ch.length),b=(a+1+Math.floor(Math.random()*(ch.length-1)))%ch.length;
+  const ea=ch[a],eb=ch[b],ra=ea.getBoundingClientRect().left,rb=eb.getBoundingClientRect().left,ph=document.createElement('span');
+  play.replaceChild(ph,ea);play.replaceChild(ea,eb);play.replaceChild(eb,ph);
+  [[ea,ra],[eb,rb]].forEach(([el,x0],j)=>{const dx=x0-el.getBoundingClientRect().left;el.style.transition='none';el.style.transform=`translate(${dx}px,0)`;void el.offsetWidth;
+    el.style.transition='transform .5s ease-in-out';el.style.transform=`translate(0,${j?0:-18}px)`;setTimeout(()=>{el.style.transform=''},260)});
+  await new Promise(res=>setTimeout(res,620));[ea,eb].forEach(el=>{el.style.transition='';el.style.transform=''});
+}
 function petHide(k){
   const ROUNDS=3,N=3;let r=0,lock=true;
   $('qz').innerHTML=`<div class="bubble"><span>Kurragömma! Hitta ${esc(nmF(k))}. <b id="bc">0</b> av ${ROUNDS}</span></div><div class="play hidep" id="play"></div>`;
@@ -1677,10 +1772,12 @@ function petHide(k){
     const bl=[];let gd=0;while(bl.length<N){const x=pickLetter();if(!bl.includes(x)||gd++>60)bl.push(x)}
     play.innerHTML=Array.from({length:N},(_,i)=>`<button class="hbush" data-i="${i}" data-l="${bl[i]}" aria-label="Buske ${bl[i]}"><span class="hpet">${apic(k,hueOf(k))}</span>${bushSvg}<b class="hl L">${esc(show(bl[i]))}</b></button>`).join('');
     const bs=[...play.querySelectorAll('.hbush')];
-    bs[at].classList.add('peek');
-    await speak(r?rnd(['En gång till!','Nu gömmer '+pron((petOf(k)||{}).g)+' sig igen!','Blunda!']):`${name} vill leka kurragömma!|Blunda!`);
-    bs[at].classList.remove('peek');bs.forEach(b=>b.classList.add('shuf'));
-    await new Promise(res=>setTimeout(res,1100));bs.forEach(b=>b.classList.remove('shuf'));
+    // först gömmer sig djuret (utan bokstäver), sedan blandas buskarna, sist syns bokstäverna och ledtråden sägs
+    play.classList.add('nol');bs[at].classList.add('peek');
+    await speak(r?rnd(['En gång till!','Nu gömmer '+pron((petOf(k)||{}).g)+' sig igen!','Titta var '+pron((petOf(k)||{}).g)+' gömmer sig!']):`${name} vill leka kurragömma!|Titta var ${pron((petOf(k)||{}).g)} gömmer sig!`);
+    bs[at].classList.remove('peek');await new Promise(res=>setTimeout(res,500));
+    for(let n=0;n<3;n++)await hideSwap(play);
+    play.classList.remove('nol');
     // ledtråd: säg bokstaven på busken där ungen gömmer sig
     const L=bl[at],Pn=pron((petOf(k)||{}).g);let miss=false;
     const hint=()=>speak(`${Pn[0].toUpperCase()+Pn.slice(1)} gömmer sig bakom ${nameOf(L)}.|${nameOf(L)}.`);
@@ -1759,7 +1856,7 @@ function petWord(k){
     if(l===letters[pos]){b.classList.add('used');const s=$('sl'+pos);s.textContent=cs(l);s.classList.add('on');s.classList.remove('next');pos++;
       if(pos<letters.length){$('sl'+pos).classList.add('next');speak(nameOf(l))}
       else{statWord(letters.join(''),!miss,'petWord');if(!miss){S.stars++;letters.forEach(x=>mark(x,true));setStars()}save();speak(`${letters.map(nameOf).join('|')}|${w}!`,{pause:350}).then(()=>cared(k,null,'Superbra jobbat!',2))}}
-    else{miss=true;b.classList.add('wrong');setTimeout(()=>b.classList.remove('wrong'),450);speak(`${nameOf(l)}.|Vi behöver ${nameOf(letters[pos])}.`)}
+    else{miss=true;coolDown();b.classList.add('wrong');setTimeout(()=>b.classList.remove('wrong'),450);speak(`${nameOf(l)}.|Vi behöver ${nameOf(letters[pos])}.`)}
   });
 }
 
@@ -1867,7 +1964,7 @@ function room(k,edit=false,quiet=false){
     main.innerHTML=`${roomSvg(k,w,h,edit===true)}
     ${mine.map(o=>`<div class="rstk" data-s="${o.s}" style="width:${ssz}px;left:${o.x*w}px;top:${o.y*h}px">${window.pic(o.s)}</div>`).join('')}
     <div class="rmeters">${meters(P)}</div>
-    ${HIDE&&HIDE.where==='house'&&HIDE.h===k&&!edit?`<button class="rhide" id="rhide" style="left:${HIDE.rx*w}px;top:${HIDE.ry*h}px;width:${Math.min(w,h)*.2}px" aria-label="Någon gömmer sig"><span class="hpk">${apic(HIDE.k,(petOf(HIDE.k)||{}).hue||0)}</span>${bushSvg}</button>`:''}
+    ${edit?'':hides().filter(o=>o.where==='house'&&o.h===k).map(o=>`<button class="rhide" data-k="${o.k}" style="left:${o.rx*w}px;top:${o.ry*h}px;width:${Math.min(w,h)*.2}px" aria-label="Någon gömmer sig"><span class="hpk">${apic(o.k,(petOf(o.k)||{}).hue||0)}</span>${bushSvg}</button>`).join('')}
     <button class="walker" id="walker" style="width:${size}px;left:${w*.45}px;top:${h*(f+.12)-size}px" aria-label="${esc(nmF(k))}"><div class="wb">${apic(k,hueOf(k))}</div>${n?`<span class="wneed">${NEEDIC[n]()}</span>`:''}</button>
     ${P.tw?`<button class="walker" id="walker2" style="width:${size*.85}px;left:${w*.25}px;top:${h*(f+.14)-size*.85}px" aria-label="${esc(P.tw.name)}"><div class="wb">${apic(k,P.tw.hue||0)}</div></button>`:''}
     <div class="rhint" id="rhint">${stk?'Tryck på ett klistermärke och flytta det dit du vill!':edit?`Tryck på en ring för att pynta! Du har ${spare()} ★`:''}</div>
@@ -1875,7 +1972,7 @@ function room(k,edit=false,quiet=false){
     ${edit?'':`<button class="rbtn rbtn2" id="stkBtn"><svg viewBox="0 0 24 24" width="40" height="40"><path d="M5 3h11a3 3 0 0 1 3 3v15H7a2 2 0 0 1-2-2z" fill="#ff7ab8"/><path d="M5 19a2 2 0 0 1 2-2h12v4H7a2 2 0 0 1-2-2z" fill="#ffd6ea"/><path d="M12 6l1.2 2.5 2.8.4-2 2 .5 2.7L12 12.3 9.5 13.6l.5-2.7-2-2 2.8-.4z" fill="#ffd23f"/></svg><span>Klistra</span></button>`}
     ${stk?`<div class="stray" id="stray">${nSticks()?STICKS.slice(0,nSticks()).map(x=>`<button data-s="${x}" class="${mine.some(o=>o.s===x)?'on':''}" aria-label="${x}">${window.pic(x)}</button>`).join(''):'<p>Inga klistermärken än. Samla stjärnor!</p>'}</div>`:''}`;
     $('walker').onclick=()=>{if(edit)return;stopWalk();menu(k)};
-    if($('rhide'))$('rhide').onclick=()=>{const b=$('rhide');b.classList.add('found');stopWalk();hideFound('tap').then(()=>room(k,false,true))};
+    main.querySelectorAll('.rhide').forEach(b=>b.onclick=()=>{b.classList.add('found');stopWalk();hideFound(b.dataset.k,'tap').then(()=>room(k,false,true))});
     if($('walker2'))$('walker2').onclick=()=>{if(edit)return;stopWalk();menu(k)};
     $('pyntBtn').onclick=()=>{stopWalk();room(k,!edit)};
     if($('stkBtn'))$('stkBtn').onclick=()=>{stopWalk();room(k,'stk')};
