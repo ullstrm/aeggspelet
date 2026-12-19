@@ -189,7 +189,7 @@ header{position:relative;z-index:2}
 .bobber{animation:bob2 2.6s ease-in-out infinite}
 .wand{animation:wander 11s ease-in-out infinite}@keyframes wander{0%,100%{transform:translateX(0)}25%{transform:translateX(calc(var(--wx)*-1))}50%{transform:translateX(calc(var(--wx)*.4))}75%{transform:translateX(var(--wx))}}
 .sibm{transform-box:fill-box;transform-origin:50% 100%}
-.peek{animation:nightpeek 25s ease-in-out infinite;opacity:0}@keyframes nightpeek{0%,91%{opacity:0;transform:scale(.3)}93.5%,97.5%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.3)}}@keyframes bob2{50%{transform:translateY(-6px)}}
+.npeek{animation:nightpeek 25s ease-in-out infinite;opacity:0}@keyframes nightpeek{0%,91%{opacity:0;transform:scale(.3)}93.5%,97.5%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.3)}}@keyframes bob2{50%{transform:translateY(-6px)}}
 .needb{animation:bob2 1s ease-in-out infinite}
 .eggw{animation:wob 1.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 90%}
 .spark{animation:blink 2.4s ease-in-out infinite}
@@ -388,7 +388,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-19_21:13"></script>
+<script src="pics.js?v=2026-12-19_21:22"></script>
 <script>
 {
 // ---------- data ----------
@@ -417,7 +417,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-19 21:13';
+const VERSION = '2026-12-19 21:22';
 const START = {};
 
 // ---------- state ----------
@@ -580,7 +580,7 @@ async function speak(text,opt={}){
   const id=++speakId;musDuck(1);
   try{if(NAT)NAT.postMessage({cmd:'stop'});else synth.cancel()}catch(e){}
   // ord som rösten läser konstigt: ett bindestreck hjälper den att dela ordet rätt (bara uppläsningen, inte texten på skärmen)
-  text=text.replace(/(r)ådjur/gi,'$1å-djur').replace(/(e)nhörning/gi,'$1n-hörning');
+  text=text.replace(/(r)ådjur/gi,'$1å-djur').replace(/(e)nhörning/gi,(m,e)=>(e==='E'?'È':'è')+'n-hörning');
   const parts0=text.split('|').map(t=>t.trim()).filter(Boolean),parts=[];
   // slutar en mening på "bokstaven r" säger vi bokstaven en gång till för sig själv: "Bokstaven r. r."
   parts0.forEach((t,i)=>{parts.push(t);const m=t.match(/bokstaven ([a-zåäö])[.!?]?$/i);if(m&&(parts0[i+1]||'').replace(/[.!?]/g,'').toLowerCase()!==m[1].toLowerCase())parts.push(m[1].toLowerCase()+'.')});
@@ -735,7 +735,8 @@ const CHANGELOG=[
     'Inne i husen går alla syskon att ta hand om, inte bara ungen. De delar mätare och framsteg.',
     'Rita bokstaven: klotter räknas inte längre. Det mesta av strecket måste ligga på bokstaven, och ritar man alldeles för mycket eller mest utanför suddas det och man får försöka igen.',
     'I skogen syns ungen och ett syskon i taget, och syskonet byts var åttonde sekund. Får de inte plats bredvid huset står de framför det.',
-    'Uppläsning: "rådjur" och "enhörning" läses som "rå-djur" och "en-hörning", så att rösten delar orden rätt.',
+    'Kurragömma i huset: busken där ungen gömde sig blev osynlig (en krock med nattens kika-ut-animation). Rättat.',
+    'Uppläsning: "rådjur" och "enhörning" läses som "rå-djur" och "èn-hörning", så att rösten delar orden rätt.',
     'Musiken: när skärmen släcks eller appen går i bakgrunden stängs ljudet av helt, och musiken startar om när man kommer tillbaka. Det ska ta bort tystnaden och tjutet efteråt.',
     'Sovklockan: spelet säger också vad klockan är när man får leka igen, till exempel "Vi kan leka igen om nio minuter. Då är klockan 13 minuter över 9."',
     'I huset: väljer man ett syskon är det syskonet som syns och nämns i lekarna. Mätare och framsteg delas fortfarande.',
@@ -1516,7 +1517,7 @@ function forest(w,h){
       const n=K.k===needK?worst(p):null;if(n)bub=`<g class="needb"><circle cx="${ax+s*.1}" cy="${yy-s*sc*2-s*.12}" r="${s*.17}" fill="#fff" stroke="#ff4d6d" stroke-width="4"/><svg x="${ax+s*.1-s*.12}" y="${yy-s*sc*2-s*.24}" width="${s*.24}" height="${s*.24}" viewBox="0 0 100 100">${NEEDIC[n]().replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg></g>`}
     // på natten kikar ungar som gömmer sig i huset ut ibland och smiter in igen, så att man ser vart föräldern ska
     if(nightMode==='night'&&S.night)hides().filter(o=>o.where==='house'&&o.h===K.k).forEach((o,i)=>{const q=petOf(o.k)||{},ps=s*.4;
-      bub+=`<g class="peek hidek" data-k="${o.k}" data-x="${x}" data-y="${y}" style="animation-delay:-${((o.k.length*4.3+i*9)%25).toFixed(1)}s;transform-origin:${x+s*.36}px ${y}px" pointer-events="none"><svg x="${x+s*.36-ps/2}" y="${y-ps*.95}" width="${ps}" height="${ps}" viewBox="0 0 100 100">${ainner(o.k,q.hue||0)}</svg></g>`});
+      bub+=`<g class="npeek hidek" data-k="${o.k}" data-x="${x}" data-y="${y}" style="animation-delay:-${((o.k.length*4.3+i*9)%25).toFixed(1)}s;transform-origin:${x+s*.36}px ${y}px" pointer-events="none"><svg x="${x+s*.36-ps/2}" y="${y-ps*.95}" width="${ps}" height="${ps}" viewBox="0 0 100 100">${ainner(o.k,q.hue||0)}</svg></g>`});
     // senaste vuxna (mamma/pappa) står alltid större än ungen bredvid huset
     const kids=(p&&p.gen&&!bedOn())?`<g class="par${hideOf(K.k)?' drag':''}" data-k="${K.k}"><svg x="${x-s*.46-s*.4}" y="${y-s*.8+s*.12}" width="${s*.8}" height="${s*.8}" viewBox="0 0 100 100">${ainner(K.k,(parOf(K.k)||{}).hue||0)}</svg></g>`:'';
     return `<g class="home" data-k="${K.k}" data-y="${y}" role="button" aria-label="${esc(nm(K.k))}"><ellipse cx="${x}" cy="${y+4}" rx="${s*.7}" ry="${s*.12}" fill="#0000001a"/>${homeSvg(K.k,x,y,s)}${decorSvg(K.k,x,y,s)}${front?'':who+bub}<rect x="${x-s*.7}" y="${y-s*(HITH[K.k]||1.05)}" width="${s*1.4}" height="${s*((HITH[K.k]||1.05)+.1)}" fill="transparent"/>${kids}${front?who+bub:''}</g>`;
