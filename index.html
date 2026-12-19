@@ -345,7 +345,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-19_17:22"></script>
+<script src="pics.js?v=2026-12-19_17:25"></script>
 <script>
 {
 // ---------- data ----------
@@ -374,7 +374,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-19 17:22';
+const VERSION = '2026-12-19 17:25';
 const START = {};
 
 // ---------- state ----------
@@ -659,6 +659,7 @@ const CHANGELOG=[
     'Bygg ordet: bokstäverna kan också dras till rutorna.',
     'Inne i husen finns en äggmätare som visar hur långt det är kvar tills ungen är vuxen och det kommer ett nytt ägg.',
     'Regnbågsfärgade hus fångade tryck långt utanför huset (till exempel hundens hus över enhörningen). Det är rättat.',
+    'Pyntläget säger bara att stjärnorna inte räcker när man försöker köpa något.',
     'Ordet ben är utbytt mot ren, eftersom rösten läste det konstigt.',
     'Klistermärkesraden i husen är större, ligger lite högre upp och behåller var man scrollat.',
     'När ett minispel är klart firar familjen i stället för det gamla monstret.',
@@ -1329,7 +1330,7 @@ function decorate(k){
   $('qz').innerHTML=`<div class="bubble"><span>Pynta hemmet! Du har <b>${spare()}</b> ★ att handla för.</span></div>
   <div class="shop">${list.map(it=>{const has=owned(k).includes(it.id);return `<button data-id="${it.id}" class="${has?'has':''}" ${!has&&spare()<COST?'disabled':''}>${prev(it)}<b>${it.name}</b><em>${has?'Klar!':`${COST} ★`}</em></button>`}).join('')}</div>
   <button class="btn alt" id="shopBack">Tillbaka</button>`;
-  speak(spare()>=COST?'Pynta hemmet!|Välj något fint.':`Du behöver ${COST} stjärnor.|Lös bokstavsuppgifter för att få fler.`);
+  speak('Pynta hemmet!|Välj något fint.');
   $('shopBack').onclick=()=>homeAt(k);
   $('qz').querySelectorAll('.shop button').forEach(b=>b.onclick=()=>{
     const id=b.dataset.id;if(owned(k).includes(id)||spare()<COST)return;
@@ -2043,7 +2044,7 @@ function room(k,edit=false,quiet=false){
   const n=worst(P);
   if(quiet)return;
   if(edit==='stk'){speak(nSticks()?'Klistra klistermärken!|Tryck på ett klistermärke nere, och flytta det dit du vill.':'Du har inga klistermärken än.|Samla stjärnor så får du klistermärken.');return}
-  speak(edit?(spare()>=COST?'Var ska pyntet stå?|Tryck på en ring.':`Du behöver ${COST} stjärnor för att pynta.`):(n?NEEDTXT[n](k):snd(k,.5)));
+  speak(edit?'Var ska pyntet stå?|Tryck på en ring.':(n?NEEDTXT[n](k):snd(k,.5)));
 }
 // klistermärken i husen: S.rs = {djur: [{s, x, y}]} där x och y är andelar av skärmen
 function roomStk(k){S.rs=S.rs||{};return (S.rs[k]||[]).filter(o=>STICKS.indexOf(o.s)>=0&&STICKS.indexOf(o.s)<nSticks())}
