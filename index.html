@@ -380,7 +380,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-19_20:38"></script>
+<script src="pics.js?v=2026-12-19_20:41"></script>
 <script>
 {
 // ---------- data ----------
@@ -409,7 +409,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-19 20:38';
+const VERSION = '2026-12-19 20:41';
 const START = {};
 
 // ---------- state ----------
@@ -724,7 +724,7 @@ const CHANGELOG=[
     'Valet av vem som lägger nästa ägg går att trycka på först efter två sekunder, så att man inte väljer av misstag.',
     'Inne i husen går alla syskon att ta hand om, inte bara ungen. De delar mätare och framsteg.',
     'Rita bokstaven: klotter räknas inte längre. Det mesta av strecket måste ligga på bokstaven, och ritar man alldeles för mycket eller mest utanför suddas det och man får försöka igen.',
-    'I skogen syns ungen och ett syskon i taget, och syskonet byts ungefär varje minut. Får de inte plats bredvid huset står de framför det.',
+    'I skogen syns ungen och ett syskon i taget, och syskonet byts var åttonde sekund. Får de inte plats bredvid huset står de framför det.',
     'Byter man sovtimer mitt i nattleken börjar den nya timern räkna först när solen gått upp.',
     'Ägget ligger i boet inne i huset, med mamman eller pappan och syskonen runt omkring. Man trycker på ägget för att ta hand om det, och medan det vilar sover det i boet. I skogen visas ett ägg i bubblan när ett ägg vill ha omsorg, och det går före djurens behov.',
     'På natten sover äggen också: de går inte att ta hand om, och man letar inte nya ägg förrän solen har gått upp.',
@@ -1450,6 +1450,11 @@ const LAY={
 function tree(x,y,s,c){return `<g><rect x="${x-s*.06}" y="${y-s*.4}" width="${s*.12}" height="${s*.4}" fill="#8a5528"/><circle cx="${x}" cy="${y-s*.6}" r="${s*.32}" fill="${c}"/><circle cx="${x-s*.2}" cy="${y-s*.42}" r="${s*.22}" fill="${c}"/><circle cx="${x+s*.2}" cy="${y-s*.44}" r="${s*.24}" fill="${c}"/><circle cx="${x-s*.1}" cy="${y-s*.72}" r="${s*.1}" fill="#fff" opacity=".18"/></g>`}
 function pine(x,y,s,c){return `<g><rect x="${x-s*.05}" y="${y-s*.2}" width="${s*.1}" height="${s*.2}" fill="#7a4a1f"/><path d="M${x} ${y-s} L${x+s*.32} ${y-s*.45} L${x-s*.32} ${y-s*.45}Z M${x} ${y-s*.75} L${x+s*.4} ${y-s*.15} L${x-s*.4} ${y-s*.15}Z" fill="${c}"/></g>`}
 function mush(x,y,s){return `<g><rect x="${x-s*.12}" y="${y-s*.5}" width="${s*.24}" height="${s*.5}" rx="${s*.08}" fill="#fff4e0"/><path d="M${x-s*.5} ${y-s*.45} Q${x} ${y-s*1.2} ${x+s*.5} ${y-s*.45}Z" fill="#ff4d6d"/><circle cx="${x-s*.18}" cy="${y-s*.7}" r="${s*.08}" fill="#fff"/><circle cx="${x+s*.15}" cy="${y-s*.62}" r="${s*.06}" fill="#fff"/></g>`}
+// syskonet bredvid ungen i skogen byts ofta (var 8:e sekund) när det finns flera syskon
+const SIBT=8000,sibIdx=(k,n)=>Math.floor(Date.now()/SIBT+k.length*3)%n;
+setInterval(()=>{document.querySelectorAll('#world .sib2').forEach(g=>{const hs=g.dataset.h.split(',').map(Number);if(hs.length<2)return;const i=sibIdx(g.dataset.k,hs.length);if(+g.dataset.i===i)return;
+  const first=g.dataset.i===undefined;g.dataset.i=i;if(first)return;const sv=g.querySelector('svg');sv.style.transition='opacity .4s';sv.style.opacity=0;
+  setTimeout(()=>{sv.innerHTML=ainner(g.dataset.k,hs[i]);sv.style.opacity=1},420)})},1000);
 function forest(w,h){
   const tall=h>w*1.1, L=tall?LAY.tall:LAY.wide, s=Math.min(w,h)*(tall?.26:.24);
   const r=(i)=>((Math.sin(i*99.7)+1)/2);
@@ -1476,7 +1481,7 @@ function forest(w,h){
       // får de inte plats till höger (huset längst ut, eller bokstavsknappen i hörnet), så står de lite mindre framför huset i stället
       const lim=w-(y>h*.72?100:s*.08);if(ax+need()>lim){sc*=.85;ax=Math.min(x-s*.2,lim-need());yy=y+s*.18;front=1}
       who=`<g class="bobber"><svg x="${ax-s*sc}" y="${yy-s*sc*2+s*.12}" width="${s*sc*2}" height="${s*sc*2}" viewBox="0 0 100 100">${ainner(K.k,p.hue)}</svg></g>`;
-      if(sibs.length){const sb=sibs[Math.floor(Date.now()/50000+K.k.length)%sibs.length],sc2=sc*.82,bx=ax+s*sc+s*sc2*.7;who=`<g class="bobber sib2" style="animation-delay:-1.3s"><svg x="${bx-s*sc2}" y="${yy-s*sc2*2+s*.14}" width="${s*sc2*2}" height="${s*sc2*2}" viewBox="0 0 100 100">${ainner(K.k,sb.hue||0)}</svg></g>`+who}
+      if(sibs.length){const sb=sibs[sibIdx(K.k,sibs.length)],sc2=sc*.82,bx=ax+s*sc+s*sc2*.7;who=`<g class="bobber sib2" data-k="${K.k}" data-h="${sibs.map(t=>t.hue||0).join(',')}" style="animation-delay:-1.3s"><svg x="${bx-s*sc2}" y="${yy-s*sc2*2+s*.14}" width="${s*sc2*2}" height="${s*sc2*2}" viewBox="0 0 100 100">${ainner(K.k,sb.hue||0)}</svg></g>`+who}
       const n=K.k===needK?worst(p):null;if(n)bub=`<g class="needb"><circle cx="${ax+s*.1}" cy="${yy-s*sc*2-s*.12}" r="${s*.17}" fill="#fff" stroke="#ff4d6d" stroke-width="4"/><svg x="${ax+s*.1-s*.12}" y="${yy-s*sc*2-s*.24}" width="${s*.24}" height="${s*.24}" viewBox="0 0 100 100">${NEEDIC[n]().replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg></g>`}
     // senaste vuxna (mamma/pappa) står alltid större än ungen bredvid huset
     const kids=(p&&p.gen&&!bedOn())?`<g class="par${hideOf(K.k)?' drag':''}" data-k="${K.k}"><svg x="${x-s*.46-s*.4}" y="${y-s*.8+s*.12}" width="${s*.8}" height="${s*.8}" viewBox="0 0 100 100">${ainner(K.k,(parOf(K.k)||{}).hue||0)}</svg></g>`:'';
