@@ -204,6 +204,7 @@ body.forest{background:linear-gradient(#ffc8ea,#c6e9ff 60%)}body.forest .sun{dis
 .shop button:disabled{opacity:.45}
 @media(max-width:520px){.shop{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .wbook{position:absolute;left:max(14px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));width:72px;height:72px;border-radius:22px;background:#fff;box-shadow:0 5px 0 #0002;display:grid;place-items:center}
+.wabc{left:auto;right:max(14px,env(safe-area-inset-right));background:#ffd98a}.wabc b{font:700 34px/1 Andika,sans-serif;color:#1d2340}
 .wbook svg{width:46px;height:46px}.wbook span{position:absolute;top:-8px;right:-8px;background:#ff4d6d;color:#fff;border-radius:999px;min-width:28px;height:28px;font-weight:700;display:grid;place-items:center;font-size:16px}
 #room{display:block;width:100%;height:100%}
 #room .slot{cursor:pointer}
@@ -256,7 +257,7 @@ body.forest{background:linear-gradient(#ffc8ea,#c6e9ff 60%)}body.forest .sun{dis
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-19_12:00"></script>
+<script src="pics.js?v=2026-12-19_12:01"></script>
 <script>
 {
 // ---------- data ----------
@@ -285,7 +286,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-19 12:00';
+const VERSION = '2026-12-19 12:01';
 const START = {};
 
 // ---------- state ----------
@@ -878,7 +879,7 @@ function forest(w,h){
   <ellipse cx="${w*(tall?.75:.6)}" cy="${h*(tall?.8:.7)}" rx="${s*.55}" ry="${s*.16}" fill="#7fd3ff"/><ellipse cx="${w*(tall?.73:.58)}" cy="${h*(tall?.795:.695)}" rx="${s*.2}" ry="${s*.04}" fill="#fff" opacity=".6"/>
   <path d="${path}" stroke="#f6e2b3" stroke-width="${s*.14}" fill="none" stroke-linecap="round" opacity=".9"/>
   ${fl}${mush(w*.06,h*.7,s*.35)}${mush(w*.93,h*.95,s*.3)}${mush(w*.55,h*.98,s*.25)}${tall?'':pine(w*.04,h*.98,s*1.1,'#2b8a63')+tree(w*.97,h*.72,s*.9,'#3aa57a')}
-  ${homes}${ff}</svg><button class="wbook" id="wbook" aria-label="Klistermärkesbok"><svg viewBox="0 0 24 24"><path d="M5 3h11a3 3 0 0 1 3 3v15H7a2 2 0 0 1-2-2z" fill="#ff7ab8"/><path d="M5 19a2 2 0 0 1 2-2h12v4H7a2 2 0 0 1-2-2z" fill="#ffd6ea"/><path d="M12 6l1.2 2.5 2.8.4-2 2 .5 2.7L12 12.3 9.5 13.6l.5-2.7-2-2 2.8-.4z" fill="#ffd23f"/></svg><span>${nSticks()}</span></button>${S.extra?`<div class="extra">${GAMES.filter(g=>g.id!=='pet').map(g=>`<button class="game" data-g="${g.id}"><span class="ic" style="background:${g.bg}">${pic(g.ic)}</span>${g.name}</button>`).join('')}</div>`:''}`;
+  ${homes}${ff}</svg><button class="wbook wabc" id="wabc" aria-label="Bokstavsboken"><b>Aa</b></button><button class="wbook" id="wbook" aria-label="Klistermärkesbok"><svg viewBox="0 0 24 24"><path d="M5 3h11a3 3 0 0 1 3 3v15H7a2 2 0 0 1-2-2z" fill="#ff7ab8"/><path d="M5 19a2 2 0 0 1 2-2h12v4H7a2 2 0 0 1-2-2z" fill="#ffd6ea"/><path d="M12 6l1.2 2.5 2.8.4-2 2 .5 2.7L12 12.3 9.5 13.6l.5-2.7-2-2 2.8-.4z" fill="#ffd23f"/></svg><span>${nSticks()}</span></button>${S.extra?`<div class="extra">${GAMES.filter(g=>g.id!=='pet').map(g=>`<button class="game" data-g="${g.id}"><span class="ic" style="background:${g.bg}">${pic(g.ic)}</span>${g.name}</button>`).join('')}</div>`:''}`;
 }
 function world(){
   if(newV&&askedV!==newV)setTimeout(checkVersion,800);
@@ -888,6 +889,7 @@ function world(){
   const draw=()=>{const r=main.getBoundingClientRect();main.innerHTML=forest(Math.max(300,r.width),Math.max(300,r.height));
     main.querySelectorAll('.home').forEach(g=>g.addEventListener('click',()=>{main.classList.remove('full');visit(g.dataset.k)}));
     $('wbook').onclick=stickerBook;
+    $('wabc').onclick=()=>{start('book');speak('Bokstavsboken!|Tryck på en bokstav.')};
     main.querySelectorAll('.extra .game').forEach(b=>b.onclick=()=>start(b.dataset.g));};
   draw();
   if(window._wr)window.removeEventListener('resize',window._wr);
