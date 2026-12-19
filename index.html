@@ -333,7 +333,7 @@ body.forest{background:linear-gradient(#ffc8ea,#c6e9ff 60%)}body.forest .sun{dis
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-19_15:39"></script>
+<script src="pics.js?v=2026-12-19_15:40"></script>
 <script>
 {
 // ---------- data ----------
@@ -362,7 +362,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-19 15:39';
+const VERSION = '2026-12-19 15:40';
 const START = {};
 
 // ---------- state ----------
@@ -2039,7 +2039,7 @@ function adult(){
     const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);msg('Filen laddas ner.')};
   $('bkOpen').onclick=()=>$('bkFileIn').click();
   $('bkFileIn').onchange=async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;let d;
-    try{const t=(await f.text()).trim();if(t.startsWith('AGG1:'))d=JSON.parse(decodeURIComponent(escape(atob(t.replace(/\s+/g,'').slice(5)))));else d=JSON.parse(t);if(!d||!d.scores)throw 0}
+    try{const t=(await f.text()).trim();if(/^agg1:/i.test(t))d=JSON.parse(decodeURIComponent(escape(atob(t.replace(/\s+/g,'').slice(5)))));else d=JSON.parse(t);if(!d||!d.scores)throw 0}
     catch(x){msg('Filen gick inte att läsa. Välj en fil som sparats med Spara som fil.');return}
     const n=Object.values(d.pet?.pets||{}).filter(p=>p.stage==='grow'||p.stage==='egg').length;
     e.target.value='';
@@ -2047,7 +2047,7 @@ function adult(){
     $('bkFileOk').onclick=()=>{try{autoBackup('före')}catch(x){}S={...fresh(),...d};save();setStars();msg('Klart! Allt är inläst från filen.');setTimeout(adult,900)}};
   $('bkLoad').onclick=e=>{
     // tål radbrytningar/mellanslag (t.ex. från Anteckningar) och text runt koden
-    const raw=bk.value,m=raw.replace(/\s+/g,'').match(/AGG1:([A-Za-z0-9+/=_-]+)/);let d;
+    const raw=bk.value,m=raw.replace(/\s+/g,'').match(/AGG1:([A-Za-z0-9+/=_-]+)/i);let d;
     try{if(!m)throw 0;let b=m[1].replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';d=JSON.parse(decodeURIComponent(escape(atob(b))));if(!d||!d.scores)throw 0}
     catch(x){msg(`Koden fungerar inte. Kontrollera att hela koden är med (${raw.length} tecken inklistrade${m?'':', hittar inte början AGG1:'}).`);return}
     if(!sure2){sure2=true;e.target.textContent='Tryck igen: ersätt allt';msg('Det som finns nu ersätts av koden.');return}
