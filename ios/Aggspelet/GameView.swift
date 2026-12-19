@@ -16,7 +16,7 @@ struct GameView: UIViewRepresentable {
         let ucc = WKUserContentController()
         // talar om för spelet att det körs i appen och vilken röst som används
         let saved = bridge.store.load().map(jsString) ?? "null"
-        let info = "window.__aggNative={voice:\(jsString(bridge.speech.voiceLabel)),saved:\(saved)};"
+        let info = "window.__aggNative={voice:\(jsString(bridge.speech.voiceLabel)),saved:\(saved),files:\(jsString(bridge.store.status()))};"
         ucc.addUserScript(WKUserScript(source: info, injectionTime: .atDocumentStart, forMainFrameOnly: true))
         ucc.add(bridge, name: "tts")
         ucc.add(bridge, name: "store")
@@ -148,6 +148,14 @@ final class Store {
     init() {
         dir = fm.urls(for: .documentDirectory, in: .userDomainMask)[0]
         try? fm.createDirectory(at: backupDir, withIntermediateDirectories: true)
+    }
+
+    // kort status som visas under kugghjulet: när framsteg.json senast sparades och antal kopior
+    func status() -> String {
+        let f = DateFormatter(); f.locale = Locale(identifier: "sv_SE"); f.dateFormat = "d MMM HH:mm"
+        let mod = (try? fm.attributesOfItem(atPath: stateURL.path)[.modificationDate] as? Date).map { f.string(from: $0) } ?? "aldrig"
+        let n = (try? fm.contentsOfDirectory(atPath: backupDir.path).filter { $0.hasSuffix(".json") }.count) ?? 0
+        return "framsteg.json senast sparad: \(mod) · \(n) säkerhetskopior · \(dir.path)"
     }
 
     func load() -> String? {
