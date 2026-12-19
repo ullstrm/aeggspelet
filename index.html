@@ -227,6 +227,7 @@ body.forest{background:linear-gradient(#ffc8ea,#c6e9ff 60%)}body.forest .sun{dis
 .ftree>ul>li{padding-top:0}.ftree>ul>li::before,.ftree>ul>li::after{display:none}
 .eggtree{display:flex;flex-direction:column;align-items:center;width:100%}
 .eggtree .etc{width:clamp(78px,15vw,150px);flex:0 1 auto;position:relative}.eggtree .etc .pic{width:78%}.eggtree .etc b{font-size:clamp(14px,2.2vw,20px)}
+.eggtree .etop .etc{width:clamp(100px,19vw,190px)}.eggtree .etop .etc b{font-size:clamp(16px,2.6vw,24px)}
 .eggtree button.etc{box-shadow:0 5px 0 #0002;border:3px solid #ffd23f;background:#fff}.eggtree .etc.dim>*{opacity:.55}
 .etop{position:relative;padding-bottom:22px}.etop::after{content:'';position:absolute;left:50%;bottom:0;height:22px;border-left:4px solid #c9a27a}
 .ekids{display:flex;gap:10px;justify-content:center;flex-wrap:nowrap;position:relative;padding-top:22px;max-width:100%}
@@ -293,6 +294,8 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 @media(max-width:520px){.shop{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .wbook{position:absolute;left:max(14px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));width:72px;height:72px;border-radius:22px;background:#fff;box-shadow:0 5px 0 #0002;display:grid;place-items:center}
 .walb{left:calc(max(14px,env(safe-area-inset-left)) + 86px)}
+.wmus{left:calc(max(14px,env(safe-area-inset-left)) + 172px)}.wmus b{font-size:40px;color:#9b7bff;line-height:1}
+.musl{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:12px 0}.musb{background:#f4f6ff;border:3px solid transparent;border-radius:18px;padding:12px 6px;font:700 18px Fredoka,sans-serif;color:#1d2340;display:flex;flex-direction:column;align-items:center;gap:4px}.musb span{font-size:34px}.musb.on{border-color:#ffd23f;background:#fff8dc}
 .alb{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;margin-bottom:8px}.albc{background:#f4f6ff;border-radius:18px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:2px}.albc .pic{width:70px}.albc b{font-size:16px}.albc i{font-style:normal;font-size:13px;color:#8a90b0}
 .wabc{left:auto;right:max(14px,env(safe-area-inset-right));background:#ffd98a}.wabc b{font:700 34px/1 Andika,sans-serif;color:#1d2340}
 .wbook svg{width:46px;height:46px}.wbook span{position:absolute;top:-8px;right:-8px;background:#ff4d6d;color:#fff;border-radius:999px;min-width:28px;height:28px;font-weight:700;display:grid;place-items:center;font-size:16px}
@@ -366,7 +369,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-19_19:09"></script>
+<script src="pics.js?v=2026-12-19_19:22"></script>
 <script>
 {
 // ---------- data ----------
@@ -395,7 +398,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-19 19:09';
+const VERSION = '2026-12-19 19:22';
 const START = {};
 
 // ---------- state ----------
@@ -555,7 +558,7 @@ let HUSH=0,HUSHED=null; // HUSHED: det senaste som skulle ha sagts, sägs när r
 async function speak(text,opt={}){
   if(!synth&&!NAT)return;
   if(HUSH&&!opt.force){HUSHED=[text,opt];return}
-  const id=++speakId;
+  const id=++speakId;musDuck(1);
   try{if(NAT)NAT.postMessage({cmd:'stop'});else synth.cancel()}catch(e){}
   const parts=text.split('|').map(t=>t.trim()).filter(Boolean);
   for(let k=0;k<parts.length;k++){
@@ -563,6 +566,7 @@ async function speak(text,opt={}){
     await say1(parts[k],opt,id);
     if(k<parts.length-1)await new Promise(r=>setTimeout(r,opt.pause||PAUSE));
   }
+  if(id===speakId)musDuck(0);
 }
 // rösten läser ensamma stora bokstäver som "versal A", så vi säger dem som små
 const nameOf=l=>l.toLowerCase();
@@ -704,6 +708,9 @@ const CHANGELOG=[
     'Testfamilj under kugghjulet: visar en påhittad stor familj utan att spara något.',
     'Rita bokstaven: spelet väntar en och en halv sekund efter att fingret släppts innan det bedömer, så man hinner rita fler streck.',
     'Ägget: mätaren medan ägget vilar börjar där den är i stället för att rusa från noll, och ägget säger inte längre schh.',
+    'Vem lägger nästa ägg: mamman eller pappan är lite större än barnen i släktträdet. Har föräldern fått sex barn säger spelet det.',
+    'Musik: ny knapp i skogen med mjuka melodier som spelet spelar själv (Speldosa, Harpa, Stjärnnatt, Vaggvisa) eller ingen musik. Musiken sänks medan spelet pratar.',
+    'Rösten säger inte längre ensamma utrop som Sch!, Oj!, Wow! och Tittut!, som lät konstigt.',
     'Djurens mätare sjunker 20 gånger långsammare när appen är stängd eller ligger i bakgrunden, och när djuren sover.',
     'Gömmer sig en unge i någon annans hus drar man mamman eller pappan dit och letar inne i huset: ungen gömmer sig bakom en bubbla, och man trycker på bubblan med rätt bokstav.',
     'Mamman eller pappan står lugnt vid sidan inne i huset.',
@@ -1453,7 +1460,7 @@ function forest(w,h){
   <path d="${path}" stroke="#f6e2b3" stroke-width="${s*.14}" fill="none" stroke-linecap="round" opacity=".9"/>
   ${fl}${mush(w*.06,h*.7,s*.35)}${mush(w*.93,h*.95,s*.3)}${mush(w*(tall?.5:.64),h*.98,s*.25)}${tall?'':pine(w*.03,h*.99,s*1.1,'#2b8a63')}
   ${nightMode==='night'?`<rect width="${w}" height="${h}" fill="#1b2459" opacity=".55"/>${Array.from({length:30},(_,i)=>`<circle class="ff" style="animation-delay:-${(r(i+40)*4).toFixed(2)}s" cx="${w*r(i+50)}" cy="${h*r(i+70)*.3}" r="${1.5+r(i+9)*2}" fill="#fff"/>`).join('')}<circle cx="${w*.12}" cy="${h*.1}" r="${s*.22}" fill="#fff6c2"/><circle cx="${w*.12+s*.09}" cy="${h*.1-s*.05}" r="${s*.2}" fill="#3a4378"/>`:''}
-  ${homes}${hideG}${nightMode==='night'?`<rect width="${w}" height="${h}" fill="#1b2459" opacity=".22" pointer-events="none"/>`:''}${ff}</svg><button class="wbook wabc" id="wabc" aria-label="Bokstavsboken"><b>Aa</b></button><button class="wbook walb" id="walb" aria-label="Familjealbum"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3" fill="#ffb347"/><rect x="5.5" y="6.5" width="13" height="11" rx="2" fill="#fff"/><circle cx="10" cy="11" r="2" fill="#ff7ab8"/><circle cx="14.5" cy="12" r="1.6" fill="#5fc2ff"/><path d="M7 17 q3-4 5 0 q2-3 5 0z" fill="#6cdc7a"/></svg></button><button class="wbook" id="wbook" aria-label="Klistermärkesbok"><svg viewBox="0 0 24 24"><path d="M5 3h11a3 3 0 0 1 3 3v15H7a2 2 0 0 1-2-2z" fill="#ff7ab8"/><path d="M5 19a2 2 0 0 1 2-2h12v4H7a2 2 0 0 1-2-2z" fill="#ffd6ea"/><path d="M12 6l1.2 2.5 2.8.4-2 2 .5 2.7L12 12.3 9.5 13.6l.5-2.7-2-2 2.8-.4z" fill="#ffd23f"/></svg><span>${nSticks()}</span></button>${S.extra?`<div class="extra">${GAMES.filter(g=>g.id!=='pet').map(g=>`<button class="game" data-g="${g.id}"><span class="ic" style="background:${g.bg}">${pic(g.ic)}</span>${g.name}</button>`).join('')}</div>`:''}`;
+  ${homes}${hideG}${nightMode==='night'?`<rect width="${w}" height="${h}" fill="#1b2459" opacity=".22" pointer-events="none"/>`:''}${ff}</svg><button class="wbook wabc" id="wabc" aria-label="Bokstavsboken"><b>Aa</b></button><button class="wbook wmus" id="wmus" aria-label="Musik"><b>${S.mus&&SONGS[S.mus]?'♫':'♪'}</b></button><button class="wbook walb" id="walb" aria-label="Familjealbum"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3" fill="#ffb347"/><rect x="5.5" y="6.5" width="13" height="11" rx="2" fill="#fff"/><circle cx="10" cy="11" r="2" fill="#ff7ab8"/><circle cx="14.5" cy="12" r="1.6" fill="#5fc2ff"/><path d="M7 17 q3-4 5 0 q2-3 5 0z" fill="#6cdc7a"/></svg></button><button class="wbook" id="wbook" aria-label="Klistermärkesbok"><svg viewBox="0 0 24 24"><path d="M5 3h11a3 3 0 0 1 3 3v15H7a2 2 0 0 1-2-2z" fill="#ff7ab8"/><path d="M5 19a2 2 0 0 1 2-2h12v4H7a2 2 0 0 1-2-2z" fill="#ffd6ea"/><path d="M12 6l1.2 2.5 2.8.4-2 2 .5 2.7L12 12.3 9.5 13.6l.5-2.7-2-2 2.8-.4z" fill="#ffd23f"/></svg><span>${nSticks()}</span></button>${S.extra?`<div class="extra">${GAMES.filter(g=>g.id!=='pet').map(g=>`<button class="game" data-g="${g.id}"><span class="ic" style="background:${g.bg}">${pic(g.ic)}</span>${g.name}</button>`).join('')}</div>`:''}`;
 }
 // ---------- överraskningar i skogen: dyker upp ibland och ger stjärnor ----------
 const SURP_GAP=10*60*1000;
@@ -1482,7 +1489,7 @@ function surpTap(){
   $('ovCard').innerHTML=`<h2>${esc(it.name[0].toUpperCase()+it.name.slice(1))}!</h2><div style="width:90px;margin:0 auto"><svg viewBox="0 0 100 100">${it.svg()}</svg></div><div id="sq" class="qz"></div><button class="btn alt" id="closeOv">Senare</button>`;
   $('ov').classList.remove('hidden');
   $('closeOv').onclick=()=>$('ov').classList.add('hidden');
-  quiz($('sq'),`${rnd(['Oj!','Titta!','Vad spännande!'])}|Du hittade ${it.name}!|Lös uppgiften så öppnas den.`,async()=>{
+  quiz($('sq'),`${rnd(['Titta!','Vad spännande!'])}|Du hittade ${it.name}!|Lös uppgiften så öppnas den.`,async()=>{
     $('ov').classList.add('hidden');surp=null;S.surpT=Date.now();statEv('x',l,it.k);const b=$('surp');
     const n=2+Math.floor(Math.random()*2);S.stars+=n;save();setStars();confetti();
     if(b){b.classList.add('surpgone');setTimeout(()=>b.remove(),500)}
@@ -1505,7 +1512,7 @@ const nowD=()=>window._clock?new Date(window._clock):new Date();
 const BEDLEN=30*60*1000,PTGAP=10*60*1000;
 function bedOn(){return !window._noBed&&!!S.bed&&Date.now()<S.bed}
 const bedTime=()=>new Date(S.bed).toLocaleTimeString('sv-SE',{hour:'2-digit',minute:'2-digit'});
-function bedSay(){return speak(`Sch!|Alla djuren sover.|Vi kan leka igen klockan ${bedTime()}.`)}
+function bedSay(){return speak(`Alla djuren sover.|Vi kan leka igen klockan ${bedTime()}.`)}
 function playTick(){if(document.hidden||window._noBed)return;const t=Date.now();
   if(!S.pt||t-S.pt.l>PTGAP)S.pt={s:Math.max(t,S.pt&&S.pt.l>t?S.pt.l:0),l:t};else S.pt.l=Math.max(S.pt.l,t);
   if(S.sleepT&&!bedOn()&&!S.bedDue&&S.pt.s<=t&&t-S.pt.s>=S.sleepT*60000)S.bedDue=1;
@@ -1559,7 +1566,7 @@ function homeSibs(k){const p=petOf(k),a=parOf(k);if(!p||!a||!p.gen)return [];ret
 function parOf(k){const p=petOf(k);if(p&&p.par)return p.par;const a=S.album.filter(x=>x.k===k&&!x.tw).slice(-1)[0];return a?{name:a.name,g:a.g,hue:a.hue||0}:null}
 function parName(k){const a=parOf(k);return a?`${nm(k)} ${a.name}`:''}
 function hideSay(){if(!HIDE)return;const k=HIDE.k,n=kidName(k),pn=parName(k);
-  speak(`Oj!|${n} har gömt sig!|${pn?`Kan du hjälpa ${pn} att hitta ${pron((petOf(k)||{}).g)==='han'?'honom':'henne'}?|Dra ${pn} dit med fingret.`:'Kan du hitta '+n+'?'}`)}
+  speak(`${n} har gömt sig!|${pn?`Kan du hjälpa ${pn} att hitta ${pron((petOf(k)||{}).g)==='han'?'honom':'henne'}?|Dra ${pn} dit med fingret.`:'Kan du hitta '+n+'?'}`)}
 function hideTarget(o,w,h,s,tall,P){if(o.where==='bush'){const [a,b]=HSPOT[tall?'tall':'wide'][o.i];return [a*w,b*h]}const [x,y]=P[o.h];return [x+s*.55,y-s*.3]}
 function hideSvg(w,h,s,tall,P){
   if(bedOn())return '';
@@ -1581,7 +1588,7 @@ function hideSvg1(o,w,h,s,tall,P){
 }
 function hideFound(k,how){
   const n=kidName(k),pn=parName(k);confetti();
-  let msg=how==='par'?`${pn[0].toUpperCase()+pn.slice(1)} hittade ${n}!|Vad glada de blev!`:rnd([`Tittut!|Där var du, ${n}!`,`Hittad!|${n} gömde sig där.`]);
+  let msg=how==='par'?`${pn[0].toUpperCase()+pn.slice(1)} hittade ${n}!|Vad glada de blev!`:rnd([`Där var du, ${n}!`,`Hittad!|${n} gömde sig där.`]);
   if(nightOn()){S.night.found=[...(S.night.found||[]),k];const left=nightLeft().length;
     if(left)msg+=`|Nu kan ${n} sova hemma.`;else{S.night.done=1;nightMode=null;S.hs={t:Date.now(),hide:null,inside:{}};msg+='|Alla ungar är hittade!|Solen går upp. God morgon!'}
     if(!left){S.stars++;msg+='|Du fick en stjärna!'}
@@ -1592,7 +1599,7 @@ function hideFound(k,how){
   statEv('p','hide-found',k);return speak(msg);
 }
 function hideHomeTap(k){
-  if(nightMode==='night'&&!hideOf(k)&&nightGrown().includes(k)){if(++hideTaps>2)return false;speak(`Sch!|${kidName(k)} sover.|God natt!`);return true}
+  if(nightMode==='night'&&!hideOf(k)&&nightGrown().includes(k)){if(++hideTaps>2)return false;speak(`${kidName(k)} sover.|God natt!`);return true}
   if(!hideOf(k))return false;
   if(++hideTaps>2)return false; // efter några tryck får man gå in ändå
   const n=kidName(k),pn=parName(k);speak(`${n} är inte hemma.|${n} gömmer sig någonstans!${pn?`|Dra ${pn} dit du tror att ${n} är.`:''}`);return true;
@@ -1628,7 +1635,7 @@ function hideWire(draw){
         // gömmer sig ungen i ett annat hus: släpp föräldern på huset, så går man in och letar bakom bubblorna
         if(b2&&((fx>b2.x-m&&fx<b2.x+b2.width+m&&fy>b2.y-m&&fy<b2.y+b2.height+m)||(cx>b2.x&&cx<b2.x+b2.width&&cy>b2.y&&cy<b2.y+b2.height))){dragEnd=Date.now();SEEK={k,t:Date.now()};main.classList.remove('full');visit(ho.h);return}}
       else if(dd<R&&near){dragEnd=Date.now();hideFound(k,'par');draw();return}
-      par.setAttribute('transform','');layer(0);const mvd=Math.hypot(ev.clientX-sx,ev.clientY-sy);if(mvd<12){const o=hideOf(k);if(o)hideHint(o);return}if(mvd>30)speak(rnd(['Inte här.|Leta mer!','Nej, inte där.','Hmm, var kan '+kidName(k)+' vara?']))};
+      par.setAttribute('transform','');layer(0);const mvd=Math.hypot(ev.clientX-sx,ev.clientY-sy);if(mvd<12){const o=hideOf(k);if(o)hideHint(o);return}if(mvd>30)speak(rnd(['Inte här.|Leta mer!','Nej, inte där.','Var kan '+kidName(k)+' vara?']))};
     addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up);layer(0)};});
 }
 let bedSeen=0,SEEK=null;
@@ -1646,6 +1653,7 @@ function world(){TRY=null;
     hideWire(draw);
     $('wbook').onclick=stickerBook;
     $('walb').onclick=album;
+    $('wmus').onclick=musMenu;
     $('wabc').onclick=()=>{if(bedOn())return bedSay();start('book');speak('Bokstavsboken!|Tryck på en bokstav.')};
     main.querySelectorAll('.extra .game').forEach(b=>b.onclick=()=>bedOn()?bedSay():start(b.dataset.g));
     if($('surp')&&bedOn())$('surp').remove();};
@@ -1753,6 +1761,59 @@ function traceLetter(el,lead,ok){
 }
 // sjunga för ägget: tryck på tonerna som svävar runt ägget
 let actx=null;
+// ---------- bakgrundsmusik: mjuka melodier som spelet spelar själv (inga ljudfiler). S.mus = låtens id, '' = ingen musik.
+// Musiken spelas tyst och sänks ännu mer medan spelet pratar. Alla melodier är egna.
+const SONGS=(()=>{
+  // toner som halvtonssteg från grundtonen, [ton, slag]; null = paus
+  const W=(a)=>a.map(x=>Array.isArray(x)?x:[x,1]);
+  return {
+  speldosa:{name:'Speldosa',ic:'🎠',bpm:100,root:72,tracks:[
+    {inst:'box',vol:.9,notes:W([[12,1],[16,1],[14,1],[12,2],[9,1],[7,2],[9,1],[12,3],[14,1],[16,1],[19,1],[16,2],[14,1],[12,2],[9,1],[7,3],
+                              [9,1],[12,1],[9,1],[7,2],[4,1],[2,2],[4,1],[7,3],[9,1],[7,1],[4,1],[2,2],[4,1],[0,3],[null,3]])},
+    {inst:'boxlo',vol:.5,notes:W([[-12,3],[-7,3],[-3,3],[-5,3],[-12,3],[-7,3],[-5,3],[-12,3],[-7,3],[-3,3],[-12,3],[-5,3],[-7,3],[-5,3],[-12,3],[-12,3]])}]},
+  harpa:{name:'Harpa',ic:'🪶',bpm:76,root:67,tracks:[
+    {inst:'harp',vol:.55,notes:W([].concat(...[[0,4,7,12],[-3,0,4,9],[-7,-3,0,5],[-5,-1,2,7]].map(c=>[...c,...c].map(n=>[n-12,.5]))).concat([].concat(...[[0,4,7,12],[-3,0,4,9],[-7,-3,0,5],[-5,2,7,11]].map(c=>[...c,...c].map(n=>[n-12,.5])))))},
+    {inst:'harp',vol:.9,notes:W([[null,2],[12,1],[11,1],[9,2],[7,2],[9,3],[12,1],[5,4],[7,2],[4,1],[2,1],[0,2],[2,2],[4,3],[2,1],[null,4]])}]},
+  stjarnnatt:{name:'Stjärnnatt',ic:'🌙',bpm:58,root:69,tracks:[
+    {inst:'pad',vol:.35,notes:W([[-12,4],[-9,4],[-14,4],[-16,4],[-12,4],[-9,4],[-17,4],[-12,4]])},
+    {inst:'bell',vol:.8,notes:W([[7,1.5],[5,.5],[3,1],[0,1],[3,2],[5,2],[7,1.5],[10,.5],[7,1],[5,1],[3,4],[0,1.5],[3,.5],[5,1],[7,1],[10,2],[7,2],[5,1.5],[3,.5],[0,1],[-2,1],[0,4]])}]},
+  vaggvisa:{name:'Vaggvisa',ic:'🧸',bpm:132,root:65,tracks:[
+    {inst:'piano',vol:.85,notes:W([[7,2],[9,1],[7,2],[4,1],[5,2],[7,1],[4,3],[2,2],[4,1],[5,2],[2,1],[0,3],[null,3],
+                                 [7,2],[12,1],[11,2],[9,1],[7,2],[5,1],[4,3],[5,2],[4,1],[2,2],[4,1],[0,3],[null,3]])},
+    {inst:'pianolo',vol:.45,notes:W([[-12,3],[-12,3],[-7,3],[-12,3],[-5,3],[-7,3],[-12,3],[-12,3],[-12,3],[-8,3],[-7,3],[-12,3],[-7,3],[-5,3],[-12,3],[-12,3]])}]},
+  }})();
+let musG=null,musT=0,musCur='',musSt=null;
+function musCtx(){actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(!musG){musG=actx.createGain();musG.gain.value=0;musG.connect(actx.destination)}return actx}
+function musNote(inst,f,t,dur,vol){const a=actx,g=a.createGain(),o=a.createOscillator();let rel=1.4,peak=.22*vol,att=.006;
+  if(inst==='box'||inst==='boxlo'||inst==='bell'){o.type='sine';const o2=a.createOscillator(),g2=a.createGain();o2.type='sine';o2.frequency.value=f*(inst==='bell'?2.76:3.01);g2.gain.value=inst==='bell'?.25:.12;o2.connect(g2);g2.connect(g);o2.start(t);o2.stop(t+3);rel=inst==='bell'?2.8:inst==='boxlo'?1.6:1.1}
+  else if(inst==='harp'){o.type='triangle';rel=1.8;peak*=.8}
+  else if(inst==='piano'||inst==='pianolo'){o.type='triangle';rel=inst==='piano'?1.5:2;peak*=.75}
+  else if(inst==='pad'){o.type='sine';att=.9;rel=dur+1.2;peak*=.9}
+  o.frequency.value=f;const lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=inst==='pad'?900:2600;
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.0002,peak),t+att);g.gain.exponentialRampToValueAtTime(.0001,t+att+rel);
+  o.connect(g);g.connect(lp);lp.connect(musG);o.start(t);o.stop(t+att+rel+.1)}
+function musTick(){const so=SONGS[musCur];if(!so||!actx||actx.state!=='running')return;const sec=60/so.bpm,ahead=actx.currentTime+.4;
+  so.tracks.forEach((tr,i)=>{const st=musSt[i];while(st.t<ahead){const [n,b]=tr.notes[st.i];if(n!==null)musNote(tr.inst,440*Math.pow(2,(so.root+n-69)/12),st.t,b*sec,tr.vol);st.t+=b*sec;st.i=(st.i+1)%tr.notes.length;
+    if(i===0&&st.i===0){/* ny varv: alla spår börjar om samtidigt, med en liten paus */const t0=st.t+sec;musSt.forEach(x=>{x.t=t0;x.i=0});break}}})}
+function musPlay(id){S.mus=id||'';save();clearInterval(musT);musCur='';
+  if(!id||!SONGS[id]){if(musG){const t=actx.currentTime;musG.gain.cancelScheduledValues(t);musG.gain.setTargetAtTime(0,t,.3)}return}
+  try{musCtx();if(actx.state!=='running')actx.resume()}catch(e){return}
+  const t=actx.currentTime+.15;musCur=id;musSt=SONGS[id].tracks.map(()=>({t,i:0}));musG.gain.cancelScheduledValues(t);musG.gain.setValueAtTime(musG.gain.value,actx.currentTime);musG.gain.setTargetAtTime(musVol(),actx.currentTime,.5);
+  musTick();musT=setInterval(musTick,120)}
+window._mus=()=>[musCur,actx&&actx.state,musG&&+musG.gain.value.toFixed(3)];window._musNode=()=>({ctx:actx,g:musG}); // för tester
+let musDucked=0;const musVol=()=>musDucked?.09:.28;
+function musDuck(on){musDucked=on?1:0;if(musG&&musCur&&actx){musG.gain.setTargetAtTime(musVol(),actx.currentTime,on?.08:.6)}}
+// webbläsaren tillåter ljud först efter ett tryck: starta vald musik vid första trycket
+document.addEventListener('pointerdown',()=>{if(S.mus&&!musCur&&!document.hidden&&SONGS[S.mus])musPlay(S.mus)},true);
+document.addEventListener('visibilitychange',()=>{if(!actx||!musCur)return;if(document.hidden)actx.suspend();else actx.resume()});
+function musMenu(){
+  const L=[['','🔇','Ingen musik'],...Object.entries(SONGS).map(([id,so])=>[id,so.ic,so.name])];
+  $('ovCard').innerHTML=`<h2>Musik</h2><div class="musl">${L.map(([id,ic,n])=>`<button class="musb ${(S.mus||'')===id?'on':''}" data-id="${id}"><span>${ic}</span>${esc(n)}</button>`).join('')}</div><button class="btn" id="closeOv">Klar</button>`;
+  $('ov').classList.remove('hidden');
+  $('ovCard').querySelectorAll('.musb').forEach(b=>b.onclick=()=>{musPlay(b.dataset.id);$('ovCard').querySelectorAll('.musb').forEach(x=>x.classList.toggle('on',x===b))});
+  $('closeOv').onclick=()=>$('ov').classList.add('hidden');
+}
+
 // knack-knack från ägget: två korta, mjuka knackningar
 function tock(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();[0,.16,.42].forEach((d,i)=>{const o=actx.createOscillator(),g=actx.createGain(),t=actx.currentTime+d;
   o.type='sine';o.frequency.setValueAtTime(i==2?520:340,t);o.frequency.exponentialRampToValueAtTime(i==2?700:160,t+.09);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.35,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+.12);o.connect(g);g.connect(actx.destination);o.start(t);o.stop(t+.14)})}catch(e){}}
@@ -1761,7 +1822,7 @@ function tone(i){try{actx=actx||new (window.AudioContext||window.webkitAudioCont
 function eggSing(k,done){
   const NEED=6;let c=0;
   $('qz').innerHTML=`<div class="bubble"><span>Sjung för ägget! Tryck på tonerna. <b id="bc">0</b> av ${NEED}</span></div><div class="play sing" id="play"></div>`;
-  speak(rnd(['Sjung för ägget!|Tryck på tonerna.','La la la!|Tryck på tonerna.']));
+  speak(rnd(['Sjung för ägget!|Tryck på tonerna.','Nu sjunger vi!|Tryck på tonerna.']));
   const play=$('play'),egg=$('egg');
   const put=()=>{if(!document.body.contains(play))return;const n=document.createElement('button');n.className='snote';n.textContent=rnd(['♪','♫','♬']);n.setAttribute('aria-label','Ton');
     n.style.left=(8+Math.random()*80)+'%';n.style.top=(10+Math.random()*60)+'%';n.style.color=rnd(['#ff5fa2','#9b7bff','#2ec4b6','#ffb703','#3a86ff']);play.appendChild(n);
@@ -1787,7 +1848,7 @@ async function hatchAt(k){
   $('title').textContent=petTitle(k);
   if(P.tw2)await speak(`Titta!|Ägget kläcktes!|Det kom tre ungar!|Trillingar!|De heter ${P.name}, ${P.tw.name} och ${P.tw2.name}.`);
   else if(P.tw)await speak(`Titta!|Ägget kläcktes!|Det kom två ungar!|Tvillingar!|De heter ${P.name} och ${P.tw.name}.`);
-  else await speak(`Titta!|Ägget kläcktes!|${P.g==='m'?'Han':'Hon'} heter ${P.name}.|${P.hue===RB?'Wow!|'+pron(P.g)+' är regnbågsfärgad!':rnd(['Vilken fin färg!','Så fin färg '+pron(P.g)+' fick!','Titta vilken färg!'])}`);
+  else await speak(`Titta!|Ägget kläcktes!|${P.g==='m'?'Han':'Hon'} heter ${P.name}.|${P.hue===RB?'Titta!|'+pron(P.g)+' är regnbågsfärgad!':rnd(['Vilken fin färg!','Så fin färg '+pron(P.g)+' fick!','Titta vilken färg!'])}`);
   // ungen får sitt namn: barnet väljer namnets första bokstav (tvillingar en i taget)
   const kids=[{name:P.name,hue:P.hue},...[P.tw,P.tw2].filter(Boolean).map(t=>({name:t.name,hue:t.hue}))];
   for(const c of kids)if($('world')==null&&ABC.includes(c.name[0].toLowerCase()))await nameLetter(k,c);
@@ -1850,7 +1911,7 @@ async function cared(k,need,msg,extra=1){
         main.innerHTML=`<div class="bubble"><span>${esc(nmL)} ${litter.length>1?'är vuxna':'är vuxen'}! Vem ska lägga nästa ägg?</span></div>
         <div class="eggtree">${prev?`<div class="etop">${card(prev,pi,pi>=0?'får en unge till':`har fått ${nbarn} barn`,pi>=0?'':'dim')}</div>`:''}
         <div class="ekids${prev?' line':''}">${sibs.map(a=>card(a,-1,'syskon','dim')).join('')}${litter.map((x,i)=>card(x,i,'blir '+parent(x.g),'new')).join('')}</div></div>`;
-        speak(`Titta!|${nmL} ${litter.length>1?'är vuxna':'är vuxen'}!|Vem ska lägga nästa ägg?|${opts.map(x=>x.old?nm(k)+' '+x.name+' kan få en unge till':x.name).join('|')}`);
+        speak(`Titta!|${nmL} ${litter.length>1?'är vuxna':'är vuxen'}!|${prev&&!prevOk?`${parent(prev.g)[0].toUpperCase()+parent(prev.g).slice(1)} ${prev.name} har fått ${nbarn} barn, och det räcker.|`:''}Vem ska lägga nästa ägg?|${opts.map(x=>x.old?nm(k)+' '+x.name+' kan få en unge till':x.name).join('|')}`);
         main.querySelectorAll('.twp').forEach(b=>b.onclick=()=>res(+b.dataset.i))});
       C=opts[pick];
     }
@@ -1947,7 +2008,7 @@ function petHide(k){
     hint();lock=false;
     bs.forEach((b,i)=>b.onclick=e=>{if(lock)return;
       if(i===at){lock=true;statRight(L,!miss,'gomma');b.classList.add('found');r++;$('bc').textContent=r;heartsAt(e.clientX,e.clientY);
-        speak(`${nameOf(b.dataset.l)}!|`+rnd(['Tittut!','Där är du!','Hittad!'])).then(()=>{if(r>=ROUNDS)playWon(k,rnd(['Vad roligt!','Du hittade '+name+' varje gång!','Kurragömma är kul!']));else round()})}
+        speak(`${nameOf(b.dataset.l)}!|`+rnd(['Där är du!','Hittad!'])).then(()=>{if(r>=ROUNDS)playWon(k,rnd(['Vad roligt!','Du hittade '+name+' varje gång!','Kurragömma är kul!']));else round()})}
       else{b.classList.remove('wig');void b.offsetWidth;b.classList.add('wig');statWrong(L,b.dataset.l,'gomma',!miss);miss=true;speak(`Det där är ${nameOf(b.dataset.l)}.|`+rnd(['Inte här!','Nej, inte där.'])+`|${Pn[0].toUpperCase()+Pn.slice(1)} gömmer sig bakom ${nameOf(L)}.`)}});
   };
   round();
