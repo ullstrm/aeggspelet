@@ -256,7 +256,7 @@ body.forest{background:linear-gradient(#ffc8ea,#c6e9ff 60%)}body.forest .sun{dis
 </svg>
 </template>
 
-<script src="pics.js"></script>
+<script src="pics.js?v=2026-12-19_12:00"></script>
 <script>
 {
 // ---------- data ----------
@@ -285,7 +285,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-19 11:58';
+const VERSION = '2026-12-19 12:00';
 const START = {};
 
 // ---------- state ----------
@@ -403,6 +403,30 @@ function stickerBook(){
   speak(n?`Du har ${n} klistermärken!`:'Samla stjärnor så får du klistermärken!');
 }
 
+const bkCode=()=>'AGG1:'+btoa(unescape(encodeURIComponent(JSON.stringify(S))));
+// ---------- ny version? (bara på GitHub-adressen) ----------
+let newV=null,askedV=null;
+async function checkVersion(){
+  if(!location.hostname.endsWith('github.io')||VERSION==='dev')return;
+  try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const d=await r.json();if(d.version&&d.version!==VERSION)newV=d.version}catch(e){}
+  if(newV&&askedV!==newV&&$('world')&&$('ov').classList.contains('hidden'))askUpdate();
+}
+function askUpdate(){
+  askedV=newV;
+  $('ovCard').innerHTML=`<div style="width:90px;margin:0 auto">${window.pic('_agg')}</div>
+  <h2>Det finns en ny version!</h2>
+  <div class="adult"><p>Spelet har uppdaterats. Starta om för att få det senaste. Kopiera gärna framstegskoden först, ifall något skulle gå fel.</p>
+  <p class="note" id="upMsg"></p></div>
+  <div><button class="btn alt" id="upCopy">Kopiera framstegskod</button><button class="btn" id="upGo">Starta om</button></div>
+  <button class="btn alt" id="upLater" style="margin-top:8px">Senare</button>`;
+  $('ov').classList.remove('hidden');
+  $('upCopy').onclick=async()=>{const c=bkCode();try{await navigator.clipboard.writeText(c);$('upMsg').textContent='Koden är kopierad! Klistra in den i t.ex. Anteckningar.'}catch(e){$('upMsg').textContent='Det gick inte att kopiera. Använd Kopiera kod under kugghjulet.'}};
+  $('upGo').onclick=()=>{save();location.replace(location.pathname+'?v='+encodeURIComponent(newV))};
+  $('upLater').onclick=()=>$('ov').classList.add('hidden');
+}
+setInterval(checkVersion,5*60*1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkVersion()});
+setTimeout(checkVersion,4000);
 // körs spelet som hemskärmsapp från GitHub-adressen?
 function isApp(){return location.hostname.endsWith('github.io')&&(navigator.standalone===true||matchMedia('(display-mode: standalone)').matches)}
 // ---------- startinfo (visas första gången) ----------
@@ -857,6 +881,7 @@ function forest(w,h){
   ${homes}${ff}</svg><button class="wbook" id="wbook" aria-label="Klistermärkesbok"><svg viewBox="0 0 24 24"><path d="M5 3h11a3 3 0 0 1 3 3v15H7a2 2 0 0 1-2-2z" fill="#ff7ab8"/><path d="M5 19a2 2 0 0 1 2-2h12v4H7a2 2 0 0 1-2-2z" fill="#ffd6ea"/><path d="M12 6l1.2 2.5 2.8.4-2 2 .5 2.7L12 12.3 9.5 13.6l.5-2.7-2-2 2.8-.4z" fill="#ffd23f"/></svg><span>${nSticks()}</span></button>${S.extra?`<div class="extra">${GAMES.filter(g=>g.id!=='pet').map(g=>`<button class="game" data-g="${g.id}"><span class="ic" style="background:${g.bg}">${pic(g.ic)}</span>${g.name}</button>`).join('')}</div>`:''}`;
 }
 function world(){
+  if(newV&&askedV!==newV)setTimeout(checkVersion,800);
   document.body.classList.add('forest');
   $('title').textContent='Äggspelet';
   main.classList.add('full');
@@ -1199,7 +1224,7 @@ function adult(){
   $('rate').oninput=e=>{S.rate=+e.target.value;save()};
   $('testV').onclick=()=>speak('Hej! Jag är bokstavsmonstret. M, som i mus.');
   const bk=$('bkTxt'),msg=t=>$('bkMsg').textContent=t;
-  $('bkCopy').onclick=async()=>{const c='AGG1:'+btoa(unescape(encodeURIComponent(JSON.stringify(S))));bk.value=c;bk.select();
+  $('bkCopy').onclick=async()=>{const c=bkCode();bk.value=c;bk.select();
     try{await navigator.clipboard.writeText(c);msg('Koden är kopierad! Klistra in den i t.ex. Anteckningar.')}catch(e){msg('Markera koden ovan och kopiera den.')}};
   let sure2=false;
   $('bkLoad').onclick=e=>{const c=bk.value.trim();let d;
