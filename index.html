@@ -71,6 +71,10 @@ main{flex:1;display:flex;flex-direction:column;align-items:center;justify-conten
 .pic{width:clamp(110px,min(30vw,26vh),220px);aspect-ratio:1;display:grid;place-items:center;animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
 .pic .art{width:100%;height:100%}.pic .emo{font-size:clamp(90px,min(22vw,22vh),170px);line-height:1}
 @keyframes pop{from{transform:scale(.3);opacity:0}}
+.surp{position:absolute;z-index:3;padding:0;background:none;border:0;animation:surpin .6s,surpbob 1.6s .6s ease-in-out infinite;filter:drop-shadow(0 0 10px #fff9) drop-shadow(0 4px 0 #0002)}
+.surp svg{width:100%;height:100%;display:block}
+@keyframes surpin{from{transform:scale(0) rotate(-20deg)}}@keyframes surpbob{50%{transform:translateY(-8px) rotate(4deg)}}
+.surpgone{animation:surpout .5s forwards}@keyframes surpout{to{transform:scale(1.6);opacity:0}}
 @keyframes spend{30%{transform:scale(1.25);background:#ffe0e6}}@keyframes gain{30%{transform:scale(1.25);background:#fff4c2}}
 .spend{animation:spend .7s}.gain{animation:gain .7s}
 .spendf{position:fixed;transform:translateX(-50%);z-index:40;background:#ff4d6d;color:#fff;font-weight:700;font-size:22px;border-radius:999px;padding:4px 14px;pointer-events:none;animation:spendf 1.4s forwards}
@@ -113,6 +117,8 @@ main{flex:1;display:flex;flex-direction:column;align-items:center;justify-conten
 .grid div{border-radius:10px;padding:4px 0;font-size:22px;color:#1d2340}
 .adult{text-align:left;font-size:16px}
 .adult h3{margin:16px 0 4px;font-size:18px}
+.linkbtn{background:none;border:0;color:#8a90b0;text-decoration:underline;font:14px Fredoka,sans-serif;padding:8px}
+.btn.danger{background:#e0304f}.btn.danger:disabled{background:#d6d9e6;color:#fff;box-shadow:none}
 .info .steps{background:#eef3ff;border-radius:14px;padding:10px 14px;font-weight:600}
 .adult label{display:flex;align-items:center;gap:10px;min-height:44px}
 .adult input[type=range]{flex:1}
@@ -261,7 +267,7 @@ body.forest{background:linear-gradient(#ffc8ea,#c6e9ff 60%)}body.forest .sun{dis
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-19_12:08"></script>
+<script src="pics.js?v=2026-12-19_12:15"></script>
 <script>
 {
 // ---------- data ----------
@@ -290,7 +296,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-19 12:08';
+const VERSION = '2026-12-19 12:15';
 const START = {};
 
 // ---------- state ----------
@@ -434,6 +440,56 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkVersi
 setTimeout(checkVersion,4000);
 // körs spelet som hemskärmsapp från GitHub-adressen?
 function isApp(){return location.hostname.endsWith('github.io')&&(navigator.standalone===true||matchMedia('(display-mode: standalone)').matches)}
+// ---------- radera allt: kräver att en vuxen skriver RADERA ----------
+function wipe(){
+  $('ovCard').innerHTML=`<h2>Radera alla framsteg?</h2><div class="adult">
+  <p>Alla ägg, djur, stjärnor, pynt och klistermärken försvinner och spelet börjar om från början. Det går inte att ångra.</p>
+  <p>Kopiera gärna framstegskoden först, så kan du läsa in den igen under kugghjulet.</p>
+  <p><button class="btn alt" id="wCopy">Kopiera framstegskod</button></p><p class="note" id="wMsg"></p>
+  <p>Skriv <b>RADERA</b> för att bekräfta:</p>
+  <input id="wTxt" autocomplete="off" autocapitalize="characters" spellcheck="false" style="width:100%;font:700 20px Fredoka,sans-serif;padding:10px;border-radius:12px;border:2px solid #dde3ff;user-select:text;-webkit-user-select:text">
+  </div><div><button class="btn alt" id="wNo">Avbryt</button><button class="btn danger" id="wYes" disabled>Radera allt</button></div>`;
+  $('ov').classList.remove('hidden');
+  $('wCopy').onclick=async()=>{try{await navigator.clipboard.writeText(bkCode());$('wMsg').textContent='Koden är kopierad!'}catch(e){$('wMsg').textContent='Det gick inte att kopiera. Använd Kopiera kod i inställningarna.'}};
+  $('wTxt').oninput=e=>{$('wYes').disabled=e.target.value.trim().toUpperCase()!=='RADERA'};
+  $('wNo').onclick=adult;
+  $('wYes').onclick=()=>{if($('wTxt').value.trim().toUpperCase()!=='RADERA')return;S={...fresh(),info:1};save();lastSpare=null;setStars();$('ov').classList.add('hidden');surp=null;home()};
+}
+// ---------- vad är nytt ----------
+const CHANGELOG=[
+  ['19 december',[
+    'Bokstavsboken ligger i skogen (Aa-knappen) så man kan träna själv.',
+    'Djuren får en egen färg när de kläcks.',
+    'Ibland dyker något spännande upp i skogen: en ballong, en present, en skattkista eller en fjäril. Tryck på den för att få stjärnor.',
+    'Stjärnorna uppe till höger visar det man kan handla för och räknas ner när man köper.',
+    'Spelet säger till när det finns en ny version (hemskärmsappen).',
+    'Startinfo första gången, och den här listan.',
+    'Säkerhetskopia av framstegen under kugghjulet.',
+    'Versionsstämpel i inställningarna.',
+    'Hemskärmsapp med egen ikon, utan Safaris fält.',
+    'Pyntet hamnar aldrig bakom mätarna eller utanför skärmen.',
+    'Klappa genom att trycka eller stryka i sidled, så att fullskärmen inte lämnas.',
+    '”Radera alla framsteg” är mycket svårare att trycka på av misstag.'
+  ]],
+  ['Tidigare',[
+    'Varje djur har ett eget hem med egen bakgrund. Djuret går runt, och man trycker på det för att leka, mata, klappa eller göra bokstavsuppgifter.',
+    'Pynta hemmen för stjärnor.',
+    'Klistermärkesbok: ett nytt klistermärke för var femte stjärna.',
+    'Roligare bollspel med guldboll.',
+    'Högtalare under bokstäver och ägg som säger bokstaven och ett ord.',
+    'Mätarna håller sig fulla en stund och sjunker sedan långsamt.',
+    'En magisk skog där enhörningen, katten, hunden, kaninen och papegojan bor.',
+    'Äggjakten: hitta ägg med bokstäver, kläck dem och ta hand om djuren tills de blir vuxna och får nya ägg.',
+    'Välj bort bokstäver i inställningarna.',
+    'Fler och roligare svenska meningar och beröm.',
+    'Fullskärm, pauser i talet, och bokstäverna läses upp rakt av.',
+    'De första minispelen: Mata monstret, Första ljudet, Bygg ordet och Bokstavsboken.'
+  ]]
+];
+function changelog(){
+  $('ovCard').innerHTML=`<h2>Vad är nytt?</h2><div class="adult">${CHANGELOG.map(([d,l])=>`<h3>${d}</h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul>`).join('')}</div><button class="btn" id="logBack">Tillbaka</button>`;
+  $('ov').classList.remove('hidden');$('logBack').onclick=adult;
+}
 // ---------- startinfo (visas första gången) ----------
 function info(){
   const app=isApp();
@@ -752,6 +808,17 @@ const snd=(k,p=1)=>{if(Math.random()>p)return '';let t,g=0;do{t=rnd(SOUND[k])}wh
 const nm=k=>(S.names&&S.names[k])||kindOf(k).name;
 const Nm=k=>{const n=nm(k);return n[0].toUpperCase()+n.slice(1)};
 function petOf(k){const A=petAll();return A.pets[k]}
+// djurens färger: varje kläckt djur får en egen färgton (0 = originalfärgen)
+const HUES=[0,95,150,200,255,310,335];
+const PALE=['kanin','enhörning']; // vita/grå djur färgas in lite först så att färgtonen syns
+function ainner(k,h){
+  if(!h||!window.PICS[k])return window.PICS[k]||'';
+  const m='.97 0 0 0 0 0 .78 0 0 0 0 0 .62 0 0 0 0 0 1 0'; // vitt blir varmt pastell, sedan vrids färgtonen
+  const id='hu'+h+(PALE.includes(k)?'p':'');
+  return `<filter id="${id}" color-interpolation-filters="sRGB">${PALE.includes(k)?`<feColorMatrix type="matrix" values="${m}"/><feColorMatrix type="saturate" values="1.6"/>`:''}<feColorMatrix type="hueRotate" values="${h}"/></filter><g filter="url(#${id})">${window.PICS[k]}</g>`;
+}
+const apic=(k,h)=>window.PICS[k]?`<svg viewBox="0 0 100 100" class="art" role="img" aria-label="${k}">${ainner(k,h)}</svg>`:window.pic(k);
+const hueOf=k=>(petOf(k)||{}).hue||0;
 function needs(P){
   if(!P||P.stage!=='grow')return null;
   const now=Date.now();
@@ -871,9 +938,9 @@ function forest(w,h){
     let who='', bub='';
     if(!p||p.stage==='hunt')who=`<g class="spark"><circle cx="${x}" cy="${y-s*.25}" r="${s*.18}" fill="#fff" opacity=".85"/><text x="${x}" y="${y-s*.16}" text-anchor="middle" font-size="${s*.26}" font-family="Fredoka,sans-serif" font-weight="700" fill="#9b7bff">?</text></g>`;
     else if(p.stage==='egg')who=`<svg x="${x-s*.22}" y="${y-s*.5}" width="${s*.44}" height="${s*.44}" viewBox="0 0 100 100">${eggSvg(K.k,Math.round(p.p/HATCH*4)).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg>`;
-    else{const sc=.24+.18*Math.min(1,p.p/GROWW),ax=x+s*.42;who=`<g class="bobber"><svg x="${ax-s*sc}" y="${y-s*sc*2+s*.12}" width="${s*sc*2}" height="${s*sc*2}" viewBox="0 0 100 100">${window.PICS[K.k]}</svg></g>`;
+    else{const sc=.24+.18*Math.min(1,p.p/GROWW),ax=x+s*.42;who=`<g class="bobber"><svg x="${ax-s*sc}" y="${y-s*sc*2+s*.12}" width="${s*sc*2}" height="${s*sc*2}" viewBox="0 0 100 100">${ainner(K.k,p.hue)}</svg></g>`;
       const n=worst(p);if(n)bub=`<g class="needb"><circle cx="${ax+s*.1}" cy="${y-s*sc*2-s*.12}" r="${s*.17}" fill="#fff" stroke="#ff4d6d" stroke-width="4"/><svg x="${ax+s*.1-s*.12}" y="${y-s*sc*2-s*.24}" width="${s*.24}" height="${s*.24}" viewBox="0 0 100 100">${NEEDIC[n]().replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg></g>`}
-    const kids=(p&&p.gen)?Array.from({length:Math.min(4,p.gen)},(_,i)=>`<svg x="${x-s*.5+i*s*.16}" y="${y-s*.12}" width="${s*.2}" height="${s*.2}" viewBox="0 0 100 100">${window.PICS[K.k]}</svg>`).join(''):'';
+    const kids=(p&&p.gen)?Array.from({length:Math.min(4,p.gen)},(_,i)=>`<svg x="${x-s*.5+i*s*.16}" y="${y-s*.12}" width="${s*.2}" height="${s*.2}" viewBox="0 0 100 100">${ainner(K.k,(p.kh||[])[i]||0)}</svg>`).join(''):'';
     return `<g class="home" data-k="${K.k}" role="button" aria-label="${esc(nm(K.k))}"><ellipse cx="${x}" cy="${y+4}" rx="${s*.7}" ry="${s*.12}" fill="#0000001a"/>${HOME[K.k](x,y,s)}${decorSvg(K.k,x,y,s)}${who}${kids}${bub}<rect x="${x-s*.7}" y="${y-s*1.3}" width="${s*1.4}" height="${s*1.4}" fill="transparent"/></g>`;
   }).join('');
   return `<svg id="world" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">
@@ -889,12 +956,41 @@ function forest(w,h){
   ${fl}${mush(w*.06,h*.7,s*.35)}${mush(w*.93,h*.95,s*.3)}${mush(w*.55,h*.98,s*.25)}${tall?'':pine(w*.04,h*.98,s*1.1,'#2b8a63')+tree(w*.97,h*.72,s*.9,'#3aa57a')}
   ${homes}${ff}</svg><button class="wbook wabc" id="wabc" aria-label="Bokstavsboken"><b>Aa</b></button><button class="wbook" id="wbook" aria-label="Klistermärkesbok"><svg viewBox="0 0 24 24"><path d="M5 3h11a3 3 0 0 1 3 3v15H7a2 2 0 0 1-2-2z" fill="#ff7ab8"/><path d="M5 19a2 2 0 0 1 2-2h12v4H7a2 2 0 0 1-2-2z" fill="#ffd6ea"/><path d="M12 6l1.2 2.5 2.8.4-2 2 .5 2.7L12 12.3 9.5 13.6l.5-2.7-2-2 2.8-.4z" fill="#ffd23f"/></svg><span>${nSticks()}</span></button>${S.extra?`<div class="extra">${GAMES.filter(g=>g.id!=='pet').map(g=>`<button class="game" data-g="${g.id}"><span class="ic" style="background:${g.bg}">${pic(g.ic)}</span>${g.name}</button>`).join('')}</div>`:''}`;
 }
+// ---------- överraskningar i skogen: dyker upp ibland och ger stjärnor ----------
+const SURP_GAP=3*60*1000;
+const SURP=[
+  {k:'ballong',name:'en ballong',svg:l=>`<path d="M50 70 Q46 82 52 96" stroke="#7a4a1f" stroke-width="2" fill="none"/><ellipse cx="50" cy="38" rx="28" ry="33" fill="#ff4d6d"/><path d="M45 70 h10 l-5 6z" fill="#e03a59"/><ellipse cx="40" cy="24" rx="6" ry="10" fill="#fff" opacity=".5"/>`},
+  {k:'present',name:'en present',svg:l=>`<rect x="18" y="40" width="64" height="50" rx="6" fill="#5fc2ff"/><rect x="12" y="30" width="76" height="16" rx="5" fill="#2b9be0"/><rect x="44" y="30" width="12" height="60" fill="#ffd23f"/><path d="M50 30 Q30 8 26 24 Q30 32 50 30 Q70 8 74 24 Q70 32 50 30Z" fill="#ffd23f"/>`},
+  {k:'kista',name:'en skattkista',svg:l=>`<rect x="14" y="44" width="72" height="44" rx="6" fill="#a0662f"/><path d="M14 46 Q14 22 50 22 Q86 22 86 46Z" fill="#c07a38"/><rect x="14" y="42" width="72" height="8" fill="#ffd23f"/><rect x="44" y="40" width="12" height="16" rx="3" fill="#ffd23f"/>${[24,50,76].map(x=>`<circle cx="${x}" cy="20" r="5" fill="#ffe34d"/>`).join('')}`},
+  {k:'fjaril',name:'en fjäril',svg:l=>`<ellipse cx="32" cy="38" rx="20" ry="22" fill="#a88bff"/><ellipse cx="68" cy="38" rx="20" ry="22" fill="#a88bff"/><ellipse cx="34" cy="68" rx="14" ry="16" fill="#ff7ab8"/><ellipse cx="66" cy="68" rx="14" ry="16" fill="#ff7ab8"/><rect x="46" y="28" width="8" height="52" rx="4" fill="#1d2340"/><path d="M48 30 Q40 14 34 12 M52 30 Q60 14 66 12" stroke="#1d2340" stroke-width="2.5" fill="none"/>`}
+];
+const SPOTS={wide:[[.47,.9],[.92,.72],[.36,.68],[.6,.42]],tall:[[.15,.8],[.85,.84],[.52,.5],[.13,.52]]};
+let surp=null;
+function surpMaybe(){
+  if(surp)return;
+  if(S.surpT===undefined){S.surpT=Date.now()-SURP_GAP+60*1000;save()}
+  if(Date.now()-S.surpT<SURP_GAP||Math.random()<.4)return;
+  const it=rnd(SURP);const l=pickLetter();surp={it,l,sh:show(l),spot:Math.floor(Math.random()*4)};
+}
+function surpHtml(w,h){
+  if(!surp)return '';
+  const [fx,fy]=SPOTS[w>=h?'wide':'tall'][surp.spot],sz=Math.max(72,Math.min(110,Math.min(w,h)*.14));
+  return `<button class="surp" id="surp" style="width:${sz}px;height:${sz}px;left:${fx*w-sz/2}px;top:${fy*h-sz}px" aria-label="Överraskning"><svg viewBox="0 0 100 100">${surp.it.svg()}<circle cx="78" cy="22" r="17" fill="#fff" stroke="#ffd23f" stroke-width="4"/><text x="78" y="30" text-anchor="middle" font-family="Andika,sans-serif" font-weight="700" font-size="24" fill="#1d2340">${esc(surp.sh)}</text></svg></button>`;
+}
+async function surpTap(){
+  const {it,l}=surp;surp=null;S.surpT=Date.now();
+  const n=2+Math.floor(Math.random()*2);S.stars+=n;save();setStars();confetti();
+  const b=$('surp');if(b){b.classList.add('surpgone');setTimeout(()=>b.remove(),500)}
+  const [w]=rnd(WORDS[l]);
+  await speak(`${rnd(['Oj!','Titta!','Vad spännande!'])}|Du hittade ${it.name}!|Den har bokstaven ${nameOf(l)}.|${nameOf(l)}, som i ${w}.|Du får ${n} stjärnor!`);
+}
 function world(){
   if(newV&&askedV!==newV)setTimeout(checkVersion,800);
   document.body.classList.add('forest');
   $('title').textContent='Äggspelet';
   main.classList.add('full');
-  const draw=()=>{const r=main.getBoundingClientRect();main.innerHTML=forest(Math.max(300,r.width),Math.max(300,r.height));
+  const draw=()=>{const r=main.getBoundingClientRect(),W=Math.max(300,r.width),H=Math.max(300,r.height);surpMaybe();main.innerHTML=forest(W,H)+surpHtml(W,H);
+    if($('surp'))$('surp').onclick=surpTap;
     main.querySelectorAll('.home').forEach(g=>g.addEventListener('click',()=>{main.classList.remove('full');visit(g.dataset.k)}));
     $('wbook').onclick=stickerBook;
     $('wabc').onclick=()=>{start('book');speak('Bokstavsboken!|Tryck på en bokstav.')};
@@ -936,10 +1032,11 @@ function eggAt(k){
 }
 async function hatchAt(k){
   const P=petState();
+  P.hue=rnd(HUES.filter(h=>h!==(P.hue||0)));
   P.stage='grow';P.p=0;P.need={mat:90,lek:90,kel:90};P.t=Date.now();P.tt=null;save();confetti();
-  main.innerHTML=`<div class="pic" style="width:clamp(110px,28vw,200px)"><div class="happyhop" style="transform:scale(.6)">${window.pic(k)}</div></div>
-  <div class="bubble"><span>Ägget kläcktes!</span></div>`;
-  await speak(`Titta!|Ägget kläcktes!|${snd(k)}`);
+  main.innerHTML=`<div class="pic" style="width:clamp(110px,28vw,200px)"><div class="happyhop" style="transform:scale(.6)">${apic(k,P.hue)}</div></div>
+  <div class="bubble"><span>Ägget kläcktes! Vilken fin färg!</span></div>`;
+  await speak(`Titta!|Ägget kläcktes!|${rnd(['Vilken fin färg!','Så fin färg den fick!','Titta vilken färg!'])}`);
   homeAt(k);
 }
 // gnugga/klappa: dra eller tryck på saken, hjärtan dyker upp
@@ -965,8 +1062,8 @@ async function cared(k,need,msg,extra=1){
   if(need)setNeed(P,need,100);
   P.p+=extra;save();
   if(P.p>=GROWW){
-    P.gen=(P.gen||0)+1;petAll().family.push(k);P.stage='egg';P.p=0;save();confetti();
-    main.innerHTML=`<div class="pic" style="width:clamp(130px,30vw,230px)"><div class="happyhop">${window.pic(k)}</div></div><div class="nest"><div class="pic" style="width:clamp(70px,16vw,110px)">${eggSvg(k)}</div>${nestSvg}</div>
+    P.gen=(P.gen||0)+1;petAll().family.push(k);P.kh=[...(P.kh||[]),P.hue||0];P.stage='egg';P.p=0;save();confetti();
+    main.innerHTML=`<div class="pic" style="width:clamp(130px,30vw,230px)"><div class="happyhop">${apic(k,P.hue)}</div></div><div class="nest"><div class="pic" style="width:clamp(70px,16vw,110px)">${eggSvg(k)}</div>${nestSvg}</div>
     <div class="bubble"><span>${esc(Nm(k))} är vuxen och har blivit mamma! Här är ett nytt ägg.</span></div>`;
     await speak(`Titta!|${Nm(k)} är vuxen och har blivit mamma!|Här är ett nytt ägg.`);
     return eggAt(k);
@@ -982,7 +1079,7 @@ function petPat(k){
 }
 function petBall(k){
   $('qz').innerHTML=`<div class="bubble"><span>Fånga bollen! <b id="bc">0</b> av 6</span></div>
-  <div class="play" id="play"><div class="runner" id="run">${window.pic(k)}</div><button id="ball" aria-label="Boll">${NEEDIC.lek()}</button></div>`;
+  <div class="play" id="play"><div class="runner" id="run">${apic(k,hueOf(k))}</div><button id="ball" aria-label="Boll">${NEEDIC.lek()}</button></div>`;
   speak('Fånga bollen!|Tryck på den när den studsar.');
   const pb=main.querySelector('.petbig');if(pb)pb.style.display='none';
   const play=$('play'),ball=$('ball'),run=$('run');
@@ -1128,7 +1225,7 @@ function room(k,edit=false){
     const n=worst(P);
     main.innerHTML=`${roomSvg(k,w,h,edit)}
     <div class="rmeters">${meters(P)}</div>
-    <button class="walker" id="walker" style="width:${size}px;left:${w*.45}px;top:${h*(f+.12)-size}px" aria-label="${esc(nm(k))}"><div class="wb">${window.pic(k)}</div>${n?`<span class="wneed">${NEEDIC[n]()}</span>`:''}</button>
+    <button class="walker" id="walker" style="width:${size}px;left:${w*.45}px;top:${h*(f+.12)-size}px" aria-label="${esc(nm(k))}"><div class="wb">${apic(k,hueOf(k))}</div>${n?`<span class="wneed">${NEEDIC[n]()}</span>`:''}</button>
     <div class="rhint" id="rhint">${edit?`Tryck på en ring för att pynta! Du har ${spare()} ★`:`Tryck på ${esc(nm(k))} för att leka!`}</div>
     <button class="rbtn" id="pyntBtn">${edit?'Klar':`<svg viewBox="0 0 100 100" width="40" height="40">${star(50,52,40,'#ffd23f')}</svg><span>Pynta</span>`}</button>`;
     $('walker').onclick=()=>{if(edit)return;stopWalk();menu(k)};
@@ -1177,7 +1274,7 @@ function actAt(k,a){
   main.classList.remove('full');
   const P=petState();
   const sc=(.6+.4*Math.min(1,P.p/GROWW)).toFixed(2);
-  main.innerHTML=`${meters(P)}<div class="petbox petbig"><div class="pic" id="pp" style="width:clamp(130px,min(36vw,30vh),260px);transform:scale(${sc});animation:none"><div>${window.pic(k)}</div></div></div>
+  main.innerHTML=`${meters(P)}<div class="petbox petbig"><div class="pic" id="pp" style="width:clamp(130px,min(36vw,30vh),260px);transform:scale(${sc});animation:none"><div>${apic(k,hueOf(k))}</div></div></div>
   <div class="grow"><b style="width:${Math.min(1,P.p/GROWW)*100}%"></b></div><div id="qz" class="qz"></div>`;
   ({kel:petPat,lek:petBall,mat:petFeed,ord:petWord})[a](k);
 }
@@ -1215,7 +1312,7 @@ function adult(){
   <h3>Talhastighet</h3>
   <label><span>Långsam</span><input type="range" id="rate" min="0.5" max="1.2" step="0.05" value="${S.rate}"><span>Snabb</span></label>
   <p class="note">${voiceTxt}</p>
-  <div><button class="btn alt" id="testV">Testa rösten</button><button class="btn alt" id="reset">Börja om</button><button class="btn alt" id="infoB">Visa startinfo</button></div>
+  <div><button class="btn alt" id="testV">Testa rösten</button><button class="btn alt" id="infoB">Visa startinfo</button><button class="btn alt" id="logB">Vad är nytt?</button></div>
   <h3>Säkerhetskopia</h3>
   <p class="note">Spara koden någonstans (t.ex. i Anteckningar). Klistra in den här för att få tillbaka ägg, djur, stjärnor och pynt, även i en annan webbläsare eller hemskärmsappen.</p>
   <div><button class="btn alt" id="bkCopy">Kopiera kod</button><button class="btn alt" id="bkLoad">Läs in kod</button></div>
@@ -1223,6 +1320,7 @@ function adult(){
   <p class="note" id="bkMsg"></p>
   <p class="note">Talsyntesen läser bokstaven och ett exempelord (”M, som i mus”), inte det rena ljudet ”mmm”.</p>
   <p class="note" style="text-align:center;opacity:.7">Version ${VERSION}</p>
+  <p style="text-align:center;margin-top:28px"><button class="linkbtn" id="reset">Radera alla framsteg …</button></p>
   </div><button class="btn" id="closeOv">Stäng</button>`;
   $('ov').classList.remove('hidden');
   $('kase').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.kase=b.dataset.k;save();adult()});
@@ -1242,8 +1340,8 @@ function adult(){
     if(!sure2){sure2=true;e.target.textContent='Tryck igen: ersätt allt';msg('Det som finns nu ersätts av koden.');return}
     S={...fresh(),...d};save();setStars();msg('Klart! Allt är inläst.');setTimeout(adult,900)};
   $('infoB').onclick=info;
-  let sure=false;
-  $('reset').onclick=e=>{if(!sure){sure=true;e.target.textContent='Tryck igen för att börja om';return}S=fresh();save();setStars();adult()};
+  $('reset').onclick=wipe;
+  $('logB').onclick=changelog;
   $('closeOv').onclick=()=>{$('ov').classList.add('hidden');if($('world'))world()};
 }
 
