@@ -192,12 +192,14 @@ body.forest{background:linear-gradient(#ffc8ea,#c6e9ff 60%)}body.forest .sun{dis
 #ball.gold svg circle:first-child{fill:#ffc93c}
 .runner{position:absolute;left:0;top:0;width:clamp(56px,10vw,80px)}
 .play{overflow:hidden}
+.sbub.popped{animation:none}
+@keyframes bubin{from{opacity:0;scale:.3}to{opacity:1;scale:1}}
 .sing{height:clamp(150px,30vh,240px)}
 .snote{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border:0;border-radius:50%;background:#ffffffcc;font-size:40px;line-height:64px;padding:0;box-shadow:0 4px 0 #0001;animation:snf 1.8s ease-in-out infinite;touch-action:none}
 @keyframes snf{50%{transform:translateY(-10px) rotate(8deg)}}
-.needs .note{font-size:34px;line-height:1;color:#9b7bff;font-weight:700}
+.needs .note{font-size:64px;line-height:1;color:#9b7bff;font-weight:700}
 .albtree{display:flex;flex-wrap:wrap;align-items:center;gap:4px}.albtree .arr{font-size:22px;color:#9b7bff;font-weight:700}.albc i small{display:block;color:#888;font-style:normal;font-size:11px}
-.sbub{position:absolute;left:0;top:0;border-radius:50%;padding:0;border:3px solid #ffffffcc;background:radial-gradient(circle at 32% 30%,#fff 0 12%,#bfe9ff88 13% 55%,#ff9ee877 75%,#ffffff33);touch-action:none;z-index:2}
+.sbub{animation:bubin .25s ease-out;position:absolute;left:0;top:0;border-radius:50%;padding:0;border:3px solid #ffffffcc;background:radial-gradient(circle at 32% 30%,#fff 0 12%,#bfe9ff88 13% 55%,#ff9ee877 75%,#ffffff33);touch-action:none;z-index:2}
 .sbub.gold{border-color:#ffd23f;background:radial-gradient(circle at 32% 30%,#fff 0 12%,#ffe58a99 13% 60%,#ffb70377)}
 .sbub.popped{transition:transform .25s,opacity .25s;opacity:0;scale:1.5}
 .hidep{display:flex;align-items:flex-end;justify-content:space-around;padding:0 4% 4%}
@@ -311,7 +313,7 @@ body.forest{background:linear-gradient(#ffc8ea,#c6e9ff 60%)}body.forest .sun{dis
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-19_13:10"></script>
+<script src="pics.js?v=2026-12-19_13:12"></script>
 <script>
 {
 // ---------- data ----------
@@ -340,7 +342,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-19 13:10';
+const VERSION = '2026-12-19 13:12';
 const START = {};
 
 // ---------- state ----------
@@ -462,7 +464,8 @@ async function speak(text,opt={}){
     if(k<parts.length-1)await new Promise(r=>setTimeout(r,opt.pause||PAUSE));
   }
 }
-const nameOf=l=>l.toUpperCase();
+// rösten läser ensamma stora bokstäver som "versal A", så vi säger dem som små
+const nameOf=l=>l.toLowerCase();
 // liten högtalare under en bokstav: säger bokstaven och ett ord som börjar på den
 const spk=l=>`<button class="spk" data-say="${l}" aria-label="Lyssna på ${l.toUpperCase()}"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z" fill="currentColor"/></svg></button>`;
 document.addEventListener('click',e=>{const b=e.target.closest('.spk');if(!b)return;e.stopPropagation();e.preventDefault();const l=b.dataset.say;statEv('s',l,null,$('title').textContent);speak(`${nameOf(l)}.|${nameOf(l)}, som i ${WORDS[l][0][0]}.`)},true);
@@ -547,6 +550,8 @@ function wipe(){
 // ---------- vad är nytt ----------
 const CHANGELOG=[
   ['19 december',[
+    'Såpbubblorna dyker upp direkt i rutan i stället för att komma in underifrån.',
+    'Rösten säger bara bokstaven, utan "versal" eller "gemen" framför.',
     'Tjej- och killnamn blir ungefär hälften var.',
     'När tvillingar blir vuxna får man välja vem av dem som får nästa ägg.',
     'Nytt djur: rådjuret, med en egen lövkoja i skogen och en egen glänta inne.',
@@ -1384,13 +1389,13 @@ function petBubbles(k){
   const play=$('play'),run=$('run');let c=0,done=false,last=performance.now(),spawnT=0;const bubs=[];
   const spawn=()=>{const W=play.clientWidth,H=play.clientHeight,sz=Math.max(56,Math.min(90,W*.13)),gold=Math.random()<.15;
     const bl=pickLetter(),b=document.createElement('button');b.className='sbub'+(gold?' gold':'');b.style.width=b.style.height=sz+'px';b.setAttribute('aria-label','Bubbla '+bl);b.innerHTML=`<b class="L">${esc(show(bl))}</b>`;b.style.fontSize=(sz*.45)+'px';play.appendChild(b);
-    const o={b,x:Math.random()*(W-sz),y:H,sz,ph:Math.random()*6,gold,v:H/(5.5+Math.random()*2)};bubs.push(o);
+    const o={b,x:Math.random()*(W-sz),y:H-sz*1.05,sz,ph:Math.random()*6,gold,v:H/(5.5+Math.random()*2)};bubs.push(o);
     b.onpointerdown=e=>{if(done)return;e.preventDefault();c+=gold?2:1;$('bc').textContent=Math.min(NEED,c);heartsAt(e.clientX,e.clientY,gold);b.classList.add('popped');bubs.splice(bubs.indexOf(o),1);setTimeout(()=>b.remove(),250);
       run.firstElementChild.classList.remove('happyhop');void run.offsetWidth;run.firstElementChild.classList.add('happyhop');
       speak(gold?`${nameOf(bl)}!|En guldbubbla!`:nameOf(bl));
       if(c>=NEED){done=true;bubs.forEach(q=>q.b.remove());playWon(k,rnd(['Vad roligt!','Bubblor är det bästa!','Så många bubblor!','Vilken rolig lek!']))}}};
   const step=t=>{if(done||!document.body.contains(play))return;const dt=Math.min(.05,(t-last)/1000);last=t;const W=play.clientWidth,H=play.clientHeight;
-    spawnT-=dt;if(spawnT<=0&&bubs.length<4){spawn();spawnT=1+Math.random()*.6}
+    spawnT-=dt;if(spawnT<=0&&bubs.length<5){spawn();spawnT=.55+Math.random()*.4}
     for(const o of bubs.slice()){o.y-=o.v*dt;o.ph+=dt*2;if(o.y<-o.sz){o.b.remove();bubs.splice(bubs.indexOf(o),1);continue}o.b.style.transform=`translate(${o.x+Math.sin(o.ph)*14}px,${o.y}px)`}
     const tx=bubs.length?bubs[0].x:W/2;const rx=parseFloat(run.dataset.x||W/2)+(tx-parseFloat(run.dataset.x||W/2))*Math.min(1,dt*1.5);run.dataset.x=rx;
     run.style.transform=`translate(${rx}px,${H-run.offsetHeight}px)`;requestAnimationFrame(step)};
