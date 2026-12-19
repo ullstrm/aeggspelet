@@ -253,6 +253,7 @@ body.forest{background:linear-gradient(#ffc8ea,#c6e9ff 60%)}body.forest .sun{dis
 </svg>
 </template>
 
+<script src="version.js"></script>
 <script src="pics.js"></script>
 <script>
 {
@@ -282,7 +283,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-19 11:44';
+const VERSION = '2026-12-19 11:45';
 const START = {};
 
 // ---------- state ----------
@@ -1163,7 +1164,7 @@ function adult(){
   <textarea id="bkTxt" rows="3" style="width:100%;font:12px monospace;border-radius:12px;border:2px solid #dde3ff;padding:8px;user-select:text;-webkit-user-select:text;-webkit-touch-callout:default" placeholder="Klistra in en kod här och tryck Läs in kod"></textarea>
   <p class="note" id="bkMsg"></p>
   <p class="note">Talsyntesen läser bokstaven och ett exempelord (”M, som i mus”), inte det rena ljudet ”mmm”.</p>
-  <p class="note" style="text-align:center;opacity:.7">Version ${VERSION}</p>
+  <p class="note" style="text-align:center;opacity:.7">Version ${VERSION}${window.BUILD?.commit?` · ${window.BUILD.commit}`:''}</p>
   </div><button class="btn" id="closeOv">Stäng</button>`;
   $('ov').classList.remove('hidden');
   $('kase').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.kase=b.dataset.k;save();adult()});
