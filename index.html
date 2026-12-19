@@ -191,7 +191,7 @@ header{position:relative;z-index:2}
 .sibm{transform-box:fill-box;transform-origin:50% 100%}
 .wover{position:absolute;left:0;top:0;pointer-events:none;overflow:hidden}.wover>*{position:absolute}
 .fk svg{width:100%;height:100%;display:block}.fk,.fk .bobber{will-change:transform}
-/* syskonet krymper när det går in i huset: inget will-change här, annars ritar iPad det i den lilla storleken och förstorar sedan (pixligt) */
+/* syskonet: inget will-change och ingen skalning när det byts, annars blir det pixligt på iPad */
 .ffd{border-radius:50%;background:#fff59a;animation:blink 4s ease-in-out infinite;will-change:opacity}
 .npeek{filter:brightness(.8);transform-origin:50% 95%;animation:nightpeek 25s ease-in-out infinite;opacity:0}@keyframes nightpeek{0%,91%{opacity:0;transform:scale(.3)}93.5%,97.5%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.3)}}@keyframes bob2{50%{transform:translateY(-6px)}}
 .needb{animation:bob2 1s ease-in-out infinite}
@@ -392,7 +392,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-19_21:36"></script>
+<script src="pics.js?v=2026-12-19_21:42"></script>
 <script>
 {
 // ---------- data ----------
@@ -421,7 +421,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-19 21:36';
+const VERSION = '2026-12-19 21:42';
 const START = {};
 
 // ---------- state ----------
@@ -749,6 +749,7 @@ const CHANGELOG=[
     'Inne i husen går alla syskon att ta hand om, inte bara ungen. De delar mätare och framsteg.',
     'Rita bokstaven: klotter räknas inte längre. Det mesta av strecket måste ligga på bokstaven, och ritar man alldeles för mycket eller mest utanför suddas det och man får försöka igen.',
     'I skogen syns ungen och ett syskon i taget, och syskonet byts var åttonde sekund. Får de inte plats bredvid huset står de framför det.',
+    'Kurragömman på dagen (en unge som gömde sig bakom en buske eller i ett annat hus mitt på dagen) är borttagen. Nu gömmer sig ungarna bara i nattleken.',
     'Flyt i skogen: allt som rör sig (ungarna, syskonen, eldflugorna och ungarna som kikar ut på natten) ligger i ett eget lager som iPad kan flytta utan att rita om hela skogen. Skogen ritas bara om när något faktiskt har ändrats. Ungarna ställer sig framför huset om de annars skulle hamna i grannhusets förälder.',
     'Testfamiljen har djur i alla hus utom enhörningens: kaniner med storasyskon, papegojtvillingar, ett hungrigt rådjur och ett ekorrägg.',
     'Kurragömma i huset: busken där ungen gömde sig blev osynlig (en krock med nattens kika-ut-animation). Rättat.',
@@ -1499,10 +1500,11 @@ setInterval(()=>{document.querySelectorAll('.wover .sib2').forEach(g=>{const hs=
   // skogen ritas alltid med det första syskonet; första gången byts det direkt till det som står på tur
   if(first){g.dataset.i=i;if(i)g.querySelector('.sibm svg').innerHTML=ainner(g.dataset.k,hs[i]);return}g.dataset.i=i;
   // syskonet går in mot huset och tonas ut, och nästa kommer ut från huset
-  const m=g.querySelector('.sibm'),sv=m.querySelector('svg'),inn=`translate(${g.dataset.dx*.6}px,-4px) scale(.6)`;
-  m.style.transition='transform .7s ease-in,opacity .7s ease-in';m.style.transform=inn;m.style.opacity=0;
-  setTimeout(()=>{sv.innerHTML=ainner(g.dataset.k,hs[i]);m.style.transition='none';m.style.transform=inn;void m.getBoundingClientRect();
-    m.style.transition='transform .8s ease-out,opacity .8s ease-out';m.style.transform='none';m.style.opacity=1;setTimeout(()=>{m.style.transition='';m.style.transform='';m.style.opacity=''},900)},750)})},1000);
+  // bara sidled och genomskinlighet, ingen skalning: iPad ritar annars syskonet i liten storlek och förstorar det (pixligt)
+  const m=g.querySelector('.sibm'),sv=m.querySelector('svg'),inn=`${(g.dataset.dx*.5).toFixed(0)}px`;
+  m.style.transition='margin-left .7s ease-in,opacity .7s ease-in';m.style.marginLeft=inn;m.style.opacity=0;
+  setTimeout(()=>{sv.innerHTML=ainner(g.dataset.k,hs[i]);m.style.transition='none';m.style.marginLeft=inn;void m.getBoundingClientRect();
+    m.style.transition='margin-left .8s ease-out,opacity .8s ease-out';m.style.marginLeft='0px';m.style.opacity=1;setTimeout(()=>{m.style.transition='';m.style.marginLeft='';m.style.opacity=''},900)},750)})},1000);
 function forest(w,h){
   const tall=h>w*1.1, L=tall?LAY.tall:LAY.wide, s=Math.min(w,h)*(tall?.26:.24);
   const r=(i)=>((Math.sin(i*99.7)+1)/2);
@@ -1652,6 +1654,8 @@ function hides(){if(bedOn())return [];return nightOn()?nightLeft():(HIDE?[HIDE]:
 const hideOf=k=>hides().find(o=>o.k===k);
 const HSPOT={wide:[[.5,.65],[.75,.64],[.95,.64],[.29,.63]],tall:[[.93,.42],[.5,.79],[.5,.6],[.5,.42]]};
 function hideRoll(){
+  // kurragömman på dagen är borttagen: nu gömmer sig ungarna bara i nattleken (window._hide finns kvar för tester)
+  if(!window._dayHide){HIDE=null;INSIDE={};if(S.hs&&S.hs.hide){S.hs.hide=null;save()}return false}
   if(window._noHide){HIDE=null;INSIDE={};return false}
   if(nightOn()){HIDE=null;INSIDE={};return false}
   // samma läge ligger kvar i 15 minuter, även om man går ut och in eller startar om (sparas i S.hs)
@@ -2535,7 +2539,7 @@ function gamesMenu(){
   <li><b>Ägget:</b> Ägget behöver tre steg för att kläckas. Först kan man välja Klappa, Sjunga, Bokstäver eller Rita, men efter två lekar finns bara Bokstäver och Rita kvar. Minst ett steg blir alltså en bokstav.</li>
   <li><b>Djuren som växer:</b> Man väljer själv Klappa, Leka, Mata eller Bokstäver. Leka slumpar mellan bollen, såpbubblor och kurragömma, aldrig samma två gånger i rad, och ger en stjärna ungefär var tredje gång. Mata blir maten-uppgiften två gånger av tre och annars en bokstavsuppgift. Bokstäver blir Bygg ordet. Ett djur behöver åtta omsorger för att bli vuxet, och bokstavsuppgifter räknas dubbelt.</li>
   <li><b>Överraskningar i skogen:</b> En skattkista, fjäril eller liknande kan dyka upp tidigast tio minuter efter den förra. Man öppnar den med en bokstavsuppgift där bokstaven väljs på samma sätt som ovan.</li>
-  <li><b>Kurragömma i skogen:</b> Var femtonde minut slumpas det om något djur gömmer sig (ungefär 3 gånger av 10) och om några sover inne i sina hus. Läget ligger kvar i 15 minuter.</li>
+  <li><b>Nattleken:</b> Är sovtimern på blir det natt när djuren vaknar, och ungarna gömmer sig bakom buskar och i andras hus. Man drar mamman eller pappan till rätt buske eller hus. Ungar som gömmer sig i ett hus kikar ut ungefär var 25:e sekund. Tiden står still tills alla är hittade.</li>
   <li><b>Stjärnor:</b> Man får en stjärna när man svarar rätt på första försöket, och ibland när man leker.</li>
   </ul>
   <h3>Testa</h3>
