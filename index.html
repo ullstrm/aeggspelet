@@ -311,7 +311,7 @@ body.forest{background:linear-gradient(#ffc8ea,#c6e9ff 60%)}body.forest .sun{dis
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-19_13:09"></script>
+<script src="pics.js?v=2026-12-19_13:10"></script>
 <script>
 {
 // ---------- data ----------
@@ -340,7 +340,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-19 13:09';
+const VERSION = '2026-12-19 13:10';
 const START = {};
 
 // ---------- state ----------
@@ -547,6 +547,7 @@ function wipe(){
 // ---------- vad är nytt ----------
 const CHANGELOG=[
   ['19 december',[
+    'Tjej- och killnamn blir ungefär hälften var.',
     'När tvillingar blir vuxna får man välja vem av dem som får nästa ägg.',
     'Nytt djur: rådjuret, med en egen lövkoja i skogen och en egen glänta inne.',
     'Bokstäver i såpbubblorna och på buskarna i kurragömma. Spelet säger bokstaven när man trycker.',
@@ -802,7 +803,9 @@ function petAll(){
 // ---------- namn och familjealbum ----------
 const NAMES={f:['Alva','Elsa','Maja','Ella','Wilma','Saga','Alice','Astrid','Ebba','Freja','Selma','Signe','Stella','Nora','Olivia','Ines','Iris','Tyra','Juni','Lova','Siri','Agnes','Ester','Greta','Hedda','Klara','Lilly','Molly','Majken','Edith','Leah','Sigrid','Märta','Svea','Tilda','Vera','Moa','Hilma','Ronja','Doris'],
   m:['Oscar','Lucas','William','Liam','Hugo','Elias','Noah','Adam','Alfred','Ludvig','Vincent','Theo','Nils','Charlie','Frans','Gustav','Harry','Isak','Leo','Melvin','Otto','Sixten','Viggo','Alvin','Arvid','Axel','Elton','Ebbe','Folke','Love','Sigge','Valter','Melker','Tage','Bruno','Edvin','Kalle','Malte','Elis','Ture']};
-function newName(){const used=new Set([...(S.album||[]).map(a=>a.name),...Object.values(S.pet?.pets||{}).map(p=>p.name)]);const g=Math.random()<.5?'f':'m';const free=NAMES[g].filter(n=>!used.has(n));return {name:rnd(free.length?free:NAMES[g]),g}}
+function newName(){const used=new Set([...(S.album||[]).map(a=>a.name),...Object.values(S.pet?.pets||{}).map(p=>p.name)]);const all=[...(S.album||[]),...Object.values(S.pet?.pets||{}).flatMap(p=>[p.name?p:null,p.tw||null]).filter(Boolean)],nf=all.filter(a=>a.g==='f').length,nm_=all.length-nf;
+  // slumpa, men väg mot det kön som är ovanligast hittills så det blir ungefär hälften av varje
+  const g=Math.random()<(nf===nm_?.5:nf<nm_?.75:.25)?'f':'m';const free=NAMES[g].filter(n=>!used.has(n));return {name:rnd(free.length?free:NAMES[g]),g}}
 // gör om äldre sparad data: vuxna djur blir poster i albumet, växande djur får namn
 function albumInit(){
   S.album=[];const P=S.pet;
