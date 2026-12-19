@@ -1328,12 +1328,12 @@ function decorate(k){
   const list=DECOR[k];
   const prev=it=>`<svg viewBox="-130 -190 260 210" class="art"><g opacity=".35">${HOME[k](0,0,140)}</g>${it.d(0,0,140)}</svg>`;
   $('qz').innerHTML=`<div class="bubble"><span>Pynta hemmet! Du har <b>${spare()}</b> ★ att handla för.</span></div>
-  <div class="shop">${list.map(it=>{const has=owned(k).includes(it.id);return `<button data-id="${it.id}" class="${has?'has':''}" ${!has&&spare()<COST?'disabled':''}>${prev(it)}<b>${it.name}</b><em>${has?'Klar!':`${COST} ★`}</em></button>`}).join('')}</div>
+  <div class="shop">${list.map(it=>{const has=owned(k).includes(it.id);return `<button data-id="${it.id}" class="${has?'has':''}" ${!has&&spare()<COST?'style="opacity:.5"':''}>${prev(it)}<b>${it.name}</b><em>${has?'Klar!':`${COST} ★`}</em></button>`}).join('')}</div>
   <button class="btn alt" id="shopBack">Tillbaka</button>`;
   speak('Pynta hemmet!|Välj något fint.');
   $('shopBack').onclick=()=>homeAt(k);
   $('qz').querySelectorAll('.shop button').forEach(b=>b.onclick=()=>{
-    const id=b.dataset.id;if(owned(k).includes(id)||spare()<COST)return;
+    const id=b.dataset.id;if(owned(k).includes(id))return;if(spare()<COST){speak(`Du behöver ${COST} stjärnor.|Lös bokstavsuppgifter för att få fler.`);return}
     S.spent=(S.spent||0)+COST;S.decor=S.decor||{};S.decor[k]=[...owned(k),id];save();confetti();setStars();
     speak(`Vad fint!|${list.find(i=>i.id===id).name}.`);homeAt(k);
   });
