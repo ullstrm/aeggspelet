@@ -529,7 +529,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-20_19:05"></script>
+<script src="pics.js?v=2026-12-20_19:17"></script>
 <script>
 {
 // ---------- data ----------
@@ -558,7 +558,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-20 19:05';
+const VERSION = '2026-12-20 19:17';
 const START = {};
 
 // ---------- state ----------
@@ -911,6 +911,8 @@ function restoreAsk(i,label){
 // ---------- vad är nytt ----------
 const CHANGELOG=[
   ['20 december',[
+    'Familjealbumet: ungen som växer hamnade ibland under fel förälder (till exempel under en moster). Nu hänger den under sin riktiga mamma eller pappa. Inget sparat ändras.',
+    'Grannbyn: knappen till familjeträdet ligger längst ner till vänster så att den inte skymmer husen.',
     'Stigen till Grannbyn går att trycka på även på natten och när sovklockan är uppe.',
     'Ny: Grannbyn. Djur som har flyttat ut bor i en egen by bakom en stig till höger i skogen. De flyttar ihop två och två med ett djur av en annan art, och ibland kommer det ett ägg i byn. Ungarna syns i familjealbumet. Allt som redan är sparat finns kvar.',
     'Rita bokstaven: en grön bock att trycka på när man är klar. Bedömningen blir då lite snällare, och räcker det inte står det Nästan! och man får rita igen. Börja om är nu en soptunna.',
@@ -1268,7 +1270,7 @@ function album(){
   petAll();
   // par i Grannbyn: partnern visas som en liten etikett under djuret
   const PM={};if(S.by)S.by.pairs.forEach(p=>{if(p.b){PM[p.a]=p.b;PM[p.b]=p.a}});
-  const sec=KINDS.map(K=>{const grown=S.album.filter(a=>a.k===K.k),p=petOf(K.k),cur=p&&p.stage==='grow'&&p.name?[{k:K.k,hue:p.hue||0,name:p.name,g:p.g,cur:1},...[p.tw,p.tw2].filter(Boolean).map(t=>({k:K.k,hue:t.hue||0,name:t.name,g:t.g,cur:1,tw:1}))]:[];
+  const sec=KINDS.map(K=>{const grown=S.album.filter(a=>a.k===K.k),p=petOf(K.k),pp=p&&p.par&&p.par.name?{par:p.par.name}:{},cur=p&&p.stage==='grow'&&p.name?[{k:K.k,hue:p.hue||0,name:p.name,g:p.g,cur:1,...pp},...[p.tw,p.tw2].filter(Boolean).map(t=>({k:K.k,hue:t.hue||0,name:t.name,g:t.g,cur:1,tw:1,...pp}))]:[]; // ungen som växer hänger under sin riktiga förälder (p.par)
     const all=[...grown,...cur];if(!all.length)return '';
     // släktträd: varje post vet sin förälder (par). Äldre poster utan par får föregående vuxna som förälder.
     let lastMain=null;const gen={};
@@ -2406,7 +2408,7 @@ const byKids=(a)=>S.album.filter(x=>x.by&&((x.k===a.k&&x.par===a.name)||(x.p2k==
 function byHome(){const s=new Set();KINDS.forEach(K=>{const p=petOf(K.k);if(!p||!p.gen)return;const a=parOf(K.k);if(!a)return;s.add(K.k+'|'+a.name);S.album.forEach(x=>{if(x.k===K.k&&x.par===a.name&&!x.by)s.add(byKey(x))})});return s}
 const byLeaf=a=>!S.album.some(x=>x.k===a.k&&x.par===a.name&&!x.by);
 // paren: den som flyttar ut flyttar ihop med den av en annan art som väntat längst (och som också har, eller inte har, egna barn)
-function byPairs(){petAll();if(!S.by)S.by={pairs:[],egg:null,next:0};const B=S.by,home=byHome(),inP=new Set();B.pairs.forEach(p=>{inP.add(p.a);if(p.b)inP.add(p.b)});let ch=false;
+function byPairs(){petAll();if(!S.by||typeof S.by!=='object')S.by={pairs:[],egg:null,next:0};if(!Array.isArray(S.by.pairs))S.by.pairs=[];if(S.by.egg&&!S.by.pairs[S.by.egg.p])S.by.egg=null;const B=S.by,home=byHome(),inP=new Set();B.pairs.forEach(p=>{inP.add(p.a);if(p.b)inP.add(p.b)});let ch=false;
   S.album.filter(a=>!a.by&&!home.has(byKey(a))&&!inP.has(byKey(a))).forEach(a=>{const key=byKey(a),leaf=byLeaf(a)?1:0;
     const p=B.pairs.find(p=>!p.b&&p.ok===leaf&&p.a.split('|')[0]!==a.k&&byFind(p.a));
     if(p)p.b=key;else B.pairs.push({a:key,b:null,t:Date.now(),ok:leaf,eggs:0});inP.add(key);ch=true});
@@ -2467,7 +2469,7 @@ function byView(page=null){window._navh=null;main.classList.remove('stkm','pynm'
   const eggPg=S.by.egg?Math.floor(O.indexOf(S.by.egg.p)/BYPP):-1;
   const nav=np>1?`${page>0?'<button class="pgarr l" id="byL" aria-label="Tillbaka">‹</button>':''}${page<np-1?'<button class="pgarr r" id="byR" aria-label="Nästa">›</button>':''}
     <div class="pgdots bydots">${np<=5?[...Array(np)].map((_,i)=>`<b class="${i===page?'on':''}">${i===eggPg&&i!==page?'<i class="byegg">'+eggSvg(S.by.pairs[S.by.egg.p].a.split('|')[0],0)+'</i>':''}</b>`).join(''):`<span class="bynum">${page+1} / ${np}${eggPg>=0&&eggPg!==page?` <i class="byegg">${eggSvg(S.by.pairs[S.by.egg.p].a.split('|')[0],0)}</i> ${eggPg+1}`:''}</span>`}</div>`:'';
-  main.innerHTML=`<div class="byv${sl?' bynight':''}" style="width:${W}px;height:${H}px">${svg}${ov}<div class="bytitle">Grannbyn</div>${nav}</div><button class="wbook walb" id="bywalb" aria-label="Familjeträdet">${WALB}</button>`;
+  main.innerHTML=`<div class="byv${sl?' bynight':''}" style="width:${W}px;height:${H}px">${svg}${ov}<div class="bytitle">Grannbyn</div>${nav}</div><button class="wbook walb" id="bywalb" style="left:max(14px,env(safe-area-inset-left))" aria-label="Familjeträdet">${WALB}</button>`;
   if($('byL'))$('byL').onclick=()=>byView(page-1);
   if($('byR'))$('byR').onclick=()=>byView(page+1);
   $('bywalb').onclick=album;
