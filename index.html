@@ -520,7 +520,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-20_16:52"></script>
+<script src="pics.js?v=2026-12-20_16:56"></script>
 <script>
 {
 // ---------- data ----------
@@ -549,7 +549,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-20 16:52';
+const VERSION = '2026-12-20 16:56';
 const START = {};
 
 // ---------- state ----------
@@ -652,6 +652,20 @@ function statWord(w,first,ctx){[...w].forEach(l=>stL(l).word++);statEv('o',w,fir
 // speltid: räknas i 15-sekunderssteg när spelet syns
 setInterval(()=>{if(!document.hidden){stD().ms+=15000;save()}},15000);
 
+// testa sifferytan: en egen sida under kugghjulet
+function digitTest(){
+  $('ovCard').innerHTML=`<h2>Testa sifferytan</h2><div class="adult">
+  <p class="note">Samma skrivyta som på gungan och i hoppborgen: en ruta per siffra. Välj ett tal, välj ingen mall, bara prickar eller hela mallen, och skriv med fingret. I spelet syns prickarna efter första missen och mallen efter tredje. Under rutorna står om det blev godkänt och vad spelet läste (siffra: avstånd till mallen, lägre är bättre).</p>
+  <div class="seg" id="wnN">${[...Array(36)].map((_,i)=>`<button data-n="${i}" class="${(window._wnN??7)===i?'on':''}">${i}</button>`).join('')}</div>
+  <div class="seg" id="wnM"><button data-m="0" class="${window._wnM?'':'on'}">Ingen mall</button><button data-m="2" class="${window._wnM===2?'on':''}">Prickar</button><button data-m="1" class="${window._wnM===1?'on':''}">Med mall</button></div>
+  <div class="wntest" id="wnT"></div><p class="note" id="wnR">Skriv ${window._wnN??7}.</p>
+  </div><button class="btn" id="wnBack">Tillbaka</button>`;
+  $('ov').classList.remove('hidden');$('ovCard').scrollTop=0;$('wnBack').onclick=adult;
+  const wnRun=()=>{const T=$('wnT');if(!T)return;T.innerHTML='';writeNum(T,window._wnN??7,{test:1,mall:window._wnM===1,dots:window._wnM===2,onRead:(ok,seen,info)=>{const R=$('wnR');if(R)R.innerHTML=`<b style="color:${ok?'#1a9e4b':'#d6334f'}">${ok?'Godkänt!':'Inte godkänt.'}</b> ${window._wnM===1?'':`Läste: <b>${seen||'inget'}</b>. `}<span style="opacity:.7">${info}</span>`}})};
+  requestAnimationFrame(wnRun);
+  $('wnN').querySelectorAll('button').forEach(b=>b.onclick=()=>{window._wnN=+b.dataset.n;$('wnN').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));$('wnR').textContent=`Skriv ${window._wnN}.`;wnRun()});
+  $('wnM').querySelectorAll('button').forEach(b=>b.onclick=()=>{window._wnM=+b.dataset.m;$('wnM').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));$('wnR').textContent=`Skriv ${window._wnN??7}.`;wnRun()});
+}
 function statsView(){
   const X=st(),L=X.L,days=Object.keys(X.D).sort().reverse();
   const pct=(a,b)=>b?Math.round(100*a/b)+' %':'–';
@@ -888,6 +902,7 @@ function restoreAsk(i,label){
 // ---------- vad är nytt ----------
 const CHANGELOG=[
   ['20 december',[
+    'Testa sifferytan har fått en egen sida. Man kommer dit med en knapp under kugghjulet.',
     'Texterna under kugghjulet och under Spel och utmaningar är uppdaterade (sovtimern, nattleken, sifferytan och lekplatsen).',
     'Under nattleken heter knappen Somna om. Då går ungarna hem, alla somnar igen, och när de vaknar blir det en ny nattlek.',
     'Sovtimern är alltid på. Från början är det 30 minuters spel och 30 minuters sömn, och valet Av finns inte längre.',
@@ -3191,10 +3206,8 @@ function adult(){
   <p class="note">Det högsta talet i räknelekarna på lekplatsen (plus, minus, räkna och siffror i ordning). Lekarna börjar på 5 och går upp mot det här talet när barnet svarar rätt direkt, och ner igen vid fel.</p>
   <div class="seg" id="mmxS">${[5,10,15,20,25,30,35].map(m=>`<button data-m="${m}" class="${(S.mmx||10)===m?'on':''}">${m}</button>`).join('')}</div>
   <h3>Testa sifferytan</h3>
-  <p class="note">Samma skrivyta som på gungan och i hoppborgen: en ruta per siffra. Välj ett tal, välj ingen mall, bara prickar eller hela mallen, och skriv med fingret. I spelet syns prickarna efter första missen och mallen efter tredje. Under rutorna står om det blev godkänt och vad spelet läste (siffra: avstånd till mallen, lägre är bättre).</p>
-  <div class="seg" id="wnN">${[...Array(36)].map((_,i)=>`<button data-n="${i}" class="${(window._wnN??7)===i?'on':''}">${i}</button>`).join('')}</div>
-  <div class="seg" id="wnM"><button data-m="0" class="${window._wnM?'':'on'}">Ingen mall</button><button data-m="2" class="${window._wnM===2?'on':''}">Prickar</button><button data-m="1" class="${window._wnM===1?'on':''}">Med mall</button></div>
-  <div class="wntest" id="wnT"></div><p class="note" id="wnR">Skriv ${window._wnN??7}.</p>
+  <p class="note">Prova skrivytan från gungan och hoppborgen och se vad spelet läser.</p>
+  <div><button class="btn alt" id="wnOpen">Testa sifferytan</button></div>
   <p>Spelet väljer oftare de bokstäver som barnet inte kan än. Spelet lär sig av svaren. Allt sparas bara på den här enheten.</p>
   <h3>Bokstäver (rött = övas mest, grönt = sitter)</h3>
   <div class="grid">${ABC.map(l=>`<div class="L" style="background:${col(S.scores[l])};text-align:center">${l.toUpperCase()}${l}</div>`).join('')}</div>
@@ -3243,10 +3256,7 @@ function adult(){
   if($('bedNow'))$('bedNow').onclick=()=>{if(S.night&&!S.night.done){S.night.done=1;nightMode=null;S.hs={t:Date.now(),hide:null,inside:{}}} /* nattleken avbryts: ungarna går hem och alla somnar om */const t=Date.now();S.bedDue=0;S.bed=t+bedLen();S.bedWake=1;S.pt={s:S.bed,l:S.bed};save();$('ov').classList.add('hidden');world()};
   $('bedL').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.bedLen=+b.dataset.m;if(bedOn())S.bed=Math.min(S.bed,Date.now()+bedLen());save();adult()});
   $('sleepT').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.sleepT=+b.dataset.m;ptReset();save();adult()});
-  const wnRun=()=>{const T=$('wnT');if(!T)return;T.innerHTML='';writeNum(T,window._wnN??7,{test:1,mall:window._wnM===1,dots:window._wnM===2,onRead:(ok,seen,info)=>{const R=$('wnR');if(R)R.innerHTML=`<b style="color:${ok?'#1a9e4b':'#d6334f'}">${ok?'Godkänt!':'Inte godkänt.'}</b> ${window._wnM===1?'':`Läste: <b>${seen||'inget'}</b>. `}<span style="opacity:.7">${info}</span>`}})};
-  requestAnimationFrame(wnRun);
-  $('wnN').querySelectorAll('button').forEach(b=>b.onclick=()=>{window._wnN=+b.dataset.n;$('wnN').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));$('wnR').textContent=`Skriv ${window._wnN}.`;wnRun()});
-  $('wnM').querySelectorAll('button').forEach(b=>b.onclick=()=>{window._wnM=+b.dataset.m;$('wnM').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));$('wnR').textContent=`Skriv ${window._wnN??7}.`;wnRun()});
+  $('wnOpen').onclick=digitTest;
   $('mmxS').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.mmx=+b.dataset.m;save();adult()});
   $('rate').oninput=e=>{S.rate=+e.target.value;save()};
   $('testV').onclick=()=>speak(VTEST);
