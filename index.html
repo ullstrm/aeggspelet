@@ -520,7 +520,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-20_16:06"></script>
+<script src="pics.js?v=2026-12-20_16:13"></script>
 <script>
 {
 // ---------- data ----------
@@ -549,7 +549,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-20 16:06';
+const VERSION = '2026-12-20 16:13';
 const START = {};
 
 // ---------- state ----------
@@ -888,6 +888,8 @@ function restoreAsk(i,label){
 // ---------- vad är nytt ----------
 const CHANGELOG=[
   ['20 december',[
+    'Siffrorna läses säkrare: spelet räknar slutna öglor (8 har två, 0, 6 och 9 en, 3 och 5 ingen) och tittar på mitten och botten, så att till exempel 3 och 8 inte blandas ihop. Tre stödpunkter i rutan visar hur stor siffran ska vara.',
+    'Mallen för siffran 1 ser ut som de andra mallarna (fylld med streckad kant), fortfarande utan fot.',
     'Rösten säger "en gång", "en boll" och "en rosa" i stället för "ett" när det är en sak.',
     'Dra en unge från huset till lekplatsen, så leker den där (alla barn i huset går att dra dit, även storasyskon, och tvillingar kan gå var för sig). På lekplatsen är de lika stora som i huset. Är lekplatsen full går den som kom dit sist hem. Ett vanligt tryck på ungen öppnar huset som förut.',
     'Nattleken: när man hittar en unge bakom en buske kikar den upp ur busken en stund.',
@@ -2218,7 +2220,22 @@ function dgScore(a,b){let s1=0,s2=0;a.Q.forEach(p=>s1+=dgAt(b,p));b.Q.forEach(p=
 // skrivytan: en ruta per siffra i talet, så att varje ruta bara behöver känna igen 0–9.
 // fails: hur många fel; från tre fel visas siffrorna som mallar att fylla i. opt.mall: börja med mallen.
 // opt.test (testytan under inställningar): inget prat och inget byte, opt.onRead(ok,läst,info) efter varje försök. Samma kod i spelet och i testytan.
-function dgOne(st){const n=dgNorm(st),best={};dgTpl().forEach(t=>{let sc=dgScore(n,t.n);if(t.d===1&&n.asp>.45)sc+=3;if(t.d!==1&&n.asp<.22)sc+=3;if(best[t.d]===undefined||sc<best[t.d])best[t.d]=sc});
+// slutna öglor i det man ritat (8 har två, 0, 6 och 9 en, 3, 5 och 7 ingen). Små glipor räknas som stängda.
+function dgHoles(n){const G=DGN,ink=new Uint8Array(G*G),r=1.6;n.Q.forEach(([x,y])=>{for(let j=Math.floor(y-r);j<=y+r;j++)for(let i=Math.floor(x-r);i<=x+r;i++){if(i<0||j<0||i>=G||j>=G)continue;if((i+.5-x)**2+(j+.5-y)**2<=r*r)ink[j*G+i]=1}});
+  const lab=new Int32Array(G*G),fill=(s0,id)=>{const q=[s0];lab[s0]=id;let c=0;while(q.length){const v=q.pop();c++;const x=v%G,y=(v/G)|0;[[1,0],[-1,0],[0,1],[0,-1]].forEach(([dx,dy])=>{const X=x+dx,Y=y+dy;if(X<0||Y<0||X>=G||Y>=G)return;const w=Y*G+X;if(!ink[w]&&!lab[w]){lab[w]=id;q.push(w)}})}return c};
+  for(let i=0;i<G;i++)[i,(G-1)*G+i,i*G,i*G+G-1].forEach(v=>{if(!ink[v]&&!lab[v])fill(v,1)});
+  let h=0,id=2;for(let v=0;v<G*G;v++)if(!ink[v]&&!lab[v]){if(fill(v,id++)>=4)h++}
+  // bläck mitt i (8 korsar sig där, 0 har ett hål där)
+  let c=0,cn=0;for(let y=14;y<18;y++)for(let x=14;x<18;x++){cn++;c+=ink[y*G+x]}n.mid=c/cn;
+  // hur bred botten är (2 har ett platt streck längst ner, 3 en böj)
+  let y0=G,y1=-1,X0=G,X1=-1;for(let v=0;v<G*G;v++)if(ink[v]){const x=v%G,y=(v/G)|0;y0=Math.min(y0,y);y1=Math.max(y1,y);X0=Math.min(X0,x);X1=Math.max(X1,x)}
+  let b0=G,b1=-1;const yb=y1-Math.max(1,Math.round((y1-y0)*.12));for(let v=0;v<G*G;v++)if(ink[v]){const x=v%G,y=(v/G)|0;if(y>=yb){b0=Math.min(b0,x);b1=Math.max(b1,x)}}
+  n.bot=X1>X0?(b1-b0)/(X1-X0):0;
+  // bläck uppe till vänster under taket (5 har ett lodrätt streck där, en platt 3 har det inte)
+  let ul=0;const xa=X0+(X1-X0)*.25,ya=y0+(y1-y0)*.18,yz=y0+(y1-y0)*.4;for(let v=0;v<G*G;v++)if(ink[v]){const x=v%G,y=(v/G)|0;if(x<=xa&&y>=ya&&y<=yz)ul++}n.ul=ul;return h}
+const DGH={0:[1],1:[0],2:[0,1],3:[0],4:[0,1],5:[0],6:[1],7:[0],8:[1,2],9:[1]};
+const dgHolePen=(d,h,mid,bot,ul)=>{let e=0;if(d===5&&!ul)e+=.8;if(d===3&&bot>.72)e+=1;if(d===2&&bot<.5)e+=.8;if(d===8){if(h===1)e+=.6;if(mid<.1)e+=1}if(d===0&&mid>.3)e+=1;const A=DGH[d];if(A.includes(h))return e;const mn=Math.min(...A),mx=Math.max(...A);return e+(h>mx?1.5*(h-mx):1.1*(mn-h))};
+function dgOne(st){const n=dgNorm(st),best={},hs=dgHoles(n);dgTpl().forEach(t=>{let sc=dgScore(n,t.n)+dgHolePen(t.d,hs,n.mid,n.bot,n.ul);if(t.d===1&&n.asp>.45)sc+=3;if(t.d!==1&&n.asp<.22)sc+=3;if(best[t.d]===undefined||sc<best[t.d])best[t.d]=sc});
   return Object.entries(best).map(([d,score])=>({d:+d,score})).sort((a,b)=>a.score-b.score)}
 const dgOk=(r,d)=>{const e=r.find(x=>x.d===d);return !!e&&e.score<=r[0].score*1.15+.35&&e.score<6};
 function writeNum(box,ans,opt={}){return new Promise(res=>{
@@ -2229,15 +2246,20 @@ function writeNum(box,ans,opt={}){return new Promise(res=>{
   // mallens siffra: storleken räknas så att själva siffran blir 80 % av rutans höjd och hamnar mitt i (inte typsnittets rad, som lämnar luft ovanför)
   const GL={};const glyph=ch=>{if(GL[ch])return GL[ch];const q=document.createElement('canvas').getContext('2d');q.font='700 100px Andika, sans-serif';const m=q.measureText(ch),a=m.actualBoundingBoxAscent||72,d=m.actualBoundingBoxDescent||0,fs=H*.8*100/(a+d);return GL[ch]={font:`700 ${fs.toFixed(1)}px Andika, sans-serif`,y:H/2+(a-d)/2*fs/100}};
   // ettan ritas för hand: bara flaggan upptill och sedan rakt ner, utan fot (typsnittets etta har fot, och så skriver inte barnen)
-  const one=(g,w)=>{g.save();g.setLineDash([]);g.lineCap='round';g.lineJoin='round';g.lineWidth=w;const x=W/2+H*.05,y0=H*.12,y1=H*.88;g.beginPath();g.moveTo(x-H*.2,y0+H*.2);g.lineTo(x,y0);g.lineTo(x,y1);g.stroke();g.restore()};
-  const fillG=(g,ch,fn)=>{if(ch==='1'){const lw=H*.13,st=g.strokeStyle;if(fn==='fillText'){g.strokeStyle=g.fillStyle;one(g,lw)}else{one(g,lw+g.lineWidth*2);g.strokeStyle=g.fillStyle;one(g,lw)}g.strokeStyle=st;return}
+  // som en form (fylld och med streckad kant, precis som de andra siffrorna): stammen och flaggan
+  const oneP=(()=>{const T=H*.13,x=W/2+H*.05,y0=H*.1,y1=H*.9,a=H*.22,r2=Math.SQRT1_2*T/2,Px=x-a,Py=y0+a;
+    const E=[Px+r2,Py+r2],F=[Px-r2,Py-r2],G=[x-r2,y0-r2],t=x-T/2-E[0],D=[x-T/2,E[1]-t];
+    const P=new Path2D();[[x+T/2,y0-T*.2],[x+T/2,y1],[x-T/2,y1],D,E,F,G].forEach(([X,Y],i)=>i?P.lineTo(X,Y):P.moveTo(X,Y));P.closePath();return P})();
+  const fillG=(g,ch,fn)=>{if(ch==='1'){g.lineJoin='round';if(fn==='fillText')g.fill(oneP);else g.stroke(oneP);return}
     const G=glyph(ch);g.font=G.font;g.textAlign='center';g.textBaseline='alphabetic';g[fn](ch,W/2,G.y)};let chkT=0,busy=false,done=false;
   const B=A.split('').map((ch,i)=>{const c=$('wnC'+i);return {ch,d:+ch,c,g:c.getContext('2d'),st:[],cur:null,tp:null}});
   const mall=()=>fails>=3;
   const tplPx=ch=>{const o=document.createElement('canvas');o.width=W;o.height=H;const q=o.getContext('2d');fillG(q,ch,'fillText');
     const d=q.getImageData(0,0,W,H).data,sp=Math.max(4,Math.round(H/40)),t=[];for(let y=0;y<H;y+=sp)for(let x=0;x<W;x+=sp)if(d[(y*W+x)*4+3]>128)t.push([x,y]);
     q.lineWidth=H*.16;q.lineJoin='round';fillG(q,ch,'strokeText');return {t,m:q.getImageData(0,0,W,H).data}};
-  const paint=b=>{const g=b.g;g.clearRect(0,0,W,H);if(mall()){g.fillStyle='#e7e2ff';fillG(g,b.ch,'fillText');g.setLineDash([H*.03,H*.03]);g.lineWidth=H*.012;g.strokeStyle='#b7a6f5';fillG(g,b.ch,'strokeText');g.setLineDash([])}
+  // tre stödpunkter (uppe, mitten, nere) visar hur stor siffran ska vara och var den ska stå
+  const dots=g=>{g.fillStyle='#cfc6f2';[.12,.5,.88].forEach(f=>{g.beginPath();g.arc(W/2,H*f,H*.022,0,7);g.fill()})};
+  const paint=b=>{const g=b.g;g.clearRect(0,0,W,H);if(!mall())dots(g);if(mall()){g.fillStyle='#e7e2ff';fillG(g,b.ch,'fillText');g.setLineDash([H*.03,H*.03]);g.lineWidth=H*.012;g.strokeStyle='#b7a6f5';fillG(g,b.ch,'strokeText');g.setLineDash([])}
     g.lineCap=g.lineJoin='round';g.strokeStyle='#ff5fa2';g.lineWidth=H*.07;b.st.forEach(s=>{g.beginPath();s.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));if(s.length===1)g.lineTo(s[0][0]+.1,s[0][1]);g.stroke()})};
   const clear=()=>B.forEach(b=>{b.st=[];paint(b)});clear();
   const wrong=async msg=>{busy=true;fails++;writeNum.fails=fails;if(fails===3&&!opt.test)B.forEach(b=>{stW(b.ch).mall++;save()});await speak(msg);clear();if(fails===3)await speak(`Här kommer en hjälp.|Rita på ${nd>1?'siffrorna':'siffran'}.`);busy=false};
