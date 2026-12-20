@@ -264,6 +264,25 @@ body.forest{background:linear-gradient(#ffc8ea,#c6e9ff 60%)}body.forest .sun{dis
 .rbub b{font-size:clamp(28px,5vw,54px);color:#1d2340;position:relative;z-index:2}.rbub .hpk{position:absolute;inset:12%;opacity:0;transition:opacity .3s,transform .4s;z-index:1}
 .rbub.found{background:none;border-color:transparent;box-shadow:none;animation:none}.rbub.found b{opacity:0}.rbub.found .hpk{opacity:1;transform:translateY(-10%) scale(1.15)}
 .rbub.nope{animation:shake .3s}
+.lampg{position:absolute;inset:0;z-index:5;pointer-events:none}
+.lampon{touch-action:none}
+.lampon .rhint{z-index:7}
+.lampon .walker{visibility:hidden}
+.rfilt .fund .emo{font-size:calc(var(--fw) * .5);line-height:1;display:grid;place-items:center;height:100%}
+.rfilt{position:absolute;padding:0;border:0;background:none;pointer-events:auto;cursor:pointer}
+.rfilt:not(.up) .fund{visibility:hidden}
+.rfilt .ftop b{transition:opacity .25s}.rfilt:not(.inl):not(.up) .ftop b{opacity:0}
+.rfilt .fund{position:absolute;left:20%;right:20%;bottom:4%;aspect-ratio:1;display:block}.rfilt .fund>*{width:100%;height:100%;display:block}
+.rfilt .ftop{position:absolute;inset:0;display:block;transition:transform .5s cubic-bezier(.3,1.4,.5,1),opacity .5s}
+.rfilt .ftop svg{width:100%;height:100%;display:block}
+.rfilt .ftop b{position:absolute;left:50%;top:63%;transform:translate(-50%,-50%);font-size:clamp(24px,4vw,44px);color:#1d2340;line-height:1}
+.rfilt.up .ftop{transform:translate(28%,-78%) rotate(14deg)}
+.rfilt.wrong .ftop{opacity:.6}
+.rfilt.right .ftop{transform:translate(40%,-120%) rotate(24deg);opacity:0}
+.rfilt.right .fund{animation:hop .7s ease 2}
+.lampdark{position:absolute;inset:0;pointer-events:none;z-index:6;transition:opacity .9s;background:radial-gradient(circle at var(--lx) var(--ly),#fff3c41f 0,#fff3c40a calc(var(--lr)*.7),transparent var(--lr),#070a1ff5 calc(var(--lr) + 46px))}
+.lampdark.off{opacity:0}
+
 .rhint{cursor:pointer}
 .rhide{position:absolute;transform:translate(-50%,-80%);background:none;border:0;padding:0;z-index:2}
 .rhide svg{position:relative;z-index:1}
@@ -336,7 +355,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 .rstk>div,.rstk svg{width:100%;height:auto;display:block}
 .stkm .rhint{display:none}
 /* när man flyttar klistermärken tonas djuren ut och går att trycka igenom */
-.stkm .walker,.stkm .rpar,.stkm .rbub,.pynm .walker,.pynm .rpar,.pynm .rbub{opacity:.25;pointer-events:none;transition:opacity .3s}
+.stkm .walker,.stkm .rpar,.stkm .rbub,.pynm .walker,.pynm .rpar,.pynm .rbub,.stkm .lampg,.pynm .lampg{opacity:.25;pointer-events:none;transition:opacity .3s}
 .rbglow{animation:rbpulse 2.6s ease-in-out infinite}@keyframes rbpulse{50%{opacity:.72}}
 .rbsp{opacity:0;transform-box:fill-box;transform-origin:center;animation:rbtw 2.75s ease-in-out infinite}@keyframes rbtw{0%,100%{opacity:0;transform:scale(.3)}45%{opacity:1;transform:scale(1.2)}}
 .pynm .rstk{opacity:.5;pointer-events:none}
@@ -412,7 +431,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-20_08:31"></script>
+<script src="pics.js?v=2026-12-20_09:03"></script>
 <script>
 {
 // ---------- data ----------
@@ -441,7 +460,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-20 08:31';
+const VERSION = '2026-12-20 09:03';
 const START = {};
 
 // ---------- state ----------
@@ -779,6 +798,7 @@ const CHANGELOG=[
     'Sjön i skogen har flyttat till höger, så att ingen gång går över den. Ungarna får också stå längre ut till höger nu när Aa-knappen sitter till vänster.',
     'Under kugghjulet finns knappen Leta efter ny version. Den frågar GitHub direkt, utan cache, och erbjuder omstart om det finns en nyare version.',
     'De gamla minispelen är borttagna: Mata monstret, Första ljudet, den långa Bygg ordet och den gamla skärmen Välj ditt djur. Inget av dem gick att nå i spelet längre (bara de två första gick att testa under kugghjulet). Bokstavsboken (Aa) finns kvar.',
+    'Nytt letarspel efter natten: Ficklampan. Ibland är det mörkt i huset där ungen gömmer sig. Man lyser med fingret och hittar filten med rätt bokstav. Under de andra filtarna ligger något som börjar på filtens bokstav. Det blandas med bubblorna.',
     'Bokstavsboken går att öppna även när djuren sover, precis som klistermärkena och familjeträdet.',
     'Medan regnbågens magi är aktiv i ett hus är chansen att få en regnbågsunge där lika stor som för de andra färgerna (1 på 7 i stället för 1 på 12). Det gäller bara det huset.',
     'Regnbågens magi räcker en eller två dagar, sen försvinner regnbågen och kan köpas igen för stjärnor. Regnbågar som redan var köpta fick upp till 12 timmar kvar. Inne i huset skimrar regnbågen och det glittrar runt den.',
@@ -1581,14 +1601,49 @@ function hideSvg(w,h,s,tall,P){
 const bushG=(x,y,s)=>`<g transform="translate(${x-s*.42} ${y-s*.5}) scale(${s*.0084})"><circle cx="28" cy="44" r="24" fill="#3a9b4f"/><circle cx="72" cy="44" r="24" fill="#3a9b4f"/><circle cx="50" cy="32" r="28" fill="#43b05c"/><circle cx="40" cy="22" r="6" fill="#7bd36c"/><circle cx="66" cy="40" r="3" fill="#ff5c8a"/><circle cx="34" cy="46" r="3" fill="#ff5c8a"/></g>`;
 // var gömmer sig ungen? för föräldern att lyssna på
 // bubblor inne i huset: ungen gömmer sig bakom bubblan med rätt bokstav (sparas på gömningen så att det håller i sig)
-function seekBubs(o){if(!o.bl){const bl=[];for(let g=0;bl.length<3&&g<60;g++){const l=pickLetter();if(!bl.some(x=>x.toLowerCase()===l.toLowerCase()))bl.push(l)}o.bl=bl;o.bs=bl.map(show);o.bi=Math.floor(Math.random()*3);save()}if(!o.bs)o.bs=o.bl.map(show);return o.bl}
-function seekSay(o){const n=kidName(o.k),L=seekBubs(o)[o.bi];return speak(`${SEEK&&SEEK.k===o.k?`${parName(o.k)[0].toUpperCase()+parName(o.k).slice(1)} letar efter ${n}.|`:''}${n} gömmer sig bakom en bubbla.|Tryck på bubblan med bokstaven ${nameOf(L)}.`)}
+function seekBubs(o){if(!o.bl){const bl=[];for(let g=0;bl.length<3&&g<60;g++){const l=pickLetter();if(!bl.some(x=>x.toLowerCase()===l.toLowerCase()))bl.push(l)}o.bl=bl;o.bs=bl.map(show);o.bi=Math.floor(Math.random()*3);save()}if(!o.bs)o.bs=o.bl.map(show);
+  if(!o.gm){o.gm=window._seekGm||(Math.random()<.5?'lamp':'bub');save()}return o.bl}
+function seekSay(o){const n=kidName(o.k),L=seekBubs(o)[o.bi],pre=SEEK&&SEEK.k===o.k?`${parName(o.k)[0].toUpperCase()+parName(o.k).slice(1)} letar efter ${n}.|`:'';
+  if(o.gm==='lamp')return speak(`${pre}Det är mörkt i huset!|${n} gömmer sig under en filt.|Lys med ficklampan och hitta filten med bokstaven ${nameOf(L)}.`);
+  return speak(`${pre}${n} gömmer sig bakom en bubbla.|Tryck på bubblan med bokstaven ${nameOf(L)}.`)}
 function hideHint(o){const n=kidName(o.k);if(o.where==='house')return speak(`${n} gömmer sig i ${nm(o.h)}s hus.|${parName(o.k)?`Dra ${parName(o.k)} dit, så får ni leta inne i huset!`:'Gå in och leta!'}`);
   const l=(S.night&&S.night.bl||[])[o.i];return speak(l?`${n} gömmer sig bakom bokstaven ${nameOf(l)}.|Dra ${parName(o.k)||'mamman eller pappan'} till bokstaven ${nameOf(l)}.`:`Var kan ${n} vara?`)}
 function hideSvg1(o,w,h,s,tall,P){
   const t=hideTarget(o,w,h,s,tall,P),k=o.k,p=petOf(k);if(!p)return '';const [x,y]=t,hu=p.hue||0;
   if(o.where==='bush')return `<g class="hidek" data-k="${k}" data-x="${x}" data-y="${y}"><g class="peeky"><svg x="${x-s*.22}" y="${y-s*.74}" width="${s*.44}" height="${s*.44}" viewBox="0 0 100 100">${ainner(k,hu)}</svg></g><g transform="translate(${x-s*.42} ${y-s*.5}) scale(${s*.0084})"><circle cx="28" cy="44" r="24" fill="#3a9b4f"/><circle cx="72" cy="44" r="24" fill="#3a9b4f"/><circle cx="50" cy="32" r="28" fill="#43b05c"/><circle cx="40" cy="22" r="6" fill="#7bd36c"/><circle cx="66" cy="40" r="3" fill="#ff5c8a"/><circle cx="34" cy="46" r="3" fill="#ff5c8a"/></g><rect x="${x-s*.45}" y="${y-s*.7}" width="${s*.9}" height="${s*.75}" fill="transparent"/></g>`;
   return `<g class="hidek" data-k="${k}" data-x="${x}" data-y="${y}"><g class="peeky"><svg x="${x-s*.14}" y="${y-s*.2}" width="${s*.28}" height="${s*.28}" viewBox="0 0 100 100">${ainner(k,hu)}</svg></g></g>`;
+}
+// Ficklampan: rummet är mörkt, man lyser med fingret. Ungen gömmer sig under filten med rätt bokstav, under de andra ligger saker.
+// under de andra filtarna ligger något som börjar på filtens bokstav (egna teckningar först, inte spelets djur)
+function lampThing(l){const W=(WORDS[l.toLowerCase()]||[]).filter(([w])=>!KINDS.some(K=>K.k===w)),P=W.filter(([w])=>window.PICS[w]);return rnd(P.length?P:W.length?W:[['',window.PICS.sko?'':'🧦']])}
+function lampHtml(o,k,w,h){const B=seekBubs(o),f=ROOM[k].f,fw=Math.min(w,h)*.24,cols=['#ff8fb1','#8fc7ff','#ffd36b'],dots=['#ffd1e0','#d6ebff','#fff0c2'];
+  if(!o.lt){o.lt=B.map(lampThing);save()}
+  return `<div class="lampg" id="lampg" data-k="${o.k}">${B.map((l,i)=>`<button class="rfilt" data-i="${i}" style="--fw:${fw}px;left:${[.2,.5,.8][i]*w-fw/2}px;top:${h*(f+[.13,.05,.15][i])-fw*.7}px;width:${fw}px;height:${fw*.7}px" aria-label="Filt ${esc(o.bs[i])}">
+    <span class="fund">${i===o.bi?apic(o.k,(petOf(o.k)||{}).hue||0):window.pic(o.lt[i][0]||'sko',o.lt[i][1])}</span>
+    <span class="ftop"><svg viewBox="0 0 100 70"><path d="M4 68 Q0 34 22 20 Q50 2 78 20 Q100 34 96 68 Z" fill="${cols[i]}" stroke="#0002" stroke-width="2"/>${[[24,40],[44,26],[64,30],[80,48],[34,56],[58,52],[16,58]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.4" fill="${dots[i]}"/>`).join('')}<circle cx="50" cy="44" r="17" fill="#fff"/></svg><b class="L">${esc(o.bs[i])}</b></span></button>`).join('')}
+    <div class="lampdark" id="lampdark" style="--lx:${w*.5}px;--ly:${h*.3}px;--lr:${Math.min(w,h)*.16}px"></div></div>`}
+function lampWire(k){
+  const g=$('lampg');if(window._lampOff)window._lampOff();window._lampOff=null;main.classList.toggle('lampon',!!g);if(!g)return;
+  const dk=$('lampdark'),bs=[...g.querySelectorAll('.rfilt')],o=hideOf(g.dataset.k);if(!o)return;
+  let lx=parseFloat(dk.style.getPropertyValue('--lx')),ly=parseFloat(dk.style.getPropertyValue('--ly')),lr=parseFloat(dk.style.getPropertyValue('--lr')),raf=0,downT=0,done=false;
+  const mr=()=>main.getBoundingClientRect();
+  const look=()=>{const m=mr(),t=performance.now();bs.forEach(b=>{const r=b.getBoundingClientRect(),cx=r.left+r.width/2-m.left,cy=r.top+r.height*.6-m.top,on=Math.hypot(cx-lx,cy-ly)<lr*.85+r.width*.15;b.classList.toggle('inl',on);if(on&&!b.seen){b.seen=t;b.classList.add('lit')}})};
+  const put=(x,y)=>{const m=mr();lx=x-m.left;ly=y-m.top;if(!raf)raf=requestAnimationFrame(()=>{raf=0;dk.style.setProperty('--lx',lx+'px');dk.style.setProperty('--ly',ly+'px')});look()};
+  let down=false;
+  const pd=e=>{if(done||!$('lampg'))return;downT=performance.now();down=true;put(e.clientX,e.clientY)};
+  const pm=e=>{if(done||!$('lampg'))return;if(down||e.pointerType==='mouse')put(e.clientX,e.clientY)};
+  const pu=()=>{down=false};
+  document.addEventListener('pointerdown',pd,true);document.addEventListener('pointermove',pm,{passive:true});document.addEventListener('pointerup',pu);document.addEventListener('pointercancel',pu);
+  window._lampOff=()=>{document.removeEventListener('pointerdown',pd,true);document.removeEventListener('pointermove',pm);document.removeEventListener('pointerup',pu);document.removeEventListener('pointercancel',pu)};
+  look();
+  bs.forEach(b=>b.onclick=e=>{if(done||b.classList.contains('wrong'))return;
+    if(!(b.seen&&b.seen<downT))return; // första trycket lyser bara upp filten, så man hinner se bokstaven
+    const B=seekBubs(o),i=+b.dataset.i,L=B[o.bi],l=B[i];
+    if(i!==o.bi){b.classList.add('up','wrong');statWrong(L,l,'ficklampa',!o.miss);o.miss=1;save();
+      speak(`${o.lt[i][0]?`Titta, ${o.lt[i][0]}!|${o.lt[i][0][0].toUpperCase()+o.lt[i][0].slice(1)} börjar på bokstaven ${nameOf(l)}.`:`Det där är bokstaven ${nameOf(l)}.`}|${kidName(o.k)} är inte här.|Hitta bokstaven ${nameOf(L)}.`);return}
+    done=true;statRight(L,!o.miss,'ficklampa');b.classList.add('up','right');dk.classList.add('off');heartsAt(e.clientX,e.clientY);stopWalk();
+    const how=SEEK&&SEEK.k===o.k?'par':'tap';SEEK=null;
+    setTimeout(()=>hideFound(o.k,how).then(()=>{if(window._lampOff)window._lampOff();room(k,false,true)}),700)});
 }
 function hideFound(k,how){
   const n=kidName(k),pn=parName(k);confetti();
@@ -2298,7 +2353,7 @@ function room(k,edit=false,quiet=false){
     main.innerHTML=`${roomSvg(k,w,h,edit===true)}
     ${mine.map(o=>`<div class="rstk" data-s="${o.s}" style="width:${ssz}px;left:${o.x*w}px;top:${o.y*h}px">${window.pic(o.s)}</div>`).join('')}
     <div class="rmeters">${meters(P)}${eggMeter(k)}</div>
-    ${edit?'':hides().filter(o=>o.where==='house'&&o.h===k).map(o=>{const B=seekBubs(o),bw=Math.min(w,h)*.17;return B.map((l,bi)=>`<button class="rbub" data-k="${o.k}" data-bi="${bi}" style="left:${[.36,.6,.84][bi]*w-bw/2}px;top:${h*(ROOM[k].f+[.02,-.12,.04][bi])-bw/2}px;width:${bw}px;height:${bw}px" aria-label="Bubbla ${esc(o.bs[bi])}">${bi===o.bi?`<span class="hpk">${apic(o.k,(petOf(o.k)||{}).hue||0)}</span>`:''}<b class="L">${esc(o.bs[bi])}</b></button>`).join('')}).join('')}
+    ${edit?'':hides().filter(o=>o.where==='house'&&o.h===k).map(o=>{const B=seekBubs(o),bw=Math.min(w,h)*.17;if(o.gm==='lamp')return lampHtml(o,k,w,h);return B.map((l,bi)=>`<button class="rbub" data-k="${o.k}" data-bi="${bi}" style="left:${[.36,.6,.84][bi]*w-bw/2}px;top:${h*(ROOM[k].f+[.02,-.12,.04][bi])-bw/2}px;width:${bw}px;height:${bw}px" aria-label="Bubbla ${esc(o.bs[bi])}">${bi===o.bi?`<span class="hpk">${apic(o.k,(petOf(o.k)||{}).hue||0)}</span>`:''}<b class="L">${esc(o.bs[bi])}</b></button>`).join('')}).join('')}
     <button class="walker" id="walker" style="width:${size}px;left:${w*.45}px;top:${h*(f+.12)-size}px" aria-label="${esc(nmF(k))}"><div class="wb">${apic(k,hueOf(k))}</div>${n?`<span class="wneed">${NEEDIC[n]()}</span>`:''}${(petOf(k)||{}).name?`<span class="sibn">${esc(petOf(k).name)}</span>`:''}</button>
     ${(()=>{const pa=P.gen>0&&parOf(k);if(!pa)return '';const pw=Math.min(w,h)*.38;return `<button class="rpar" id="rpar" style="width:${pw}px;left:${w*.01}px;top:${h*(f+.06)-pw}px" aria-label="${esc(pa.name)}"><div class="wb">${apic(k,pa.hue||0)}</div><span class="sibn">${esc(pa.name)}</span></button>`})()}
     ${homeSibs(k).map((a,i)=>{const sw=Math.min(w,h)*.19,xs=[.86,.2,.74,.56,.34,.08][i%6];return `<button class="walker sibw" data-n="${esc(a.name)}" data-h="${a.hue||0}" data-sg="${a.g||'f'}" style="width:${sw}px;left:${Math.min(w-sw-6,w*xs)}px;top:${h*(f+.08)-sw}px" aria-label="${esc(a.name)}"><div class="wb">${apic(k,a.hue||0)}</div><span class="sibn">${esc(a.name)}</span></button>`}).join('')}
@@ -2313,6 +2368,7 @@ function room(k,edit=false,quiet=false){
     if(hideOf(k)&&$('walker'))$('walker').style.display='none';
     if(nightR)main.querySelectorAll('.walker,.rpar').forEach(b=>b.onclick=()=>speak(`${b.getAttribute('aria-label')} sover.|God natt!`));
     if(!nightR&&!hideOf(k))$('walker').onclick=()=>{if(edit)return;stopWalk();menu(k)};
+    lampWire(k);
     main.querySelectorAll('.rbub').forEach(b=>b.onclick=e=>{const o=hideOf(b.dataset.k);if(!o||edit)return;const B=seekBubs(o),L=B[o.bi],l=B[+b.dataset.bi];
       if(+b.dataset.bi!==o.bi){b.classList.remove('nope');void b.offsetWidth;b.classList.add('nope');statWrong(L,l,'gombubbla',!o.miss);o.miss=1;speak(`Det där är bokstaven ${nameOf(l)}.|Hitta bokstaven ${nameOf(L)}.`);return}
       statRight(L,!o.miss,'gombubbla');b.classList.add('found');stopWalk();heartsAt(e.clientX,e.clientY);const how=SEEK&&SEEK.k===o.k?'par':'tap';SEEK=null;
@@ -2336,7 +2392,7 @@ function room(k,edit=false,quiet=false){
   const n=worst(P);
   if(quiet)return;
   if(edit==='stk'){speak(nSticks()?'Klistra klistermärken!|Tryck på ett klistermärke nere, och flytta det dit du vill.':'Du har inga klistermärken än.|Samla stjärnor så får du klistermärken.');return}
-  {const so=!edit&&hides().find(o=>o.where==='house'&&o.h===k);if(so){const ht=$('rhint');if(ht){seekBubs(so);ht.textContent=`Hitta bubblan med ${so.bs[so.bi]}!`;ht.onclick=()=>seekSay(so)}return seekSay(so)}}
+  {const so=!edit&&hides().find(o=>o.where==='house'&&o.h===k);if(so){const ht=$('rhint');if(ht){seekBubs(so);ht.textContent=so.gm==='lamp'?`Lys och hitta filten med ${so.bs[so.bi]}!`:`Hitta bubblan med ${so.bs[so.bi]}!`;ht.onclick=()=>seekSay(so)}return seekSay(so)}}
   // ungen i huset har gömt sig någon annanstans, eller det är natt: inget prat om mat och lek då
   if(!edit){const me=hideOf(k),nm_=(petOf(k)||{}).name||nm(k);
     if(me)return speak(`${nm_} är inte hemma.|${nm_} har gömt sig någonstans.|Hitta ${nm_} i skogen!`);
@@ -2433,7 +2489,7 @@ const GLIST=[
     ['bubbles','Såpbubblor','Spräck bubblor med bokstäver.','Knappen Leka.'],
     ['hide','Kurragömma','Hitta ungen bakom busken med rätt bokstav.','Knappen Leka.'],
     ['pat','Klappa','Klappa eller stryk djuret.','Knappen Klappa, och vid ägget.'],
-    ['','Nattleken','Ungarna gömmer sig bakom buskar och i andras hus. Dra mamman eller pappan till rätt buske eller hus. I huset trycker man på bubblan med rätt bokstav.','När djuren vaknar efter sovtimern (bara om sovtimern är på).']]],
+    ['','Nattleken','Ungarna gömmer sig bakom buskar och i andras hus. Dra mamman eller pappan till rätt buske eller hus. I huset blir det antingen bubblor (tryck på rätt bokstav) eller Ficklampan (mörkt rum: lys med fingret och hitta filten med rätt bokstav).','När djuren vaknar efter sovtimern (bara om sovtimern är på).']]],
   ['Övrigt',[
     ['g:book','Bokstavsboken','Alla bokstäver med ord och ljud.','Aa-knappen i skogen.']]]
 ];
@@ -2446,7 +2502,7 @@ function gamesMenu(){
   <li><b>Ägget:</b> Ägget ligger i boet inne i huset. Det behöver omsorg fem gånger för att kläckas. Varje omgång är två saker, och sen vilar ägget i två minuter (då visas en äggbubbla i skogen när det är redo igen). Av de två sakerna får högst en vara Klappa eller Sjunga; när man gjort en av dem blir de gråa. Bokstäver och Rita går alltid att välja.</li>
   <li><b>Djuren som växer:</b> Man väljer själv Klappa, Leka, Mata eller Bokstäver. Leka slumpar mellan bollen, såpbubblor och kurragömma, aldrig samma två gånger i rad, och ger en stjärna ungefär var tredje gång. Mata blir maten-uppgiften två gånger av tre och annars en bokstavsuppgift. Bokstäver blir Bygg ordet. Ett djur behöver åtta omsorger för att bli vuxet, och bokstavsuppgifter räknas dubbelt.</li>
   <li><b>Överraskningar i skogen:</b> En skattkista, fjäril eller liknande kan dyka upp tidigast tio minuter efter den förra. Man öppnar den med en bokstavsuppgift där bokstaven väljs på samma sätt som ovan.</li>
-  <li><b>Nattleken:</b> Är sovtimern på blir det natt när djuren vaknar, och ungarna gömmer sig bakom buskar och i andras hus. Man drar mamman eller pappan till rätt buske eller hus. Ungar som gömmer sig i ett hus kikar ut ungefär var 25:e sekund. Tiden står still tills alla är hittade.</li>
+  <li><b>Nattleken:</b> Är sovtimern på blir det natt när djuren vaknar, och ungarna gömmer sig bakom buskar och i andras hus. Man drar mamman eller pappan till rätt buske eller hus. Ungar som gömmer sig i ett hus kikar ut ungefär var 25:e sekund. Inne i huset blir det slumpvis bubblor eller Ficklampan: rummet är mörkt, man lyser med fingret och hittar filten med rätt bokstav (första trycket på en mörk filt lyser bara upp den). Under de andra filtarna ligger något som börjar på filtens bokstav. Tiden står still tills alla är hittade.</li>
   <li><b>Stjärnor:</b> Man får en stjärna när man svarar rätt på första försöket, och ibland när man leker.</li>
   <li><b>Regnbågen:</b> Regnbågsfärgen till ett hus räcker en eller två dagar (slumpas vid köpet). Sen tar magin slut, huset får sin vanliga färg igen och regnbågen kan köpas på nytt för stjärnor. Medan magin är aktiv är chansen att en unge i just det huset blir regnbågsfärgad lika stor som för de andra färgerna (1 på 7, annars 1 på 12).</li>
   </ul>
