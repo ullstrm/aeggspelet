@@ -506,7 +506,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-20_12:24"></script>
+<script src="pics.js?v=2026-12-20_12:29"></script>
 <script>
 {
 // ---------- data ----------
@@ -535,7 +535,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-20 12:24';
+const VERSION = '2026-12-20 12:29';
 const START = {};
 
 // ---------- state ----------
@@ -2130,15 +2130,18 @@ const dgOk=(r,d)=>{const e=r.find(x=>x.d===d);return !!e&&e.score<=r[0].score*1.
 function writeNum(box,ans,opt={}){return new Promise(res=>{
   if(!box||!document.body.contains(box))return res(false);
   if(!box||!document.body.contains(box))return res(false);
-  const A=opt.free?'?':String(ans),nd=A.length,r=box.getBoundingClientRect(),ht=Math.round(Math.min(r.height-90,300,(r.width*.9)/(nd*.78+.1))),wd=Math.round(ht*.72);let fails=opt.mall?3:0;
+  const A=opt.free?'?':String(ans),nd=A.length,r=box.getBoundingClientRect(),ht=Math.round(Math.min(r.height-90,300,(r.width*.9)/(nd*.78+.1))),wd=Math.round(ht*.8);let fails=opt.mall?3:0;
   box.insertAdjacentHTML('beforeend',`<div class="wnum"><div class="wnrow">${A.split('').map((_,i)=>`<div class="trace"><canvas class="wnC" id="wnC${i}" width="${wd*2}" height="${ht*2}" style="width:${wd}px;height:${ht}px"></canvas></div>`).join('')}</div><button class="btn alt" id="wnClr">Sudda</button></div>`);
-  const W=wd*2,H=ht*2,font=`700 ${H*.8}px Andika, sans-serif`;let chkT=0,busy=false,done=false;
+  const W=wd*2,H=ht*2;
+  // mallens siffra: storleken räknas så att själva siffran blir 80 % av rutans höjd och hamnar mitt i (inte typsnittets rad, som lämnar luft ovanför)
+  const GL={};const glyph=ch=>{if(GL[ch])return GL[ch];const q=document.createElement('canvas').getContext('2d');q.font='700 100px Andika, sans-serif';const m=q.measureText(ch),a=m.actualBoundingBoxAscent||72,d=m.actualBoundingBoxDescent||0,fs=H*.8*100/(a+d);return GL[ch]={font:`700 ${fs.toFixed(1)}px Andika, sans-serif`,y:H/2+(a-d)/2*fs/100}};
+  const fillG=(g,ch,fn)=>{const G=glyph(ch);g.font=G.font;g.textAlign='center';g.textBaseline='alphabetic';g[fn](ch,W/2,G.y)};let chkT=0,busy=false,done=false;
   const B=A.split('').map((ch,i)=>{const c=$('wnC'+i);return {ch,d:+ch,c,g:c.getContext('2d'),st:[],cur:null,tp:null}});
   const mall=()=>fails>=3;
-  const tplPx=ch=>{const o=document.createElement('canvas');o.width=W;o.height=H;const q=o.getContext('2d');q.font=font;q.textAlign='center';q.textBaseline='middle';q.fillText(ch,W/2,H*.54);
+  const tplPx=ch=>{const o=document.createElement('canvas');o.width=W;o.height=H;const q=o.getContext('2d');fillG(q,ch,'fillText');
     const d=q.getImageData(0,0,W,H).data,sp=Math.max(4,Math.round(H/40)),t=[];for(let y=0;y<H;y+=sp)for(let x=0;x<W;x+=sp)if(d[(y*W+x)*4+3]>128)t.push([x,y]);
-    q.lineWidth=H*.16;q.lineJoin='round';q.strokeText(ch,W/2,H*.54);return {t,m:q.getImageData(0,0,W,H).data}};
-  const paint=b=>{const g=b.g;g.clearRect(0,0,W,H);if(mall()){g.fillStyle='#e7e2ff';g.font=font;g.textAlign='center';g.textBaseline='middle';g.fillText(b.ch,W/2,H*.54);g.setLineDash([H*.03,H*.03]);g.lineWidth=H*.012;g.strokeStyle='#b7a6f5';g.strokeText(b.ch,W/2,H*.54);g.setLineDash([])}
+    q.lineWidth=H*.16;q.lineJoin='round';fillG(q,ch,'strokeText');return {t,m:q.getImageData(0,0,W,H).data}};
+  const paint=b=>{const g=b.g;g.clearRect(0,0,W,H);if(mall()){g.fillStyle='#e7e2ff';fillG(g,b.ch,'fillText');g.setLineDash([H*.03,H*.03]);g.lineWidth=H*.012;g.strokeStyle='#b7a6f5';fillG(g,b.ch,'strokeText');g.setLineDash([])}
     g.lineCap=g.lineJoin='round';g.strokeStyle='#ff5fa2';g.lineWidth=H*.07;b.st.forEach(s=>{g.beginPath();s.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));if(s.length===1)g.lineTo(s[0][0]+.1,s[0][1]);g.stroke()})};
   const clear=()=>B.forEach(b=>{b.st=[];paint(b)});clear();
   const wrong=async msg=>{busy=true;fails++;await speak(msg);clear();if(fails===3)await speak(`Här kommer en hjälp.|Rita på ${nd>1?'siffrorna':'siffran'}.`);busy=false};
