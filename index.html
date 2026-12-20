@@ -412,7 +412,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-20_08:24"></script>
+<script src="pics.js?v=2026-12-20_08:25"></script>
 <script>
 {
 // ---------- data ----------
@@ -441,7 +441,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-20 08:24';
+const VERSION = '2026-12-20 08:25';
 const START = {};
 
 // ---------- state ----------
@@ -779,6 +779,7 @@ const CHANGELOG=[
     'Sjön i skogen har flyttat till höger, så att ingen gång går över den. Ungarna får också stå längre ut till höger nu när Aa-knappen sitter till vänster.',
     'Under kugghjulet finns knappen Leta efter ny version. Den frågar GitHub direkt, utan cache, och erbjuder omstart om det finns en nyare version.',
     'De gamla minispelen är borttagna: Mata monstret, Första ljudet, den långa Bygg ordet och den gamla skärmen Välj ditt djur. Inget av dem gick att nå i spelet längre (bara de två första gick att testa under kugghjulet). Bokstavsboken (Aa) finns kvar.',
+    'Medan regnbågens magi är aktiv i ett hus är chansen att få en regnbågsunge där lika stor som för de andra färgerna (1 på 7 i stället för 1 på 12). Det gäller bara det huset.',
     'Regnbågens magi räcker en eller två dagar, sen försvinner regnbågen och kan köpas igen för stjärnor. Regnbågar som redan var köpta fick upp till 12 timmar kvar. Inne i huset skimrar regnbågen och det glittrar runt den.',
     'När man pyntar blir djuren genomskinliga och går att trycka igenom, precis som när man flyttar klistermärken.',
     'Namnbubblor för tvillingar och trillingar: överst syns alla ungarna, vilken som är på tur och vilka namn som redan kommit fram, så man ser att det kommer fler.',
@@ -1203,8 +1204,10 @@ function rbInner(k){const P=window.PICS[k],id='rb'+KINDS.findIndex(K=>K.k===k),c
   return `<defs><linearGradient id="${id}g" gradientUnits="userSpaceOnUse" x1="15" y1="15" x2="85" y2="85">${RBC.map((c,i)=>`<stop offset="${i/(RBC.length-1)}" stop-color="${c}"/>`).join('')}</linearGradient>
   <mask id="${id}k">${mk}</mask></defs>${P}<g mask="url(#${id}k)">${gr}<rect width="100" height="100" fill="url(#${id}g)" style="mix-blend-mode:multiply"/></g>`}
 function allHues(){const h=S.album.map(a=>a.hue||0);Object.values(petAll().pets).forEach(p=>{if(p.stage==='grow'&&p.name){h.push(p.hue||0);if(p.tw)h.push(p.tw.hue||0);if(p.tw2)h.push(p.tw2.hue||0)}});return h}
-function pickHue(not){const H=allHues();if(H.length>=10&&!H.includes(RB))return RB;
-  return Math.random()<1/12?RB:rnd(HUES.filter(h=>h!==not))}
+// k: huset där ägget kläcks. Har just det huset regnbågens magi är regnbåge lika vanligt som de andra färgerna.
+function pickHue(not,k){const H=allHues();if(H.length>=10&&!H.includes(RB))return RB;
+  const opts=HUES.filter(h=>h!==not),rb=k&&owned(k).includes('regnbage')?1/(opts.length+1):1/12;
+  return Math.random()<rb?RB:rnd(opts)}
 function ainner(k,h){
   if(h===RB&&window.PICS[k])return rbInner(k);
   if(!h||!window.PICS[k])return window.PICS[k]||'';
@@ -1896,12 +1899,12 @@ function eggSing(k,done){
 async function hatchAt(k){
   main.classList.remove('full');clearInterval(window._eggT);
   const P=petState();
-  P.hue=pickHue(P.hue||0);Object.assign(P,newName());statEv('h',k,P.hue);
+  rbTick();P.hue=pickHue(P.hue||0,k);Object.assign(P,newName());statEv('h',k,P.hue);
   // ibland kommer det två ungar ur ägget (tvillingar, P.tw) eller tre (trillingar, P.tw och P.tw2).
   // Trillingar: ungefär 1 på 10, men har man 10 djur eller fler och aldrig fått trillingar kommer de direkt.
   delete P.tw;delete P.tw2;
   const trip=(allHues().length>=10&&!S.trip)||Math.random()<.1,twin=!trip&&Math.random()<.3;
-  const sib=()=>{let t,g=0;do{t=newName()}while((t.name===P.name||(P.tw&&t.name===P.tw.name))&&g++<20);return {...t,hue:P.hue===RB?rnd(HUES):pickHue(P.hue)}};
+  const sib=()=>{let t,g=0;do{t=newName()}while((t.name===P.name||(P.tw&&t.name===P.tw.name))&&g++<20);return {...t,hue:P.hue===RB?rnd(HUES):pickHue(P.hue,k)}};
   if(trip||twin)P.tw=sib();if(trip){P.tw2=sib();S.trip=1}
   P.stage='grow';P.p=0;P.need={mat:90,lek:90,kel:90};P.t=vnow();P.tt=null;save();confetti();
   main.innerHTML=`<div style="display:flex;gap:10px;justify-content:center"><div class="pic" style="width:clamp(110px,28vw,200px)"><div class="happyhop" style="transform:scale(.6)">${apic(k,P.hue)}</div></div>${[P.tw,P.tw2].filter(Boolean).map(t=>`<div class="pic" style="width:clamp(110px,28vw,200px)"><div class="happyhop" style="transform:scale(.6)">${apic(k,t.hue)}</div></div>`).join('')}</div>
@@ -2444,7 +2447,7 @@ function gamesMenu(){
   <li><b>Överraskningar i skogen:</b> En skattkista, fjäril eller liknande kan dyka upp tidigast tio minuter efter den förra. Man öppnar den med en bokstavsuppgift där bokstaven väljs på samma sätt som ovan.</li>
   <li><b>Nattleken:</b> Är sovtimern på blir det natt när djuren vaknar, och ungarna gömmer sig bakom buskar och i andras hus. Man drar mamman eller pappan till rätt buske eller hus. Ungar som gömmer sig i ett hus kikar ut ungefär var 25:e sekund. Tiden står still tills alla är hittade.</li>
   <li><b>Stjärnor:</b> Man får en stjärna när man svarar rätt på första försöket, och ibland när man leker.</li>
-  <li><b>Regnbågen:</b> Regnbågsfärgen till ett hus räcker en eller två dagar (slumpas vid köpet). Sen tar magin slut, huset får sin vanliga färg igen och regnbågen kan köpas på nytt för stjärnor.</li>
+  <li><b>Regnbågen:</b> Regnbågsfärgen till ett hus räcker en eller två dagar (slumpas vid köpet). Sen tar magin slut, huset får sin vanliga färg igen och regnbågen kan köpas på nytt för stjärnor. Medan magin är aktiv är chansen att en unge i just det huset blir regnbågsfärgad lika stor som för de andra färgerna (1 på 7, annars 1 på 12).</li>
   </ul>
   <h3>Testa</h3>
   <p class="note">Testa ett spel här. Djurens mätare och växande påverkas inte när man testar.</p>
