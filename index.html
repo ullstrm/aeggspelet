@@ -520,7 +520,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-20_16:43"></script>
+<script src="pics.js?v=2026-12-20_16:46"></script>
 <script>
 {
 // ---------- data ----------
@@ -549,7 +549,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-20 16:43';
+const VERSION = '2026-12-20 16:46';
 const START = {};
 
 // ---------- state ----------
@@ -3183,6 +3183,8 @@ function adult(){
   <p class="note">Tryck för att välja bort en bokstav. Överstrukna bokstäver frågas inte efter i spelet, men de syns fortfarande i Bokstavsboken och behåller sina stjärnor. Minst tre bokstäver behöver vara påslagna. Färgerna ovanför och stjärnorna i Bokstavsboken visar samma sak: hur säkert barnet kan bokstaven.</p>
   <div class="grid" id="offG">${ABC.map(l=>`<button class="L ${isOn(l)?'':'off'}" data-l="${l}">${l.toUpperCase()}${l}</button>`).join('')}</div>
   <div class="seg"><button id="allOn">Välj alla</button><button id="vowOff">Bara konsonanter</button><button id="consOff">Bara vokaler</button></div>
+  <h3>Visa bokstäver som</h3>
+  <div class="seg" id="kase">${[['both','Båda'],['upper','VERSALER'],['lower','gemener']].map(([k,t])=>`<button data-k="${k}" class="${S.kase===k?'on':''}">${t}</button>`).join('')}</div>
   <h3>Matte på lekplatsen</h3>
   <p class="note">Det högsta talet i räknelekarna på lekplatsen (plus, minus, räkna och siffror i ordning). Lekarna börjar på 5 och går upp mot det här talet när barnet svarar rätt direkt, och ner igen vid fel.</p>
   <div class="seg" id="mmxS">${[5,10,15,20,25,30,35].map(m=>`<button data-m="${m}" class="${(S.mmx||10)===m?'on':''}">${m}</button>`).join('')}</div>
@@ -3201,8 +3203,6 @@ function adult(){
   <h3>Spel och utmaningar</h3>
   <p class="note">Alla lekar och bokstavsuppgifter, när de dyker upp, och en knapp för att testa dem.</p>
   <div><button class="btn alt" id="gmB">Visa alla spel</button></div>
-  <h3>Visa bokstäver som</h3>
-  <div class="seg" id="kase">${[['both','Båda'],['upper','VERSALER'],['lower','gemener']].map(([k,t])=>`<button data-k="${k}" class="${S.kase===k?'on':''}">${t}</button>`).join('')}</div>
   <h3>Talhastighet</h3>
   <label><span>Långsam</span><input type="range" id="rate" min="0.5" max="1.2" step="0.05" value="${S.rate}"><span>Snabb</span></label>
   <p class="note">${voiceTxt}</p>
