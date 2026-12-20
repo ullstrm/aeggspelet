@@ -520,7 +520,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-20_16:56"></script>
+<script src="pics.js?v=2026-12-20_16:57"></script>
 <script>
 {
 // ---------- data ----------
@@ -549,7 +549,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-20 16:56';
+const VERSION = '2026-12-20 16:57';
 const START = {};
 
 // ---------- state ----------
@@ -2747,7 +2747,7 @@ function petPat(k){
 let lastPlay='';
 function petPlay(k){const g=rnd(['ball','bubbles','hide'].filter(x=>x!==lastPlay));lastPlay=g;statEv('p',g,k);({ball:petBall,bubbles:petBubbles,hide:petHide})[g](k)}
 // kryss uppe till vänster i alla rutor (gör samma sak som knappen längst ner)
-const XIDS=['gmBack','closeOv','logBack','stBack','wNo','upLater','sheetX'];
+const XIDS=['gmBack','closeOv','logBack','stBack','wnBack','wNo','upLater','sheetX'];
 function addX(box){if(!box||box.querySelector(':scope>.ovx'))return;const c=XIDS.map(i=>box.querySelector('#'+i)).find(Boolean);if(!c)return;
   const x=document.createElement('button');x.className='ovx';x.textContent='×';x.setAttribute('aria-label','Stäng');x.onclick=e=>{e.stopPropagation();c.click()};box.prepend(x)}
 new MutationObserver(()=>{addX($('ovCard'));document.querySelectorAll('.sheetc').forEach(addX)}).observe(document.body,{childList:true,subtree:true});
