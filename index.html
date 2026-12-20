@@ -404,7 +404,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-20_08:04"></script>
+<script src="pics.js?v=2026-12-20_08:06"></script>
 <script>
 {
 // ---------- data ----------
@@ -433,7 +433,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-20 08:04';
+const VERSION = '2026-12-20 08:06';
 const START = {};
 
 // ---------- state ----------
@@ -606,7 +606,7 @@ async function speak(text,opt={}){
   const id=++speakId;musDuck(1);
   try{if(NAT)NAT.postMessage({cmd:'stop'});else synth.cancel()}catch(e){}
   // ord som rösten läser konstigt: ett bindestreck hjälper den att dela ordet rätt (bara uppläsningen, inte texten på skärmen)
-  text=text.replace(/(r)ådjur/gi,'$1å-djur').replace(/(b)anan/gi,'$1anaan').replace(/(e)nhörning/gi,(m,e)=>(e==='E'?'È':'è')+'n-hörning');
+  text=text.replace(/(r)ådjur/gi,'$1å-djur').replace(/(b)anan(?![a-zåäöé])/gi,'$1anaan').replace(/(e)nhörning/gi,(m,e)=>(e==='E'?'È':'è')+'n-hörning');
   const parts0=text.split('|').map(t=>t.trim()).filter(Boolean),parts=[];
   // slutar en mening på "bokstaven r" säger vi bokstaven en gång till för sig själv: "Bokstaven r. r."
   parts0.forEach((t,i)=>{parts.push(t);const m=t.match(/bokstaven ([a-zåäö])[.!?]?$/i);if(m&&(parts0[i+1]||'').replace(/[.!?]/g,'').toLowerCase()!==m[1].toLowerCase())parts.push(m[1].toLowerCase()+'.')});
