@@ -336,7 +336,8 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 .rstk>div,.rstk svg{width:100%;height:auto;display:block}
 .stkm .rhint{display:none}
 /* när man flyttar klistermärken tonas djuren ut och går att trycka igenom */
-.stkm .walker,.stkm .rpar,.stkm .rbub{opacity:.25;pointer-events:none;transition:opacity .3s}
+.stkm .walker,.stkm .rpar,.stkm .rbub,.pynm .walker,.pynm .rpar,.pynm .rbub{opacity:.25;pointer-events:none;transition:opacity .3s}
+.pynm .rstk{opacity:.5;pointer-events:none}
 .stkm .rstk{z-index:3}
 .stkm .rstk{pointer-events:auto;touch-action:none;cursor:grab;outline:3px dashed #ffffffcc;outline-offset:2px;border-radius:12px}
 .stkm .rstk.drag{outline-color:#ffb703;z-index:4}
@@ -409,7 +410,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-20_08:15"></script>
+<script src="pics.js?v=2026-12-20_08:16"></script>
 <script>
 {
 // ---------- data ----------
@@ -438,7 +439,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-20 08:15';
+const VERSION = '2026-12-20 08:16';
 const START = {};
 
 // ---------- state ----------
@@ -776,6 +777,7 @@ const CHANGELOG=[
     'Sjön i skogen har flyttat till höger, så att ingen gång går över den. Ungarna får också stå längre ut till höger nu när Aa-knappen sitter till vänster.',
     'Under kugghjulet finns knappen Leta efter ny version. Den frågar GitHub direkt, utan cache, och erbjuder omstart om det finns en nyare version.',
     'De gamla minispelen är borttagna: Mata monstret, Första ljudet, den långa Bygg ordet och den gamla skärmen Välj ditt djur. Inget av dem gick att nå i spelet längre (bara de två första gick att testa under kugghjulet). Bokstavsboken (Aa) finns kvar.',
+    'När man pyntar blir djuren genomskinliga och går att trycka igenom, precis som när man flyttar klistermärken.',
     'Namnbubblor för tvillingar och trillingar: överst syns alla ungarna, vilken som är på tur och vilka namn som redan kommit fram, så man ser att det kommer fler.',
     'Banan läses upp som "banaan" för att det ska låta rätt.',
     'Djuren är skarpa överallt på iPad: färgerna räknas nu ut direkt i stället för med SVG-filter, som Safari ritade i låg upplösning (pixligt). Det gör också skogen lättare att rita.',
@@ -1633,7 +1635,7 @@ function hideWire(draw){
 }
 let bedSeen=0,SEEK=null;
 setTimeout(()=>{if(!DEMO)return;const b=document.createElement('button');b.className='demob';b.textContent='Testläge, inget sparas. Tryck för att avsluta.';b.onclick=()=>{location.hash='';location.reload()};document.body.appendChild(b)},0);
-function world(){TRY=null;ACT=null;
+function world(){main.classList.remove('stkm','pynm');TRY=null;ACT=null;
   if(newV&&askedV!==newV)setTimeout(checkVersion,800);
   bedStart();
   const bed=bedOn(),nNew=bed?(nightMode='night',false):nightRoll(),hid=bed?null:hideRoll();
@@ -1673,7 +1675,7 @@ const rndNew=a=>{let x;do{x=rnd(a)}while(a.length>1&&x===lastSay);lastSay=x;retu
 const FOREST_SAY=['Välkommen till skogen!|Tryck på ett hem.','Hej igen!|Vem vill du hälsa på?','Vad fint det är i skogen idag.','Vilket djur vill du hälsa på?','Djuren har saknat dig!','Lyssna, fåglarna sjunger.|Vem vill du träffa?','Hej hej!|Tryck på ett hem.','Vad vill du göra nu?','Titta så många fina hem!'];
 
 // --- besök hemma hos ett djur
-function visit(k){
+function visit(k){main.classList.remove('stkm','pynm');
   const A=petAll();A.cur=k;save();
   const P=petState();
   $('title').textContent=petTitle(k);
@@ -1686,7 +1688,7 @@ function huntAt(k){
   // när ägget är hittat går vi tillbaka till hemmet
 }
 // ägget ligger i boet inne i huset, med mamman eller pappan och syskonen. Trycker man på ägget får man ta hand om det.
-function eggRoom(k){
+function eggRoom(k){main.classList.remove('stkm','pynm');
   const P=petState();if(P.stage!=='egg')return visit(k);if(P.p>=HATCH)return hatchAt(k);
   document.body.classList.add('forest');main.classList.add('full');$('title').textContent='';stopWalk();
   const r=main.getBoundingClientRect(),w=Math.max(300,r.width),h=Math.max(300,r.height),f=ROOM[k].f,wait=eggWait(P)>4000?eggWait(P):0,pa=P.gen>0&&parOf(k);
@@ -2276,7 +2278,7 @@ function room(k,edit=false,quiet=false){
     const size=Math.min(w,h)*(.22+.14*Math.min(1,P.p/GROWW));
     const n=worst(P);
     const stk=edit==='stk',ssz=Math.min(w,h)*.13,mine=roomStk(k);
-    main.classList.toggle('stkm',stk);
+    main.classList.toggle('stkm',stk);main.classList.toggle('pynm',edit===true);
     main.innerHTML=`${roomSvg(k,w,h,edit===true)}
     ${mine.map(o=>`<div class="rstk" data-s="${o.s}" style="width:${ssz}px;left:${o.x*w}px;top:${o.y*h}px">${window.pic(o.s)}</div>`).join('')}
     <div class="rmeters">${meters(P)}${eggMeter(k)}</div>
