@@ -529,7 +529,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-20_19:20"></script>
+<script src="pics.js?v=2026-12-20_19:22"></script>
 <script>
 {
 // ---------- data ----------
@@ -558,7 +558,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-20 19:20';
+const VERSION = '2026-12-20 19:22';
 const START = {};
 
 // ---------- state ----------
@@ -911,6 +911,7 @@ function restoreAsk(i,label){
 // ---------- vad är nytt ----------
 const CHANGELOG=[
   ['20 december',[
+    'Familjealbumet: ett djur som fått ungar i Grannbyn står som mamma eller pappa, även när ungen liknar den andra föräldern.',
     'Familjealbumet: de som bor i Grannbyn har ett litet hus under namnet, med partnern bredvid.',
     'Familjealbumet: ungen som växer hamnade ibland under fel förälder (till exempel under en moster). Nu hänger den under sin riktiga mamma eller pappa. Inget sparat ändras.',
     'Grannbyn: knappen till familjeträdet ligger längst ner till vänster så att den inte skymmer husen.',
@@ -1284,7 +1285,7 @@ function album(){
     all.forEach((a,i)=>{a.pi=-1;for(let j=i-1;j>=0;j--)if(!all[j].cur&&all[j].name===a.pp&&all[j]!==a){a.pi=j;break}});
     const node=i=>{const a=all[i],kids=all.map((x,j)=>x.pi===i?j:-1).filter(j=>j>=0),mo=a.pi>=0?all[a.pi]:{};
       const kd=kids.map(j=>all[j].name);
-      return `<li><button class="albc" data-n="${esc(a.name)}" data-g="${a.g}" data-c="${a.cur||0}" data-kid="${esc(kd.join(' och '))}" data-mom="${esc(mo.name||'')}" data-mg="${mo.g||''}"><span class="pic">${apic(a.k,a.hue)}</span><b>${esc(a.name)}</b><i>${a.cur?'växer':a.by?'bor i byn':kd.length?parent(a.g):a.tw?'tvilling':'vuxen'}<small>Generation ${a.gn}</small></i>${(()=>{if(a.by)return `<em class="albp">${BYI}${esc(a.par)} &amp; ${esc(a.p2||'')}</em>`;if(a.cur||!BYIN.has(a.k+'|'+a.name))return '';const q=byFind(PM[a.k+'|'+a.name]);return q?`<em class="albp">${BYI}♥ <span class="pic">${apic(q.k,q.hue||0)}</span>${esc(q.name)}</em>`:`<em class="albp">${BYI}Grannbyn</em>`})()}</button>${kids.length?`<ul>${kids.map(node).join('')}</ul>`:''}</li>`};
+      return `<li><button class="albc" data-n="${esc(a.name)}" data-g="${a.g}" data-c="${a.cur||0}" data-kid="${esc(kd.join(' och '))}" data-mom="${esc(mo.name||'')}" data-mg="${mo.g||''}"><span class="pic">${apic(a.k,a.hue)}</span><b>${esc(a.name)}</b><i>${a.cur?'växer':a.by?'bor i byn':(kd.length||byKids(a).length)?parent(a.g):a.tw?'tvilling':'vuxen'}<small>Generation ${a.gn}</small></i>${(()=>{if(a.by)return `<em class="albp">${BYI}${esc(a.par)} &amp; ${esc(a.p2||'')}</em>`;if(a.cur||!BYIN.has(a.k+'|'+a.name))return '';const q=byFind(PM[a.k+'|'+a.name]);return q?`<em class="albp">${BYI}♥ <span class="pic">${apic(q.k,q.hue||0)}</span>${esc(q.name)}</em>`:`<em class="albp">${BYI}Grannbyn</em>`})()}</button>${kids.length?`<ul>${kids.map(node).join('')}</ul>`:''}</li>`};
     const roots=all.map((a,i)=>a.pi<0?i:-1).filter(i=>i>=0);
     return `<h3>${esc(Nm(K.k))} <span class="note">(${ng} ${ng===1?'generation':'generationer'})</span></h3><div class="ftree"><ul>${roots.map(node).join('')}</ul></div>`}).join('');
   // helskärm, så att stora släktträd får plats (scrolla åt sidan och nedåt)
