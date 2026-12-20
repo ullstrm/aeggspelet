@@ -409,7 +409,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-20_08:13"></script>
+<script src="pics.js?v=2026-12-20_08:15"></script>
 <script>
 {
 // ---------- data ----------
@@ -438,7 +438,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-20 08:13';
+const VERSION = '2026-12-20 08:15';
 const START = {};
 
 // ---------- state ----------
@@ -1932,7 +1932,7 @@ function nameBubbles(k,c,all=[c],idx=0){return new Promise(res=>{
   const bs=[...main.querySelectorAll('.nbub')];let at=0,busy=false;
   const mark=()=>bs.forEach((b,i)=>b.classList.toggle('next',i===at));mark();
   // namnet sägs inte förrän alla bubblor är spräckta
-  const ask=f=>speak(`${f&&many?(idx?`Nu nästa unge!|`:`Det är ${TW}!|Vi tar en unge i taget.|`):''}Vad heter ${c.g?pron(c.g):'ungen'}?|Spräck bubblorna en i taget, så får du se!`);
+  const ask=f=>speak(`${f&&many&&!idx?`Det är ${TW}!|Vi tar en unge i taget.|`:''}Vad heter ${c.g?pron(c.g):'ungen'}?|Spräck bubblorna en i taget, så får du se!`);
   main.querySelector('#sayBtn').onclick=()=>ask();ask(1);
   bs.forEach((b,i)=>b.onpointerdown=async e=>{e.preventDefault();if(busy)return;
     if(i!==at){const nb=bs[at];nb.classList.remove('nope2');void nb.offsetWidth;nb.classList.add('nope2');tock();return}
@@ -1943,7 +1943,7 @@ function nameBubbles(k,c,all=[c],idx=0){return new Promise(res=>{
     main.querySelector('.nbrow').classList.add('all');const Pr=c.g?(c.g==='m'?'Han':'Hon'):'Ungen';$('btext').innerHTML=`${Pr} heter <b>${esc(c.name)}</b>!`;
     main.querySelector('#sayBtn').onclick=()=>speak(c.name);
     const cur=main.querySelector('.nbs.cur b');if(cur)cur.textContent=c.name;
-    await speak(`${Pr} heter ${c.name}!|${nameFacts(k,c)}${left?`|Vänta, det finns ${left===1?'en unge till':left+' ungar till'}!`:''}`);setTimeout(res,left?300:600);
+    await speak(`${Pr} heter ${c.name}!|${nameFacts(k,c)}`);setTimeout(res,left?300:600);
   });
 })}
 // gnugga/klappa: dra eller tryck på saken, hjärtan dyker upp
