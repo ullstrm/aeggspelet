@@ -520,7 +520,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-20_16:13"></script>
+<script src="pics.js?v=2026-12-20_16:19"></script>
 <script>
 {
 // ---------- data ----------
@@ -549,7 +549,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-20 16:13';
+const VERSION = '2026-12-20 16:19';
 const START = {};
 
 // ---------- state ----------
@@ -888,13 +888,14 @@ function restoreAsk(i,label){
 // ---------- vad är nytt ----------
 const CHANGELOG=[
   ['20 december',[
-    'Siffrorna läses säkrare: spelet räknar slutna öglor (8 har två, 0, 6 och 9 en, 3 och 5 ingen) och tittar på mitten och botten, så att till exempel 3 och 8 inte blandas ihop. Tre stödpunkter i rutan visar hur stor siffran ska vara.',
+    'Inställningarna: sovtimern ligger först, sedan bokstäverna att öva på. Bokstavsfärgerna (vad som sitter) ligger nu bredvid knappen Statistik.',
+    'Siffrorna läses säkrare: spelet räknar slutna öglor (8 har två, 0, 6 och 9 en, 3 och 5 ingen) och tittar på mitten och botten, så att till exempel 3 och 8 inte blandas ihop. Går det inte att läsa siffran syns tre korta stödstreck (uppe, mitten, nere), och efter tre försök kommer mallen. I Gungan blir mallen en slumpad siffra.',
     'Mallen för siffran 1 ser ut som de andra mallarna (fylld med streckad kant), fortfarande utan fot.',
     'Rösten säger "en gång", "en boll" och "en rosa" i stället för "ett" när det är en sak.',
     'Dra en unge från huset till lekplatsen, så leker den där (alla barn i huset går att dra dit, även storasyskon, och tvillingar kan gå var för sig). På lekplatsen är de lika stora som i huset. Är lekplatsen full går den som kom dit sist hem. Ett vanligt tryck på ungen öppnar huset som förut.',
     'Nattleken: när man hittar en unge bakom en buske kikar den upp ur busken en stund.',
     'Hoppborgen står still när talet blir tvåsiffrigt, och spelet pratar inte medan ungen hoppar.',
-    'Ficklampan säger bokstaven direkt: "Hunden Harry gömmer sig under bokstaven b. Kan du hitta honom?"',
+    'Ficklampan börjar direkt med bokstaven: "Ekorren Hugo gömmer sig under bokstaven f. Kan du hitta honom?"',
     'Rita bokstaven: ritytan är mindre och lite högre än bred, bokstaven står mitt i rutan (även versaler) och är lika stor oavsett bokstav. Börja om sitter bredvid rutan, så att allt får plats.',
     'På iPhone visas spelet som på en iPad, bara mindre (för att kunna testa på telefonen). Knapparna uppe till höger sitter lite längre in, bort från hörnet där telefonen öppnar Kontrollcenter. iPaden påverkas inte.',
     'Medan bubbelmaskinen går kan man inte bläddra till andra sidor på lekplatsen, bara gå tillbaka. Går man in igen hamnar man vid maskinen.',
@@ -1767,7 +1768,8 @@ const bushG=(x,y,s)=>`<g transform="translate(${x-s*.42} ${y-s*.5}) scale(${s*.0
 function seekBubs(o){if(!o.bl){const bl=[];for(let g=0;bl.length<3&&g<60;g++){const l=pickLetter();if(!bl.some(x=>x.toLowerCase()===l.toLowerCase()))bl.push(l)}o.bl=bl;o.bs=bl.map(show);o.bi=Math.floor(Math.random()*3);save()}if(!o.bs)o.bs=o.bl.map(show);
   if(!o.gm){o.gm=window._seekGm||(Math.random()<.5?'lamp':'bub');save()}return o.bl}
 function seekSay(o){const n=kidName(o.k),L=seekBubs(o)[o.bi],pre=SEEK&&SEEK.k===o.k?`${parName(o.k)[0].toUpperCase()+parName(o.k).slice(1)} letar efter ${n}.|`:'';
-  if(o.gm==='lamp')return speak(`${pre}Det är mörkt i huset!|${n} gömmer sig under bokstaven ${nameOf(L)}.|Kan du hitta ${pron((petOf(o.k)||{}).g)==='han'?'honom':'henne'}?|Lys med ficklampan.`);
+  // direkt med bokstaven, annars hinner hon börja leta innan hon hört den
+  if(o.gm==='lamp'){const nn=nm(o.k)+' '+n;return speak(`${nn[0].toUpperCase()+nn.slice(1)} gömmer sig under bokstaven ${nameOf(L)}.|Kan du hitta ${pron((petOf(o.k)||{}).g)==='han'?'honom':'henne'}?|Lys med ficklampan.`)}
   return speak(`${pre}${n} gömmer sig bakom en bubbla.|Tryck på bubblan med bokstaven ${nameOf(L)}.`)}
 function hideHint(o){const n=kidName(o.k);if(o.where==='house')return speak(`${n} gömmer sig i ${nm(o.h)}s hus.|${parName(o.k)?`Dra ${parName(o.k)} dit, så får ni leta inne i huset!`:'Gå in och leta!'}`);
   const l=(S.night&&S.night.bl||[])[o.i];return speak(l?`${n} gömmer sig bakom bokstaven ${nameOf(l)}.|Dra ${parName(o.k)||'mamman eller pappan'} till bokstaven ${nameOf(l)}.`:`Var kan ${n} vara?`)}
@@ -2247,7 +2249,7 @@ function writeNum(box,ans,opt={}){return new Promise(res=>{
   const GL={};const glyph=ch=>{if(GL[ch])return GL[ch];const q=document.createElement('canvas').getContext('2d');q.font='700 100px Andika, sans-serif';const m=q.measureText(ch),a=m.actualBoundingBoxAscent||72,d=m.actualBoundingBoxDescent||0,fs=H*.8*100/(a+d);return GL[ch]={font:`700 ${fs.toFixed(1)}px Andika, sans-serif`,y:H/2+(a-d)/2*fs/100}};
   // ettan ritas för hand: bara flaggan upptill och sedan rakt ner, utan fot (typsnittets etta har fot, och så skriver inte barnen)
   // som en form (fylld och med streckad kant, precis som de andra siffrorna): stammen och flaggan
-  const oneP=(()=>{const T=H*.13,x=W/2+H*.05,y0=H*.1,y1=H*.9,a=H*.22,r2=Math.SQRT1_2*T/2,Px=x-a,Py=y0+a;
+  const oneP=(()=>{const T=H*.13,x=W/2+H*.05,y0=H*.14,y1=H*.9,a=H*.22,r2=Math.SQRT1_2*T/2,Px=x-a,Py=y0+a;
     const E=[Px+r2,Py+r2],F=[Px-r2,Py-r2],G=[x-r2,y0-r2],t=x-T/2-E[0],D=[x-T/2,E[1]-t];
     const P=new Path2D();[[x+T/2,y0-T*.2],[x+T/2,y1],[x-T/2,y1],D,E,F,G].forEach(([X,Y],i)=>i?P.lineTo(X,Y):P.moveTo(X,Y));P.closePath();return P})();
   const fillG=(g,ch,fn)=>{if(ch==='1'){g.lineJoin='round';if(fn==='fillText')g.fill(oneP);else g.stroke(oneP);return}
@@ -2257,9 +2259,9 @@ function writeNum(box,ans,opt={}){return new Promise(res=>{
   const tplPx=ch=>{const o=document.createElement('canvas');o.width=W;o.height=H;const q=o.getContext('2d');fillG(q,ch,'fillText');
     const d=q.getImageData(0,0,W,H).data,sp=Math.max(4,Math.round(H/40)),t=[];for(let y=0;y<H;y+=sp)for(let x=0;x<W;x+=sp)if(d[(y*W+x)*4+3]>128)t.push([x,y]);
     q.lineWidth=H*.16;q.lineJoin='round';fillG(q,ch,'strokeText');return {t,m:q.getImageData(0,0,W,H).data}};
-  // tre stödpunkter (uppe, mitten, nere) visar hur stor siffran ska vara och var den ska stå
-  const dots=g=>{g.fillStyle='#cfc6f2';[.12,.5,.88].forEach(f=>{g.beginPath();g.arc(W/2,H*f,H*.022,0,7);g.fill()})};
-  const paint=b=>{const g=b.g;g.clearRect(0,0,W,H);if(!mall())dots(g);if(mall()){g.fillStyle='#e7e2ff';fillG(g,b.ch,'fillText');g.setLineDash([H*.03,H*.03]);g.lineWidth=H*.012;g.strokeStyle='#b7a6f5';fillG(g,b.ch,'strokeText');g.setLineDash([])}
+  // tre korta streck (uppe, mitten, nere) som stöd: syns efter första misslyckade försöket, mallen efter det tredje. Siffran ska gå från det övre till det nedre (samma höjd som mallarna, 10–90 %).
+  const dots=g=>{g.save();g.strokeStyle='#b4aec6';g.lineCap='round';g.lineWidth=H*.018;[.1,.5,.9].forEach(f=>{g.beginPath();g.moveTo(W*.4,H*f);g.lineTo(W*.6,H*f);g.stroke()});g.restore()};
+  const paint=b=>{const g=b.g;g.clearRect(0,0,W,H);if(fails>=1)dots(g);if(mall()){g.fillStyle='#e7e2ff';fillG(g,b.ch,'fillText');g.setLineDash([H*.03,H*.03]);g.lineWidth=H*.012;g.strokeStyle='#b7a6f5';fillG(g,b.ch,'strokeText');g.setLineDash([])}
     g.lineCap=g.lineJoin='round';g.strokeStyle='#ff5fa2';g.lineWidth=H*.07;b.st.forEach(s=>{g.beginPath();s.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));if(s.length===1)g.lineTo(s[0][0]+.1,s[0][1]);g.stroke()})};
   const clear=()=>B.forEach(b=>{b.st=[];paint(b)});clear();
   const wrong=async msg=>{busy=true;fails++;writeNum.fails=fails;if(fails===3&&!opt.test)B.forEach(b=>{stW(b.ch).mall++;save()});await speak(msg);clear();if(fails===3)await speak(`Här kommer en hjälp.|Rita på ${nd>1?'siffrorna':'siffran'}.`);busy=false};
@@ -2272,12 +2274,16 @@ function writeNum(box,ans,opt={}){return new Promise(res=>{
     check.w=0;
     if(mall()){const R=B.map(b=>b.st.length?mallOk(b):{ok:false,cov:0,on:0}),ok=R.every(x=>x.ok);
       if(opt.test)return opt.onRead(ok,ok?A:'',R.map((x,i)=>`${B[i].ch}: täckt ${Math.round(x.cov*100)} %, på siffran ${Math.round(x.on*100)} %`).join(' | '));
-      if(ok){done=true;return res(false)}
+      if(ok){done=true;return res(opt.free?B[0].d:false)}
       if(R.some(x=>x.cov>.3))return wrong(`Nästan!|Rita på hela ${nd>1?'siffrorna':'siffran'}.`);return}
     // fri siffra (Gungan): vilken siffra 1–9 som helst, bara den går att läsa
     if(opt.free){const r=dgOne(B[0].st),f=r.find(x=>x.d>=1);
-      if(f&&f===r[0]&&f.score<6){done=true;stW(f.d).free++;save();return res(f.d)}stM().ur++;save();
-      busy=true;await speak('Jag kunde inte läsa det.|Skriv en siffra från ett till nio.');clear();busy=false;return}
+      if(f&&f===r[0]&&f.score<6){done=true;stW(f.d).free++;save();return res(f.d)}save();
+      // gick inte att läsa: först stödlinjerna, efter tre försök en slumpad siffra som mall att rita på
+      busy=true;stM().ur++;fails++;writeNum.fails=fails;
+      if(fails>=3){const d=1+Math.floor(Math.random()*9);B[0].ch=String(d);B[0].d=d;B[0].tp=null;clear();await speak(`Här kommer en hjälp.|Rita på siffran ${numW(d)}.`)}
+      else{clear();await speak('Jag kunde inte läsa det.|Skriv en siffra från ett till nio.')}
+      busy=false;return}
     const rd=B.map(b=>b.st.length?dgOne(b.st):[]),ok=rd.every((r,i)=>r.length&&dgOk(r,B[i].d)),seen=rd.map(r=>r.length?r[0].d:'?').join('');
     if(!opt.test)rd.forEach((r,i)=>{if(!r.length)return;const w=stW(B[i].ch);w.n++;if(dgOk(r,B[i].d))w.ok++;else{w.wrong++;w.conf[r[0].d]=(w.conf[r[0].d]||0)+1}});if(!opt.test)save();
     if(opt.test)return opt.onRead(ok,seen,rd.map(r=>r.slice(0,3).map(x=>`${x.d}: ${x.score.toFixed(1)}`).join(', ')).join(' | '));
@@ -3139,9 +3145,14 @@ function adult(){
   const col=s=>['#ffc2cc','#ffd9b3','#ffe9a8','#fff2a8','#d4f5b5','#9fe58a'][s];
   const voiceTxt=window.__aggNative?`Röst: ${esc(window.__aggNative.voice)} (iPad-appen använder iPadens egen uppläsning)`:!synth?'Den här webbläsaren saknar talsyntes.':voice?`Röst: ${esc(vLabel(voice))}`:'Ingen svensk röst hittades. Installera svensk röst i enhetens inställningar (Hjälpmedel → Uppläst innehåll → Röster på iPad).';
   $('ovCard').innerHTML=`<h2>För vuxna</h2><div class="adult">
-  <p>Spelet väljer oftare de bokstäver som barnet inte kan än. Spelet lär sig av svaren. Allt sparas bara på den här enheten.</p>
-  <h3>Bokstäver (rött = övas mest, grönt = sitter)</h3>
-  <div class="grid">${ABC.map(l=>`<div class="L" style="background:${col(S.scores[l])};text-align:center">${l.toUpperCase()}${l}</div>`).join('')}</div>
+  <h3>Sovtimer</h3>
+  <p class="note">Välj hur länge man får spela i sträck. Tiden räknas bara när spelet är öppet, och en paus på mer än tio minuter börjar om den. När tiden är slut avbryts ingen lek: djuren somnar först nästa gång man kommer ut i skogen. Sedan går det inte att leka förrän de har vaknat.</p>
+  <div class="seg" id="sleepT">${[[0,'Av'],[5,'5 min'],[10,'10 min'],[15,'15 min'],[30,'30 min'],[45,'45 min'],[60,'1 tim'],[90,'1,5 tim']].map(([m,t])=>`<button data-m="${m}" class="${(S.sleepT||0)===m?'on':''}">${t}</button>`).join('')}</div>
+  <p class="note">Hur länge djuren sover. När de vaknar är det fortfarande natt, och ungarna har smugit iväg och gömt sig. Då blir det nattlek: man hjälper föräldrarna att hitta dem. Nattleken kommer bara efter sovtimern.</p>
+  <div class="seg" id="bedL">${[10,15,30,45,60].map(m=>`<button data-m="${m}" class="${(S.bedLen||30)===m?'on':''}">${m} min</button>`).join('')}</div>
+  <p class="note">Under nattleken står tiden still. Den börjar räkna igen först när alla ungar är hittade och solen har gått upp, även om man byter timer eller trycker på knappen här under.</p>
+  ${S.sleepT||bedOn()?`<p class="note">${bedOn()?`<b>Djuren sover nu, till klockan ${bedTime()}.</b>`:S.night&&!S.night.done?'<b>Nattleken pågår. Tiden börjar räkna när alla ungar är hittade.</b>':S.bedDue?'<b>Tiden är slut. Djuren somnar när man kommer ut i skogen.</b>':S.pt&&S.pt.s<=Date.now()?`Har spelat ${Math.max(0,Math.round((Date.now()-S.pt.s)/60000))} av ${S.sleepT} minuter.`:''}</p>
+  <div><button class="btn alt" id="wakeB">${bedOn()?'Väck djuren nu':'Börja om tiden'}</button></div>`:''}
   <h3>Bokstäver att öva på</h3>
   <p class="note">Tryck för att välja bort en bokstav. Överstrukna bokstäver frågas inte efter i spelet, men de syns fortfarande i Bokstavsboken och behåller sina stjärnor. Minst tre bokstäver behöver vara påslagna. Färgerna ovanför och stjärnorna i Bokstavsboken visar samma sak: hur säkert barnet kan bokstaven.</p>
   <div class="grid" id="offG">${ABC.map(l=>`<button class="L ${isOn(l)?'':'off'}" data-l="${l}">${l.toUpperCase()}${l}</button>`).join('')}</div>
@@ -3154,14 +3165,10 @@ function adult(){
   <div class="seg" id="wnN">${[...Array(36)].map((_,i)=>`<button data-n="${i}" class="${(window._wnN??7)===i?'on':''}">${i}</button>`).join('')}</div>
   <div class="seg" id="wnM"><button data-m="0" class="${window._wnM?'':'on'}">Utan mall</button><button data-m="1" class="${window._wnM?'on':''}">Med mall</button></div>
   <div class="wntest" id="wnT"></div><p class="note" id="wnR">Skriv ${window._wnN??7}.</p>
-  <h3>Sovtimer</h3>
-  <p class="note">Välj hur länge man får spela i sträck. Tiden räknas bara när spelet är öppet, och en paus på mer än tio minuter börjar om den. När tiden är slut avbryts ingen lek: djuren somnar först nästa gång man kommer ut i skogen. Sedan går det inte att leka förrän de har vaknat.</p>
-  <div class="seg" id="sleepT">${[[0,'Av'],[5,'5 min'],[10,'10 min'],[15,'15 min'],[30,'30 min'],[45,'45 min'],[60,'1 tim'],[90,'1,5 tim']].map(([m,t])=>`<button data-m="${m}" class="${(S.sleepT||0)===m?'on':''}">${t}</button>`).join('')}</div>
-  <p class="note">Hur länge djuren sover. När de vaknar är det fortfarande natt, och ungarna har smugit iväg och gömt sig. Då blir det nattlek: man hjälper föräldrarna att hitta dem. Nattleken kommer bara efter sovtimern.</p>
-  <div class="seg" id="bedL">${[10,15,30,45,60].map(m=>`<button data-m="${m}" class="${(S.bedLen||30)===m?'on':''}">${m} min</button>`).join('')}</div>
-  <p class="note">Under nattleken står tiden still. Den börjar räkna igen först när alla ungar är hittade och solen har gått upp, även om man byter timer eller trycker på knappen här under.</p>
-  ${S.sleepT||bedOn()?`<p class="note">${bedOn()?`<b>Djuren sover nu, till klockan ${bedTime()}.</b>`:S.night&&!S.night.done?'<b>Nattleken pågår. Tiden börjar räkna när alla ungar är hittade.</b>':S.bedDue?'<b>Tiden är slut. Djuren somnar när man kommer ut i skogen.</b>':S.pt&&S.pt.s<=Date.now()?`Har spelat ${Math.max(0,Math.round((Date.now()-S.pt.s)/60000))} av ${S.sleepT} minuter.`:''}</p>
-  <div><button class="btn alt" id="wakeB">${bedOn()?'Väck djuren nu':'Börja om tiden'}</button></div>`:''}
+  <p>Spelet väljer oftare de bokstäver som barnet inte kan än. Spelet lär sig av svaren. Allt sparas bara på den här enheten.</p>
+  <h3>Bokstäver (rött = övas mest, grönt = sitter)</h3>
+  <div class="grid">${ABC.map(l=>`<div class="L" style="background:${col(S.scores[l])};text-align:center">${l.toUpperCase()}${l}</div>`).join('')}</div>
+  <div><button class="btn alt" id="statB">Statistik</button></div>
   <h3>Testfamilj</h3>
   <p class="note">Visa en påhittad stor familj med fem generationer renar, trillingar, tvillingar, syskon och ägg i nästan alla hus (enhörningens hus är tomt). Inget sparas i testläget, och de riktiga framstegen finns kvar när man avslutar.</p>
   <div><button class="btn alt" id="demoB">${DEMO?'Avsluta testläget':'Visa testfamilj'}</button></div>
@@ -3174,7 +3181,7 @@ function adult(){
   <label><span>Långsam</span><input type="range" id="rate" min="0.5" max="1.2" step="0.05" value="${S.rate}"><span>Snabb</span></label>
   <p class="note">${voiceTxt}</p>
   ${SVV.length>1&&!window.__aggNative?`<label><span>Välj röst</span><select id="vSel" style="flex:1;font:inherit;padding:8px;border-radius:12px;border:2px solid #dde3ff">${SVV.map(v=>`<option value="${esc(v.voiceURI)}" ${voice&&v.voiceURI===voice.voiceURI?'selected':''}>${esc(vLabel(v))}</option>`).join('')}</select></label>`:''}
-  <div><button class="btn alt" id="testV">Testa rösten</button><button class="btn alt" id="infoB">Visa startinfo</button><button class="btn alt" id="logB">Vad är nytt?</button><button class="btn alt" id="statB">Statistik</button></div>
+  <div><button class="btn alt" id="testV">Testa rösten</button><button class="btn alt" id="infoB">Visa startinfo</button><button class="btn alt" id="logB">Vad är nytt?</button></div>
   <h3>Säkerhetskopia</h3>
   <p class="note">Spara koden någonstans (t.ex. i Anteckningar). Klistra in den här för att få tillbaka ägg, djur, stjärnor och pynt, även i en annan webbläsare eller hemskärmsappen.</p>
   <div><button class="btn alt" id="bkCopy">Kopiera kod</button><button class="btn alt" id="bkLoad">Läs in kod</button></div>
