@@ -380,6 +380,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 .rmeters .dots{background:#fffc;border-radius:999px;padding:6px 12px}
 .rpar{position:absolute;padding:0;background:none;border:0}.rpar .wb svg{width:100%;height:auto;display:block;animation:breathe 4s ease-in-out infinite;transform-origin:50% 100%}
 @keyframes breathe{50%{transform:scale(1.025,.985)}}
+#walker,#walker2,#walker3{z-index:2}.walker.sibw{z-index:1}
 .walker{position:absolute;transition:left 2.2s ease-in-out,top 2.2s ease-in-out;padding:0}
 .walker .wb{transition:transform .3s}.walker .wb svg{animation:bob2 .5s ease-in-out infinite;width:100%;height:auto;display:block}
 .wneed{position:absolute;top:-30%;right:-20%;width:44%;aspect-ratio:1;background:#fff;border-radius:50%;border:4px solid #ff4d6d;padding:6%;animation:bob2 1s infinite}
@@ -431,7 +432,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-20_09:06"></script>
+<script src="pics.js?v=2026-12-20_09:15"></script>
 <script>
 {
 // ---------- data ----------
@@ -460,7 +461,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-20 09:06';
+const VERSION = '2026-12-20 09:15';
 const START = {};
 
 // ---------- state ----------
@@ -798,6 +799,7 @@ const CHANGELOG=[
     'Sjön i skogen har flyttat till höger, så att ingen gång går över den. Ungarna får också stå längre ut till höger nu när Aa-knappen sitter till vänster.',
     'Under kugghjulet finns knappen Leta efter ny version. Den frågar GitHub direkt, utan cache, och erbjuder omstart om det finns en nyare version.',
     'De gamla minispelen är borttagna: Mata monstret, Första ljudet, den långa Bygg ordet och den gamla skärmen Välj ditt djur. Inget av dem gick att nå i spelet längre (bara de två första gick att testa under kugghjulet). Bokstavsboken (Aa) finns kvar.',
+    'Storlekar: tvillingar och trillingar är lika stora som ungen och växer tillsammans. Vuxna syskon som bor hemma har en fast vuxenstorlek (85 % av mamman eller pappan), både i huset och i skogen. Ungen som växer står alltid längst fram.',
     'När någon blir vuxen kan man välja alla vuxna i huset till att lägga nästa ägg, även storasyskonen som bor hemma.',
     'Nytt letarspel efter natten: Ficklampan. Ibland är det mörkt i huset där ungen gömmer sig. Man lyser med fingret och hittar filten med rätt bokstav. Under de andra filtarna ligger något som börjar på filtens bokstav. Det blandas med bubblorna.',
     'Bokstavsboken går att öppna även när djuren sover, precis som klistermärkena och familjeträdet.',
@@ -1183,6 +1185,7 @@ function petHunt(){
 // Efter att ett behov fyllts håller det sig fullt i GRACE sekunder (20 min), sedan sjunker det till noll på 45, 40 och 35 minuter
 const GRACE=1200, RATE={mat:100/2700,lek:100/2400,kel:100/2100};
 const NEEDY=45, GROWW=8;
+const ADULT=.85, SIBR=.4*ADULT; // SIBR: radie i skogen (föräldern är .4). vuxna syskon som bor hemma: 85 % av mamman/pappan. Tvillingar och trillingar är lika stora som ungen.
 // Varierade meningar om djuren. snd() väljer en som inte sades nyss, och bara ibland.
 const SOUND={
   katt:['Katten spinner.','Katten blir glad!','Katten kurar ihop sig.','Katten jamar glatt.','Katten slickar sin tass.','Katten sträcker på sig.','Katten blinkar mot dig.'],
@@ -1431,23 +1434,23 @@ function forest(w,h){
     const box=(X,Y,S2)=>`left:${X.toFixed(1)}px;top:${Y.toFixed(1)}px;width:${S2.toFixed(1)}px;height:${S2.toFixed(1)}px`;
     const kid=(hue,cx,by,r,i)=>`<div class="wand fk" style="${box(cx-r,by-r*2,r*2)};--wx:${(s*(i?.05:.08)).toFixed(1)}px;animation-duration:${(11+i*1.7).toFixed(1)}s;animation-delay:-${((K.k.length*1.3+i*2.9)%11).toFixed(1)}s"><div class="bobber" style="animation-delay:-${(i*.7).toFixed(1)}s"><svg viewBox="0 0 100 100">${ainner(K.k,hue)}</svg></div></div>`;
     // syskonen: först till höger, sedan i rader framför huset
-    const sibRow=(sibs,cx,by0,r2)=>{let by=by0,row=0;sibs.forEach((t,i)=>{if(cx+r2>lim){row++;by=Math.min(h-4,by0+row*r2*1.05);cx=Math.max(r2+4,x-s*.3+row%2*r2*.6)}over+=kid(t.hue||0,cx,by,r2,i+1);cx+=r2*1.55})};
+    const sibRow=(sibs,cx,by0,r2)=>{let by=by0,row=0;sibs.forEach((t,i)=>{const r=t._r||r2;if(cx+r>lim){row++;by=Math.min(h-4,by0+row*r*1.05);cx=Math.max(r+4,x-s*.3+row%2*r*.6)}over+=kid(t.hue||0,cx,by,r,i+1);cx+=r*1.55})};
     if(!p||p.stage==='hunt')who=`<g class="spark"><circle cx="${x}" cy="${y-s*.25}" r="${s*.18}" fill="#fff" opacity=".85"/><text x="${x}" y="${y-s*.16}" text-anchor="middle" font-size="${s*.26}" font-family="Fredoka,sans-serif" font-weight="700" fill="#9b7bff">?</text></g>`;
     else if(p.stage==='egg'){const rdy=!eggWait(p)&&!bedOn()&&nightMode!=='night';who=`<g class="${rdy?'eggw':''}"><svg x="${x-s*.22}" y="${y-s*.5}" width="${s*.44}" height="${s*.44}" viewBox="0 0 100 100">${eggSvg(K.k,Math.round(p.p/HATCH*4)).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg></g>`;
       // ägget vill ha omsorg: ett hjärta i en bubbla, som när djuren behöver något
       if(rdy&&K.k===eggK)bub=`<g class="needb"><circle cx="${x+s*.2}" cy="${y-s*.58}" r="${s*.15}" fill="#fff" stroke="#ff4d6d" stroke-width="4"/><svg x="${x+s*.2-s*.1}" y="${y-s*.68}" width="${s*.2}" height="${s*.2}" viewBox="0 0 100 100">${eggSvg(K.k,0).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg></g>`;
       else who+=`<text class="ff" x="${x+s*.24}" y="${y-s*.46}" text-anchor="middle" font-size="${s*.18}">💤</text>`;
       // storasyskonen till ägget leker ute bredvid huset
-      if(!bedOn()&&nightMode!=='night'){const sb=homeSibs(K.k),r2=s*(sb.length>2?.15:.18);if(sb.length)sibRow(sb,x+s*.42+r2*.3,y+s*.12,r2)}}
+      if(!bedOn()&&nightMode!=='night'){const sb=homeSibs(K.k),r2=s*SIBR*(sb.length>2?.8:1);if(sb.length)sibRow(sb,x+s*.42+r2*.3,y+s*.12,r2)}}
     else if(bedOn()||hideOf(K.k)||INSIDE[K.k]||nightMode==='night'){who=bedOn()||INSIDE[K.k]||(nightMode==='night'&&!hideOf(K.k))?`<text class="ff" x="${x+s*.3}" y="${y-s*.3}" text-anchor="middle" font-size="${s*.22}">💤</text>`:''}
     else{const par=p.gen>0,sibs=[p.tw,p.tw2,...homeSibs(K.k)].filter(Boolean);let sc=par?.17+.11*Math.min(1,p.p/GROWW):.24+.18*Math.min(1,p.p/GROWW),ax=x+s*.42,yy=y;
       // alla syskon (tvillingar och storasyskon som bor hemma) står ute samtidigt: ungen först, syskonen bredvid och i rader framför huset
-      const sc2f=()=>sc*(sibs.length>2?.7:.82),need=()=>s*sc+(sibs.length?s*sc2f()*1.55:0);
+      const nTw=[p.tw,p.tw2].filter(Boolean).length,nAd=sibs.length-nTw,adR=()=>s*SIBR*(nAd>2?.8:1)*(front?.85:1),need=()=>s*sc*(1+nTw*1.55)+nAd*adR()*1.55;
       // får de inte plats till höger (huset längst ut, bokstavsknappen i hörnet eller grannhusets förälder), så står de lite mindre framför huset i stället
       if(ax+need()>lim){sc*=.85;ax=Math.min(x-s*.2,lim-need());yy=y+s*.18;front=1}
       // alla strövar lite fram och tillbaka (bara CSS i ett eget lager, så det inte blir segt), var och en i sin egen takt
       over+=kid(p.hue,ax,yy+s*.12,s*sc,0);
-      {const r2=s*sc2f();sibRow(sibs,ax+s*sc+r2*.8,yy+s*.14,r2)}
+      sibRow(sibs.map((t,i)=>({...t,_r:i<nTw?s*sc:adR()})),ax+s*sc*1.8,yy+s*.14,s*sc)
       const n=K.k===needK?worst(p):null;if(n)bub=`<g class="needb"><circle cx="${ax+s*.1}" cy="${yy-s*sc*2-s*.12}" r="${s*.17}" fill="#fff" stroke="#ff4d6d" stroke-width="4"/><svg x="${ax+s*.1-s*.12}" y="${yy-s*sc*2-s*.24}" width="${s*.24}" height="${s*.24}" viewBox="0 0 100 100">${NEEDIC[n]().replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg></g>`}
     // på natten kikar ungar som gömmer sig i huset ut ibland och smiter in igen, så att man ser vart föräldern ska
     if(nightMode==='night'&&S.night)hides().filter(o=>o.where==='house'&&o.h===K.k).forEach((o,i)=>{const q=petOf(o.k)||{},ps=s*.4;
@@ -1767,7 +1770,7 @@ function eggRoom(k){main.classList.remove('stkm','pynm');
     ${roomStk(k).map(o=>`<div class="rstk" data-s="${o.s}" style="width:${ssz}px;left:${o.x*w}px;top:${o.y*h}px">${window.pic(o.s)}</div>`).join('')}
     <div class="rmeters">${dots(P.p,HATCH)}${wait?`<div class="eggrest"><i style="animation-duration:${EGGREST}ms;animation-delay:-${EGGREST-wait}ms"></i></div>`:''}</div>
     ${pa?`<button class="rpar" id="rpar" style="width:${pw}px;left:${w*.01}px;top:${h*(f+.06)-pw}px" aria-label="${esc(pa.name)}"><div class="wb">${apic(k,pa.hue||0)}</div><span class="sibn">${esc(pa.name)}</span></button>`:''}
-    ${homeSibs(k).map((a,i)=>{const sw=Math.min(w,h)*.19,xs=[.86,.72,.3,.6,.18,.08][i%6];return `<button class="walker sibw" data-n="${esc(a.name)}" data-h="${a.hue||0}" data-sg="${a.g||'f'}" data-g="${a.g||'f'}" style="width:${sw}px;left:${Math.min(w-sw-6,w*xs)}px;top:${h*(f+.1)-sw}px" aria-label="${esc(a.name)}"><div class="wb">${apic(k,a.hue||0)}</div><span class="sibn">${esc(a.name)}</span></button>`}).join('')}
+    ${homeSibs(k).map((a,i)=>{const sw=Math.min(w,h)*.38*ADULT,xs=[1,.33,.67,.5,.17,.83][i%6]*(w-sw-6)/w;return `<button class="walker sibw" data-n="${esc(a.name)}" data-h="${a.hue||0}" data-sg="${a.g||'f'}" data-g="${a.g||'f'}" style="width:${sw}px;left:${Math.min(w-sw-6,w*xs)}px;top:${h*(f+.1)-sw}px" aria-label="${esc(a.name)}"><div class="wb">${apic(k,a.hue||0)}</div><span class="sibn">${esc(a.name)}</span></button>`}).join('')}
     <button class="regg${wait?' rest':''}" id="regg" style="width:${ew}px;left:${w*.47-ew/2}px;top:${h*(f+.16)-ew}px" aria-label="Ägget"><div class="pic ${wait?'':'wob'}" id="egg">${eggSvg(k,cr)}</div>${nestSvg}${wait?'<span class="ez">💤</span>':`<span class="wneed">${eggSvg(k,0)}</span>`}</button>
     <div class="rhint" id="rhint">${wait?'Ägget vilar en stund.':'Tryck på ägget!'}</div>`;
   const egg=$('egg');
@@ -2359,9 +2362,9 @@ function room(k,edit=false,quiet=false){
     ${edit?'':hides().filter(o=>o.where==='house'&&o.h===k).map(o=>{const B=seekBubs(o),bw=Math.min(w,h)*.17;if(o.gm==='lamp')return lampHtml(o,k,w,h);return B.map((l,bi)=>`<button class="rbub" data-k="${o.k}" data-bi="${bi}" style="left:${[.36,.6,.84][bi]*w-bw/2}px;top:${h*(ROOM[k].f+[.02,-.12,.04][bi])-bw/2}px;width:${bw}px;height:${bw}px" aria-label="Bubbla ${esc(o.bs[bi])}">${bi===o.bi?`<span class="hpk">${apic(o.k,(petOf(o.k)||{}).hue||0)}</span>`:''}<b class="L">${esc(o.bs[bi])}</b></button>`).join('')}).join('')}
     <button class="walker" id="walker" style="width:${size}px;left:${w*.45}px;top:${h*(f+.12)-size}px" aria-label="${esc(nmF(k))}"><div class="wb">${apic(k,hueOf(k))}</div>${n?`<span class="wneed">${NEEDIC[n]()}</span>`:''}${(petOf(k)||{}).name?`<span class="sibn">${esc(petOf(k).name)}</span>`:''}</button>
     ${(()=>{const pa=P.gen>0&&parOf(k);if(!pa)return '';const pw=Math.min(w,h)*.38;return `<button class="rpar" id="rpar" style="width:${pw}px;left:${w*.01}px;top:${h*(f+.06)-pw}px" aria-label="${esc(pa.name)}"><div class="wb">${apic(k,pa.hue||0)}</div><span class="sibn">${esc(pa.name)}</span></button>`})()}
-    ${homeSibs(k).map((a,i)=>{const sw=Math.min(w,h)*.19,xs=[.86,.2,.74,.56,.34,.08][i%6];return `<button class="walker sibw" data-n="${esc(a.name)}" data-h="${a.hue||0}" data-sg="${a.g||'f'}" style="width:${sw}px;left:${Math.min(w-sw-6,w*xs)}px;top:${h*(f+.08)-sw}px" aria-label="${esc(a.name)}"><div class="wb">${apic(k,a.hue||0)}</div><span class="sibn">${esc(a.name)}</span></button>`}).join('')}
-    ${P.tw2?`<button class="walker" id="walker3" style="width:${size*.85}px;left:${w*.65}px;top:${h*(f+.14)-size*.85}px" aria-label="${esc(P.tw2.name)}"><div class="wb">${apic(k,P.tw2.hue||0)}</div><span class="sibn">${esc(P.tw2.name)}</span></button>`:''}
-    ${P.tw?`<button class="walker" id="walker2" style="width:${size*.85}px;left:${w*.25}px;top:${h*(f+.14)-size*.85}px" aria-label="${esc(P.tw.name)}"><div class="wb">${apic(k,P.tw.hue||0)}</div><span class="sibn">${esc(P.tw.name)}</span></button>`:''}
+    ${homeSibs(k).map((a,i)=>{const sw=Math.min(w,h)*.38*ADULT,xs=[1,.33,.67,.5,.17,.83][i%6]*(w-sw-6)/w;return `<button class="walker sibw" data-n="${esc(a.name)}" data-h="${a.hue||0}" data-sg="${a.g||'f'}" style="width:${sw}px;left:${Math.min(w-sw-6,w*xs)}px;top:${h*(f+.08)-sw}px" aria-label="${esc(a.name)}"><div class="wb">${apic(k,a.hue||0)}</div><span class="sibn">${esc(a.name)}</span></button>`}).join('')}
+    ${P.tw2?`<button class="walker" id="walker3" style="width:${size}px;left:${w*.65}px;top:${h*(f+.14)-size}px" aria-label="${esc(P.tw2.name)}"><div class="wb">${apic(k,P.tw2.hue||0)}</div><span class="sibn">${esc(P.tw2.name)}</span></button>`:''}
+    ${P.tw?`<button class="walker" id="walker2" style="width:${size}px;left:${w*.25}px;top:${h*(f+.14)-size}px" aria-label="${esc(P.tw.name)}"><div class="wb">${apic(k,P.tw.hue||0)}</div><span class="sibn">${esc(P.tw.name)}</span></button>`:''}
     <div class="rhint" id="rhint">${stk?'Tryck på ett klistermärke och flytta det dit du vill!':edit?`Tryck på en ring för att pynta! Du har ${spare()} ★`:''}</div>
     <button class="rbtn" id="pyntBtn">${edit?'Klar':`<svg viewBox="0 0 100 100" width="40" height="40">${star(50,52,40,'#ffd23f')}</svg><span>Pynta</span>`}</button>
     ${edit?'':`<button class="rbtn rbtn2" id="stkBtn"><svg viewBox="0 0 24 24" width="40" height="40"><path d="M5 3h11a3 3 0 0 1 3 3v15H7a2 2 0 0 1-2-2z" fill="#ff7ab8"/><path d="M5 19a2 2 0 0 1 2-2h12v4H7a2 2 0 0 1-2-2z" fill="#ffd6ea"/><path d="M12 6l1.2 2.5 2.8.4-2 2 .5 2.7L12 12.3 9.5 13.6l.5-2.7-2-2 2.8-.4z" fill="#ffd23f"/></svg><span>Klistra</span></button>`}
@@ -2434,7 +2437,7 @@ function startWalk(w,h,f,size){
     const cur=parseFloat(el.style.left)||0;el.firstElementChild.style.transform=`scaleX(${x<cur?-1:1})`;
     el.style.left=x+'px';el.style.top=Math.min(h-size-10,Math.max(h*f-size*.6,y))+'px';
     const t2=$('walker2');if(t2){const x2=Math.min(w*.86,Math.max(w*.04,x+(x>w*.5?-1:1)*size*(.9+Math.random()*.5))),c2=parseFloat(t2.style.left)||0;t2.firstElementChild.style.transform=`scaleX(${x2<c2?-1:1})`;
-      setTimeout(()=>{t2.style.left=x2+'px';t2.style.top=Math.min(h-size*.85-10,Math.max(h*f-size*.5,y+size*.15+Math.random()*size*.3))+'px'},400)}
+      setTimeout(()=>{t2.style.left=x2+'px';t2.style.top=Math.min(h-size-10,Math.max(h*f-size*.5,y+size*.15+Math.random()*size*.3))+'px'},400)}
     walkT=setTimeout(step,2600+Math.random()*2500)};
   walkT=setTimeout(step,900);
 }
