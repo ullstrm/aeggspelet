@@ -6,7 +6,7 @@
 <script>
 // iPhone (och andra små skärmar): visa spelet som på en iPad, bara mindre. Ytan blir lika hög som en iPad i liggande läge (810 punkter),
 // och bredden följer skärmens form. Stora skärmar (iPad, dator) påverkas inte.
-(function(){var m=document.querySelector('meta[name=viewport]');function fit(){if(Math.min(screen.width,screen.height)>=600)return;
+(function(){var m=document.querySelector('meta[name=viewport]');function fit(){if(Math.min(screen.width,screen.height)>=600)return;document.documentElement.classList.add('phone');
   var r=innerWidth/innerHeight,w=r>=1?Math.round(810*r):810,c='width='+w+', user-scalable=no, viewport-fit=cover';if(m.content!==c)m.content=c}
   fit();addEventListener('resize',fit);addEventListener('orientationchange',function(){setTimeout(fit,300)})})();
 </script>
@@ -192,6 +192,8 @@ main{justify-content:safe center;overflow-y:auto}
 .games .game:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:min(100%,360px)}
 main.full{position:absolute;inset:0;padding:0;display:block;z-index:0}
 header{position:relative;z-index:2}
+/* bara iPhone (klassen phone sätts av skalningen i head): knapparna högst upp hamnar annars i hörnet där telefonen öppnar Kontrollcenter */
+html.phone header{padding:34px 28px 0 20px}html.phone header .pill{zoom:1.2}
 #world{display:block;width:100%;height:100%}
 #world .home{cursor:pointer}
 .ff{animation:blink 4s ease-in-out infinite}@keyframes blink{50%{opacity:.15}}
@@ -513,7 +515,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-20_15:27"></script>
+<script src="pics.js?v=2026-12-20_15:31"></script>
 <script>
 {
 // ---------- data ----------
@@ -542,7 +544,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-20 15:27';
+const VERSION = '2026-12-20 15:31';
 const START = {};
 
 // ---------- state ----------
@@ -881,7 +883,7 @@ function restoreAsk(i,label){
 // ---------- vad är nytt ----------
 const CHANGELOG=[
   ['20 december',[
-    'På iPhone visas spelet som på en iPad, bara mindre (för att kunna testa på telefonen). iPaden påverkas inte.',
+    'På iPhone visas spelet som på en iPad, bara mindre (för att kunna testa på telefonen). Knapparna uppe till höger sitter lite längre in, bort från hörnet där telefonen öppnar Kontrollcenter. iPaden påverkas inte.',
     'Medan bubbelmaskinen går kan man inte bläddra till andra sidor på lekplatsen, bara gå tillbaka. Går man in igen hamnar man vid maskinen.',
     'Tillbaka-pilen tystar det som sägs, så att en lek inte pratar vidare på nästa skärm.',
     'Gick man till skogen mitt i en lek på lekplatsen och sedan startade en ny lek, kunde den gamla vakna igen och krocka med den nya. Det är rättat.',
