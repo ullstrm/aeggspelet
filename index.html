@@ -3,6 +3,13 @@
 <head>
 <meta charset="utf-8"><meta name="color-scheme" content="light only">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<script>
+// iPhone (och andra små skärmar): visa spelet som på en iPad, bara mindre. Ytan blir lika hög som en iPad i liggande läge (810 punkter),
+// och bredden följer skärmens form. Stora skärmar (iPad, dator) påverkas inte.
+(function(){var m=document.querySelector('meta[name=viewport]');function fit(){if(Math.min(screen.width,screen.height)>=600)return;
+  var r=innerWidth/innerHeight,w=r>=1?Math.round(810*r):810,c='width='+w+', user-scalable=no, viewport-fit=cover';if(m.content!==c)m.content=c}
+  fit();addEventListener('resize',fit);addEventListener('orientationchange',function(){setTimeout(fit,300)})})();
+</script>
 <title>Äggspelet</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="stylesheet" href="fonts/fonts.css">
@@ -506,7 +513,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-20_13:16"></script>
+<script src="pics.js?v=2026-12-20_15:27"></script>
 <script>
 {
 // ---------- data ----------
@@ -535,7 +542,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-20 13:16';
+const VERSION = '2026-12-20 15:27';
 const START = {};
 
 // ---------- state ----------
@@ -874,6 +881,7 @@ function restoreAsk(i,label){
 // ---------- vad är nytt ----------
 const CHANGELOG=[
   ['20 december',[
+    'På iPhone visas spelet som på en iPad, bara mindre (för att kunna testa på telefonen). iPaden påverkas inte.',
     'Medan bubbelmaskinen går kan man inte bläddra till andra sidor på lekplatsen, bara gå tillbaka. Går man in igen hamnar man vid maskinen.',
     'Tillbaka-pilen tystar det som sägs, så att en lek inte pratar vidare på nästa skärm.',
     'Gick man till skogen mitt i en lek på lekplatsen och sedan startade en ny lek, kunde den gamla vakna igen och krocka med den nya. Det är rättat.',
