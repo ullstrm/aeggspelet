@@ -412,7 +412,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-20_08:22"></script>
+<script src="pics.js?v=2026-12-20_08:24"></script>
 <script>
 {
 // ---------- data ----------
@@ -441,7 +441,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-20 08:22';
+const VERSION = '2026-12-20 08:24';
 const START = {};
 
 // ---------- state ----------
@@ -1358,7 +1358,7 @@ const RBDAY=24*3600e3;
 function rbTick(){let ch=false;S.rbT=S.rbT||{};
   for(const k of Object.keys(S.decor||{})){if(!owned(k).includes('regnbage'))continue;
     if(!S.rbT[k]){S.rbT[k]=Date.now()+Math.random()*12*3600e3;ch=true}
-    else if(Date.now()>S.rbT[k]){S.decor[k]=owned(k).filter(i=>i!=='regnbage');delete S.rbT[k];S.rbGone=S.rbGone||{};S.rbGone[k]=1;ch=true}}
+    else if(Date.now()>S.rbT[k]){S.decor[k]=owned(k).filter(i=>i!=='regnbage');delete S.rbT[k];ch=true}}
   if(ch)save()}
 const decorSvg=(k,x,y,s)=>DECOR[k].filter(it=>it.id!=='regnbage'&&owned(k).includes(it.id)).map(it=>it.d(x,y,s)).join('');
 const spare=()=>S.stars-(S.spent||0);
@@ -2281,7 +2281,6 @@ function roomSvg(k,w,h,edit,top=0){
 let walkT=0;
 function room(k,edit=false,quiet=false){
   ACT=null;rbTick();
-  if(S.rbGone&&S.rbGone[k]&&!edit){delete S.rbGone[k];save();quiet=true;setTimeout(()=>speak('Regnbågens magi har tagit slut.|Tryck på Pynta och köp en ny regnbåge med stjärnor!'),400)}
   const P=petState();
   document.body.classList.add('forest');
   main.classList.add('full');
