@@ -516,7 +516,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-20_15:36"></script>
+<script src="pics.js?v=2026-12-20_15:40"></script>
 <script>
 {
 // ---------- data ----------
@@ -545,7 +545,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-20 15:36';
+const VERSION = '2026-12-20 15:40';
 const START = {};
 
 // ---------- state ----------
@@ -884,6 +884,7 @@ function restoreAsk(i,label){
 // ---------- vad är nytt ----------
 const CHANGELOG=[
   ['20 december',[
+    'Ficklampan säger bokstaven direkt: "Hunden Harry gömmer sig under bokstaven b. Kan du hitta honom?"',
     'Rita bokstaven: ritytan är mindre och lite högre än bred, bokstaven står mitt i rutan (även versaler) och är lika stor oavsett bokstav. Börja om sitter bredvid rutan, så att allt får plats.',
     'På iPhone visas spelet som på en iPad, bara mindre (för att kunna testa på telefonen). Knapparna uppe till höger sitter lite längre in, bort från hörnet där telefonen öppnar Kontrollcenter. iPaden påverkas inte.',
     'Medan bubbelmaskinen går kan man inte bläddra till andra sidor på lekplatsen, bara gå tillbaka. Går man in igen hamnar man vid maskinen.',
@@ -1754,7 +1755,7 @@ const bushG=(x,y,s)=>`<g transform="translate(${x-s*.42} ${y-s*.5}) scale(${s*.0
 function seekBubs(o){if(!o.bl){const bl=[];for(let g=0;bl.length<3&&g<60;g++){const l=pickLetter();if(!bl.some(x=>x.toLowerCase()===l.toLowerCase()))bl.push(l)}o.bl=bl;o.bs=bl.map(show);o.bi=Math.floor(Math.random()*3);save()}if(!o.bs)o.bs=o.bl.map(show);
   if(!o.gm){o.gm=window._seekGm||(Math.random()<.5?'lamp':'bub');save()}return o.bl}
 function seekSay(o){const n=kidName(o.k),L=seekBubs(o)[o.bi],pre=SEEK&&SEEK.k===o.k?`${parName(o.k)[0].toUpperCase()+parName(o.k).slice(1)} letar efter ${n}.|`:'';
-  if(o.gm==='lamp')return speak(`${pre}Det är mörkt i huset!|${n} gömmer sig under en filt.|Lys med ficklampan och hitta filten med bokstaven ${nameOf(L)}.`);
+  if(o.gm==='lamp')return speak(`${pre}Det är mörkt i huset!|${n} gömmer sig under bokstaven ${nameOf(L)}.|Kan du hitta ${pron((petOf(o.k)||{}).g)==='han'?'honom':'henne'}?|Lys med ficklampan.`);
   return speak(`${pre}${n} gömmer sig bakom en bubbla.|Tryck på bubblan med bokstaven ${nameOf(L)}.`)}
 function hideHint(o){const n=kidName(o.k);if(o.where==='house')return speak(`${n} gömmer sig i ${nm(o.h)}s hus.|${parName(o.k)?`Dra ${parName(o.k)} dit, så får ni leta inne i huset!`:'Gå in och leta!'}`);
   const l=(S.night&&S.night.bl||[])[o.i];return speak(l?`${n} gömmer sig bakom bokstaven ${nameOf(l)}.|Dra ${parName(o.k)||'mamman eller pappan'} till bokstaven ${nameOf(l)}.`:`Var kan ${n} vara?`)}
