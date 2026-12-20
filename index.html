@@ -506,7 +506,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-20_12:59"></script>
+<script src="pics.js?v=2026-12-20_13:16"></script>
 <script>
 {
 // ---------- data ----------
@@ -535,7 +535,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-20 12:59';
+const VERSION = '2026-12-20 13:16';
 const START = {};
 
 // ---------- state ----------
@@ -740,6 +740,8 @@ async function speak(text,opt={}){
   }
   if(id===speakId)musDuck(0);
 }
+// tystar det som sägs just nu (tillbaka-pilen: det gamla ska inte fortsätta prata på nästa skärm)
+function hushNow(){speakId++;try{if(NAT)NAT.postMessage({cmd:'stop'});else if(synth)synth.cancel()}catch(e){}musDuck(0)}
 // rösten läser ensamma stora bokstäver som "versal A", så vi säger dem som små
 const nameOf=l=>l.toLowerCase();
 // liten högtalare under en bokstav: säger bokstaven och ett ord som börjar på den
@@ -873,7 +875,8 @@ function restoreAsk(i,label){
 const CHANGELOG=[
   ['20 december',[
     'Medan bubbelmaskinen går kan man inte bläddra till andra sidor på lekplatsen, bara gå tillbaka. Går man in igen hamnar man vid maskinen.',
-    'Kurragömma inne i huset slutar prata när man gått därifrån.',
+    'Tillbaka-pilen tystar det som sägs, så att en lek inte pratar vidare på nästa skärm.',
+    'Gick man till skogen mitt i en lek på lekplatsen och sedan startade en ny lek, kunde den gamla vakna igen och krocka med den nya. Det är rättat.',
     'Statistiken under kugghjulet visar matte också: per lek, per tal och vilka siffror som är svåra att skriva (vad spelet läste i stället och när mallen behövdes). Den räknar från och med nu.',
   ]],
   ['19 december',[
@@ -1911,6 +1914,8 @@ function pgRotate(){const old=(S.pgk||[]).slice();pgLeft=old;pgHome=[];S.pgk=[];
   cand.forEach(k=>{if(S.pgk.length<want&&(n+pgSize(k)<=PGMAX||S.pgk.length<2)){S.pgk.push(k);n+=pgSize(k)}});
   save();pgFill(old)}
 function playMembers(ks){const M=[];ks.forEach(k=>{const p=petOf(k);if(!p)return;M.push({k,name:p.name,hue:p.hue||0});[p.tw,p.tw2].filter(Boolean).forEach(t=>M.push({k,name:t.name,hue:t.hue||0}))});return M}
+// lekarnas nummer räknas alltid uppåt (även när man gått till skogen och tillbaka), så att en gammal lek aldrig tror att den är igång igen
+let pgTokN=0;
 const karOn=()=>(S.kar||0)>Date.now(),bubOn=()=>(S.bub||0)>Date.now(),hbOwn=()=>!!(S.pg&&S.pg.hb);
 const mmx=()=>S.mmx||10,mmax=()=>Math.min(mmx(),5+Math.floor((S.mok||0)/2));
 function mathRes(first){S.mok=first?(S.mok||0)+1:Math.max(0,(S.mok||0)-2);save()}
@@ -1942,7 +1947,7 @@ function pgBg(w,h,page){const u=Math.min(w,h),r=i=>((Math.sin(i*77.3)+1)/2);
   <rect width="${w}" height="${h}" fill="url(#pgsk)"/>${back}<path d="M0 ${h*.42} Q${w*.5} ${h*.34} ${w} ${h*.42} V${h} H0Z" fill="url(#pggr)"/>${fl}${mid}</svg>`}
 function playground(page=0,quiet=false){if(bubOn())page=2;/* bubbelmaskinen går: man kommer tillbaka till den */window._navh=null;main.classList.remove('stkm','pynm','pggame');ACT=null;TRY=null;rbTick();
   document.body.classList.add('forest');main.classList.add('full');$('title').textContent='';
-  const ks=playKids(),M=playMembers(ks),tok=(PG?PG.tok:0)+1;PG={page,ks,M,tok};
+  const ks=playKids(),M=playMembers(ks),tok=++pgTokN;PG={page,ks,M,tok};
   const draw=()=>{const r=main.getBoundingClientRect(),w=Math.max(300,r.width),h=Math.max(300,r.height),u=Math.min(w,h),kw=Math.min(u*.2,w/(M.length+1.5));
     const ride=page===1&&karOn(),riders=ride?(M.length?M:playMembers(KINDS.map(K=>K.k).filter(pgOk).slice(0,4))).map(m=>apic(m.k,m.hue)):[];
     main.innerHTML=`${pgBg(w,h,page)}
@@ -2033,7 +2038,7 @@ let pgLast='';
 async function pgGame(g){if(!PG||main.classList.contains('pggame'))return;const c=$('pgcoin');if(c)c.classList.add('hidden');
   const all=['swing','sand','ball','slide','john',...(hbOwn()?['hopp']:[])];
   if(!g)g=rnd(all.filter(x=>x!==pgLast));pgLast=g;
-  const tok=++PG.tok,alive=()=>PG&&PG.tok===tok&&!!$('pgq');statEv('p','lp-'+g,PG.ks[0]);
+  const tok=(PG.tok=++pgTokN),alive=()=>PG&&PG.tok===tok&&!!$('pgq');statEv('p','lp-'+g,PG.ks[0]);
   pgStage();const ok=await ({swing:gSwing,sand:gSand,ball:gBall,slide:gSlide,john:gJohn,hopp:gHopp})[g](PG.M,alive);
   if(!alive())return;pgWin(ok)}
 async function pgWin(ok){const ks=PG.ks;let star=Math.random()<(ok?.6:.4);
@@ -2216,7 +2221,7 @@ async function gHopp(M,alive){let all=true;
 // Glassbilen: varje unge beställer kulor i en eller två färger, till exempel "två lila och två gula". Man trycker på rätt glasslåda så många gånger.
 // Fyller mat och lek för ungarna på lekplatsen.
 const GLC_COL=[{sg:'rosa',pl:'rosa',c:'#ff9ec8'},{sg:'gul',pl:'gula',c:'#ffe680'},{sg:'grön',pl:'gröna',c:'#a7f0c0'},{sg:'lila',pl:'lila',c:'#c6b3ff'},{sg:'brun',pl:'bruna',c:'#b9804f'}];
-async function pgGlass(){const M=PG.M,ks=PG.ks,tok=++PG.tok,alive=()=>PG&&PG.tok===tok&&!!$('pgq');pgStage();
+async function pgGlass(){const M=PG.M,ks=PG.ks,tok=(PG.tok=++pgTokN),alive=()=>PG&&PG.tok===tok&&!!$('pgq');pgStage();
   for(let i=0;i<M.length;i++){if(!alive())return;const m=M[i],N=Math.max(2,1+Math.floor(Math.random()*Math.min(5,mmax()))),cs=shuffle(GLC_COL),two=N>=2&&Math.random()<.8,n1=two?1+Math.floor(Math.random()*(N-1)):N;
     const ord=[{...cs[0],n:n1},...(two?[{...cs[1],n:N-n1}]:[])],part=(o,noun)=>o.n===1?`en ${o.sg}${noun?' kula':''}`:`${numW(o.n)} ${o.pl}${noun?' kulor':''}`;
     const st=$('pgst');
@@ -2234,8 +2239,8 @@ async function pgGlass(){const M=PG.M,ks=PG.ks,tok=++PG.tok,alive=()=>PG&&PG.tok
 // ---- tillbaka-pilen: ett steg bakåt. Lek på lekplatsen -> lekplatsen. Lekplatsen -> skogen.
 // Huset -> skogen. Allt som öppnats från ett hus (lekar, ägget, menyn) -> huset. Allt annat -> skogen.
 // window._navh = huset man senast gick in i (null i skogen, på lekplatsen och i Bokstavsboken).
-function back(){window._hatchTok=null;stopWalk();
-  if(PG&&main.classList.contains('pggame')){PG.tok++;const q=$('pgq');if(q)q.remove();main.classList.remove('pggame');return PG.draw?PG.draw():playground(PG.page)}
+function back(){window._hatchTok=null;stopWalk();hushNow();
+  if(PG&&main.classList.contains('pggame')){PG.tok=++pgTokN;const q=$('pgq');if(q)q.remove();main.classList.remove('pggame');return PG.draw?PG.draw():playground(PG.page)}
   if($('pgbg'))return world();
   const k=window._navh,sh=$('sheet');
   if(sh&&k){sh.remove();return room(k)}
