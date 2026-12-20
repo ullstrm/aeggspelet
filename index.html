@@ -232,7 +232,7 @@ body.forest{background:linear-gradient(#ffc8ea,#c6e9ff 60%)}body.forest .sun{dis
 .peekg{transform-box:fill-box;animation:peekG .6s ease-out both}.peekg.out{animation:peekGo .5s ease-in both}@keyframes peekG{from{transform:translateY(55%)}65%{transform:translateY(-5%)}to{transform:none}}@keyframes peekGo{to{transform:translateY(55%)}}
 .peekf{position:fixed;overflow:hidden;pointer-events:none;z-index:4}.peekf>div{width:100%;height:100%;animation:peekUp .6s ease-out both}.peekf>div>*{width:100%;height:100%;display:block}
 @keyframes peekUp{from{transform:translateY(100%)}60%{transform:translateY(-6%)}to{transform:translateY(6%)}}.peekf.out>div{animation:peekDown .5s ease-in both}@keyframes peekDown{from{transform:translateY(6%)}to{transform:translateY(100%)}}
-.trrow{position:relative;width:fit-content;margin:8px auto}.trrow .trace{margin:0}.trrow>.btn{position:absolute;left:100%;top:50%;transform:translateY(-50%);margin:0 0 0 18px;white-space:nowrap}
+.trrow{position:relative;width:fit-content;margin:8px auto}.trrow .trace{margin:0}.trrow>.trbtns{position:absolute;left:100%;top:50%;transform:translateY(-50%);margin:0 0 0 18px;display:flex;flex-direction:column;gap:16px}.trbtns .btn{margin:0;width:76px;height:76px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:50%}.trbtns .btn svg{width:42px;height:42px}.trbtns .trok{background:#2ec46b;box-shadow:0 5px 0 #1f9a52}
 .trace{margin:8px auto;background:#fff;border-radius:24px;box-shadow:0 4px 0 #0001}.trace canvas{display:block;border-radius:24px}
 .snote{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border:0;border-radius:50%;background:#ffffffcc;font-size:40px;line-height:64px;padding:0;box-shadow:0 4px 0 #0001;animation:snf 1.8s ease-in-out infinite;touch-action:none}
 @keyframes snf{50%{transform:translateY(-10px) rotate(8deg)}}
@@ -520,7 +520,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-20_17:08"></script>
+<script src="pics.js?v=2026-12-20_18:18"></script>
 <script>
 {
 // ---------- data ----------
@@ -549,7 +549,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-20 17:08';
+const VERSION = '2026-12-20 18:18';
 const START = {};
 
 // ---------- state ----------
@@ -902,6 +902,7 @@ function restoreAsk(i,label){
 // ---------- vad är nytt ----------
 const CHANGELOG=[
   ['20 december',[
+    'Rita bokstaven: en grön bock att trycka på när man är klar. Bedömningen blir då lite snällare, och räcker det inte står det Nästan! och man får rita igen. Börja om är nu en soptunna.',
     'Testfamiljen: djuren delade av misstag samma mätare, så om man matade en blev alla mätta. Det är rättat (gällde bara testfamiljen).',
     'Karusellen fyller bara lekmätaren för ungarna som är på lekplatsen, inte för alla i skogen.',
     'Testa sifferytan har fått en egen sida. Man kommer dit med en knapp under kugghjulet.',
@@ -2468,7 +2469,7 @@ function traceLetter(el,lead,ok){
   const l=window._trL||pickLetter(ABC.filter(x=>!'qwxz'.includes(x))),L=show(l),[w]=rnd(WORDS[l]);
   // ritytan: lite högre än bred, med Börja om bredvid så att allt får plats på höjden
   const hh=Math.round(Math.max(200,Math.min(innerHeight*.4,340))),ww=Math.round(hh*.86);
-  el.innerHTML=`${bubble('Rita <b>'+esc(L)+'</b> med fingret!')}<div class="trrow"><div class="trace" style="width:${ww}px;height:${hh}px"><canvas id="trC" width="${ww*2}" height="${hh*2}" style="width:${ww}px;height:${hh}px"></canvas></div><button class="btn alt" id="trClr">Börja om</button></div>`;
+  el.innerHTML=`${bubble('Rita <b>'+esc(L)+'</b> med fingret!')}<div class="trrow"><div class="trace" style="width:${ww}px;height:${hh}px"><canvas id="trC" width="${ww*2}" height="${hh*2}" style="width:${ww}px;height:${hh}px"></canvas></div><div class="trbtns"><button class="btn trok" id="trOk" aria-label="Klar"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg></button><button class="btn alt" id="trClr" aria-label="Börja om"><svg viewBox="0 0 24 24" fill="none" stroke="#5b4fa8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5"/></svg></button></div></div>`;
   const ask=f=>speak(`${f===1?lead+'|':''}Rita bokstaven ${nameOf(l)}.|${nameOf(l)}, som i ${w}.`);el.querySelector('#sayBtn').onclick=()=>ask();ask(1);
   const c=$('trC'),g=c.getContext('2d'),W=c.width,H=c.height,U=Math.min(W,H);
   // bokstaven mäts och placeras så att själva bokstaven (inte typsnittets rad) står mitt i rutan, lika stor för versaler och gemener
@@ -2494,14 +2495,17 @@ function traceLetter(el,lead,ok){
   // typsnittet kan bli klart efter att rutan ritats: mät om och rita om, om man inte börjat rita än
   if(document.fonts&&document.fonts.status!=='loaded')document.fonts.ready.then(()=>{if(!pts.length&&document.body.contains(c)){prep();paint()}});
   const pos=e=>{const r=c.getBoundingClientRect();return [(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]};
-  const check=()=>{if(done||pts.length<8||!document.body.contains(c))return;
-    R=U*(.06+.012*lvl());let cov=0;for(const [x,y] of tgt){for(const [a,b] of pts){if((a-x)*(a-x)+(b-y)*(b-y)<R*R){cov++;break}}}
+  // fin=true: Rut tryckte på den gröna bocken. Då bedöms det lite snällare, och blir det inte godkänt suddas det och hon får försöka igen.
+  const check=(fin)=>{if(done||!document.body.contains(c))return;if(pts.length<8){if(fin)speak('Rita bokstaven '+nameOf(l)+' först.');return}
+    const lv=Math.min(3,lvl()+(fin?1:0));R=U*(.06+.012*lv);let cov=0;for(const [x,y] of tgt){for(const [a,b] of pts){if((a-x)*(a-x)+(b-y)*(b-y)<R*R){cov++;break}}}
     let on=0;for(const q of pts)if(onL(q))on++;
     const prec=on/pts.length,much=ink>LEN*2.5;
-    if(cov/tgt.length>.72-.06*lvl()&&prec>.8-.07*lvl()&&!much){done=true;statRight(l,true,'trace');mark(l,true);S.stars++;save();setStars();confetti();
+    if(cov/tgt.length>.72-.06*lv&&prec>.8-.07*lv&&!much){done=true;statRight(l,true,'trace');mark(l,true);S.stars++;save();setStars();confetti();
       speak(`${rnd(PRAISE)}|Du ritade bokstaven ${nameOf(l)}!|${nameOf(l)}, som i ${w}.`).then(ok)}
     // klottrat för mycket, eller mest utanför: sudda och be om ett nytt försök
-    else if(much||(ink>LEN*.5&&prec<.6-.05*lvl())){pts.length=0;ink=0;paint();failed();speak(`Försök igen!|Rita försiktigt på bokstaven ${nameOf(l)}.`)}};
+    else if(much||(ink>LEN*.5&&prec<.6-.05*lvl())){pts.length=0;ink=0;paint();failed();speak(`Försök igen!|Rita försiktigt på bokstaven ${nameOf(l)}.`)}
+    else if(fin){pts.length=0;ink=0;paint();failed();speak(`Nästan!|Rita över hela bokstaven ${nameOf(l)}.`)}};
+  $('trOk').onclick=()=>{clearTimeout(chkT);if(!drawing)check(true)};
   c.style.touchAction='none';
   c.onpointerdown=e=>{e.preventDefault();clearTimeout(chkT);c.setPointerCapture(e.pointerId);drawing=true;last=pos(e);pts.push(last)};
   c.onpointermove=e=>{if(!drawing)return;e.preventDefault();const p=pos(e);g.strokeStyle='#ff5fa2';g.lineWidth=U*.07;g.beginPath();g.moveTo(last[0],last[1]);g.lineTo(p[0],p[1]);g.stroke();
