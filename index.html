@@ -506,7 +506,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-20_12:45"></script>
+<script src="pics.js?v=2026-12-20_12:59"></script>
 <script>
 {
 // ---------- data ----------
@@ -535,7 +535,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-20 12:45';
+const VERSION = '2026-12-20 12:59';
 const START = {};
 
 // ---------- state ----------
@@ -872,6 +872,8 @@ function restoreAsk(i,label){
 // ---------- vad är nytt ----------
 const CHANGELOG=[
   ['20 december',[
+    'Medan bubbelmaskinen går kan man inte bläddra till andra sidor på lekplatsen, bara gå tillbaka. Går man in igen hamnar man vid maskinen.',
+    'Kurragömma inne i huset slutar prata när man gått därifrån.',
     'Statistiken under kugghjulet visar matte också: per lek, per tal och vilka siffror som är svåra att skriva (vad spelet läste i stället och när mallen behövdes). Den räknar från och med nu.',
   ]],
   ['19 december',[
@@ -1938,7 +1940,7 @@ function pgBg(w,h,page){const u=Math.min(w,h),r=i=>((Math.sin(i*77.3)+1)/2);
   if(page===2){const s=u*.42;mid=`<g id="glg" class="pgbuy">${glassSvg(w*.3,h*.68,s)}<rect x="${w*.3-s*.55}" y="${h*.68-s*.95}" width="${s*1.1}" height="${s*1}" fill="transparent"/></g><g id="bmg" class="pgbuy">${bubmSvg(w*.72,h*.7,s,bubOn()?S.bubL:'')}<rect x="${w*.72-s*.4}" y="${h*.7-s*1.3}" width="${s*.8}" height="${s*1.35}" fill="transparent"/></g>`}
   return `<svg id="pgbg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}"><defs><linearGradient id="pgsk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc8ea"/><stop offset=".6" stop-color="#c6e9ff"/></linearGradient><linearGradient id="pggr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fdc7a"/><stop offset="1" stop-color="#5fb355"/></linearGradient></defs>
   <rect width="${w}" height="${h}" fill="url(#pgsk)"/>${back}<path d="M0 ${h*.42} Q${w*.5} ${h*.34} ${w} ${h*.42} V${h} H0Z" fill="url(#pggr)"/>${fl}${mid}</svg>`}
-function playground(page=0,quiet=false){window._navh=null;main.classList.remove('stkm','pynm','pggame');ACT=null;TRY=null;rbTick();
+function playground(page=0,quiet=false){if(bubOn())page=2;/* bubbelmaskinen går: man kommer tillbaka till den */window._navh=null;main.classList.remove('stkm','pynm','pggame');ACT=null;TRY=null;rbTick();
   document.body.classList.add('forest');main.classList.add('full');$('title').textContent='';
   const ks=playKids(),M=playMembers(ks),tok=(PG?PG.tok:0)+1;PG={page,ks,M,tok};
   const draw=()=>{const r=main.getBoundingClientRect(),w=Math.max(300,r.width),h=Math.max(300,r.height),u=Math.min(w,h),kw=Math.min(u*.2,w/(M.length+1.5));
@@ -1946,8 +1948,8 @@ function playground(page=0,quiet=false){window._navh=null;main.classList.remove(
     main.innerHTML=`${pgBg(w,h,page)}
     ${page===1?karHtml(w*.3,h*.74,u*.52,karOn(),riders,'karb'):''}
     ${ride?'':`<div class="pgkids" id="pgkids">${M.map((m,i)=>`<button class="pgkid" data-i="${i}" style="width:${kw.toFixed(1)}px" aria-label="${esc(m.name)}"><div class="wb" style="animation-delay:-${(i*.37).toFixed(2)}s">${apic(m.k,m.hue)}</div><span class="sibn">${esc(m.name)}</span></button>`).join('')}</div>`}
-    ${page>0?'<button class="pgarr l" id="pgL" aria-label="Tillbaka">‹</button>':''}${page<2?'<button class="pgarr r" id="pgR" aria-label="Nästa">›</button>':''}
-    <div class="pgdots">${[0,1,2].map(i=>`<b class="${i===page?'on':''}"></b>`).join('')}</div>
+    ${page===2&&bubOn()?'':/* medan bubbelmaskinen går kan man inte bläddra, bara gå tillbaka */`${page>0?'<button class="pgarr l" id="pgL" aria-label="Tillbaka">‹</button>':''}${page<2?'<button class="pgarr r" id="pgR" aria-label="Nästa">›</button>':''}
+    <div class="pgdots">${[0,1,2].map(i=>`<b class="${i===page?'on':''}"></b>`).join('')}</div>`}
     ${page===0&&M.length?`<button class="rbtn" id="pgPlay"><svg viewBox="0 0 100 100" width="40" height="40">${NEEDIC.lek().replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg><span>Leka</span></button>`:''}
     <div class="pgcoin hidden" id="pgcoin"></div>`;
     if($('pgL'))$('pgL').onclick=()=>playground(page-1);
@@ -2396,7 +2398,7 @@ const SONGS=(()=>{
 let musG=null,musT=0,musCur='',musSt=null;
 // iPad: när skärmen släcks eller appen går i bakgrunden avbryts ljudet, och ett gammalt ljudsammanhang kan låta fel (tjut) eller vara tyst efteråt.
 // Därför stängs det helt och ett nytt skapas när man kommer tillbaka.
-function musKill(){clearInterval(musT);musCur='';const a=actx;actx=null;musG=null;if(a){try{a.close()}catch(e){}}}
+function musKill(){clearInterval(musT);musCur='';const a=actx;actx=null;musG=null;if(a){try{a.close().catch(()=>{})}catch(e){}}}
 function musBack(){if(document.hidden||!S.mus||!SONGS[S.mus]||musCur)return;musPlay(S.mus)}
 function musCtx(){if(!actx){actx=new (window.AudioContext||window.webkitAudioContext)();const a=actx;a.onstatechange=()=>{if(actx===a&&a.state==='interrupted'){musKill();setTimeout(musBack,600)}}}if(!musG){musG=actx.createGain();musG.gain.value=0;musG.connect(actx.destination)}return actx}
 function musNote(inst,f,t,dur,vol){const a=actx,g=a.createGain(),o=a.createOscillator();let rel=1.4,peak=.22*vol,att=.006;
@@ -2413,7 +2415,7 @@ function musTick(){const so=SONGS[musCur];if(!so||!actx||actx.state!=='running')
     if(i===0&&st.i===0){/* ny varv: alla spår börjar om samtidigt, med en liten paus */const t0=st.t+sec;musSt.forEach(x=>{x.t=t0;x.i=0});break}}})}
 function musPlay(id){S.mus=id||'';save();musIcon();clearInterval(musT);musCur='';
   if(!id||!SONGS[id]){if(musG){const t=actx.currentTime;musG.gain.cancelScheduledValues(t);musG.gain.setTargetAtTime(0,t,.3)}return}
-  try{musCtx();if(actx.state!=='running')actx.resume()}catch(e){return}
+  try{musCtx();if(actx.state!=='running')actx.resume().catch(()=>{})}catch(e){return}
   const t=actx.currentTime+.15;musCur=id;musSt=SONGS[id].tracks.map(()=>({t,i:0}));musG.gain.cancelScheduledValues(t);musG.gain.setValueAtTime(musG.gain.value,actx.currentTime);musG.gain.setTargetAtTime(musVol(),actx.currentTime,.5);
   musTick();musT=setInterval(musTick,120)}
 window._mus=()=>[musCur,actx&&actx.state,musG&&+musG.gain.value.toFixed(3)];window._musNode=()=>({ctx:actx,g:musG}); // för tester
@@ -2657,16 +2659,18 @@ function petHide(k){
     // först gömmer sig djuret (utan bokstäver), sedan blandas buskarna, sist syns bokstäverna och ledtråden sägs
     play.classList.add('nol');bs[at].classList.add('peek');
     await speak(r?rnd(['En gång till!','Nu gömmer '+pron(ACT&&ACT.k===k?ACT.g:(petOf(k)||{}).g)+' sig igen!','Titta var '+pron(ACT&&ACT.k===k?ACT.g:(petOf(k)||{}).g)+' gömmer sig!']):`${name} vill leka kurragömma!|Titta var ${pron(ACT&&ACT.k===k?ACT.g:(petOf(k)||{}).g)} gömmer sig!`);
+    // har man gått därifrån (tillbaka-pilen) under tiden ska leken inte fortsätta prata
+    const gone=()=>!document.body.contains(play);if(gone())return;
     bs[at].classList.remove('peek');await new Promise(res=>setTimeout(res,500));
-    for(let n=0;n<3;n++)await hideSwap(play);
-    play.classList.remove('nol');
+    for(let n=0;n<3;n++){if(gone())return;await hideSwap(play)}
+    if(gone())return;play.classList.remove('nol');
     // ledtråd: säg bokstaven på busken där ungen gömmer sig
     const L=bl[at],Pn=pron(ACT&&ACT.k===k?ACT.g:(petOf(k)||{}).g);let miss=false;
     const hint=()=>speak(`${Pn[0].toUpperCase()+Pn.slice(1)} gömmer sig bakom bokstaven ${nameOf(L)}.|${nameOf(L)}.`);
     hint();lock=false;
     bs.forEach((b,i)=>b.onclick=e=>{if(lock)return;
       if(i===at){lock=true;statRight(L,!miss,'gomma');b.classList.add('found');r++;$('bc').textContent=r;heartsAt(e.clientX,e.clientY);
-        speak(`${nameOf(b.dataset.l)}!|`+rnd(['Där är du!','Hittad!'])).then(()=>{if(r>=ROUNDS)playWon(k,rnd(['Vad roligt!','Du hittade '+name+' varje gång!','Kurragömma är kul!']));else round()})}
+        speak(`${nameOf(b.dataset.l)}!|`+rnd(['Där är du!','Hittad!'])).then(()=>{if(!document.body.contains(play))return;if(r>=ROUNDS)playWon(k,rnd(['Vad roligt!','Du hittade '+name+' varje gång!','Kurragömma är kul!']));else round()})}
       else{b.classList.remove('wig');void b.offsetWidth;b.classList.add('wig');statWrong(L,b.dataset.l,'gomma',!miss);miss=true;speak(`Det där är bokstaven ${nameOf(b.dataset.l)}.|`+rnd(['Inte här!','Nej, inte där.'])+`|${Pn[0].toUpperCase()+Pn.slice(1)} gömmer sig bakom bokstaven ${nameOf(L)}.`)}});
   };
   round();
