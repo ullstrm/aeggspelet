@@ -520,7 +520,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-20_16:39"></script>
+<script src="pics.js?v=2026-12-20_16:41"></script>
 <script>
 {
 // ---------- data ----------
@@ -549,7 +549,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-20 16:39';
+const VERSION = '2026-12-20 16:41';
 const START = {};
 
 // ---------- state ----------
@@ -888,6 +888,7 @@ function restoreAsk(i,label){
 // ---------- vad är nytt ----------
 const CHANGELOG=[
   ['20 december',[
+    'Sovtimern är alltid på. Från början är det 30 minuters spel och 30 minuters sömn, och valet Av finns inte längre.',
     'Inställningar: knappen Somna nu låter djuren somna direkt. Sovtimern och sovtiden går att välja mellan 5 och 60 minuter (5, 10, 15, 20, 30, 40, 50, 60).',
     'Testa sifferytan: ett tredje val, Prickar, visar bara stödprickarna.',
     'Siffran fyra känns igen bättre när den skrivs öppen, med ett långt streck åt höger.',
@@ -1692,7 +1693,8 @@ let HIDE=null,INSIDE={},hideDrag=false,hideTaps=0,dragEnd=0; // dragEnd: klicket
 // säger spelet "Elias gömmer sig bakom s", och så drar man föräldern till rätt buske.
 // Sparas i S.night = {d, hid:[...], found:[...], done, bl:[buskarnas bokstäver]}
 const nowD=()=>window._clock?new Date(window._clock):new Date();
-// sovtimer (slås på av en vuxen under kugghjulet, S.sleepT = minuter, 0 = av): när tiden är slut somnar alla djur nästa gång
+// sovtimer (alltid på; en vuxen väljer tiden under kugghjulet, S.sleepT = minuter, saknas eller 0 = 30 min): när tiden är slut somnar alla djur nästa gång
+const sleepT=()=>S.sleepT||30;
 // man kommer till skogen, och man kan inte leka på S.bedLen minuter (standard 30). S.pt={s:start,l:senast aktiv}, S.bedDue = tiden är slut,
 // S.bed = när man får leka igen. En paus på mer än tio minuter (appen stängd eller i bakgrunden) börjar om tiden.
 const PTGAP=10*60*1000;const bedLen=()=>(S.bedLen||30)*60000;
@@ -1712,10 +1714,10 @@ function bedClock(){const hand=(d,cls)=>{const h=d.getHours()%12+d.getMinutes()/
 function bedSay(){return speak(`Alla djuren sover.|${bedWhen()}`)}
 function playTick(){if(document.hidden||window._noBed)return;const t=Date.now();
   if(!S.pt||t-S.pt.l>PTGAP)S.pt={s:Math.max(t,S.pt&&S.pt.l>t?S.pt.l:0),l:t};else S.pt.l=Math.max(S.pt.l,t);
-  if(S.sleepT&&!bedOn()&&!S.bedDue&&!(S.night&&!S.night.done)&&S.pt.s<=t&&t-S.pt.s>=S.sleepT*60000)S.bedDue=1;
+  if(!bedOn()&&!S.bedDue&&!(S.night&&!S.night.done)&&S.pt.s<=t&&t-S.pt.s>=sleepT()*60000)S.bedDue=1;
   save()}
 // anropas från skogen: är tiden slut så somnar alla nu
-function bedStart(){if(!S.bedDue||!S.sleepT||window._noBed||bedOn())return;const t=Date.now();S.bedDue=0;S.bed=t+bedLen();S.bedWake=1;S.pt={s:S.bed,l:S.bed};save()}
+function bedStart(){if(!S.bedDue||window._noBed||bedOn())return;const t=Date.now();S.bedDue=0;S.bed=t+bedLen();S.bedWake=1;S.pt={s:S.bed,l:S.bed};save()}
 setInterval(playTick,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)playTick()});
 const slotKey=d=>`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()} ${d.getHours()}:30`;
 function nightGrown(){return KINDS.map(K=>K.k).filter(k=>{const p=petOf(k);return p&&p.stage==='grow'&&p.name})}
@@ -3170,12 +3172,12 @@ function adult(){
   $('ovCard').innerHTML=`<h2>För vuxna</h2><div class="adult">
   <h3>Sovtimer</h3>
   <p class="note">Välj hur länge man får spela i sträck. Tiden räknas bara när spelet är öppet, och en paus på mer än tio minuter börjar om den. När tiden är slut avbryts ingen lek: djuren somnar först nästa gång man kommer ut i skogen. Sedan går det inte att leka förrän de har vaknat.</p>
-  <div class="seg" id="sleepT">${[0,5,10,15,20,30,40,50,60].map(m=>[m,m?m+' min':'Av']).map(([m,t])=>`<button data-m="${m}" class="${(S.sleepT||0)===m?'on':''}">${t}</button>`).join('')}</div>
+  <div class="seg" id="sleepT">${[5,10,15,20,30,40,50,60].map(m=>`<button data-m="${m}" class="${sleepT()===m?'on':''}">${m} min</button>`).join('')}</div>
   <p class="note">Hur länge djuren sover. När de vaknar är det fortfarande natt, och ungarna har smugit iväg och gömt sig. Då blir det nattlek: man hjälper föräldrarna att hitta dem. Nattleken kommer bara efter sovtimern, eller när man trycker på Somna nu.</p>
   <div class="seg" id="bedL">${[5,10,15,20,30,40,50,60].map(m=>`<button data-m="${m}" class="${(S.bedLen||30)===m?'on':''}">${m} min</button>`).join('')}</div>
   ${!bedOn()&&!(S.night&&!S.night.done)?'<div><button class="btn alt" id="bedNow">Somna nu</button></div>':''}
   <p class="note">Under nattleken står tiden still. Den börjar räkna igen först när alla ungar är hittade och solen har gått upp, även om man byter timer eller trycker på knappen här under.</p>
-  ${S.sleepT||bedOn()?`<p class="note">${bedOn()?`<b>Djuren sover nu, till klockan ${bedTime()}.</b>`:S.night&&!S.night.done?'<b>Nattleken pågår. Tiden börjar räkna när alla ungar är hittade.</b>':S.bedDue?'<b>Tiden är slut. Djuren somnar när man kommer ut i skogen.</b>':S.pt&&S.pt.s<=Date.now()?`Har spelat ${Math.max(0,Math.round((Date.now()-S.pt.s)/60000))} av ${S.sleepT} minuter.`:''}</p>
+  ${true?`<p class="note">${bedOn()?`<b>Djuren sover nu, till klockan ${bedTime()}.</b>`:S.night&&!S.night.done?'<b>Nattleken pågår. Tiden börjar räkna när alla ungar är hittade.</b>':S.bedDue?'<b>Tiden är slut. Djuren somnar när man kommer ut i skogen.</b>':S.pt&&S.pt.s<=Date.now()?`Har spelat ${Math.max(0,Math.round((Date.now()-S.pt.s)/60000))} av ${sleepT()} minuter.`:''}</p>
   <div><button class="btn alt" id="wakeB">${bedOn()?'Väck djuren nu':'Börja om tiden'}</button></div>`:''}
   <h3>Bokstäver att öva på</h3>
   <p class="note">Tryck för att välja bort en bokstav. Överstrukna bokstäver frågas inte efter i spelet, men de syns fortfarande i Bokstavsboken och behåller sina stjärnor. Minst tre bokstäver behöver vara påslagna. Färgerna ovanför och stjärnorna i Bokstavsboken visar samma sak: hur säkert barnet kan bokstaven.</p>
