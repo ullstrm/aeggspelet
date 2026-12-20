@@ -520,7 +520,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-20_16:57"></script>
+<script src="pics.js?v=2026-12-20_17:01"></script>
 <script>
 {
 // ---------- data ----------
@@ -549,7 +549,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-20 16:57';
+const VERSION = '2026-12-20 17:01';
 const START = {};
 
 // ---------- state ----------
@@ -575,13 +575,13 @@ function demoFam(){const al=[];let t=1,h=0;const add=(k,name,g,par,tw)=>al.push(
   const H=n=>(al.find(a=>a.name===n)||{}).hue||0;
   const nd={mat:80,lek:80,kel:80},T=Date.now();
   return {info:1,scores:{a:2,b:1,m:2,s:1},stars:30,decor:{},album:al,pet:{cur:'ren',family:al.map(a=>a.k),pets:{
-    ren:{stage:'grow',p:7,gen:4,hue:200,name:'Lova',g:'f',tw:{name:'Malte',g:'m',hue:30},tw2:{name:'Nora',g:'f',hue:300},par:{name:'Kaja',g:'f',hue:(37*21)%360},need:nd,t:T},
-    katt:{stage:'grow',p:3,gen:2,hue:120,name:'Tyra',g:'f',par:{name:'Siri',g:'f',hue:(37*20)%360},need:nd,t:T},
-    hund:{stage:'egg',p:3,gen:1,par:{name:'Bella',g:'f',hue:0},need:nd,t:T},
-    kanin:{stage:'grow',p:2,gen:1,hue:250,name:'Molly',g:'f',par:{name:'Kim',g:'m',hue:H('Kim')},need:nd,t:T},
-    papegoja:{stage:'grow',p:4,gen:1,hue:160,name:'Rio',g:'m',tw:{name:'Sol',g:'f',hue:60},par:{name:'Kiwi',g:'f',hue:H('Kiwi')},need:nd,t:T},
+    ren:{stage:'grow',p:7,gen:4,hue:200,name:'Lova',g:'f',tw:{name:'Malte',g:'m',hue:30},tw2:{name:'Nora',g:'f',hue:300},par:{name:'Kaja',g:'f',hue:(37*21)%360},need:{...nd},t:T},
+    katt:{stage:'grow',p:3,gen:2,hue:120,name:'Tyra',g:'f',par:{name:'Siri',g:'f',hue:(37*20)%360},need:{...nd},t:T},
+    hund:{stage:'egg',p:3,gen:1,par:{name:'Bella',g:'f',hue:0},need:{...nd},t:T},
+    kanin:{stage:'grow',p:2,gen:1,hue:250,name:'Molly',g:'f',par:{name:'Kim',g:'m',hue:H('Kim')},need:{...nd},t:T},
+    papegoja:{stage:'grow',p:4,gen:1,hue:160,name:'Rio',g:'m',tw:{name:'Sol',g:'f',hue:60},par:{name:'Kiwi',g:'f',hue:H('Kiwi')},need:{...nd},t:T},
     'rådjur':{stage:'grow',p:5,gen:1,hue:20,name:'Hjort',g:'m',par:{name:'Bambi',g:'f',hue:H('Bambi')},need:{mat:25,lek:80,kel:80},t:T},
-    ekorre:{stage:'egg',p:3,gen:1,par:{name:'Nötta',g:'f',hue:H('Nötta')},need:nd,t:T}}}}}
+    ekorre:{stage:'egg',p:3,gen:1,par:{name:'Nötta',g:'f',hue:H('Nötta')},need:{...nd},t:T}}}}}
 if(DEMO)S={...fresh(),...demoFam()};
 const hd=window.claude?.hot?.data; if(hd&&hd.scores&&!localStorage.getItem?.(KEY))S={...S,...hd};
 // om lagringen skulle bli full: släng gamla säkerhetskopior och halva loggen först, aldrig själva framstegen
@@ -902,6 +902,8 @@ function restoreAsk(i,label){
 // ---------- vad är nytt ----------
 const CHANGELOG=[
   ['20 december',[
+    'Testfamiljen: djuren delade av misstag samma mätare, så om man matade en blev alla mätta. Det är rättat (gällde bara testfamiljen).',
+    'Karusellen fyller bara lekmätaren för ungarna som är på lekplatsen, inte för alla i skogen.',
     'Testa sifferytan har fått en egen sida. Man kommer dit med en knapp under kugghjulet.',
     'Texterna under kugghjulet och under Spel och utmaningar är uppdaterade (sovtimern, nattleken, sifferytan och lekplatsen).',
     'Under nattleken heter knappen Somna om. Då går ungarna hem, alla somnar igen, och när de vaknar blir det en ny nattlek.',
@@ -2088,9 +2090,11 @@ function pgCoin(txt,cost,go){const c=$('pgcoin');if(!c)return;c.classList.remove
   $('pgYes').onclick=()=>{c.classList.add('hidden');if(spare()<cost)return speak(`Det kostar ${enN(cost)==='en'?'en stjärna':numW(cost)+' stjärnor'}.|Du har ${spare()}.|Lös bokstavsuppgifter för att få fler.`);S.spent=(S.spent||0)+cost;save();setStars();go()}}
 function karTap(){if(main.classList.contains('pggame'))return;
   if(karOn()){const m=Math.max(1,Math.ceil((S.kar-Date.now())/60000));return speak(`Karusellen snurrar!|Den snurrar ${m===1?'en minut':numW(Math.min(10,m))+' minuter'} till.`)}
-  speak(`Stoppa i ${numW(KARC)} stjärnor, så snurrar karusellen en stund.|Alla ungar i skogen får åka och blir glada.`);
+  speak(`Stoppa i ${numW(KARC)} stjärnor, så snurrar karusellen en stund.|Ungarna på lekplatsen får åka.`);
   pgCoin(`Karusellen: ${KARC} ★. Snurrar i tio minuter.`,KARC,()=>{S.kar=Date.now()+KART;
-    KINDS.forEach(K=>{const p=petOf(K.k);if(p&&p.stage==='grow')setNeed(p,'lek',100)});statEv('k','karusell');save();confetti();playground(1,true);speak('Hurra!|Karusellen snurrar!|Alla ungarna i skogen får åka, och nu är alla glada.')})}
+    // bara ungarna på lekplatsen åker (är ingen där åker samma fyra som syns på karusellen)
+    const es=playKids(),ks=es.length?pgKinds(es):KINDS.map(K=>K.k).filter(pgOk).slice(0,4),nn=es.length?playMembers(es).map(m=>m.name):ks.map(k=>(petOf(k)||{}).name).filter(Boolean);
+    ks.forEach(k=>{const p=petOf(k);if(p&&p.stage==='grow')setNeed(p,'lek',100)});statEv('k','karusell');save();confetti();playground(1,true);speak(`Hurra!|Karusellen snurrar!${nn.length?`|${andJ(nn)} åker och har jätteroligt.`:''}`)})}
 function hbTap(){if(main.classList.contains('pggame'))return;
   if(hbOwn()){if(!PG||!PG.M.length)return speak('Hoppborgen!|När det finns ungar på lekplatsen kan man hoppa här.');return pgGame('hopp')}
   speak(`En hoppborg kostar ${numW(HBC)||HBC} stjärnor.|Den står kvar på lekplatsen, och då får man en ny lek.`);
@@ -3159,7 +3163,7 @@ function gamesMenu(){
   <li><b>Överraskningar i skogen:</b> En skattkista, fjäril eller liknande kan dyka upp tidigast tio minuter efter den förra. Man öppnar den med en bokstavsuppgift där bokstaven väljs på samma sätt som ovan.</li>
   <li><b>Nattleken:</b> När djuren vaknar efter sovtimern (eller efter Somna nu under kugghjulet) är det fortfarande natt, och ungarna gömmer sig bakom buskar och i andras hus. Man drar mamman eller pappan till rätt buske eller hus. Ungar som gömmer sig i ett hus kikar ut ungefär var 25:e sekund. Inne i huset blir det slumpvis bubblor eller Ficklampan: rummet är mörkt, man lyser med fingret och hittar filten med rätt bokstav (första trycket på en mörk filt lyser bara upp den). Under de andra filtarna ligger något som börjar på filtens bokstav. Tiden står still tills alla är hittade.</li>
   <li><b>Stjärnor:</b> Man får en stjärna när man svarar rätt på första försöket, och ibland när man leker.</li>
-  <li><b>Lekplatsen:</b> Mitt i skogen leker alltid minst två ungar (högst fyra), först de som har låg lekmätare. De står kvar där tills man har varit inne på lekplatsen och går ut, då går de hem och två till fyra andra går dit. Går man in i huset hos en unge som är på lekplatsen springer den hem. Man kan också dra ungar och storasyskon från husen till lekplatsen. Är det fullt går först de som kom dit själva hem, sedan de man drog dit tidigast. Mamman eller pappan till den som kom dit sist är också med. Inne på lekplatsen finns lekar med siffror och mönster (Gungan, Sandlådan, Bollen, Rutschkanan, Följa John och Hoppborgen). I Gungan och Hoppborgen skriver barnet siffror med fingret. Talen börjar på 5 och går upp mot inställningen Matte på lekplatsen (standard 10) när barnet svarar rätt direkt, och ner igen vid fel. En lek fyller lekmätaren och ungen växer, men det sista steget till vuxen sker alltid hemma i huset. Med pilarna kommer man till karusellen (3 stjärnor, snurrar i 10 minuter och fyller lekmätaren för alla ungar), hoppborgen (12 stjärnor, köps en gång), glassbilen (2 stjärnor, beställningar i olika färger, fyller mat och lek för ungarna på lekplatsen) och bubbelmaskinen (1 stjärna, 30 sekunder med bubblor med bokstaven på maskinen, fem rätt ger tillbaka stjärnan och fyller lekmätaren).</li>
+  <li><b>Lekplatsen:</b> Mitt i skogen leker alltid minst två ungar (högst fyra), först de som har låg lekmätare. De står kvar där tills man har varit inne på lekplatsen och går ut, då går de hem och två till fyra andra går dit. Går man in i huset hos en unge som är på lekplatsen springer den hem. Man kan också dra ungar och storasyskon från husen till lekplatsen. Är det fullt går först de som kom dit själva hem, sedan de man drog dit tidigast. Mamman eller pappan till den som kom dit sist är också med. Inne på lekplatsen finns lekar med siffror och mönster (Gungan, Sandlådan, Bollen, Rutschkanan, Följa John och Hoppborgen). I Gungan och Hoppborgen skriver barnet siffror med fingret. Talen börjar på 5 och går upp mot inställningen Matte på lekplatsen (standard 10) när barnet svarar rätt direkt, och ner igen vid fel. En lek fyller lekmätaren och ungen växer, men det sista steget till vuxen sker alltid hemma i huset. Med pilarna kommer man till karusellen (3 stjärnor, snurrar i 10 minuter och fyller lekmätaren för ungarna på lekplatsen), hoppborgen (12 stjärnor, köps en gång), glassbilen (2 stjärnor, beställningar i olika färger, fyller mat och lek för ungarna på lekplatsen) och bubbelmaskinen (1 stjärna, 30 sekunder med bubblor med bokstaven på maskinen, fem rätt ger tillbaka stjärnan och fyller lekmätaren).</li>
   <li><b>Regnbågen:</b> Regnbågsfärgen till ett hus räcker en eller två dagar (slumpas vid köpet). Sen tar magin slut, huset får sin vanliga färg igen och regnbågen kan köpas på nytt för stjärnor. Den kostar 3 stjärnor, plus 1 för varje annat hus som har en regnbåge just då. Medan magin är aktiv är chansen att en unge i just det huset blir regnbågsfärgad lika stor som för de andra färgerna (1 på 7, annars 1 på 12).</li>
   </ul>
   <h3>Testa</h3>
