@@ -431,7 +431,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-20_09:03"></script>
+<script src="pics.js?v=2026-12-20_09:06"></script>
 <script>
 {
 // ---------- data ----------
@@ -460,7 +460,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-20 09:03';
+const VERSION = '2026-12-20 09:06';
 const START = {};
 
 // ---------- state ----------
@@ -798,6 +798,7 @@ const CHANGELOG=[
     'Sjön i skogen har flyttat till höger, så att ingen gång går över den. Ungarna får också stå längre ut till höger nu när Aa-knappen sitter till vänster.',
     'Under kugghjulet finns knappen Leta efter ny version. Den frågar GitHub direkt, utan cache, och erbjuder omstart om det finns en nyare version.',
     'De gamla minispelen är borttagna: Mata monstret, Första ljudet, den långa Bygg ordet och den gamla skärmen Välj ditt djur. Inget av dem gick att nå i spelet längre (bara de två första gick att testa under kugghjulet). Bokstavsboken (Aa) finns kvar.',
+    'När någon blir vuxen kan man välja alla vuxna i huset till att lägga nästa ägg, även storasyskonen som bor hemma.',
     'Nytt letarspel efter natten: Ficklampan. Ibland är det mörkt i huset där ungen gömmer sig. Man lyser med fingret och hittar filten med rätt bokstav. Under de andra filtarna ligger något som börjar på filtens bokstav. Det blandas med bubblorna.',
     'Bokstavsboken går att öppna även när djuren sover, precis som klistermärkena och familjeträdet.',
     'Medan regnbågens magi är aktiv i ett hus är chansen att få en regnbågsunge där lika stor som för de andra färgerna (1 på 7 i stället för 1 på 12). Det gäller bara det huset.',
@@ -2048,7 +2049,9 @@ async function cared(k,need,msg,extra=1){
     const A={name:P.name||newName().name,g:P.g||'f',hue:P.hue||0},B=P.tw?{name:P.tw.name,g:P.tw.g||'f',hue:P.tw.hue||0}:null,T3=P.tw2?{name:P.tw2.name,g:P.tw2.g||'f',hue:P.tw2.hue||0}:null,prev=parOf(k),litter=[A,B,T3].filter(Boolean);
     // en förälder kan få högst MAXBARN barn (tvillingar och trillingar räknas som flera), sedan tar nästa generation över
     const nbarn=prev?S.album.filter(a=>a.k===k&&a.par===prev.name).length+litter.length:0,prevOk=prev&&nbarn<MAXBARN;
-    const opts=[...litter,...(prevOk?[{...prev,old:1}]:[])];let C=A;
+    // alla vuxna i huset går att välja: de nya vuxna, storasyskonen som bor hemma, och mamman/pappan (om hen inte fått för många barn)
+    const homeOld=prev?S.album.filter(a=>a.k===k&&a.par===prev.name).map(a=>({name:a.name,g:a.g||'f',hue:a.hue||0,sib:1})):[];
+    const opts=[...litter,...homeOld,...(prevOk?[{...prev,old:1}]:[])];let C=A;
     if(opts.length>1){
       const pick=await new Promise(res=>{
         // visas som ett litet släktträd: föräldern överst, alla barn under, de nya vuxna går att välja
@@ -2058,7 +2061,7 @@ async function cared(k,need,msg,extra=1){
         const names=litter.map(x=>x.name),nmL=names.length>1?names.slice(0,-1).join(', ')+' och '+names[names.length-1]:names[0];
         main.innerHTML=`<div class="bubble"><span>${esc(nmL)} ${litter.length>1?'är vuxna':'är vuxen'}! Vem ska lägga nästa ägg?</span></div>
         <div class="eggtree">${prev?`<div class="etop">${card(prev,pi,pi>=0?'får en unge till':`har fått ${nbarn} barn`,pi>=0?'':'dim')}</div>`:''}
-        <div class="ekids${prev?' line':''}">${sibs.map(a=>card(a,-1,'syskon','dim')).join('')}${litter.map((x,i)=>card(x,i,'blir '+parent(x.g),'new')).join('')}</div></div>`;
+        <div class="ekids${prev?' line':''}">${sibs.map(a=>{const i=opts.findIndex(x=>x.sib&&x.name===a.name);return card(a,i,i>=0?'blir '+parent(a.g||'f'):'syskon',i>=0?'':'dim')}).join('')}${litter.map((x,i)=>card(x,i,'blir '+parent(x.g),'new')).join('')}</div></div>`;
         speak(`Titta!|${nmL} ${litter.length>1?'är vuxna':'är vuxen'}!|${prev&&!prevOk?`${parent(prev.g)[0].toUpperCase()+parent(prev.g).slice(1)} ${prev.name} har fått ${nbarn} barn, och det räcker.|`:''}Vem ska lägga nästa ägg?|${opts.map(x=>x.old?nm(k)+' '+x.name+' kan få en unge till':x.name).join('|')}`);
         // en kort spärr: valet dyker upp direkt efter ett klapp, så ett extra tryck ska inte välja av misstag
         const t0=Date.now();main.querySelector('.eggtree').classList.add('wait');setTimeout(()=>{const e=main.querySelector('.eggtree');if(e)e.classList.remove('wait')},2000);
@@ -2073,7 +2076,7 @@ async function cared(k,need,msg,extra=1){
     const who=C.old?A.name:C.name,gg=C.g,tw=rest.length?rest:null;
     // ny generation: föräldern och de andra syskonen flyttar hemifrån, den valda tar över huset
     const andL=l=>l.length===1?l[0]:l.slice(0,-1).join(', ')+' och '+l[l.length-1];
-    const kidsOut=C.old?[]:[...oldSibs.map(a=>a.name),...rest.map(t=>t.name)],parOut=!C.old&&prev?`${parent(prev.g)} ${prev.name}`:'';
+    const kidsOut=C.old?[]:[...oldSibs.filter(a=>a.name!==C.name).map(a=>a.name),...(C.sib?litter.map(t=>t.name):rest.map(t=>t.name))],parOut=!C.old&&prev?`${parent(prev.g)} ${prev.name}`:'';
     const moveOut=kidsOut.length?`${andL(kidsOut)} flyttar ut${parOut?`, och ${parOut} också`:''}`:parOut?`${parOut} flyttar ut`:'';
     statEv('m',k,P.name);P.stage='egg';P.p=0;P.ep=0;P.rc=0;P.rp=0;delete P.name;delete P.g;delete P.tw;delete P.tw2;save();confetti();
     main.innerHTML=`<div class="pic" style="width:clamp(130px,30vw,230px)"><div class="happyhop">${apic(k,P.hue)}</div></div><div class="nest"><div class="pic" style="width:clamp(70px,16vw,110px)">${eggSvg(k)}</div>${nestSvg}</div>
