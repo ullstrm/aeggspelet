@@ -1290,7 +1290,7 @@ function album(opt){
     const roots=all.map((a,i)=>a.pi<0?i:-1).filter(i=>i>=0);
     return `<h3>${esc(Nm(K.k))} <span class="note">(${ng} ${ng===1?'generation':'generationer'})</span></h3><div class="ftree"><ul>${roots.map(node).join('')}</ul></div>`}).join('');
   // helskärm, så att stora släktträd får plats (scrolla åt sidan och nedåt)
-  $('ovCard').innerHTML=`<div class="albhead"><h2>${opt.pick?'Vem vill hälsa på?':'Familjealbum'}</h2><button class="btn" id="closeOv">${opt.pick?'Klar':'Stäng'}</button></div><div class="albbody"><div class="albin">${sec||'<p>Här samlas alla djur du föder upp. Kläck ett ägg för att börja!</p>'}</div></div>`;
+  $('ovCard').innerHTML=`<div class="albhead"><h2>${opt.pick?esc(opt.title||'Vem vill hälsa på?'):'Familjealbum'}</h2><button class="btn" id="closeOv">${opt.pick?'Klar':'Stäng'}</button></div><div class="albbody"><div class="albin">${sec||'<p>Här samlas alla djur du föder upp. Kläck ett ägg för att börja!</p>'}</div></div>`;
   $('ovCard').classList.add('albfull');$('ov').classList.add('albov');
   $('ov').classList.remove('hidden');
   // breda träd krymps lite så att mer syns, och scrollas så att de som växer nu syns
@@ -1302,7 +1302,7 @@ function album(opt){
   if(opt.isSel)$('ovCard').querySelectorAll('.albc').forEach(b=>b.classList.toggle('albsel',opt.isSel(b.dataset)));
   $('ovCard').querySelectorAll('.albc').forEach(b=>b.onclick=()=>{if(opt.pick){if(opt.pick(b.dataset))b.classList.toggle('albsel');return}b.classList.remove('wig');void b.offsetWidth;b.classList.add('wig');{const P=pron(b.dataset.g),C=P[0].toUpperCase()+P.slice(1);const d=b.dataset;speak(`Det här är ${d.n}.|${d.c==='1'?C+' växer fortfarande.':d.kid?C+' är '+parent(d.g)+' till '+d.kid+'.':C+' är vuxen.'}${d.mom?'|'+(d.g==='m'?'Hans':'Hennes')+' '+parent(d.mg)+' heter '+d.mom+'.':''}`)}});
   $('closeOv').onclick=()=>{$('ov').classList.add('hidden');if(opt.done)opt.done()};
-  if(opt.pick)return speak('Vem vill hälsa på?|Tryck på dem som ska komma, och sen Klar.');const n=S.album.filter(a=>!a.by).length;speak(n?`Du har fött upp ${n} djur!`:'Här samlas alla djur du föder upp.');
+  if(opt.pick)return speak((opt.title||'Vem vill hälsa på?')+'|Tryck på dem som ska komma, och sen Klar.');const n=S.album.filter(a=>!a.by).length;speak(n?`Du har fött upp ${n} djur!`:'Här samlas alla djur du föder upp.');
 }
 // varje djur kommer ihåg hur långt det har kommit
 function petState(){const A=petAll(),k=A.cur;if(!k)return {kind:null};if(!A.pets[k])A.pets[k]={stage:'hunt',p:0};const P=A.pets[k];P.kind=k;return P}
@@ -2510,7 +2510,7 @@ function byRoom(pi){const p=S.by.pairs[pi],A=p&&byFind(p.a);if(!A)return byView(
   // hälsa på: familjealbumet öppnas med bara parets släkter, och den man trycker på kommer på besök (sparas inte)
   if($('byvisit'))$('byvisit').onclick=()=>{const home=new Set([A,C,...kids].filter(Boolean).map(x=>x.k+'|'+x.name));
     const sel=new Map((BY.vis||[]).map(v=>[v.k+'|'+v.n,v]));
-    album({only:[...new Set([A.k,C&&C.k].filter(Boolean))],isSel:d=>sel.has(d.k+'|'+d.n),
+    album({title:`Vem vill hälsa på hemma hos ${A.name}${C?' och '+C.name:''}?`,only:[...new Set([A.k,C&&C.k].filter(Boolean))],isSel:d=>sel.has(d.k+'|'+d.n),
       pick:d=>{const key=d.k+'|'+d.n;if(home.has(key)){speak(`${d.n} bor ju här!`);return false}
         if(sel.has(key)){sel.delete(key);speak(`${d.n} stannar hemma.`)}else{sel.set(key,{k:d.k,n:d.n,h:d.h});speak(`${d.n} följer med!`)}return true},
       done:()=>{const old=new Set((BY.vis||[]).map(v=>v.k+'|'+v.n)),nw=[...sel.values()].filter(v=>!old.has(v.k+'|'+v.n));BY.vis=[...sel.values()];byRoom(pi);
