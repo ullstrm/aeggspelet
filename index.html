@@ -520,7 +520,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-20_16:19"></script>
+<script src="pics.js?v=2026-12-20_16:27"></script>
 <script>
 {
 // ---------- data ----------
@@ -549,7 +549,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-20 16:19';
+const VERSION = '2026-12-20 16:27';
 const START = {};
 
 // ---------- state ----------
@@ -1683,6 +1683,7 @@ const nowD=()=>window._clock?new Date(window._clock):new Date();
 // man kommer till skogen, och man kan inte leka på S.bedLen minuter (standard 30). S.pt={s:start,l:senast aktiv}, S.bedDue = tiden är slut,
 // S.bed = när man får leka igen. En paus på mer än tio minuter (appen stängd eller i bakgrunden) börjar om tiden.
 const PTGAP=10*60*1000;const bedLen=()=>(S.bedLen||30)*60000;
+function sleepyNow(){return (nightMode==='night'&&!!S.night)||bedOn()}
 function bedOn(){return !window._noBed&&!!S.bed&&Date.now()<S.bed}
 const bedTime=()=>new Date(S.bed).toLocaleTimeString('sv-SE',{hour:'2-digit',minute:'2-digit'});
 const bedLeft=()=>{const m=Math.max(1,Math.ceil((S.bed-Date.now())/60000));return m===1?'om en minut':`om ${m} minuter`};
@@ -1965,7 +1966,7 @@ function playKids(){if(bedOn()||nightMode==='night')return [];return pgFill(pgLe
 const playKindsNow=()=>pgKinds(playKids());
 function pgGoHome(k){if(!S.pgk||!S.pgk.some(e=>pgK(e)===k))return false;pgHome.push(k);S.pgk=S.pgk.filter(e=>pgK(e)!==k);save();return true}
 // när man går ut från lekplatsen går ungarna hem och två till fyra nya går dit (helst inte samma)
-function pgRotate(){const old=pgKinds(S.pgk||[]);pgLeft=old;pgHome=[];S.pgk=[];
+function pgRotate(){const old=pgKinds(S.pgk||[]);pgLeft=old;pgHome=[];S.pgk=[];S.pgd=[];
   const cand=shuffle(KINDS.map(K=>K.k).filter(k=>pgOk(k)&&!old.includes(k))),want=2+Math.floor(Math.random()*3);let n=0;
   cand.sort((a,b)=>(pgLek(a)<NEEDY?0:1)-(pgLek(b)<NEEDY?0:1));
   cand.forEach(k=>{if(S.pgk.length<want&&(n+pgSize(k)<=PGMAX||S.pgk.length<2)){S.pgk.push(k);n+=pgSize(k)}});
@@ -1973,9 +1974,12 @@ function pgRotate(){const old=pgKinds(S.pgk||[]);pgLeft=old;pgHome=[];S.pgk=[];
 // Rut drar en unge till lekplatsen: den går dit. Är det fullt går den som kom dit sist hem.
 // e = "katt" eller "katt#1" (en unge ur en kull). Ensamma ungar sparas som bara "katt".
 function pgAdd(k,i,sn){const p=petOf(k)||{},e=sn?k+'@'+sn:(p.tw||p.tw2)&&i!=null?k+'#'+i:k;if(!pgOk(e))return null;pgHome=pgHome.filter(x=>x!==k);
-  const cur=(S.pgk||[]).filter(x=>x!==e&&pgOk(x)),out=[];
-  const size=a=>a.reduce((n,x)=>n+pgSize(x),0);while(cur.length&&size(cur)+pgSize(e)>PGMAX){const o=cur.pop();out.push(o);if(!cur.some(x=>pgK(x)===pgK(o)))pgHome.push(pgK(o))}
-  cur.push(e);S.pgk=cur;save();pgFill();return out}
+  // samma unge ska inte stå där två gånger (hela kullen + en unge ur den)
+  const cur=(S.pgk||[]).filter(x=>x!==e&&pgOk(x)&&!(pgK(x)===k&&!String(x).includes('@')&&!sn&&(x===k||e===k))),out=[];
+  // först går de som kom dit av sig själva, sedan de som Rut drog dit tidigast
+  const dr=(S.pgd||[]).filter(x=>cur.includes(x)),size=a=>a.reduce((n,x)=>n+pgSize(x),0);
+  while(cur.length&&size(cur)+pgSize(e)>PGMAX){const self=cur.filter(x=>!dr.includes(x)),o=self.length?self[self.length-1]:dr.shift();cur.splice(cur.indexOf(o),1);out.push(o);if(!cur.some(x=>pgK(x)===pgK(o)))pgHome.push(pgK(o))}
+  cur.push(e);S.pgk=cur;S.pgd=[...dr.filter(x=>cur.includes(x)),e];save();pgFill();return out}
 // sz: storleken jämfört med ett vuxet syskon, som i huset (ungarna växer, tvillingarna är lika stora som ungen)
 const kidSz=p=>{const sc=p.gen>0?.17+.11*Math.min(1,p.p/GROWW):.24+.18*Math.min(1,p.p/GROWW);return Math.max(.5,Math.min(1,sc/SIBR))};
 function playMembers(es){const M=[];es.forEach(e=>{const k=pgK(e),p=petOf(k);if(!p)return;
@@ -2204,7 +2208,7 @@ const DIGS=(()=>{const arc=(cx,cy,rx,ry,a0,a1,n=14)=>[...Array(n+1)].map((_,i)=>
     1:[[[[50,4],[50,96]]],[[[30,24],[54,4],[54,96]]],[[[30,24],[54,4],[54,96]],[[34,96],[74,96]]]],
     2:[[[...arc(50,30,28,26,200,360),[74,40],[60,58],[22,96],[82,96]]]],
     3:[[[...arc(48,27,26,23,200,450),...arc(48,72,29,25,270,500)]],[[[22,6],[76,6],[44,42],...arc(48,70,29,26,270,500)]]],
-    4:[[[[62,96],[62,4],[16,66],[86,66]]],[[[26,4],[18,60],[84,60]],[[64,30],[64,96]]]],
+    4:[[[[62,96],[62,4],[16,66],[86,66]]],[[[26,4],[18,60],[84,60]],[[64,30],[64,96]]],[[[62,4],[62,96]],[[24,6],[20,58],[86,58]]]],
     5:[[[[76,6],[28,6],[24,44],...arc(48,68,29,27,250,500)]]],
     6:[[[[72,6],...arc(52,62,30,44,250,180,6).slice(1),...arc(50,72,28,24,180,540,20)]]],
     7:[[[[16,6],[84,6],[40,96]]],[[[16,6],[84,6],[40,96]],[[34,52],[72,52]]]],
@@ -2252,15 +2256,18 @@ function writeNum(box,ans,opt={}){return new Promise(res=>{
   const oneP=(()=>{const T=H*.13,x=W/2+H*.05,y0=H*.14,y1=H*.9,a=H*.22,r2=Math.SQRT1_2*T/2,Px=x-a,Py=y0+a;
     const E=[Px+r2,Py+r2],F=[Px-r2,Py-r2],G=[x-r2,y0-r2],t=x-T/2-E[0],D=[x-T/2,E[1]-t];
     const P=new Path2D();[[x+T/2,y0-T*.2],[x+T/2,y1],[x-T/2,y1],D,E,F,G].forEach(([X,Y],i)=>i?P.lineTo(X,Y):P.moveTo(X,Y));P.closePath();return P})();
-  const fillG=(g,ch,fn)=>{if(ch==='1'){g.lineJoin='round';if(fn==='fillText')g.fill(oneP);else g.stroke(oneP);return}
+  // fyran som Rut skriver den: ett streck rakt ner, och en krok på vänster sida som inte sitter ihop upptill (öppen fyra)
+  const fourP=(()=>{const h=H*.065,y0=H*.1,y1=H*.9,cy=H*.58,sx=W/2,hx=W/2-H*.26,rx=W/2+H*.2,sl=H*.04;
+    const P=new Path2D();[[hx-h+sl,y0],[hx+h+sl,y0],[hx+h,cy-h],[sx-h,cy-h],[sx-h,y0],[sx+h,y0],[sx+h,cy-h],[rx,cy-h],[rx,cy+h],[sx+h,cy+h],[sx+h,y1],[sx-h,y1],[sx-h,cy+h],[hx-h,cy+h]].forEach(([X,Y],i)=>i?P.lineTo(X,Y):P.moveTo(X,Y));P.closePath();return P})();
+  const fillG=(g,ch,fn)=>{if(ch==='1'||ch==='4'){const Q=ch==='1'?oneP:fourP;g.lineJoin='round';if(fn==='fillText')g.fill(Q);else g.stroke(Q);return}
     const G=glyph(ch);g.font=G.font;g.textAlign='center';g.textBaseline='alphabetic';g[fn](ch,W/2,G.y)};let chkT=0,busy=false,done=false;
   const B=A.split('').map((ch,i)=>{const c=$('wnC'+i);return {ch,d:+ch,c,g:c.getContext('2d'),st:[],cur:null,tp:null}});
   const mall=()=>fails>=3;
   const tplPx=ch=>{const o=document.createElement('canvas');o.width=W;o.height=H;const q=o.getContext('2d');fillG(q,ch,'fillText');
     const d=q.getImageData(0,0,W,H).data,sp=Math.max(4,Math.round(H/40)),t=[];for(let y=0;y<H;y+=sp)for(let x=0;x<W;x+=sp)if(d[(y*W+x)*4+3]>128)t.push([x,y]);
     q.lineWidth=H*.16;q.lineJoin='round';fillG(q,ch,'strokeText');return {t,m:q.getImageData(0,0,W,H).data}};
-  // tre korta streck (uppe, mitten, nere) som stöd: syns efter första misslyckade försöket, mallen efter det tredje. Siffran ska gå från det övre till det nedre (samma höjd som mallarna, 10–90 %).
-  const dots=g=>{g.save();g.strokeStyle='#b4aec6';g.lineCap='round';g.lineWidth=H*.018;[.1,.5,.9].forEach(f=>{g.beginPath();g.moveTo(W*.4,H*f);g.lineTo(W*.6,H*f);g.stroke()});g.restore()};
+  // tre små prickar (uppe, mitten, nere) som stöd: syns efter första misslyckade försöket, mallen efter det tredje. Siffran ska gå från det övre till det nedre (samma höjd som mallarna, 10–90 %).
+  const dots=g=>{g.save();g.fillStyle='#cdc8dc';[.1,.5,.9].forEach(f=>{g.beginPath();g.arc(W/2,H*f,H*.014,0,7);g.fill()});g.restore()};
   const paint=b=>{const g=b.g;g.clearRect(0,0,W,H);if(fails>=1)dots(g);if(mall()){g.fillStyle='#e7e2ff';fillG(g,b.ch,'fillText');g.setLineDash([H*.03,H*.03]);g.lineWidth=H*.012;g.strokeStyle='#b7a6f5';fillG(g,b.ch,'strokeText');g.setLineDash([])}
     g.lineCap=g.lineJoin='round';g.strokeStyle='#ff5fa2';g.lineWidth=H*.07;b.st.forEach(s=>{g.beginPath();s.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));if(s.length===1)g.lineTo(s[0][0]+.1,s[0][1]);g.stroke()})};
   const clear=()=>B.forEach(b=>{b.st=[];paint(b)});clear();
@@ -2363,7 +2370,7 @@ function eggRoom(k){main.classList.remove('stkm','pynm');window._navh=k;
     <div class="rmeters">${dots(P.p,HATCH)}${wait?`<div class="eggrest"><i style="animation-duration:${EGGREST}ms;animation-delay:-${EGGREST-wait}ms"></i></div>`:''}</div>
     ${pa?`<button class="rpar" id="rpar" style="width:${pw}px;left:${w*.01}px;top:${h*(f+.06)-pw}px" aria-label="${esc(pa.name)}"><div class="wb">${apic(k,pa.hue||0)}</div><span class="sibn">${esc(pa.name)}</span></button>`:''}
     ${homeSibs(k).map((a,i)=>{const sw=Math.min(w,h)*.38*ADULT,xs=[1,.33,.67,.5,.17,.83][i%6]*(w-sw-6)/w;return `<button class="walker sibw" data-n="${esc(a.name)}" data-h="${a.hue||0}" data-sg="${a.g||'f'}" data-g="${a.g||'f'}" style="width:${sw}px;left:${Math.min(w-sw-6,w*xs)}px;top:${h*(f+.1)-sw}px" aria-label="${esc(a.name)}"><div class="wb">${apic(k,a.hue||0)}</div><span class="sibn">${esc(a.name)}</span></button>`}).join('')}
-    <button class="regg${wait?' rest':''}" id="regg" style="width:${ew}px;left:${w*.47-ew/2}px;top:${h*(f+.16)-ew}px" aria-label="Ägget"><div class="pic ${wait?'':'wob'}" id="egg">${eggSvg(k,cr)}</div>${nestSvg}${wait?'<span class="ez">💤</span>':`<span class="wneed">${eggSvg(k,0)}</span>`}</button>
+    <button class="regg${wait?' rest':''}" id="regg" style="width:${ew}px;left:${w*.47-ew/2}px;top:${h*(f+.16)-ew}px" aria-label="Ägget"><div class="pic ${wait?'':'wob'}" id="egg">${eggSvg(k,cr)}</div>${nestSvg}${wait?'<span class="ez">💤</span>':sleepyNow()?'':`<span class="wneed">${eggSvg(k,0)}</span>`}</button>
     <div class="rhint" id="rhint">${wait?'Ägget vilar en stund.':'Tryck på ägget!'}</div>`;
   const egg=$('egg');
   $('regg').onclick=()=>{if(wait){egg.classList.remove('eggjig');void egg.offsetWidth;egg.classList.add('eggjig');tock();speak(rnd(['Ägget vilar en stund.|Kom tillbaka snart!','Ägget behöver vila.|Lek med de andra djuren så länge!']));return}eggAt(k)};
@@ -2960,7 +2967,7 @@ function room(k,edit=false,quiet=false){
   const draw=()=>{
     const r=main.getBoundingClientRect(),w=Math.max(300,r.width),h=Math.max(300,r.height),f=ROOM[k].f;
     const size=Math.min(w,h)*(.22+.14*Math.min(1,P.p/GROWW));
-    const n=worst(P);
+    const n=sleepyNow()?null:worst(P);
     const stk=edit==='stk',ssz=Math.min(w,h)*.13,mine=roomStk(k);
     main.classList.toggle('stkm',stk);main.classList.toggle('pynm',edit===true);
     main.innerHTML=`${roomSvg(k,w,h,edit===true)}
@@ -3002,7 +3009,7 @@ function room(k,edit=false,quiet=false){
   draw();
   if(window._wr)window.removeEventListener('resize',window._wr);
   window._wr=()=>{if($('room'))draw()};window.addEventListener('resize',window._wr);
-  const n=worst(P);
+  const n=sleepyNow()?null:worst(P);
   if(quiet)return;
   if(edit==='stk'){speak(nSticks()?'Klistra klistermärken!|Tryck på ett klistermärke nere, och flytta det dit du vill.':'Du har inga klistermärken än.|Samla stjärnor så får du klistermärken.');return}
   {const so=!edit&&hides().find(o=>o.where==='house'&&o.h===k);if(so){const ht=$('rhint');if(ht){seekBubs(so);ht.textContent=so.gm==='lamp'?`Lys och hitta filten med ${so.bs[so.bi]}!`:`Hitta bubblan med ${so.bs[so.bi]}!`;ht.onclick=()=>seekSay(so)}return seekSay(so)}}
