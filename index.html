@@ -412,7 +412,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-20_08:25"></script>
+<script src="pics.js?v=2026-12-20_08:31"></script>
 <script>
 {
 // ---------- data ----------
@@ -441,7 +441,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-20 08:25';
+const VERSION = '2026-12-20 08:31';
 const START = {};
 
 // ---------- state ----------
@@ -779,6 +779,7 @@ const CHANGELOG=[
     'Sjön i skogen har flyttat till höger, så att ingen gång går över den. Ungarna får också stå längre ut till höger nu när Aa-knappen sitter till vänster.',
     'Under kugghjulet finns knappen Leta efter ny version. Den frågar GitHub direkt, utan cache, och erbjuder omstart om det finns en nyare version.',
     'De gamla minispelen är borttagna: Mata monstret, Första ljudet, den långa Bygg ordet och den gamla skärmen Välj ditt djur. Inget av dem gick att nå i spelet längre (bara de två första gick att testa under kugghjulet). Bokstavsboken (Aa) finns kvar.',
+    'Bokstavsboken går att öppna även när djuren sover, precis som klistermärkena och familjeträdet.',
     'Medan regnbågens magi är aktiv i ett hus är chansen att få en regnbågsunge där lika stor som för de andra färgerna (1 på 7 i stället för 1 på 12). Det gäller bara det huset.',
     'Regnbågens magi räcker en eller två dagar, sen försvinner regnbågen och kan köpas igen för stjärnor. Regnbågar som redan var köpta fick upp till 12 timmar kvar. Inne i huset skimrar regnbågen och det glittrar runt den.',
     'När man pyntar blir djuren genomskinliga och går att trycka igenom, precis som när man flyttar klistermärken.',
@@ -1665,7 +1666,7 @@ function world(){main.classList.remove('stkm','pynm');rbTick();TRY=null;ACT=null
     hideWire(draw);
     $('wbook').onclick=stickerBook;
     $('walb').onclick=album;
-    $('wabc').onclick=()=>{if(bedOn())return bedSay();start('book');speak('Bokstavsboken!|Tryck på en bokstav.')};
+    $('wabc').onclick=()=>{start('book');speak('Bokstavsboken!|Tryck på en bokstav.')};
     if($('surp')&&bedOn())$('surp').remove();};
   draw();
   if(window._wr)window.removeEventListener('resize',window._wr);
