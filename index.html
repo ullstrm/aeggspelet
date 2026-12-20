@@ -432,7 +432,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-20_09:15"></script>
+<script src="pics.js?v=2026-12-20_09:18"></script>
 <script>
 {
 // ---------- data ----------
@@ -461,7 +461,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-20 09:15';
+const VERSION = '2026-12-20 09:18';
 const START = {};
 
 // ---------- state ----------
@@ -799,6 +799,7 @@ const CHANGELOG=[
     'Sjön i skogen har flyttat till höger, så att ingen gång går över den. Ungarna får också stå längre ut till höger nu när Aa-knappen sitter till vänster.',
     'Under kugghjulet finns knappen Leta efter ny version. Den frågar GitHub direkt, utan cache, och erbjuder omstart om det finns en nyare version.',
     'De gamla minispelen är borttagna: Mata monstret, Första ljudet, den långa Bygg ordet och den gamla skärmen Välj ditt djur. Inget av dem gick att nå i spelet längre (bara de två första gick att testa under kugghjulet). Bokstavsboken (Aa) finns kvar.',
+    'Går man hem med husknappen medan ungarnas namn visas hoppar spelet inte längre tillbaka in i huset.',
     'Storlekar: tvillingar och trillingar är lika stora som ungen och växer tillsammans. Vuxna syskon som bor hemma har en fast vuxenstorlek (85 % av mamman eller pappan), både i huset och i skogen. Ungen som växer står alltid längst fram.',
     'När någon blir vuxen kan man välja alla vuxna i huset till att lägga nästa ägg, även storasyskonen som bor hemma.',
     'Nytt letarspel efter natten: Ficklampan. Ibland är det mörkt i huset där ungen gömmer sig. Man lyser med fingret och hittar filten med rätt bokstav. Under de andra filtarna ligger något som börjar på filtens bokstav. Det blandas med bubblorna.',
@@ -1708,7 +1709,7 @@ function hideWire(draw){
 }
 let bedSeen=0,SEEK=null;
 setTimeout(()=>{if(!DEMO)return;const b=document.createElement('button');b.className='demob';b.textContent='Testläge, inget sparas. Tryck för att avsluta.';b.onclick=()=>{location.hash='';location.reload()};document.body.appendChild(b)},0);
-function world(){main.classList.remove('stkm','pynm');rbTick();TRY=null;ACT=null;
+function world(){main.classList.remove('stkm','pynm');window._hatchTok=null;rbTick();TRY=null;ACT=null;
   if(newV&&askedV!==newV)setTimeout(checkVersion,800);
   bedStart();
   const bed=bedOn(),nNew=bed?(nightMode='night',false):nightRoll(),hid=bed?null:hideRoll();
@@ -1957,6 +1958,7 @@ function eggSing(k,done){
   put();put();
 }
 async function hatchAt(k){
+  const tok=window._hatchTok={}; // går man hem under kläckningen (world nollar den) fortsätter inte flödet
   main.classList.remove('full');clearInterval(window._eggT);
   const P=petState();
   rbTick();P.hue=pickHue(P.hue||0,k);Object.assign(P,newName());statEv('h',k,P.hue);
@@ -1975,7 +1977,9 @@ async function hatchAt(k){
   else await speak(`Titta!|Ägget kläcktes!|${P.hue===RB?'Titta!|'+pron(P.g)+' är regnbågsfärgad!':rnd(['Vilken fin färg!','Så fin färg '+pron(P.g)+' fick!','Titta vilken färg!'])}`);
   // ungen får sitt namn: barnet spräcker en såpbubbla per bokstav, i ordning (tvillingar en i taget)
   const kids=[{name:P.name,hue:P.hue,g:P.g},...[P.tw,P.tw2].filter(Boolean).map(t=>({name:t.name,hue:t.hue,g:t.g}))];
-  for(const [i,c] of kids.entries())if($('world')==null&&c.name)await nameBubbles(k,c,kids,i);
+  for(const [i,c] of kids.entries())if(window._hatchTok===tok&&c.name)await nameBubbles(k,c,kids,i);
+  if(window._hatchTok!==tok)return; // man gick hem själv under tiden: hoppa inte tillbaka in i huset
+  window._hatchTok=null;
   $('title').textContent=petTitle(k);
   homeAt(k);
 }
@@ -2015,7 +2019,7 @@ function nameBubbles(k,c,all=[c],idx=0){return new Promise(res=>{
     const l=ch[+b.dataset.i];
     if(at<bs.length){speak(nameOf(l));return}
     busy=true;await speak(nameOf(l));await new Promise(r=>setTimeout(r,350));
-    main.querySelector('.nbrow').classList.add('all');const Pr=c.g?(c.g==='m'?'Han':'Hon'):'Ungen';$('btext').innerHTML=`${Pr} heter <b>${esc(c.name)}</b>!`;
+    const row=main.querySelector('.nbrow');if(!row)return res();row.classList.add('all');const Pr=c.g?(c.g==='m'?'Han':'Hon'):'Ungen';$('btext').innerHTML=`${Pr} heter <b>${esc(c.name)}</b>!`;
     main.querySelector('#sayBtn').onclick=()=>speak(c.name);
     const cur=main.querySelector('.nbs.cur b');if(cur)cur.textContent=c.name;
     await speak(`${Pr} heter ${c.name}!|${nameFacts(k,c)}`);setTimeout(res,left?300:600);
