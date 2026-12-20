@@ -398,6 +398,15 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 @media(prefers-reduced-motion:reduce){*{animation:none!important}.confetti{display:none}}
 
 /* ---------- lekplatsen ---------- */
+.gk{position:relative}.gord{align-self:center;background:#fff;border-radius:20px;box-shadow:0 4px 0 #0002;padding:8px 12px;display:flex;flex-direction:column;gap:6px}.gord span{display:flex;align-items:center;gap:8px;font-size:40px;font-weight:700;color:#1d2340}.gord i{width:40px;height:40px;border-radius:50%;display:block;box-shadow:inset 0 -4px 0 #0001}
+.gtubs{display:flex;gap:14px}.gtubs button{width:clamp(70px,9vw,96px);height:clamp(60px,7.5vw,80px);border-radius:18px 18px 26px 26px;background:#e8f4ff;box-shadow:0 5px 0 #0002;padding:8px}.gtubs i{display:block;width:100%;height:100%;border-radius:50% 50% 30% 30%;box-shadow:inset 0 -5px 0 #0001}.gtubs button.nope{animation:shake .3s}
+
+.swrow{display:flex;align-items:center;justify-content:center;gap:4%;width:100%;flex:1;min-height:0}.swrow .swing{height:min(44vh,100%)}.swb{flex:0 0 auto;width:auto;min-width:260px;height:100%}
+.wntest .trace{background:#f6f4ff}.wntest{height:340px;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center}#wnN button{min-width:44px}
+.sground.many{gap:4px}.sground.many .sb{width:clamp(30px,3.6vw,40px)}.sground.many .sb:nth-child(5n){margin-right:12px}
+.hdice{display:flex;gap:24px;align-items:center}.hdice .dice{width:clamp(90px,11vw,120px)}.hk2{width:clamp(80px,10vw,110px)}.hk2 svg{width:100%;display:block}
+.wbox{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center}.wnum{display:flex;flex-direction:column;align-items:center;gap:8px}.wnum .trace{margin:0}.wnrow{display:flex;gap:16px}
+
 #pgbg{position:absolute;inset:0;display:block}
 .pgh,#hbg,#glg,#bmg,#plg{cursor:pointer}
 .pgbuy.dim>g:first-child{opacity:.45}
@@ -430,8 +439,8 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 .pgnums{display:flex;gap:22px}.pgnums button{width:clamp(80px,11vw,112px);height:clamp(80px,11vw,112px);border-radius:28px;background:#fff;box-shadow:0 6px 0 #0002;font-size:clamp(44px,6vw,64px);font-weight:700;color:#1d2340}
 .pgnums button.ok{background:#b8f5c8}.pgnums button.nope{animation:shake .3s;background:#ffd6dc}.pgnums button.hint{animation:hop .7s ease infinite;outline:5px solid #ffd23f}
 .swing{position:relative;height:min(46vh,100%);aspect-ratio:200/170;max-width:90%}.swf{width:100%;height:100%;display:block}
-.swp{position:absolute;left:42%;width:16%;top:5%;height:62%;transform-origin:50% 0;border-left:3px solid #7a4a1f;border-right:3px solid #7a4a1f}
-.sws{position:absolute;left:-90%;right:-90%;bottom:-62%;border-bottom:10px solid #ffb703;border-radius:0 0 8px 8px}.sws svg{width:100%;display:block}
+.swp{position:absolute;left:36%;width:28%;top:5%;height:68%;transform-origin:50% 0;border-left:3px solid #7a4a1f;border-right:3px solid #7a4a1f}
+.sws{position:absolute;left:-16%;right:-16%;bottom:-8px;height:12px;background:#ffb703;border-radius:6px;box-shadow:0 3px 0 #0002}.swk{position:absolute;left:-28%;right:-28%;bottom:2px}.swk svg{width:100%;display:block}
 .sand{display:flex;align-items:center;gap:24px;width:100%;justify-content:center;flex:1;min-height:0}
 .sbox{background:#f3d79c;border:6px solid #e2bd72;border-radius:50%;padding:4% 6%;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:62%}
 .mound{width:clamp(64px,8.5vw,92px);aspect-ratio:1.4;border-radius:50% 50% 30% 30%;background:radial-gradient(ellipse at 40% 30%,#f8e3b5,#d9ad5d);box-shadow:0 4px 0 #b98b3c;padding:0;position:relative}
@@ -470,7 +479,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
   </div>
   <header>
     <h1 id="title"></h1>
-    <button class="pill round" id="home" aria-label="Hem"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z" fill="currentColor"/></svg></button>
+    <button class="pill round" id="home" aria-label="Tillbaka"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M15.5 4 7.5 12l8 8" stroke="currentColor" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <span class="pill" aria-label="Stjärnor"><span class="star">★</span><span id="stars">0</span></span>
     <button class="pill round" id="fsBtn" aria-label="Fullskärm"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg></button>
     <button class="pill round" id="musBtn" aria-label="Musik"><b class="music">♪</b></button>
@@ -497,7 +506,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-20_11:30"></script>
+<script src="pics.js?v=2026-12-20_12:24"></script>
 <script>
 {
 // ---------- data ----------
@@ -526,7 +535,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-20 11:30';
+const VERSION = '2026-12-20 12:24';
 const START = {};
 
 // ---------- state ----------
@@ -585,7 +594,7 @@ function pickLetter(pool){
   pool=pool||ABC.filter(l=>l!=='q'&&l!=='w'&&l!=='x'&&l!=='z'||Math.random()<.25);
   const on=pool.filter(isOn); if(on.length>=3)pool=on;
   let cand=pool.filter(l=>!last.includes(l)); if(!cand.length)cand=pool;
-  const ws=cand.map(l=>6-Math.min(5,S.scores[l]));
+  const ws=cand.map(l=>6-Math.min(5,S.scores[l]||0)); // ||0: bokstäver som saknas i sparningen (t.ex. testfamiljen) annars blev alla vikter NaN och det blev alltid samma bokstav
   let r=Math.random()*ws.reduce((a,b)=>a+b,0);
   for(let i=0;i<cand.length;i++){if((r-=ws[i])<=0){last=[cand[i],...last].slice(0,3);return cand[i]}}
   return cand[0];
@@ -864,6 +873,12 @@ const CHANGELOG=[
     'Sjön i skogen har flyttat till höger, så att ingen gång går över den. Ungarna får också stå längre ut till höger nu när Aa-knappen sitter till vänster.',
     'Under kugghjulet finns knappen Leta efter ny version. Den frågar GitHub direkt, utan cache, och erbjuder omstart om det finns en nyare version.',
     'De gamla minispelen är borttagna: Mata monstret, Första ljudet, den långa Bygg ordet och den gamla skärmen Välj ditt djur. Inget av dem gick att nå i spelet längre (bara de två första gick att testa under kugghjulet). Bokstavsboken (Aa) finns kvar.',
+    'Knappen uppe till vänster är nu en tillbaka-pil: den går ett steg bakåt, till exempel från en lek till lekplatsen eller huset, och från huset eller lekplatsen ut till skogen.',
+    'Hoppborgen: två tärningar. Man räknar ihop prickarna och skriver talet med fingret, en ruta per siffra. Efter tre försök visas siffrorna som en mall att fylla i. Sen hoppar ungen själv, snabbare när det är många hopp.',
+    'Gungan: man skriver en siffra från 1 till 9, och ungen gungar så många gånger medan man räknar tillsammans.',
+    'Glassbilen: ungarna beställer kulor i olika färger, till exempel två lila och två gula.',
+    'Bubbelmaskinen blåser olika bokstäver igen, och när man klarat den blir ungarna på lekplatsen fulla på lek.',
+    'Under kugghjulet: välj högsta tal i räknelekarna (upp till 35, standard 10), och en testyta där man kan prova sifferrutorna med eller utan mall.',
     'Lekplatsen: Följa John är svårare, med längre mönster, luckor mitt i raden och till sist både färg och storlek. På karusellen åker ungarna bakom pelaren också.',
     'Lekplatsen: minst två ungar leker alltid på lekplatsen mitt i skogen. Tryck på den för att leka med dem: Gungan, Sandlådan, Bollen, Rutschkanan och Följa John övar siffror, plus och minus och mönster. Med pilarna hittar man karusellen, hoppborgen, glassbilen och bubbelmaskinen, som kostar stjärnor.',
     'Stigarna i skogen slingrar sig från en ny lekplats mitt i skogen (sandlåda, rutschkana och gunga) ut till varje hus. De översta husen står lite högre upp, så att det blir mer plats.',
@@ -1074,8 +1089,8 @@ const GAMES=[
   {id:'book',name:'Bokstavsboken',ic:'bok',bg:'#ffd98a'},
   {id:'pet',name:'Äggjakten',ic:'_agg',bg:'#d9f2c4'}
 ];
-function home(){world()}
-function start(g){
+function home(){back()} // knappen uppe till vänster är en tillbaka-pil: ett steg bakåt (se back())
+function start(g){window._navh=null;
   main.classList.remove('full');document.body.classList.remove('forest');
   $('title').textContent=GAMES.find(x=>x.id===g).name;
   ({book})[g]();
@@ -1798,7 +1813,7 @@ function hideWire(draw){
 }
 let bedSeen=0,SEEK=null;
 setTimeout(()=>{if(!DEMO)return;const b=document.createElement('button');b.className='demob';b.textContent='Testläge, inget sparas. Tryck för att avsluta.';b.onclick=()=>{location.hash='';location.reload()};document.body.appendChild(b)},0);
-function world(){main.classList.remove('stkm','pynm','pggame');if(PG){PG=null;pgRotate()}window._hatchTok=null;rbTick();TRY=null;ACT=null;
+function world(){window._navh=null;main.classList.remove('stkm','pynm','pggame');if(PG){PG=null;pgRotate()}window._hatchTok=null;rbTick();TRY=null;ACT=null;
   if(newV&&askedV!==newV)setTimeout(checkVersion,800);
   bedStart();
   const bed=bedOn(),nNew=bed?(nightMode='night',false):nightRoll(),hid=bed?null:hideRoll();
@@ -1845,7 +1860,7 @@ const FOREST_SAY=['Välkommen till skogen!|Tryck på ett hem.','Hej igen!|Vem vi
 // Går man in i huset hos en unge som är på lekplatsen springer den hem.
 const PGMAX=4,KARC=3,KART=10*60e3,HBC=12,GLC=2,BUBC=1,BUBT=30e3,BUBOK=5;
 const NUMW=['noll','ett','två','tre','fyra','fem','sex','sju','åtta','nio','tio'];
-const enN=n=>n===1?'en':NUMW[n],capF=t=>t[0].toUpperCase()+t.slice(1);
+const numW=n=>n<=10?NUMW[n]:String(n),enN=n=>n===1?'en':numW(n),capF=t=>t[0].toUpperCase()+t.slice(1);
 const andJ=l=>l.length<2?(l[0]||''):l.slice(0,-1).join(', ')+' och '+l[l.length-1];
 const wt=ms=>new Promise(r=>setTimeout(r,ms));
 let PG=null,pgLeft=[],pgHome=[]; // pgHome: ungar som sprang hem när man gick in i huset, de går inte tillbaka förrän nästa byte
@@ -1871,9 +1886,9 @@ function pgRotate(){const old=(S.pgk||[]).slice();pgLeft=old;pgHome=[];S.pgk=[];
   save();pgFill(old)}
 function playMembers(ks){const M=[];ks.forEach(k=>{const p=petOf(k);if(!p)return;M.push({k,name:p.name,hue:p.hue||0});[p.tw,p.tw2].filter(Boolean).forEach(t=>M.push({k,name:t.name,hue:t.hue||0}))});return M}
 const karOn=()=>(S.kar||0)>Date.now(),bubOn=()=>(S.bub||0)>Date.now(),hbOwn=()=>!!(S.pg&&S.pg.hb);
-const mmax=()=>Math.min(10,5+Math.floor((S.mok||0)/3));
+const mmx=()=>S.mmx||10,mmax=()=>Math.min(mmx(),5+Math.floor((S.mok||0)/2));
 function mathRes(first){S.mok=first?(S.mok||0)+1:Math.max(0,(S.mok||0)-2);save()}
-function numOpts(ans){const near=shuffle([ans-1,ans+1,ans-2,ans+2].filter(n=>n>=1&&n<=10));return [ans,near[0],near[1]].sort((a,b)=>a-b)}
+function numOpts(ans){const near=shuffle([ans-1,ans+1,ans-2,ans+2].filter(n=>n>=1&&n<=Math.max(10,mmx())));return [ans,near[0],near[1]].sort((a,b)=>a-b)}
 // karusellen: HTML så att den kan snurra med CSS. X,Y = mitten nertill.
 function karHtml(X,Y,S2,on,riders,id=''){const T=6,n=riders.length||1;
   return `<div class="kar${on?' on':''}"${id?` id="${id}"`:''} style="left:${(X-S2/2).toFixed(1)}px;top:${(Y-S2).toFixed(1)}px;width:${S2.toFixed(1)}px;height:${S2.toFixed(1)}px">
@@ -1899,7 +1914,7 @@ function pgBg(w,h,page){const u=Math.min(w,h),r=i=>((Math.sin(i*77.3)+1)/2);
   if(page===2){const s=u*.42;mid=`<g id="glg" class="pgbuy">${glassSvg(w*.3,h*.68,s)}<rect x="${w*.3-s*.55}" y="${h*.68-s*.95}" width="${s*1.1}" height="${s*1}" fill="transparent"/></g><g id="bmg" class="pgbuy">${bubmSvg(w*.72,h*.7,s,bubOn()?S.bubL:'')}<rect x="${w*.72-s*.4}" y="${h*.7-s*1.3}" width="${s*.8}" height="${s*1.35}" fill="transparent"/></g>`}
   return `<svg id="pgbg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}"><defs><linearGradient id="pgsk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc8ea"/><stop offset=".6" stop-color="#c6e9ff"/></linearGradient><linearGradient id="pggr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fdc7a"/><stop offset="1" stop-color="#5fb355"/></linearGradient></defs>
   <rect width="${w}" height="${h}" fill="url(#pgsk)"/>${back}<path d="M0 ${h*.42} Q${w*.5} ${h*.34} ${w} ${h*.42} V${h} H0Z" fill="url(#pggr)"/>${fl}${mid}</svg>`}
-function playground(page=0,quiet=false){main.classList.remove('stkm','pynm','pggame');ACT=null;TRY=null;rbTick();
+function playground(page=0,quiet=false){window._navh=null;main.classList.remove('stkm','pynm','pggame');ACT=null;TRY=null;rbTick();
   document.body.classList.add('forest');main.classList.add('full');$('title').textContent='';
   const ks=playKids(),M=playMembers(ks),tok=(PG?PG.tok:0)+1;PG={page,ks,M,tok};
   const draw=()=>{const r=main.getBoundingClientRect(),w=Math.max(300,r.width),h=Math.max(300,r.height),u=Math.min(w,h),kw=Math.min(u*.2,w/(M.length+1.5));
@@ -1933,19 +1948,19 @@ function playground(page=0,quiet=false){main.classList.remove('stkm','pynm','pgg
 function pgCoin(txt,cost,go){const c=$('pgcoin');if(!c)return;c.classList.remove('hidden');
   c.innerHTML=`<div class="bubble"><span>${txt}</span></div><div class="pgcb"><button id="pgYes">${'★'.repeat(Math.min(cost,3))}${cost>3?' '+cost:''}<span>Stoppa i ${cost} ${cost===1?'stjärna':'stjärnor'}</span></button><button id="pgNo">Inte nu</button></div>`;
   $('pgNo').onclick=()=>c.classList.add('hidden');
-  $('pgYes').onclick=()=>{c.classList.add('hidden');if(spare()<cost)return speak(`Det kostar ${enN(cost)==='en'?'en stjärna':NUMW[cost]+' stjärnor'}.|Du har ${spare()}.|Lös bokstavsuppgifter för att få fler.`);S.spent=(S.spent||0)+cost;save();setStars();go()}}
+  $('pgYes').onclick=()=>{c.classList.add('hidden');if(spare()<cost)return speak(`Det kostar ${enN(cost)==='en'?'en stjärna':numW(cost)+' stjärnor'}.|Du har ${spare()}.|Lös bokstavsuppgifter för att få fler.`);S.spent=(S.spent||0)+cost;save();setStars();go()}}
 function karTap(){if(main.classList.contains('pggame'))return;
-  if(karOn()){const m=Math.max(1,Math.ceil((S.kar-Date.now())/60000));return speak(`Karusellen snurrar!|Den snurrar ${m===1?'en minut':NUMW[Math.min(10,m)]+' minuter'} till.`)}
-  speak(`Stoppa i ${NUMW[KARC]} stjärnor, så snurrar karusellen en stund.|Alla ungar i skogen får åka och blir glada.`);
+  if(karOn()){const m=Math.max(1,Math.ceil((S.kar-Date.now())/60000));return speak(`Karusellen snurrar!|Den snurrar ${m===1?'en minut':numW(Math.min(10,m))+' minuter'} till.`)}
+  speak(`Stoppa i ${numW(KARC)} stjärnor, så snurrar karusellen en stund.|Alla ungar i skogen får åka och blir glada.`);
   pgCoin(`Karusellen: ${KARC} ★. Snurrar i tio minuter.`,KARC,()=>{S.kar=Date.now()+KART;
     KINDS.forEach(K=>{const p=petOf(K.k);if(p&&p.stage==='grow')setNeed(p,'lek',100)});statEv('k','karusell');save();confetti();playground(1,true);speak('Wiii!|Karusellen snurrar!|Alla ungarna i skogen får åka, och nu är alla glada.')})}
 function hbTap(){if(main.classList.contains('pggame'))return;
   if(hbOwn()){if(!PG||!PG.M.length)return speak('Hoppborgen!|När det finns ungar på lekplatsen kan man hoppa här.');return pgGame('hopp')}
-  speak(`En hoppborg kostar ${NUMW[HBC]||HBC} stjärnor.|Den står kvar på lekplatsen, och då får man en ny lek.`);
+  speak(`En hoppborg kostar ${numW(HBC)||HBC} stjärnor.|Den står kvar på lekplatsen, och då får man en ny lek.`);
   pgCoin(`Hoppborgen: ${HBC} ★. Den står kvar för alltid.`,HBC,()=>{S.pg=S.pg||{};S.pg.hb=1;statEv('k','hoppborg');save();confetti();playground(1,true);speak('Vad roligt!|Nu finns det en hoppborg på lekplatsen.|Tryck på den för att hoppa.')})}
 function glassTap(){if(main.classList.contains('pggame'))return;
   if(!PG||!PG.M.length)return speak('Glassbilen kommer när det finns ungar på lekplatsen.');
-  speak(`Glassbilen!|Stoppa i ${NUMW[GLC]} stjärnor, så får alla ungarna här en glass.`);
+  speak(`Glassbilen!|Stoppa i ${numW(GLC)} stjärnor, så får alla ungarna här en glass.`);
   pgCoin(`Glass till alla: ${GLC} ★.`,GLC,()=>{statEv('k','glass');pgGlass()})}
 function bubTap(){if(main.classList.contains('pggame'))return;
   if(bubOn())return speak(`Bubbelmaskinen är på!|Poppa bubblorna med bokstaven ${nameOf(S.bubL)}.`);
@@ -1964,7 +1979,7 @@ function bubLayer(fresh){if($('pgbubl'))return;const L=document.createElement('d
     b.onpointerdown=e=>{e.preventDefault();if(main.classList.contains('pggame'))return;
       if(bl!==t0){b.classList.add('nope');statWrong(t0,bl,'bubbelmaskin',!S.bubM);S.bubM=1;save();speak(`Det där är bokstaven ${nameOf(bl)}.|Poppa bokstaven ${nameOf(t0)}.`);return}
       heartsAt(e.clientX,e.clientY);b.classList.add('popped');bubs.splice(bubs.indexOf(o),1);setTimeout(()=>b.remove(),250);S.bubN=(S.bubN||0)+1;setBar();
-      if(S.bubN>=BUBOK&&!S.bubS){S.bubS=1;S.stars++;statEv('s','bubbelmaskin');statRight(t0,!S.bubM,'bubbelmaskin');save();setStars();heartsAt(e.clientX,e.clientY,true);speak(`${nameOf(t0)}!|Titta, du fick stjärnan tillbaka!`);return}
+      if(S.bubN>=BUBOK&&!S.bubS){S.bubS=1;S.stars++;statEv('s','bubbelmaskin');statRight(t0,!S.bubM,'bubbelmaskin');(PG?PG.ks:[]).forEach(k=>{const q=petOf(k);if(q&&q.stage==='grow')setNeed(q,'lek',100)});save();setStars();heartsAt(e.clientX,e.clientY,true);speak(`${nameOf(t0)}!|Titta, du fick stjärnan tillbaka!${PG&&PG.ks.length?'|Och ungarna blev så glada av bubblorna.':''}`);return}
       save();speak(nameOf(t0))}};
   const step=t=>{if(!document.body.contains(L))return;const dt=Math.min(.05,(t-last)/1000);last=t;
     if(!bubOn()){bubs.forEach(o=>o.b.remove());L.remove();if(PG&&PG.page===2&&$('pgbg')&&!main.classList.contains('pggame')){PG.draw();speak(S.bubS?'Bubbelmaskinen är slut.|Vad många bubblor du poppade!':'Bubbelmaskinen är slut.|Stoppa i en stjärna till för att prova igen.')}return}
@@ -1983,10 +1998,10 @@ function kidHop(i){const ks=main.querySelectorAll('.pgkid .wb');const b=ks[i%Mat
 function askNum(ans,hint){return new Promise(res=>{const st=$('pgst');if(!st)return res(false);const box=document.createElement('div');box.className='pgnums';
   box.innerHTML=numOpts(ans).map(n=>`<button data-n="${n}">${n}</button>`).join('');st.appendChild(box);let miss=false,busy=false;
   box.querySelectorAll('button').forEach(b=>b.onclick=async e=>{if(busy)return;const n=+b.dataset.n;
-    if(n===ans){busy=true;b.classList.add('ok');heartsAt(e.clientX,e.clientY);mathRes(!miss);await speak(`${capF(NUMW[ans])}!|${rnd(['Rätt!','Ja, precis!','Bra räknat!','Snyggt!'])}`);box.remove();return res(!miss)}
+    if(n===ans){busy=true;b.classList.add('ok');heartsAt(e.clientX,e.clientY);mathRes(!miss);await speak(`${capF(numW(ans))}!|${rnd(['Rätt!','Ja, precis!','Bra räknat!','Snyggt!'])}`);box.remove();return res(!miss)}
     b.classList.remove('nope');void b.offsetWidth;b.classList.add('nope');
-    if(!miss){miss=true;busy=true;await speak(`Det där är ${NUMW[n]}.`);if(hint&&$('pgst'))await hint();busy=false;const r=box.querySelector(`[data-n="${ans}"]`);if(r)r.classList.add('hint')}
-    else speak(`Det där är ${NUMW[n]}.|Prova igen.`)})})}
+    if(!miss){miss=true;busy=true;await speak(`Det där är ${numW(n)}.`);if(hint&&$('pgst'))await hint();busy=false;const r=box.querySelector(`[data-n="${ans}"]`);if(r)r.classList.add('hint')}
+    else speak(`Det där är ${numW(n)}.|Prova igen.`)})})}
 const GLIST_PG={swing:'Gungan',sand:'Sandlådan',ball:'Bollen',slide:'Rutschkanan',john:'Följa John',hopp:'Hoppborgen'};
 let pgLast='';
 async function pgGame(g){if(!PG||main.classList.contains('pggame'))return;const c=$('pgcoin');if(c)c.classList.add('hidden');
@@ -2001,61 +2016,63 @@ async function pgWin(ok){const ks=PG.ks;let star=Math.random()<(ok?.6:.4);
   const t=$('pgt');if(t)t.textContent='Vad roligt!';const st=$('pgst');if(st)st.innerHTML='';
   await speak(`${rnd(['Vad roligt det var!','Vilken rolig lek!','Ni är så bra på att leka!'])}|${PG.M.length>1?'Alla ungarna är glada.':PG.M[0].name+' är glad.'}${star?'|Och titta, du hittade en stjärna!':''}`);
   if(!$('pgq'))return;main.classList.remove('pggame');$('pgq').remove();if(PG&&PG.draw)PG.draw()}
-// Gungan: en unge gungar några gånger, man räknar och väljer siffran
-function swingN(el,N,count){return new Promise(res=>{if(!el)return res();const D=1300;
+// Gungan: man skriver en siffra 1–9 med fingret, och ungen gungar så många gånger medan man räknar tillsammans
+function swingN(el,N,count){return new Promise(res=>{if(!el)return res();const D=N>6?1000:1300;
   const a=el.animate([{transform:'rotate(0deg)',easing:'ease-out'},{transform:'rotate(-40deg)',offset:.25,easing:'ease-in'},{transform:'rotate(0deg)',offset:.5,easing:'ease-out'},{transform:'rotate(40deg)',offset:.75,easing:'ease-in'},{transform:'rotate(0deg)'}],{duration:D,iterations:N});
-  for(let i=0;i<N;i++)setTimeout(()=>{if(!document.body.contains(el))return;tone(i%6);if(count)speak(NUMW[i+1])},i*D+D*.25);a.onfinish=()=>setTimeout(res,350)})}
-async function gSwing(M,alive){const R=Math.min(3,Math.max(2,M.length));let all=true;
-  for(let r=0;r<R;r++){if(!alive())return;const m=M[r%M.length],N=2+Math.floor(Math.random()*(Math.min(8,mmax())-1)),st=$('pgst');
-    st.innerHTML=`<div class="swing"><svg viewBox="0 0 200 170" class="swf"><path d="M16 168 L54 8 L92 168 M108 168 L146 8 L184 168" stroke="#4d7cff" stroke-width="9" fill="none" stroke-linejoin="round"/><path d="M40 9 H160" stroke="#4d7cff" stroke-width="11" stroke-linecap="round"/></svg><div class="swp" id="swp"><div class="sws">${kp(m)}</div></div></div>`;
-    await pgSay(`Räkna hur många gånger ${m.name} gungar!`,`${m.name} ska gunga.|Räkna hur många gånger ${m.name} gungar!`);if(!alive())return;
-    await swingN($('swp'),N,false);if(!alive())return;
-    pgSay(`Hur många gånger gungade ${m.name}?`);
-    const ok=await askNum(N,async()=>{await speak('Vi räknar tillsammans!');await swingN($('swp'),N,true);await speak(`${capF(NUMW[N])} gånger!`)});all=all&&ok}
-  return all}
+  for(let i=0;i<N;i++)setTimeout(()=>{if(!document.body.contains(el))return;tone(i%6);const n=$('swn');if(n)n.textContent=i+1;if(count)speak(numW(i+1))},i*D+D*.25);a.onfinish=()=>setTimeout(res,350)})}
+async function gSwing(M,alive){const R=Math.min(3,Math.max(2,M.length));
+  for(let r=0;r<R;r++){if(!alive())return;const m=M[r%M.length],st=$('pgst');
+    st.innerHTML=`<div class="swrow"><div class="swing"><svg viewBox="0 0 200 170" class="swf"><path d="M16 168 L54 8 L92 168 M108 168 L146 8 L184 168" stroke="#4d7cff" stroke-width="9" fill="none" stroke-linejoin="round"/><path d="M40 9 H160" stroke="#4d7cff" stroke-width="11" stroke-linecap="round"/></svg><div class="swp" id="swp"><div class="sws"></div><div class="swk">${kp(m)}</div></div></div><div class="wbox swb" id="wbox"></div></div>`;
+    pgSay(`Hur många gånger ska ${m.name} gunga?`,`${m.name} vill gunga!|Hur många gånger ska ${m.name} gunga?|Skriv en siffra med fingret.`);
+    const N=await writeNum($('wbox'),null,{free:1});if(!alive()||!N)return;
+    $('wbox').innerHTML=`<b class="hn" id="swn">0</b>`;
+    await speak(`${capF(numW(N))}!|Nu gungar ${m.name} ${numW(N)} ${N===1?'gång':'gånger'}.|Räkna med!`);if(!alive())return;
+    await swingN($('swp'),N,true);if(!alive())return;
+    await speak(`${m.name} gungade ${numW(N)} ${N===1?'gång':'gånger'}!|${rnd(['Wiii!','Vad högt!','Så roligt!'])}`)}
+  return true}
 // Sandlådan: gräv fram rätt antal saker, sedan: hur många sandhögar är kvar?
 const SANDT=[{one:'snäcka',many:'snäckor',e:'🐚'},{one:'ädelsten',many:'ädelstenar',e:'💎'},{one:'morot',many:'morötter',e:'🥕'},{one:'boll',many:'bollar',e:'⚽'},{one:'nyckel',many:'nycklar',e:'🔑'}];
 async function gSand(M,alive){let all=true;const its=shuffle(SANDT);
   for(let r=0;r<2;r++){if(!alive())return;const it=its[r],N=2+Math.floor(Math.random()*(Math.min(7,mmax())-1)),H=N+2+Math.floor(Math.random()*3),m=M[r%M.length],st=$('pgst');
     st.innerHTML=`<div class="sand"><div class="sbox" id="sbox">${Array.from({length:H},(_,i)=>`<button class="mound" data-i="${i}" aria-label="Sandhög"><span class="emo">${it.e}</span></button>`).join('')}</div><div class="basket"><div class="bk" id="bk"></div><b id="bkn">0</b></div></div>`;
-    pgSay(`Gräv fram ${N} ${it.many}!`,`${m.name} bygger i sandlådan.|Gräv fram ${NUMW[N]} ${it.many}!|Tryck på sandhögarna.`);
+    pgSay(`Gräv fram ${N} ${it.many}!`,`${m.name} bygger i sandlådan.|Gräv fram ${numW(N)} ${it.many}!|Tryck på sandhögarna.`);
     await new Promise(res=>{let c=0;st.querySelectorAll('.mound').forEach(b=>b.onclick=()=>{if(c>=N||b.classList.contains('dug'))return;c++;b.classList.add('dug');tone(c-1);kidHop(c);
       const n=c;setTimeout(()=>{const bk=$('bk');if(!bk)return;const e=document.createElement('span');e.className='emo';e.textContent=it.e;bk.appendChild(e);$('bkn').textContent=n},300);
-      speak(NUMW[c]);if(c>=N)setTimeout(res,700)})});
-    if(!alive())return;await speak(`${capF(NUMW[N])} ${it.many}!|Bra grävt!`);if(!alive())return;
+      speak(numW(c));if(c>=N)setTimeout(res,700)})});
+    if(!alive())return;await speak(`${capF(numW(N))} ${it.many}!|Bra grävt!`);if(!alive())return;
     pgSay('Hur många sandhögar är kvar?');
-    const ok=await askNum(H-N,async()=>{await speak('Vi räknar dem tillsammans!');const L=[...document.querySelectorAll('.mound:not(.dug)')];for(let i=0;i<L.length;i++){if(!alive())return;L[i].classList.add('cnt');speak(NUMW[i+1]);await wt(800)}await speak(`${capF(NUMW[H-N])} sandhögar.`)});all=all&&ok}
+    const ok=await askNum(H-N,async()=>{await speak('Vi räknar dem tillsammans!');const L=[...document.querySelectorAll('.mound:not(.dug)')];for(let i=0;i<L.length;i++){if(!alive())return;L[i].classList.add('cnt');speak(numW(i+1));await wt(800)}await speak(`${capF(numW(H-N))} sandhögar.`)});all=all&&ok}
   return all}
 // Bollen: bollar med siffror kastas till ungarna i ordning, sedan baklänges
 async function gBall(M,alive){const mx=mmax(),n=5,a=mx<=5?1:1+Math.floor(Math.random()*(mx-4)),nums=[...Array(n)].map((_,i)=>a+i);let all=true;
   for(const rev of [false,true]){if(!alive())return;const order=rev?nums.slice().reverse():nums,cells=shuffle([...Array(8)].map((_,i)=>i)).slice(0,n),st=$('pgst');
     st.innerHTML=`<div class="bfield" id="bf">${shuffle(nums).map((v,i)=>{const c=cells[i],x=((c%4)+.5)/4*100+(Math.random()*8-4),y=(Math.floor(c/4)+.5)/2*100+(Math.random()*10-5);return `<button class="nball" data-v="${v}" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%">${v}</button>`}).join('')}</div>`;
-    pgSay(rev?`Nu baklänges! Börja med ${order[0]}.`:`Kasta bollarna i ordning! Börja med ${order[0]}.`,rev?`Nu kastar vi baklänges!|Börja med ${NUMW[order[0]]}.`:`Kasta bollarna till ungarna i ordning.|Börja med ${NUMW[order[0]]}.`);
+    pgSay(rev?`Nu baklänges! Börja med ${order[0]}.`:`Kasta bollarna i ordning! Börja med ${order[0]}.`,rev?`Nu kastar vi baklänges!|Börja med ${numW(order[0])}.`:`Kasta bollarna till ungarna i ordning.|Börja med ${numW(order[0])}.`);
     const ok=await new Promise(res=>{let idx=0,miss=false;st.querySelectorAll('.nball').forEach(b=>b.onclick=()=>{const v=+b.dataset.v;if(b.classList.contains('gone'))return;
-      if(v!==order[idx]){b.classList.remove('nope');void b.offsetWidth;b.classList.add('nope');miss=true;speak(`Det där är ${NUMW[v]}.|Vi letar efter ${NUMW[order[idx]]}.`);return}
-      idx++;b.classList.add('gone');tone(idx-1);speak(NUMW[v]);
+      if(v!==order[idx]){b.classList.remove('nope');void b.offsetWidth;b.classList.add('nope');miss=true;speak(`Det där är ${numW(v)}.|Vi letar efter ${numW(order[idx])}.`);return}
+      idx++;b.classList.add('gone');tone(idx-1);speak(numW(v));
       const kids=main.querySelectorAll('.pgkid'),kt=kids[(idx-1)%Math.max(1,kids.length)];
       if(kt){const br=b.getBoundingClientRect(),kr=kt.getBoundingClientRect();b.animate([{transform:'translate(-50%,-50%)'},{transform:`translate(calc(-50% + ${kr.left+kr.width/2-br.left-br.width/2}px),calc(-50% + ${kr.top+kr.height*.4-br.top-br.height/2}px)) scale(.5)`,opacity:.2}],{duration:600,easing:'ease-in',fill:'forwards'});setTimeout(()=>kidHop(idx-1),550)}
       const t=$('pgt');if(t)t.textContent=order.slice(0,idx).join(' · ')+(idx<n?' · …':'');
       if(idx>=n){mathRes(!miss);setTimeout(()=>res(!miss),800)}})});
-    if(!alive())return;await speak(rev?'Baklänges! Vad duktig du är!':`${order.map(v=>NUMW[v]).join(', ')}!|Bra!`);all=all&&ok}
+    if(!alive())return;await speak(rev?'Baklänges! Vad duktig du är!':`${order.map(v=>numW(v)).join(', ')}!|Bra!`);all=all&&ok}
   return all}
 // Rutschkanan: bollar rullar ner (plus) eller rullar iväg (minus). Hur många ligger här nu?
 const ballI=()=>NEEDIC.lek();
 async function gSlide(M,alive){let all=true;
   for(let r=0;r<3;r++){if(!alive())return;const mx=mmax(),minus=mx>5&&r>0&&Math.random()<.45;let a,b;
-    if(!minus){a=1+Math.floor(Math.random()*Math.min(5,mx-2));b=1+Math.floor(Math.random()*Math.min(3,mx-a))}else{a=3+Math.floor(Math.random()*(Math.min(8,mx)-2));b=1+Math.floor(Math.random()*Math.min(3,a-1))}
-    const st=$('pgst');st.innerHTML=`<div class="slidew"><svg viewBox="0 0 200 200" class="sld"><path d="M30 200 V30 M60 200 V30" stroke="#8a5528" stroke-width="7"/>${[60,95,130,165].map(y=>`<path d="M30 ${y} H60" stroke="#8a5528" stroke-width="6"/>`).join('')}<rect x="22" y="20" width="46" height="14" rx="6" fill="#ffd23f"/><path d="M58 30 Q120 40 150 140 Q160 185 200 188" stroke="#ff5c8a" stroke-width="22" fill="none" stroke-linecap="round"/></svg><div class="sground" id="sg">${Array.from({length:a},()=>`<span class="sb">${ballI()}</span>`).join('')}</div></div>`;
+    const bm=mx>10?9:3;if(!minus){a=1+Math.floor(Math.random()*Math.max(1,mx-2));b=1+Math.floor(Math.random()*Math.max(1,Math.min(bm,mx-a)))}else{a=3+Math.floor(Math.random()*(mx-2));b=1+Math.floor(Math.random()*Math.min(bm,a-1))}
+    const st=$('pgst');st.innerHTML=`<div class="slidew"><svg viewBox="0 0 200 200" class="sld"><path d="M30 200 V30 M60 200 V30" stroke="#8a5528" stroke-width="7"/>${[60,95,130,165].map(y=>`<path d="M30 ${y} H60" stroke="#8a5528" stroke-width="6"/>`).join('')}<rect x="22" y="20" width="46" height="14" rx="6" fill="#ffd23f"/><path d="M58 30 Q120 40 150 140 Q160 185 200 188" stroke="#ff5c8a" stroke-width="22" fill="none" stroke-linecap="round"/></svg><div class="sground${a+b>10?' many':''}" id="sg">${Array.from({length:a},()=>`<span class="sb">${ballI()}</span>`).join('')}</div></div>`;
     await pgSay(`Här ligger ${a} ${a===1?'boll':'bollar'}.`,`Titta! Här ligger ${enN(a)} ${a===1?'boll':'bollar'}.`);if(!alive())return;
     if(!minus){await pgSay(`${b} till rullar ner!`,`Nu rullar ${enN(b)} till ner för rutschkanan!`);if(!alive())return;
-      for(let i=0;i<b;i++){const w=$('pgst').querySelector('.slidew'),e=document.createElement('span');e.className='sb roll';e.innerHTML=ballI();w.appendChild(e);tone(i);
-        e.animate([{left:'14%',top:'8%'},{left:'52%',top:'40%'},{left:'72%',top:'80%'},{left:'86%',top:'86%',opacity:.6}],{duration:1100,easing:'ease-in'});await wt(1100);if(!alive())return;e.remove();$('sg').insertAdjacentHTML('beforeend',`<span class="sb new">${ballI()}</span>`);await wt(250)}
+      const rd=b>3?600:1100;for(let i=0;i<b;i++){if(!alive())return;const w=$('pgst').querySelector('.slidew'),e=document.createElement('span');e.className='sb roll';e.innerHTML=ballI();w.appendChild(e);tone(i);
+        e.animate([{left:'14%',top:'8%'},{left:'52%',top:'40%'},{left:'72%',top:'80%'},{left:'86%',top:'86%',opacity:.6}],{duration:rd,easing:'ease-in'});await wt(rd);if(!alive())return;e.remove();$('sg').insertAdjacentHTML('beforeend',`<span class="sb new">${ballI()}</span>`);await wt(250)}
       pgSay('Hur många bollar ligger här nu?')}
     else{await pgSay(`${b} ${b===1?'boll':'bollar'} rullar iväg!`,`Oj! ${capF(enN(b))} ${b===1?'boll':'bollar'} rullar iväg!`);if(!alive())return;
       const L=[...$('sg').querySelectorAll('.sb')].slice(-b);L.forEach((e,i)=>{tone(i);e.animate([{transform:'translateX(0)'},{transform:'translateX(60vw) rotate(360deg)',opacity:0}],{duration:1000,delay:i*250,easing:'ease-in',fill:'forwards'})});await wt(1000+b*250);if(!alive())return;L.forEach(e=>e.remove());
       pgSay('Hur många bollar är kvar?')}
     const ans=minus?a-b:a+b;
-    const ok=await askNum(ans,async()=>{await speak('Vi räknar tillsammans!');const L=[...document.querySelectorAll('#sg .sb')];for(let i=0;i<L.length;i++){if(!alive())return;L[i].classList.add('cnt');speak(NUMW[i+1]);await wt(800)}await speak(`${capF(NUMW[ans])} bollar.`)});all=all&&ok}
+    const ok=await askNum(ans,async()=>{await speak('Vi räknar tillsammans!');const L=[...document.querySelectorAll('#sg .sb')],cw=L.length>10?550:800;for(let i=0;i<L.length;i++){if(!alive())return;L[i].classList.add('cnt');speak(numW(i+1));await wt(cw)}await speak(`${capF(numW(ans))} bollar.`)});all=all&&ok}
   return all}
 // Följa John: ballonger i ett mönster. Vilken färg kommer sedan?
 const BCOL=[['röd','#ff4d6d'],['blå','#3a86ff'],['gul','#ffd23f'],['grön','#2ec46b'],['lila','#9b5de5']];
@@ -2080,27 +2097,122 @@ async function gJohn(M,alive){let all=true;
       b.classList.remove('nope');void b.offsetWidth;b.classList.add('nope');if(!miss){miss=true;busy=true;await speak(`Inte den.|Lyssna: ${say}.`);busy=false}else speak('Prova igen.')})});
     all=all&&ok}
   return all}
-// Hoppborgen: hoppa lika många gånger som prickarna på tärningen
 const DICE={1:[[50,50]],2:[[28,28],[72,72]],3:[[28,28],[50,50],[72,72]],4:[[28,28],[72,28],[28,72],[72,72]],5:[[28,28],[72,28],[50,50],[28,72],[72,72]],6:[[28,24],[72,24],[28,50],[72,50],[28,76],[72,76]]};
-async function gHopp(M,alive){
-  for(let r=0;r<3;r++){if(!alive())return;const m=M[r%M.length],N=1+Math.floor(Math.random()*Math.min(6,mmax()+1)),st=$('pgst');
-    st.innerHTML=`<div class="hopp"><svg viewBox="0 0 100 100" class="dice"><rect x="4" y="4" width="92" height="92" rx="18" fill="#fff" stroke="#1d2340" stroke-width="4"/>${DICE[N].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="#1d2340"/>`).join('')}</svg><button class="hbb" id="hbb" aria-label="Hoppborgen"><svg viewBox="0 0 100 100">${hbSvg(50,96,90)}</svg><span class="hk" id="hk">${kp(m)}</span></button><b class="hn" id="hn">0</b></div>`;
-    await pgSay(`Hoppa lika många gånger som prickarna!`,`${m.name} ska hoppa i hoppborgen!|Titta på tärningen.|Hoppa lika många gånger som prickarna.|Tryck på hoppborgen.`);if(!alive())return;
-    await new Promise(res=>{let c=0;$('hbb').onclick=()=>{if(c>=N)return;c++;const k=$('hk');k.classList.remove('jump');void k.offsetWidth;k.classList.add('jump');tone(c-1);$('hn').textContent=c;speak(NUMW[c]);if(c>=N)setTimeout(res,900)}});
-    if(!alive())return;await speak(`${capF(NUMW[N])} hopp!|${N===1?'En prick':capF(NUMW[N])+' prickar'} på tärningen.`)}
-  return true}
-// Glassbilen: varje unge vill ha ett antal kulor (siffran står på strutens lapp). Fyller mat och lek.
-async function pgGlass(){const M=PG.M,ks=PG.ks,tok=++PG.tok,alive=()=>PG&&PG.tok===tok&&!!$('pgq');pgStage();const cols=['#ff9ec8','#fff1a8','#a7f0c0','#c6b3ff','#ffc58f'];
-  for(let i=0;i<M.length;i++){if(!alive())return;const m=M[i],N=1+Math.floor(Math.random()*Math.min(5,mmax()-1)),st=$('pgst');
-    st.innerHTML=`<div class="glass"><div class="gk">${kp(m)}</div><button class="cone" id="cone" aria-label="Glasstrut"><div class="scoops" id="scp"></div><svg viewBox="0 0 60 70"><path d="M4 4 H56 L30 68Z" fill="#f2b66d"/><path d="M12 14 L46 14 M16 26 L42 26 M20 38 L38 38" stroke="#d99a4e" stroke-width="3"/></svg></button><b class="gn">${N}</b></div>`;
-    await pgSay(`${m.name} vill ha ${N} ${N===1?'kula':'kulor'}.`,`${m.name} vill ha ${enN(N)} ${N===1?'kula':'kulor'} glass.|Tryck på struten.`);if(!alive())return;
-    await new Promise(res=>{let c=0;$('cone').onclick=()=>{if(c>=N)return;c++;const s=document.createElement('i');s.style.background=rnd(cols);$('scp').appendChild(s);tone(c-1);speak(NUMW[c]);if(c>=N)setTimeout(res,700)}});
-    if(!alive())return;await speak(`${capF(NUMW[N])} ${N===1?'kula':'kulor'}!|${rnd(['Mums!','Smaskens!','Vad gott!'])}`)}
+// ---- skriva siffror med fingret på en tom yta. Varje siffra jämförs med handritade mallar (streck som barn brukar rita dem).
+// Strecken delas upp i siffror efter hur de ligger i sidled. Rätt om den väntade siffran passar nästan lika bra som den bästa.
+const DGN=32;
+const DIGS=(()=>{const arc=(cx,cy,rx,ry,a0,a1,n=14)=>[...Array(n+1)].map((_,i)=>{const a=(a0+(a1-a0)*i/n)*Math.PI/180;return [cx+rx*Math.cos(a),cy+ry*Math.sin(a)]});
+  return {0:[[arc(50,50,30,46,0,360,24)]],
+    1:[[[[50,4],[50,96]]],[[[30,24],[54,4],[54,96]]],[[[30,24],[54,4],[54,96]],[[34,96],[74,96]]]],
+    2:[[[...arc(50,30,28,26,200,360),[74,40],[60,58],[22,96],[82,96]]]],
+    3:[[[...arc(48,27,26,23,200,450),...arc(48,72,29,25,270,500)]],[[[22,6],[76,6],[44,42],...arc(48,70,29,26,270,500)]]],
+    4:[[[[62,96],[62,4],[16,66],[86,66]]],[[[26,4],[18,60],[84,60]],[[64,30],[64,96]]]],
+    5:[[[[76,6],[28,6],[24,44],...arc(48,68,29,27,250,500)]]],
+    6:[[[[72,6],...arc(52,62,30,44,250,180,6).slice(1),...arc(50,72,28,24,180,540,20)]]],
+    7:[[[[16,6],[84,6],[40,96]]],[[[16,6],[84,6],[40,96]],[[34,52],[72,52]]]],
+    8:[[[...arc(50,27,22,22,90,450,18),...arc(50,72,27,24,-90,270,18)]]],
+    9:[[[...arc(50,30,27,25,0,360,18),[77,30],[72,70],[56,96]]],[[[...arc(48,30,27,25,0,360,18)]],[[75,30],[75,96]]]]}})();
+function dgNorm(strokes){const P=[];strokes.forEach(s=>{for(let i=0;i<s.length;i++){const a=s[i],b=s[i+1]||a,n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/1.5));for(let j=0;j<(s[i+1]?n:1);j++)P.push([a[0]+(b[0]-a[0])*j/n,a[1]+(b[1]-a[1])*j/n])}});
+  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;P.forEach(([x,y])=>{x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y)});
+  const s=(DGN-4)/Math.max(x1-x0,y1-y0,1e-6),ox=(DGN-(x1-x0)*s)/2,oy=(DGN-(y1-y0)*s)/2;
+  const Q=[],seen=new Set();P.forEach(([x,y])=>{const q=[(x-x0)*s+ox,(y-y0)*s+oy],k=Math.round(q[0]*2)+','+Math.round(q[1]*2);if(!seen.has(k)){seen.add(k);Q.push(q)}});
+  const dt=new Float32Array(DGN*DGN);for(let y=0;y<DGN;y++)for(let x=0;x<DGN;x++){let m=1e9;for(const [a,b] of Q){const d=(a-x-.5)*(a-x-.5)+(b-y-.5)*(b-y-.5);if(d<m)m=d}dt[y*DGN+x]=Math.sqrt(m)}
+  return {Q,dt,asp:(x1-x0)/Math.max(1e-6,y1-y0)}}
+let DGT=null;const dgTpl=()=>DGT||(DGT=Object.entries(DIGS).flatMap(([d,vs])=>vs.map(v=>({d:+d,n:dgNorm(v)}))));
+const dgAt=(n,[x,y])=>n.dt[Math.max(0,Math.min(DGN-1,Math.floor(y)))*DGN+Math.max(0,Math.min(DGN-1,Math.floor(x)))];
+function dgScore(a,b){let s1=0,s2=0;a.Q.forEach(p=>s1+=dgAt(b,p));b.Q.forEach(p=>s2+=dgAt(a,p));return s1/a.Q.length+s2/b.Q.length}
+// skrivytan: en ruta per siffra i talet, så att varje ruta bara behöver känna igen 0–9.
+// fails: hur många fel; från tre fel visas siffrorna som mallar att fylla i. opt.mall: börja med mallen.
+// opt.test (testytan under inställningar): inget prat och inget byte, opt.onRead(ok,läst,info) efter varje försök. Samma kod i spelet och i testytan.
+function dgOne(st){const n=dgNorm(st),best={};dgTpl().forEach(t=>{let sc=dgScore(n,t.n);if(t.d===1&&n.asp>.45)sc+=3;if(t.d!==1&&n.asp<.22)sc+=3;if(best[t.d]===undefined||sc<best[t.d])best[t.d]=sc});
+  return Object.entries(best).map(([d,score])=>({d:+d,score})).sort((a,b)=>a.score-b.score)}
+const dgOk=(r,d)=>{const e=r.find(x=>x.d===d);return !!e&&e.score<=r[0].score*1.15+.35&&e.score<6};
+function writeNum(box,ans,opt={}){return new Promise(res=>{
+  if(!box||!document.body.contains(box))return res(false);
+  if(!box||!document.body.contains(box))return res(false);
+  const A=opt.free?'?':String(ans),nd=A.length,r=box.getBoundingClientRect(),ht=Math.round(Math.min(r.height-90,300,(r.width*.9)/(nd*.78+.1))),wd=Math.round(ht*.72);let fails=opt.mall?3:0;
+  box.insertAdjacentHTML('beforeend',`<div class="wnum"><div class="wnrow">${A.split('').map((_,i)=>`<div class="trace"><canvas class="wnC" id="wnC${i}" width="${wd*2}" height="${ht*2}" style="width:${wd}px;height:${ht}px"></canvas></div>`).join('')}</div><button class="btn alt" id="wnClr">Sudda</button></div>`);
+  const W=wd*2,H=ht*2,font=`700 ${H*.8}px Andika, sans-serif`;let chkT=0,busy=false,done=false;
+  const B=A.split('').map((ch,i)=>{const c=$('wnC'+i);return {ch,d:+ch,c,g:c.getContext('2d'),st:[],cur:null,tp:null}});
+  const mall=()=>fails>=3;
+  const tplPx=ch=>{const o=document.createElement('canvas');o.width=W;o.height=H;const q=o.getContext('2d');q.font=font;q.textAlign='center';q.textBaseline='middle';q.fillText(ch,W/2,H*.54);
+    const d=q.getImageData(0,0,W,H).data,sp=Math.max(4,Math.round(H/40)),t=[];for(let y=0;y<H;y+=sp)for(let x=0;x<W;x+=sp)if(d[(y*W+x)*4+3]>128)t.push([x,y]);
+    q.lineWidth=H*.16;q.lineJoin='round';q.strokeText(ch,W/2,H*.54);return {t,m:q.getImageData(0,0,W,H).data}};
+  const paint=b=>{const g=b.g;g.clearRect(0,0,W,H);if(mall()){g.fillStyle='#e7e2ff';g.font=font;g.textAlign='center';g.textBaseline='middle';g.fillText(b.ch,W/2,H*.54);g.setLineDash([H*.03,H*.03]);g.lineWidth=H*.012;g.strokeStyle='#b7a6f5';g.strokeText(b.ch,W/2,H*.54);g.setLineDash([])}
+    g.lineCap=g.lineJoin='round';g.strokeStyle='#ff5fa2';g.lineWidth=H*.07;b.st.forEach(s=>{g.beginPath();s.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));if(s.length===1)g.lineTo(s[0][0]+.1,s[0][1]);g.stroke()})};
+  const clear=()=>B.forEach(b=>{b.st=[];paint(b)});clear();
+  const wrong=async msg=>{busy=true;fails++;await speak(msg);clear();if(fails===3)await speak(`Här kommer en hjälp.|Rita på ${nd>1?'siffrorna':'siffran'}.`);busy=false};
+  // en ruta: mallen täckt, eller vilken siffra som står där
+  const mallOk=b=>{b.tp=b.tp||tplPx(b.ch);const R=H*.09,P=b.st.flat();let cov=0;for(const [x,y] of b.tp.t){for(const [a,c] of P){if((a-x)*(a-x)+(c-y)*(c-y)<R*R){cov++;break}}}
+    let on=0;P.forEach(([a,c])=>{a=Math.round(a);c=Math.round(c);if(a>=0&&c>=0&&a<W&&c<H&&b.tp.m[(c*W+a)*4+3]>128)on++});return {ok:cov/b.tp.t.length>.62&&on/P.length>.7,cov:cov/b.tp.t.length,on:on/P.length}};
+  const check=async()=>{if(done||busy||!document.body.contains(B[0].c))return;
+    const filled=B.filter(b=>b.st.length);if(!filled.length)return;
+    if(filled.length<nd&&!opt.test){if(!check.w){check.w=1;chkT=setTimeout(check,2500);return}check.w=0;return speak(`Skriv en siffra i varje ruta.`)}
+    check.w=0;
+    if(mall()){const R=B.map(b=>b.st.length?mallOk(b):{ok:false,cov:0,on:0}),ok=R.every(x=>x.ok);
+      if(opt.test)return opt.onRead(ok,ok?A:'',R.map((x,i)=>`${B[i].ch}: täckt ${Math.round(x.cov*100)} %, på siffran ${Math.round(x.on*100)} %`).join(' | '));
+      if(ok){done=true;return res(false)}
+      if(R.some(x=>x.cov>.3))return wrong(`Nästan!|Rita på hela ${nd>1?'siffrorna':'siffran'}.`);return}
+    // fri siffra (Gungan): vilken siffra 1–9 som helst, bara den går att läsa
+    if(opt.free){const r=dgOne(B[0].st),f=r.find(x=>x.d>=1);
+      if(f&&f===r[0]&&f.score<6){done=true;return res(f.d)}
+      busy=true;await speak('Jag kunde inte läsa det.|Skriv en siffra från ett till nio.');clear();busy=false;return}
+    const rd=B.map(b=>b.st.length?dgOne(b.st):[]),ok=rd.every((r,i)=>r.length&&dgOk(r,B[i].d)),seen=rd.map(r=>r.length?r[0].d:'?').join('');
+    if(opt.test)return opt.onRead(ok,seen,rd.map(r=>r.slice(0,3).map(x=>`${x.d}: ${x.score.toFixed(1)}`).join(', ')).join(' | '));
+    if(ok){done=true;return res(fails===0)}
+    wrong(fails<2?rnd([`Hmm, det ser ut som ${seen}.|Räkna prickarna igen och skriv talet.`,`Är det ${seen}?|Räkna en gång till.`]):'Det blev inte riktigt rätt.|Försök igen!')};
+  B.forEach(b=>{const c=b.c,pos=e=>{const q=c.getBoundingClientRect();return [(e.clientX-q.left)*W/q.width,(e.clientY-q.top)*H/q.height]};c.style.touchAction='none';
+    c.onpointerdown=e=>{if(busy||done)return;e.preventDefault();clearTimeout(chkT);c.setPointerCapture(e.pointerId);b.cur=[pos(e)];b.st.push(b.cur);paint(b)};
+    c.onpointermove=e=>{if(!b.cur)return;e.preventDefault();b.cur.push(pos(e));paint(b)};
+    c.onpointerup=c.onpointercancel=()=>{if(!b.cur)return;b.cur=null;clearTimeout(chkT);check.w=0;chkT=setTimeout(check,1500)}});
+  $('wnClr').onclick=()=>{if(busy)return;clearTimeout(chkT);clear()};
+})}
+// Hoppborgen: två tärningar. Räkna ihop prickarna och skriv talet med fingret, sedan hoppar ungen själv så många gånger.
+async function gHopp(M,alive){let all=true;
+  for(let r=0;r<2;r++){if(!alive())return;const m=M[r%M.length],mx=Math.max(2,Math.min(12,mmax()));let a,b;do{a=1+Math.floor(Math.random()*6);b=1+Math.floor(Math.random()*6)}while(a+b>mx||window._hopN&&window._hopN<=mx&&a+b!==window._hopN); /* _hopN: för testerna */const N=a+b,st=$('pgst');
+    const die=n=>`<svg viewBox="0 0 100 100" class="dice"><rect x="4" y="4" width="92" height="92" rx="18" fill="#fff" stroke="#1d2340" stroke-width="4"/>${DICE[n].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="#1d2340"/>`).join('')}</svg>`;
+    st.innerHTML=`<div class="hdice">${die(a)}${die(b)}<span class="hk2">${kp(m)}</span></div><div class="wbox" id="wbox"></div>`;
+    pgSay('Hur många prickar är det? Skriv talet!',`${m.name} vill hoppa i hoppborgen!|Hur många prickar är det på tärningarna tillsammans?|Skriv talet med fingret, så hoppar ${m.name} så många gånger.`);
+    if(!alive())return;const ok=await writeNum($('wbox'),N);if(!alive())return;mathRes(ok);all=all&&ok;
+    await speak(ok?`${capF(numW(N))}!|${rnd(['Rätt!','Precis!','Bra räknat!'])}`:`Bra! Det blev ${numW(N)}.`);if(!alive())return;
+    st.innerHTML=`<div class="hopp"><button class="hbb" id="hbb" aria-label="Hoppborgen"><svg viewBox="0 0 100 100">${hbSvg(50,96,90)}</svg><span class="hk" id="hk">${kp(m)}</span></button><b class="hn" id="hn">0</b></div>`;
+    pgSay(`${m.name} hoppar ${N} gånger!`);
+    // vanlig takt när det är få hopp, snabbare när det är många (aldrig mer än ungefär fem sekunder)
+    const D=Math.min(750,5200/N),k=$('hk');for(let i=0;i<N;i++){if(!alive())return;k.animate([{transform:'translateY(0)'},{transform:'translateY(-60%) scaleY(1.05)',offset:.45},{transform:'translateY(3%) scaleY(.9)',offset:.85},{transform:'translateY(0)'}],{duration:D*.95,easing:'ease-out'});tone(i%6);$('hn').textContent=i+1;await wt(D)}
+    if(!alive())return;await speak(`${capF(numW(N))} hopp!|Vad högt ${m.name} hoppade!`)}
+  return all}
+// Glassbilen: varje unge beställer kulor i en eller två färger, till exempel "två lila och två gula". Man trycker på rätt glasslåda så många gånger.
+// Fyller mat och lek för ungarna på lekplatsen.
+const GLC_COL=[{sg:'rosa',pl:'rosa',c:'#ff9ec8'},{sg:'gul',pl:'gula',c:'#ffe680'},{sg:'grön',pl:'gröna',c:'#a7f0c0'},{sg:'lila',pl:'lila',c:'#c6b3ff'},{sg:'brun',pl:'bruna',c:'#b9804f'}];
+async function pgGlass(){const M=PG.M,ks=PG.ks,tok=++PG.tok,alive=()=>PG&&PG.tok===tok&&!!$('pgq');pgStage();
+  for(let i=0;i<M.length;i++){if(!alive())return;const m=M[i],N=Math.max(2,1+Math.floor(Math.random()*Math.min(5,mmax()))),cs=shuffle(GLC_COL),two=N>=2&&Math.random()<.8,n1=two?1+Math.floor(Math.random()*(N-1)):N;
+    const ord=[{...cs[0],n:n1},...(two?[{...cs[1],n:N-n1}]:[])],part=(o,noun)=>o.n===1?`en ${o.sg}${noun?' kula':''}`:`${numW(o.n)} ${o.pl}${noun?' kulor':''}`;
+    const st=$('pgst');
+    st.innerHTML=`<div class="glass"><div class="gk">${kp(m)}</div><div class="gord">${ord.map(o=>`<span><b>${o.n}</b><i style="background:${o.c}"></i></span>`).join('')}</div><div class="cone"><div class="scoops" id="scp"></div><svg viewBox="0 0 60 70"><path d="M4 4 H56 L30 68Z" fill="#f2b66d"/><path d="M12 14 L46 14 M16 26 L42 26 M20 38 L38 38" stroke="#d99a4e" stroke-width="3"/></svg></div></div>
+    <div class="gtubs">${GLC_COL.map((o,j)=>`<button data-j="${j}" aria-label="${o.sg}"><i style="background:${o.c}"></i></button>`).join('')}</div>`;
+    const say=`${part(ord[0],1)}${ord[1]?' och '+part(ord[1]):''}`;
+    pgSay(`${m.name} vill ha ${ord.map(o=>o.n+' '+(o.n===1?o.sg:o.pl)).join(' och ')}.`,`${m.name} vill ha ${say}.|Tryck på glassen.`);
+    await new Promise(res=>{const got={};let busy=false;st.querySelectorAll('.gtubs button').forEach(b=>b.onclick=()=>{if(busy)return;const o=GLC_COL[+b.dataset.j],want=ord.find(x=>x.sg===o.sg),g=got[o.sg]||0;
+      if(!want||g>=want.n){b.classList.remove('nope');void b.offsetWidth;b.classList.add('nope');speak(want?`${m.name} vill inte ha fler ${o.pl}.`:`${m.name} vill inte ha någon ${o.sg}.|${capF(say)}.`);return}
+      got[o.sg]=g+1;const sc=document.createElement('i');sc.style.background=o.c;$('scp').appendChild(sc);const tot=Object.values(got).reduce((x,y)=>x+y,0);tone(tot-1);
+      speak(`${capF(numW(g+1))} ${g+1===1?o.sg:o.pl}`);if(ord.every(x=>(got[x.sg]||0)>=x.n)){busy=true;setTimeout(res,700)}})});
+    if(!alive())return;mathRes(true);await speak(`${capF(say)}!|${rnd(['Mums!','Smaskens!','Vad gott!'])}`)}
   if(!alive())return;ks.forEach(k=>{const p=petOf(k);if(!p||p.stage!=='grow')return;needs(p);['mat','lek'].forEach(n=>{p.need[n]=100;p.tt[n]=vnow()})});save();confetti();
   await speak('Alla ungarna har fått glass och är mätta och glada!');if(!$('pgq'))return;main.classList.remove('pggame');$('pgq').remove();if(PG&&PG.draw)PG.draw()}
-window._pg={pgGame,glassTap,hbTap,bubTap,karTap,playground}; // för testerna
+// ---- tillbaka-pilen: ett steg bakåt. Lek på lekplatsen -> lekplatsen. Lekplatsen -> skogen.
+// Huset -> skogen. Allt som öppnats från ett hus (lekar, ägget, menyn) -> huset. Allt annat -> skogen.
+// window._navh = huset man senast gick in i (null i skogen, på lekplatsen och i Bokstavsboken).
+function back(){window._hatchTok=null;stopWalk();
+  if(PG&&main.classList.contains('pggame')){PG.tok++;const q=$('pgq');if(q)q.remove();main.classList.remove('pggame');return PG.draw?PG.draw():playground(PG.page)}
+  if($('pgbg'))return world();
+  const k=window._navh,sh=$('sheet');
+  if(sh&&k){sh.remove();return room(k)}
+  if(($('room')&&!$('qz'))||!k||TRY)return world(); // äggets omsorgsskärm har också husets bakgrund, men har #qz
+  const q=petOf(k);if(!q||q.stage==='hunt'||!q.stage)return world();
+  return visit(k)}
+window._pg={back,pgGame,glassTap,hbTap,bubTap,karTap,playground,dgOk,dgOne}; // för testerna
 // --- besök hemma hos ett djur
-function visit(k){main.classList.remove('stkm','pynm');pgGoHome(k);
+function visit(k){main.classList.remove('stkm','pynm');pgGoHome(k);window._navh=k;
   const A=petAll();A.cur=k;save();
   const P=petState();
   $('title').textContent=petTitle(k);
@@ -2113,7 +2225,7 @@ function huntAt(k){
   // när ägget är hittat går vi tillbaka till hemmet
 }
 // ägget ligger i boet inne i huset, med mamman eller pappan och syskonen. Trycker man på ägget får man ta hand om det.
-function eggRoom(k){main.classList.remove('stkm','pynm');
+function eggRoom(k){main.classList.remove('stkm','pynm');window._navh=k;
   const P=petState();if(P.stage!=='egg')return visit(k);if(P.p>=HATCH)return hatchAt(k);
   document.body.classList.add('forest');main.classList.add('full');$('title').textContent='';stopWalk();
   const r=main.getBoundingClientRect(),w=Math.max(300,r.width),h=Math.max(300,r.height),f=ROOM[k].f,wait=eggWait(P)>4000?eggWait(P):0,pa=P.gen>0&&parOf(k);
@@ -2133,7 +2245,7 @@ function eggRoom(k){main.classList.remove('stkm','pynm');
   if(window._wr)window.removeEventListener('resize',window._wr);window._wr=()=>{if($('regg'))eggRoom(k)};window.addEventListener('resize',window._wr);
   speak(wait?rnd(['Ägget vilar en stund.|Kom tillbaka snart!','Ägget vilar lite.|Snart vill det ha mer omsorg.']):rnd(['Ägget vill ha omsorg!|Tryck på ägget.','Ge ägget omsorg, så kläcks det snart!|Tryck på ägget.']));
 }
-function eggAt(k){
+function eggAt(k){window._navh=k;
   const P=petState();
   if(P.p>=HATCH)return hatchAt(k);
   if(eggWait(P)>4000)return eggRoom(k);
@@ -2448,6 +2560,7 @@ async function cared(k,need,msg,extra=1){
   }
   const box=main.querySelector('#pp>div');if(box){box.classList.remove('happyhop');void box.offsetWidth;box.classList.add('happyhop')}
   await speak(`${msg}|${snd(k,.5)}`+(P.p%3===0?`|Titta, ${nmF(k)} växer!`:''));
+  if(window._navh!==k)return; // har gått ut till skogen eller någon annanstans med tillbaka-pilen under tiden
   homeAt(k);
 }
 function petPat(k){
@@ -2704,7 +2817,7 @@ function roomSvg(k,w,h,edit,top=0){
 }
 let walkT=0;
 function room(k,edit=false,quiet=false){
-  ACT=null;rbTick();
+  ACT=null;rbTick();window._navh=k;
   const P=petState();
   document.body.classList.add('forest');
   main.classList.add('full');
@@ -2869,7 +2982,7 @@ function gamesMenu(){
   <li><b>Överraskningar i skogen:</b> En skattkista, fjäril eller liknande kan dyka upp tidigast tio minuter efter den förra. Man öppnar den med en bokstavsuppgift där bokstaven väljs på samma sätt som ovan.</li>
   <li><b>Nattleken:</b> Är sovtimern på blir det natt när djuren vaknar, och ungarna gömmer sig bakom buskar och i andras hus. Man drar mamman eller pappan till rätt buske eller hus. Ungar som gömmer sig i ett hus kikar ut ungefär var 25:e sekund. Inne i huset blir det slumpvis bubblor eller Ficklampan: rummet är mörkt, man lyser med fingret och hittar filten med rätt bokstav (första trycket på en mörk filt lyser bara upp den). Under de andra filtarna ligger något som börjar på filtens bokstav. Tiden står still tills alla är hittade.</li>
   <li><b>Stjärnor:</b> Man får en stjärna när man svarar rätt på första försöket, och ibland när man leker.</li>
-  <li><b>Lekplatsen:</b> Mitt i skogen leker alltid minst två ungar (högst fyra), först de som har låg lekmätare. De står kvar där tills man har varit inne på lekplatsen och går ut, då går de hem och två till fyra andra går dit. Går man in i huset hos en unge som är på lekplatsen springer den hem. Inne på lekplatsen finns lekar med siffror och mönster (Gungan, Sandlådan, Bollen, Rutschkanan, Följa John och Hoppborgen). Siffrorna går från 1–5 upp till 10 när barnet svarar rätt direkt, och ner igen vid fel. En lek fyller lekmätaren och ungen växer, men det sista steget till vuxen sker alltid hemma i huset. Med pilarna kommer man till karusellen (3 stjärnor, snurrar i 10 minuter och fyller lekmätaren för alla ungar), hoppborgen (12 stjärnor, köps en gång), glassbilen (2 stjärnor, fyller mat och lek för ungarna på lekplatsen) och bubbelmaskinen (1 stjärna, 30 sekunder med bubblor med bokstaven på maskinen, fem rätt ger tillbaka stjärnan).</li>
+  <li><b>Lekplatsen:</b> Mitt i skogen leker alltid minst två ungar (högst fyra), först de som har låg lekmätare. De står kvar där tills man har varit inne på lekplatsen och går ut, då går de hem och två till fyra andra går dit. Går man in i huset hos en unge som är på lekplatsen springer den hem. Inne på lekplatsen finns lekar med siffror och mönster (Gungan, Sandlådan, Bollen, Rutschkanan, Följa John och Hoppborgen). I Gungan och Hoppborgen skriver barnet siffror med fingret. Talen börjar på 5 och går upp mot inställningen Matte på lekplatsen (standard 10) när barnet svarar rätt direkt, och ner igen vid fel. En lek fyller lekmätaren och ungen växer, men det sista steget till vuxen sker alltid hemma i huset. Med pilarna kommer man till karusellen (3 stjärnor, snurrar i 10 minuter och fyller lekmätaren för alla ungar), hoppborgen (12 stjärnor, köps en gång), glassbilen (2 stjärnor, beställningar i olika färger, fyller mat och lek för ungarna på lekplatsen) och bubbelmaskinen (1 stjärna, 30 sekunder med bubblor med bokstaven på maskinen, fem rätt ger tillbaka stjärnan och fyller lekmätaren).</li>
   <li><b>Regnbågen:</b> Regnbågsfärgen till ett hus räcker en eller två dagar (slumpas vid köpet). Sen tar magin slut, huset får sin vanliga färg igen och regnbågen kan köpas på nytt för stjärnor. Medan magin är aktiv är chansen att en unge i just det huset blir regnbågsfärgad lika stor som för de andra färgerna (1 på 7, annars 1 på 12).</li>
   </ul>
   <h3>Testa</h3>
@@ -2904,6 +3017,14 @@ function adult(){
   <p class="note">Tryck för att välja bort en bokstav. Överstrukna bokstäver frågas inte efter i spelet, men de syns fortfarande i Bokstavsboken och behåller sina stjärnor. Minst tre bokstäver behöver vara påslagna. Färgerna ovanför och stjärnorna i Bokstavsboken visar samma sak: hur säkert barnet kan bokstaven.</p>
   <div class="grid" id="offG">${ABC.map(l=>`<button class="L ${isOn(l)?'':'off'}" data-l="${l}">${l.toUpperCase()}${l}</button>`).join('')}</div>
   <div class="seg"><button id="allOn">Välj alla</button><button id="vowOff">Bara konsonanter</button><button id="consOff">Bara vokaler</button></div>
+  <h3>Matte på lekplatsen</h3>
+  <p class="note">Det högsta talet i räknelekarna på lekplatsen (plus, minus, räkna och siffror i ordning). Lekarna börjar på 5 och går upp mot det här talet när barnet svarar rätt direkt, och ner igen vid fel.</p>
+  <div class="seg" id="mmxS">${[5,10,15,20,25,30,35].map(m=>`<button data-m="${m}" class="${(S.mmx||10)===m?'on':''}">${m}</button>`).join('')}</div>
+  <h3>Testa sifferytan</h3>
+  <p class="note">Samma skrivyta som i Hoppborgen: en ruta per siffra. Välj ett tal, välj om mallen ska synas, och skriv med fingret. Under rutorna står om det blev godkänt och vad spelet läste (siffra: avstånd till mallen, lägre är bättre).</p>
+  <div class="seg" id="wnN">${[...Array(36)].map((_,i)=>`<button data-n="${i}" class="${(window._wnN??7)===i?'on':''}">${i}</button>`).join('')}</div>
+  <div class="seg" id="wnM"><button data-m="0" class="${window._wnM?'':'on'}">Utan mall</button><button data-m="1" class="${window._wnM?'on':''}">Med mall</button></div>
+  <div class="wntest" id="wnT"></div><p class="note" id="wnR">Skriv ${window._wnN??7}.</p>
   <h3>Sovtimer</h3>
   <p class="note">Välj hur länge man får spela i sträck. Tiden räknas bara när spelet är öppet, och en paus på mer än tio minuter börjar om den. När tiden är slut avbryts ingen lek: djuren somnar först nästa gång man kommer ut i skogen. Sedan går det inte att leka förrän de har vaknat.</p>
   <div class="seg" id="sleepT">${[[0,'Av'],[5,'5 min'],[10,'10 min'],[15,'15 min'],[30,'30 min'],[45,'45 min'],[60,'1 tim'],[90,'1,5 tim']].map(([m,t])=>`<button data-m="${m}" class="${(S.sleepT||0)===m?'on':''}">${t}</button>`).join('')}</div>
@@ -2956,6 +3077,11 @@ function adult(){
   if($('wakeB'))$('wakeB').onclick=()=>{ptReset();save();adult()};
   $('bedL').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.bedLen=+b.dataset.m;if(bedOn())S.bed=Math.min(S.bed,Date.now()+bedLen());save();adult()});
   $('sleepT').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.sleepT=+b.dataset.m;ptReset();save();adult()});
+  const wnRun=()=>{const T=$('wnT');if(!T)return;T.innerHTML='';writeNum(T,window._wnN??7,{test:1,mall:!!window._wnM,onRead:(ok,seen,info)=>{const R=$('wnR');if(R)R.innerHTML=`<b style="color:${ok?'#1a9e4b':'#d6334f'}">${ok?'Godkänt!':'Inte godkänt.'}</b> ${window._wnM?'':`Läste: <b>${seen||'inget'}</b>. `}<span style="opacity:.7">${info}</span>`}})};
+  requestAnimationFrame(wnRun);
+  $('wnN').querySelectorAll('button').forEach(b=>b.onclick=()=>{window._wnN=+b.dataset.n;$('wnN').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));$('wnR').textContent=`Skriv ${window._wnN}.`;wnRun()});
+  $('wnM').querySelectorAll('button').forEach(b=>b.onclick=()=>{window._wnM=+b.dataset.m;$('wnM').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));$('wnR').textContent=`Skriv ${window._wnN??7}.`;wnRun()});
+  $('mmxS').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.mmx=+b.dataset.m;save();adult()});
   $('rate').oninput=e=>{S.rate=+e.target.value;save()};
   $('testV').onclick=()=>speak(VTEST);
   if($('vSel'))$('vSel').onchange=e=>{S.voice=e.target.value;save();pickVoice();speak(VTEST);adult()};
