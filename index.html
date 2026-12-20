@@ -265,7 +265,7 @@ body.forest{background:linear-gradient(#ffc8ea,#c6e9ff 60%)}body.forest .sun{dis
 .albhead{position:sticky;top:0;z-index:2;background:var(--card);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px 6px}.albhead h2{margin:0}.albhead .btn{margin:0}
 .albbody{flex:1;overflow:auto;padding:0 12px;-webkit-overflow-scrolling:touch}
 .albfull .ftree .albc{width:clamp(96px,10vw,124px)}.albfull .ftree .albc .pic{width:clamp(58px,6.5vw,80px)}
-.albp{display:flex;align-items:center;justify-content:center;gap:3px;font-style:normal;font-size:12px;font-weight:600;color:#7a5cff;margin-top:2px;white-space:nowrap}.albp .pic{width:20px!important;display:inline-block}.albc{position:relative}.albc.albsel{background:#e6ddff;box-shadow:0 0 0 4px #7a5cff}.byvis{display:flex;flex-direction:column-reverse;align-items:center}.byvis .sibn{margin:0 auto 2px}.albc>.byi{position:absolute;left:7px;top:7px;width:18px;height:18px}.ftree .albc .albp .pic{width:20px}
+.albp{display:flex;align-items:center;justify-content:center;gap:3px;font-style:normal;font-size:12px;font-weight:600;color:#7a5cff;margin-top:2px;white-space:nowrap}.albp .pic{width:20px!important;display:inline-block}.albc{position:relative}.albc.albsel{background:#e6ddff;box-shadow:0 0 0 4px #7a5cff}.byin{transition:left 2.2s ease-in-out,top 2.2s ease-in-out}.byin .wb{transition:transform .3s}.bywalk .wb svg{animation:bob2 .5s ease-in-out infinite}.byvis{display:flex;flex-direction:column-reverse;align-items:center}.byvis .sibn{margin:0 auto 2px}.albc>.byi{position:absolute;left:7px;top:7px;width:18px;height:18px}.ftree .albc .albp .pic{width:20px}
 .byv{position:absolute;inset:0;overflow:hidden}.byh{cursor:pointer}
 .byan{position:absolute;padding:0;background:none;border:0;z-index:2}.byan .wb svg{width:100%;height:auto;display:block;animation:breathe 4s ease-in-out infinite;transform-origin:50% 100%}
 .bylab{position:absolute;transform:translateX(-50%);z-index:2;pointer-events:none;white-space:nowrap}.bylab span{display:inline-flex;align-items:center;gap:4px;background:#fff;border-radius:10px;padding:1px 9px;font-weight:700;font-size:clamp(13px,1.6vw,17px);color:#2b2550}
@@ -529,7 +529,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-20_19:33"></script>
+<script src="pics.js?v=2026-12-20_19:37"></script>
 <script>
 {
 // ---------- data ----------
@@ -558,7 +558,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-20 19:33';
+const VERSION = '2026-12-20 19:37';
 const START = {};
 
 // ---------- state ----------
@@ -911,6 +911,7 @@ function restoreAsk(i,label){
 // ---------- vad är nytt ----------
 const CHANGELOG=[
   ['20 december',[
+    'Grannbyn: djuren och besökarna går runt lite inne i husen (utom på natten). Rubriken i albumet säger hemma hos vem man hälsar på.',
     'Grannbyn: inne i husen kan man bjuda hem någon från parets släkter. Tryck på trädknappen, välj hur många som helst i albumet och tryck Klar, så kommer de och hälsar på. Trädknappen ute i byn är borttagen.',
     'Familjealbumet: ett djur som fått ungar i Grannbyn står som mamma eller pappa, även när ungen liknar den andra föräldern.',
     'Familjealbumet: de som bor i Grannbyn har ett litet hus uppe till vänster på kortet, och partnern står med ett hjärta under namnet.',
@@ -2502,7 +2503,7 @@ function byRoom(pi){const p=S.by.pairs[pi],A=p&&byFind(p.a);if(!A)return byView(
     ${kids.map((a,i)=>`<button class="rpar byin bykid" data-n="${esc(a.name)}" data-k="${a.k}" style="width:${kw}px;left:${w*(i?.6:.3)-kw/2}px;top:${h*(f+.14)-kw}px" aria-label="${esc(a.name)}"><div class="wb">${apic(a.k,a.hue||0)}</div><span class="sibn">${esc(a.name)}</span></button>`).join('')}
     ${(()=>{/* besökarna står på rad längst bak; ju fler, desto mindre och tätare */const n=vis.length,vw=Math.min(pw*.8,w*.62/Math.max(1,n)*1.25),x0=w*.5-(Math.min(n,1e3)-1)*vw*.4;
       return vis.map((v,i)=>`<button class="rpar byin byvis" data-n="${esc(v.n)}" data-k="${v.k}" style="width:${vw}px;left:${x0+i*vw*.8-vw/2}px;top:${h*(f-.03)-vw+(i%2)*vw*.08}px" aria-label="${esc(v.n)}"><div class="wb">${apic(v.k,+v.h||0)}</div><span class="sibn">${esc(v.n)}</span></button>`).join('')})()}
-    ${sl?'':`<button class="wbook" id="byvisit" style="left:max(14px,env(safe-area-inset-left))" aria-label="Bjud hem någon från släkten">${WALB}</button>`}
+    ${sl?'':`<button class="wbook" id="byvisit" style="left:max(14px,env(safe-area-inset-left));z-index:20" aria-label="Bjud hem någon från släkten">${WALB}</button>`}
     ${egg?`<button class="regg rest byeggin" id="byeggin" style="width:${u*.2}px;left:${w*.47-u*.1}px;top:${h*(f+.16)-u*.2}px" aria-label="Ägget"><div class="pic">${eggSvg(k,0)}</div>${nestSvg}</button>`:''}`;
   main.querySelectorAll('.byin').forEach(b=>b.onclick=()=>{const n=b.dataset.n;if(sl)return speak(`${n} sover.`);b.firstElementChild.classList.remove('happyhop');void b.offsetWidth;b.firstElementChild.classList.add('happyhop');
     if(b.classList.contains('byvis'))return speak(`${n}.|${rnd([`Jag hälsar på hos ${A.name}${C?' och '+C.name:''}.`,'Vad mysigt det är här!','Tack för att jag fick komma!'])}`);const o=b.classList.contains('bykid')?null:(b.dataset.n===A.name?C:A);speak(`${n}.|${o?rnd([`Här bor jag med ${o.name}.`,'Vad roligt att du hälsar på!','Välkommen hem till oss!']):rnd(SOUND[b.dataset.k]||['Hej!'])}`)});
@@ -2515,6 +2516,13 @@ function byRoom(pi){const p=S.by.pairs[pi],A=p&&byFind(p.a);if(!A)return byView(
         if(sel.has(key)){sel.delete(key);speak(`${d.n} stannar hemma.`)}else{sel.set(key,{k:d.k,n:d.n,h:d.h});speak(`${d.n} följer med!`)}return true},
       done:()=>{const old=new Set((BY.vis||[]).map(v=>v.k+'|'+v.n)),nw=[...sel.values()].filter(v=>!old.has(v.k+'|'+v.n));BY.vis=[...sel.values()];byRoom(pi);
         if(nw.length)speak(`${nw.map(v=>v.n).join(', ').replace(/, ([^,]*)$/,' och $1')} kommer och hälsar på!`)}})};
+  // de som är i huset går runt lite (inte på natten). Ett eller två djur flyttar sig åt gången.
+  if(!sl){const eggB=h*(f+.16),step=()=>{if(!$('room')||!BY||BY.room!==pi)return;const L=[...main.querySelectorAll('.byin')];
+      for(let m=0;m<Math.min(L.length,1+(Math.random()<.4)) ;m++){const el=L[Math.floor(Math.random()*L.length)],bw=el.offsetWidth||pw;
+        const x=w*.02+Math.random()*Math.max(1,w*.96-bw),yf=h*(f+.05)+Math.random()*(h*.88-h*(f+.05)),cur=parseFloat(el.style.left)||0;
+        el.firstElementChild.style.transform=`scaleX(${x<cur?-1:1})`;el.classList.add('bywalk');el.style.left=x+'px';el.style.top=(yf-el.offsetHeight)+'px';el.style.zIndex=yf<eggB?1:3;
+        setTimeout(()=>el.classList.remove('bywalk'),2300)}
+      walkT=setTimeout(step,2500+Math.random()*2500)};walkT=setTimeout(step,1500)}
   clearInterval(byTimer);byTimer=setInterval(()=>{if(!$('room')||!BY||BY.room!==pi){clearInterval(byTimer);return}if(byTick())byRoom(pi)},5000);
   if(window._wr)window.removeEventListener('resize',window._wr);
   window._wr=()=>{if($('room')&&BY&&BY.room===pi)byRoom(pi)};window.addEventListener('resize',window._wr);
