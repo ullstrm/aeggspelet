@@ -228,6 +228,7 @@ body.forest{background:linear-gradient(#ffc8ea,#c6e9ff 60%)}body.forest .sun{dis
 .sbub.popped{animation:none}.sbub.nope{filter:grayscale(1);opacity:.55}
 @keyframes bubin{from{opacity:0;scale:.3}to{opacity:1;scale:1}}
 .sing{height:clamp(150px,30vh,240px)}
+.trrow{position:relative;width:fit-content;margin:8px auto}.trrow .trace{margin:0}.trrow>.btn{position:absolute;left:100%;top:50%;transform:translateY(-50%);margin:0 0 0 18px;white-space:nowrap}
 .trace{margin:8px auto;background:#fff;border-radius:24px;box-shadow:0 4px 0 #0001}.trace canvas{display:block;border-radius:24px}
 .snote{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border:0;border-radius:50%;background:#ffffffcc;font-size:40px;line-height:64px;padding:0;box-shadow:0 4px 0 #0001;animation:snf 1.8s ease-in-out infinite;touch-action:none}
 @keyframes snf{50%{transform:translateY(-10px) rotate(8deg)}}
@@ -515,7 +516,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-20_15:31"></script>
+<script src="pics.js?v=2026-12-20_15:36"></script>
 <script>
 {
 // ---------- data ----------
@@ -544,7 +545,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-20 15:31';
+const VERSION = '2026-12-20 15:36';
 const START = {};
 
 // ---------- state ----------
@@ -883,6 +884,7 @@ function restoreAsk(i,label){
 // ---------- vad är nytt ----------
 const CHANGELOG=[
   ['20 december',[
+    'Rita bokstaven: ritytan är mindre och lite högre än bred, bokstaven står mitt i rutan (även versaler) och är lika stor oavsett bokstav. Börja om sitter bredvid rutan, så att allt får plats.',
     'På iPhone visas spelet som på en iPad, bara mindre (för att kunna testa på telefonen). Knapparna uppe till höger sitter lite längre in, bort från hörnet där telefonen öppnar Kontrollcenter. iPaden påverkas inte.',
     'Medan bubbelmaskinen går kan man inte bläddra till andra sidor på lekplatsen, bara gå tillbaka. Går man in igen hamnar man vid maskinen.',
     'Tillbaka-pilen tystar det som sägs, så att en lek inte pratar vidare på nästa skärm.',
@@ -2339,31 +2341,36 @@ function eggAt(k){window._navh=k;
 // och det mesta man ritat ligger på bokstaven (så att klotter överallt inte räknas).
 function traceLetter(el,lead,ok){
   const l=window._trL||pickLetter(ABC.filter(x=>!'qwxz'.includes(x))),L=show(l),[w]=rnd(WORDS[l]);
-  const sz=Math.round(Math.min(innerWidth*.8,innerHeight*.42,420));
-  el.innerHTML=`${bubble('Rita <b>'+esc(L)+'</b> med fingret!')}<div class="trace" style="width:${sz}px;height:${sz}px"><canvas id="trC" width="${sz*2}" height="${sz*2}" style="width:${sz}px;height:${sz}px"></canvas></div><button class="btn alt" id="trClr">Börja om</button>`;
+  // ritytan: lite högre än bred, med Börja om bredvid så att allt får plats på höjden
+  const hh=Math.round(Math.max(200,Math.min(innerHeight*.4,340))),ww=Math.round(hh*.86);
+  el.innerHTML=`${bubble('Rita <b>'+esc(L)+'</b> med fingret!')}<div class="trrow"><div class="trace" style="width:${ww}px;height:${hh}px"><canvas id="trC" width="${ww*2}" height="${hh*2}" style="width:${ww}px;height:${hh}px"></canvas></div><button class="btn alt" id="trClr">Börja om</button></div>`;
   const ask=f=>speak(`${f===1?lead+'|':''}Rita bokstaven ${nameOf(l)}.|${nameOf(l)}, som i ${w}.`);el.querySelector('#sayBtn').onclick=()=>ask();ask(1);
-  const c=$('trC'),g=c.getContext('2d'),W=c.width;
-  // bokstavens pixlar som mål
-  const off=document.createElement('canvas');off.width=off.height=W;const o=off.getContext('2d');
-  o.fillStyle='#000';o.font=`${l==='i'?500:700} ${W*.78}px Andika, sans-serif`; // i ritas smalare och med mindre prick
-o.textAlign='center';o.textBaseline='middle';o.fillText(L,W/2,W*.54);
-  const px=o.getImageData(0,0,W,W).data,tgt=[];const st=Math.max(4,Math.round(W/60));
-  for(let y=0;y<W;y+=st)for(let x=0;x<W;x+=st)if(px[(y*W+x)*4+3]>128)tgt.push([x,y]);
+  const c=$('trC'),g=c.getContext('2d'),W=c.width,H=c.height,U=Math.min(W,H);
+  // bokstaven mäts och placeras så att själva bokstaven (inte typsnittets rad) står mitt i rutan, lika stor för versaler och gemener
+  let F={font:'',x:W/2,y:H/2};
+  const glyph=()=>{const q=document.createElement('canvas').getContext('2d'),wt=l==='i'?500:700;q.font=`${wt} 100px Andika, sans-serif`; // i ritas smalare och med mindre prick
+    const m=q.measureText(L),lf=m.actualBoundingBoxLeft||0,rt=m.actualBoundingBoxRight||60,as=m.actualBoundingBoxAscent||72,de=m.actualBoundingBoxDescent||0;
+    const k=Math.min(H*.74/(as+de),W*.78/Math.max(1,lf+rt));F={font:`${wt} ${(100*k).toFixed(1)}px Andika, sans-serif`,x:W/2-(rt-lf)*k/2,y:H/2+(as-de)*k/2}};
+  const txt=(q,fn)=>{q.font=F.font;q.textAlign='left';q.textBaseline='alphabetic';q[fn](L,F.x,F.y)};
+  let tgt=[],st=Math.max(4,Math.round(U/60)),LEN=1,fails=0,dpx;const lvl=()=>Math.min(fails,3);
   // bokstaven lite förstorad: en punkt räknas som "på bokstaven" om den ligger här inne
   // varje misslyckat försök (sudd eller Börja om) gör bedömningen lite snällare, i tre steg
-  let fails=0,dpx;const lvl=()=>Math.min(fails,3);
-  const mask=()=>{const dil=document.createElement('canvas');dil.width=dil.height=W;const dg=dil.getContext('2d');dg.font=o.font;dg.textAlign='center';dg.textBaseline='middle';dg.lineWidth=W*(.07+.035*lvl());dg.lineJoin='round';dg.fillText(L,W/2,W*.54);dg.strokeText(L,W/2,W*.54);dpx=dg.getImageData(0,0,W,W).data};mask();
+  const mask=()=>{const dil=document.createElement('canvas');dil.width=W;dil.height=H;const dg=dil.getContext('2d');dg.lineWidth=U*(.07+.035*lvl());dg.lineJoin='round';txt(dg,'fillText');txt(dg,'strokeText');dpx=dg.getImageData(0,0,W,H).data};
+  const prep=()=>{glyph();const off=document.createElement('canvas');off.width=W;off.height=H;const o=off.getContext('2d');o.fillStyle='#000';txt(o,'fillText');
+    const px=o.getImageData(0,0,W,H).data;tgt=[];for(let y=0;y<H;y+=st)for(let x=0;x<W;x+=st)if(px[(y*W+x)*4+3]>128)tgt.push([x,y]);
+    // ungefär hur långt det är att rita bokstaven en gång (yta delat med strecktjocklek)
+    LEN=tgt.length*st*st/(U*.12);mask()};
   const failed=()=>{if(fails<3){fails++;mask()}};
-  const onL=([a,b])=>{a=Math.round(a);b=Math.round(b);return a>=0&&b>=0&&a<W&&b<W&&dpx[(b*W+a)*4+3]>128};
-  // ungefär hur långt det är att rita bokstaven en gång (yta delat med strecktjocklek)
-  const LEN=tgt.length*st*st/(W*.12);
-  let R=W*.06;const pts=[];let done=false,drawing=false,last=null,ink=0;
-  const paint=()=>{g.clearRect(0,0,W,W);g.globalAlpha=1;g.fillStyle='#e7e2ff';g.font=o.font;g.textAlign='center';g.textBaseline='middle';g.fillText(L,W/2,W*.54);
-    g.setLineDash([W*.02,W*.02]);g.lineWidth=W*.008;g.strokeStyle='#b7a6f5';g.strokeText(L,W/2,W*.54);g.setLineDash([])};
-  paint();g.lineCap=g.lineJoin='round';
-  const pos=e=>{const r=c.getBoundingClientRect();return [(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*W/r.height]};
+  const onL=([a,b])=>{a=Math.round(a);b=Math.round(b);return a>=0&&b>=0&&a<W&&b<H&&dpx[(b*W+a)*4+3]>128};
+  let R=U*.06;const pts=[];let done=false,drawing=false,last=null,ink=0;
+  const paint=()=>{g.clearRect(0,0,W,H);g.globalAlpha=1;g.fillStyle='#e7e2ff';txt(g,'fillText');
+    g.setLineDash([U*.02,U*.02]);g.lineWidth=U*.008;g.strokeStyle='#b7a6f5';txt(g,'strokeText');g.setLineDash([])};
+  prep();paint();g.lineCap=g.lineJoin='round';
+  // typsnittet kan bli klart efter att rutan ritats: mät om och rita om, om man inte börjat rita än
+  if(document.fonts&&document.fonts.status!=='loaded')document.fonts.ready.then(()=>{if(!pts.length&&document.body.contains(c)){prep();paint()}});
+  const pos=e=>{const r=c.getBoundingClientRect();return [(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]};
   const check=()=>{if(done||pts.length<8||!document.body.contains(c))return;
-    R=W*(.06+.012*lvl());let cov=0;for(const [x,y] of tgt){for(const [a,b] of pts){if((a-x)*(a-x)+(b-y)*(b-y)<R*R){cov++;break}}}
+    R=U*(.06+.012*lvl());let cov=0;for(const [x,y] of tgt){for(const [a,b] of pts){if((a-x)*(a-x)+(b-y)*(b-y)<R*R){cov++;break}}}
     let on=0;for(const q of pts)if(onL(q))on++;
     const prec=on/pts.length,much=ink>LEN*2.5;
     if(cov/tgt.length>.72-.06*lvl()&&prec>.8-.07*lvl()&&!much){done=true;statRight(l,true,'trace');mark(l,true);S.stars++;save();setStars();confetti();
@@ -2372,7 +2379,7 @@ o.textAlign='center';o.textBaseline='middle';o.fillText(L,W/2,W*.54);
     else if(much||(ink>LEN*.5&&prec<.6-.05*lvl())){pts.length=0;ink=0;paint();failed();speak(`Försök igen!|Rita försiktigt på bokstaven ${nameOf(l)}.`)}};
   c.style.touchAction='none';
   c.onpointerdown=e=>{e.preventDefault();clearTimeout(chkT);c.setPointerCapture(e.pointerId);drawing=true;last=pos(e);pts.push(last)};
-  c.onpointermove=e=>{if(!drawing)return;e.preventDefault();const p=pos(e);g.strokeStyle='#ff5fa2';g.lineWidth=W*.07;g.beginPath();g.moveTo(last[0],last[1]);g.lineTo(p[0],p[1]);g.stroke();
+  c.onpointermove=e=>{if(!drawing)return;e.preventDefault();const p=pos(e);g.strokeStyle='#ff5fa2';g.lineWidth=U*.07;g.beginPath();g.moveTo(last[0],last[1]);g.lineTo(p[0],p[1]);g.stroke();
     const d=Math.hypot(p[0]-last[0],p[1]-last[1]);ink+=d;const n=Math.ceil(d/(R*.5));for(let i=1;i<=n;i++)pts.push([last[0]+(p[0]-last[0])*i/n,last[1]+(p[1]-last[1])*i/n]);last=p};
   // vänta en stund efter att fingret släppts, så hinner man rita fler streck innan det bedöms
   let chkT=0;c.onpointerup=c.onpointercancel=()=>{drawing=false;clearTimeout(chkT);chkT=setTimeout(check,1500)};
