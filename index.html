@@ -520,7 +520,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-20_16:41"></script>
+<script src="pics.js?v=2026-12-20_16:43"></script>
 <script>
 {
 // ---------- data ----------
@@ -549,7 +549,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-20 16:41';
+const VERSION = '2026-12-20 16:43';
 const START = {};
 
 // ---------- state ----------
@@ -889,7 +889,7 @@ function restoreAsk(i,label){
 const CHANGELOG=[
   ['20 december',[
     'Sovtimern är alltid på. Från början är det 30 minuters spel och 30 minuters sömn, och valet Av finns inte längre.',
-    'Inställningar: knappen Somna nu låter djuren somna direkt. Sovtimern och sovtiden går att välja mellan 5 och 60 minuter (5, 10, 15, 20, 30, 40, 50, 60).',
+    'Inställningar: knappen Somna nu låter djuren somna direkt. Sovtimern och sovtiden går att välja mellan 5 och 90 minuter.',
     'Testa sifferytan: ett tredje val, Prickar, visar bara stödprickarna.',
     'Siffran fyra känns igen bättre när den skrivs öppen, med ett långt streck åt höger.',
     'En förälder är med på lekplatsen: mamman eller pappan till den unge som kom dit sist.',
@@ -3172,9 +3172,9 @@ function adult(){
   $('ovCard').innerHTML=`<h2>För vuxna</h2><div class="adult">
   <h3>Sovtimer</h3>
   <p class="note">Välj hur länge man får spela i sträck. Tiden räknas bara när spelet är öppet, och en paus på mer än tio minuter börjar om den. När tiden är slut avbryts ingen lek: djuren somnar först nästa gång man kommer ut i skogen. Sedan går det inte att leka förrän de har vaknat.</p>
-  <div class="seg" id="sleepT">${[5,10,15,20,30,40,50,60].map(m=>`<button data-m="${m}" class="${sleepT()===m?'on':''}">${m} min</button>`).join('')}</div>
+  <div class="seg" id="sleepT">${[5,10,15,20,25,30,35,40,45,50,60,75,90].map(m=>`<button data-m="${m}" class="${sleepT()===m?'on':''}">${m} min</button>`).join('')}</div>
   <p class="note">Hur länge djuren sover. När de vaknar är det fortfarande natt, och ungarna har smugit iväg och gömt sig. Då blir det nattlek: man hjälper föräldrarna att hitta dem. Nattleken kommer bara efter sovtimern, eller när man trycker på Somna nu.</p>
-  <div class="seg" id="bedL">${[5,10,15,20,30,40,50,60].map(m=>`<button data-m="${m}" class="${(S.bedLen||30)===m?'on':''}">${m} min</button>`).join('')}</div>
+  <div class="seg" id="bedL">${[5,10,15,20,25,30,35,40,45,50,60,75,90].map(m=>`<button data-m="${m}" class="${(S.bedLen||30)===m?'on':''}">${m} min</button>`).join('')}</div>
   ${!bedOn()&&!(S.night&&!S.night.done)?'<div><button class="btn alt" id="bedNow">Somna nu</button></div>':''}
   <p class="note">Under nattleken står tiden still. Den börjar räkna igen först när alla ungar är hittade och solen har gått upp, även om man byter timer eller trycker på knappen här under.</p>
   ${true?`<p class="note">${bedOn()?`<b>Djuren sover nu, till klockan ${bedTime()}.</b>`:S.night&&!S.night.done?'<b>Nattleken pågår. Tiden börjar räkna när alla ungar är hittade.</b>':S.bedDue?'<b>Tiden är slut. Djuren somnar när man kommer ut i skogen.</b>':S.pt&&S.pt.s<=Date.now()?`Har spelat ${Math.max(0,Math.round((Date.now()-S.pt.s)/60000))} av ${sleepT()} minuter.`:''}</p>
