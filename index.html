@@ -228,6 +228,8 @@ body.forest{background:linear-gradient(#ffc8ea,#c6e9ff 60%)}body.forest .sun{dis
 .sbub.popped{animation:none}.sbub.nope{filter:grayscale(1);opacity:.55}
 @keyframes bubin{from{opacity:0;scale:.3}to{opacity:1;scale:1}}
 .sing{height:clamp(150px,30vh,240px)}
+.peekf{position:fixed;overflow:hidden;pointer-events:none;z-index:4}.peekf>div{width:100%;height:100%;animation:peekUp .6s ease-out both}.peekf>div>*{width:100%;height:100%;display:block}
+@keyframes peekUp{from{transform:translateY(100%)}60%{transform:translateY(-6%)}to{transform:translateY(6%)}}.peekf.out>div{animation:peekDown .5s ease-in both}@keyframes peekDown{from{transform:translateY(6%)}to{transform:translateY(100%)}}
 .trrow{position:relative;width:fit-content;margin:8px auto}.trrow .trace{margin:0}.trrow>.btn{position:absolute;left:100%;top:50%;transform:translateY(-50%);margin:0 0 0 18px;white-space:nowrap}
 .trace{margin:8px auto;background:#fff;border-radius:24px;box-shadow:0 4px 0 #0001}.trace canvas{display:block;border-radius:24px}
 .snote{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border:0;border-radius:50%;background:#ffffffcc;font-size:40px;line-height:64px;padding:0;box-shadow:0 4px 0 #0001;animation:snf 1.8s ease-in-out infinite;touch-action:none}
@@ -516,7 +518,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-20_15:49"></script>
+<script src="pics.js?v=2026-12-20_15:51"></script>
 <script>
 {
 // ---------- data ----------
@@ -545,7 +547,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-20 15:49';
+const VERSION = '2026-12-20 15:51';
 const START = {};
 
 // ---------- state ----------
@@ -884,6 +886,7 @@ function restoreAsk(i,label){
 // ---------- vad är nytt ----------
 const CHANGELOG=[
   ['20 december',[
+    'Nattleken: när man hittar en unge bakom en buske kikar den upp ur busken en stund.',
     'Hoppborgen står still när talet blir tvåsiffrigt, och spelet pratar inte medan ungen hoppar.',
     'Ficklampan säger bokstaven direkt: "Hunden Harry gömmer sig under bokstaven b. Kan du hitta honom?"',
     'Rita bokstaven: ritytan är mindre och lite högre än bred, bokstaven står mitt i rutan (även versaler) och är lika stor oavsett bokstav. Börja om sitter bredvid rutan, så att allt får plats.',
@@ -1797,6 +1800,10 @@ function lampWire(k){
     const how=SEEK&&SEEK.k===o.k?'par':'tap';SEEK=null;
     setTimeout(()=>hideFound(o.k,how).then(()=>{if(window._lampOff)window._lampOff();room(k,false,true)}),700)});
 }
+// när man hittar ungen bakom busken kikar den upp ur busken en stund (r = buskens läge på skärmen innan skogen ritas om)
+function peekFound(k,r){if(!r||!r.width)return;const sz=r.width*.62,d=document.createElement('div');d.className='peekf';
+  d.style.cssText=`left:${(r.left+r.width/2-sz/2).toFixed(1)}px;top:${(r.top+r.height*.42-sz).toFixed(1)}px;width:${sz.toFixed(1)}px;height:${sz.toFixed(1)}px`;
+  d.innerHTML=`<div>${apic(k,hueOf(k))}</div>`;document.body.appendChild(d);setTimeout(()=>d.classList.add('out'),2800);setTimeout(()=>d.remove(),3400)}
 function hideFound(k,how){
   const n=kidName(k),pn=parName(k);confetti();
   let msg=how==='par'?`${pn[0].toUpperCase()+pn.slice(1)} hittade ${n}!|Vad glada de blev!`:rnd([`Där var du, ${n}!`,`Hittad!|${n} gömde sig där.`]);
@@ -1828,7 +1835,7 @@ function hideWire(draw){
     if(nightMode==='night'&&o.where==='bush'&&parName(o.k)){speak(nameOf(nl(o.i))+'.');return}
     if(o.where==='house'){speak(`Kolla i ${nm(o.h)}s hus!${parName(o.k)?`|Dra ${parName(o.k)} dit.`:''}`);return}
     const pn=parName(o.k);if(pn&&hideTaps++<1){speak(`Där!|Dra ${pn} hit, så hittar ${pron((parOf(o.k)||{}).g)} sin unge.`);return}
-    hideFound(o.k,'tap').then(draw);draw()}));
+    const pr=hk.getBoundingClientRect();hideFound(o.k,'tap').then(draw);draw();peekFound(o.k,pr)}));
   svg.querySelectorAll('.par.drag').forEach(par=>{const k=par.dataset.k,hk=svg.querySelector(`.hidek[data-k="${k}"]`);if(!hk)return;
   par.style.touchAction='none';par.style.cursor='grab';
   par.addEventListener('click',e=>e.stopPropagation());
@@ -1850,7 +1857,7 @@ function hideWire(draw){
       if(ho&&ho.where==='house'&&moved>30){const hb=svg.querySelector(`.home[data-k="${ho.h}"]`),b2=hb&&hb.getBBox(),m=20;
         // gömmer sig ungen i ett annat hus: släpp föräldern på huset, så går man in och letar bakom bubblorna
         if(b2&&((fx>b2.x-m&&fx<b2.x+b2.width+m&&fy>b2.y-m&&fy<b2.y+b2.height+m)||(cx>b2.x&&cx<b2.x+b2.width&&cy>b2.y&&cy<b2.y+b2.height))){dragEnd=Date.now();SEEK={k,t:Date.now()};main.classList.remove('full');visit(ho.h);return}}
-      else if(ho&&ho.where!=='house'&&dd<R&&near){dragEnd=Date.now();hideFound(k,'par');draw();return}
+      else if(ho&&ho.where!=='house'&&dd<R&&near){dragEnd=Date.now();const pr=hk.getBoundingClientRect();hideFound(k,'par');draw();peekFound(k,pr);return}
       par.setAttribute('transform','');layer(0);const mvd=Math.hypot(ev.clientX-sx,ev.clientY-sy);if(mvd<12){const o=hideOf(k);if(o)hideHint(o);return}if(mvd>30)speak(rnd(['Inte här.|Leta mer!','Nej, inte där.','Var kan '+kidName(k)+' vara?']))};
     addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up);layer(0)};});
 }
