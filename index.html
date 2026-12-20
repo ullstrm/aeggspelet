@@ -396,6 +396,70 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 @media(max-width:520px){.sheet .needs.four{grid-template-columns:repeat(2,minmax(0,1fr))}.rhint{bottom:96px;max-width:calc(100% - 32px)}}
 @media(max-height:520px){.mon{width:min(30vw,28vh,160px)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}.confetti{display:none}}
+
+/* ---------- lekplatsen ---------- */
+#pgbg{position:absolute;inset:0;display:block}
+.pgh,#hbg,#glg,#bmg,#plg{cursor:pointer}
+.pgbuy.dim>g:first-child{opacity:.45}
+.kar{position:absolute;pointer-events:auto}.kar svg{position:absolute;inset:0;width:100%;height:100%}.kar .ktop{z-index:4}.kar .kbg{z-index:0}
+.kseats{position:absolute;inset:0;z-index:2}
+.kseats i{position:absolute;left:50%;bottom:9%;width:30%;margin-left:-15%;aspect-ratio:1;display:block;animation:kx 3s ease-in-out infinite alternate,kz 3s ease-in-out infinite alternate;animation-play-state:paused}
+.kar.on .kseats i{animation-play-state:running}
+.kseats i b{display:block;width:100%;height:100%}.kseats i svg{width:100%;height:100%;display:block}
+.kdot{display:block;width:60%;height:60%;margin:20%;border-radius:50%;border:2px solid #fff}
+@keyframes kx{from{translate:-118% 0}to{translate:118% 0}}
+@keyframes kz{from{scale:.72;z-index:1;filter:brightness(.85)}to{scale:1.06;z-index:3;filter:none}}
+.wover .kar{pointer-events:none}
+.pgkids{position:absolute;left:0;right:0;bottom:max(8px,env(safe-area-inset-bottom));display:flex;justify-content:center;align-items:flex-end;gap:2%;z-index:3;pointer-events:none}
+.pgkid{pointer-events:auto;padding:0;background:none;box-shadow:none}.pgkid .wb svg{width:100%;height:auto;display:block}
+.pgkid .wb{animation:bob2 .8s ease-in-out infinite}
+.pgarr{position:absolute;top:50%;transform:translateY(-50%);width:72px;height:96px;border-radius:24px;background:#fffd;box-shadow:0 5px 0 #0002;font-size:64px;font-weight:700;line-height:1;color:#9b7bff;z-index:5;padding:0}
+.pgarr.l{left:max(10px,env(safe-area-inset-left))}.pgarr.r{right:max(10px,env(safe-area-inset-right))}
+.pgdots{position:absolute;top:max(14px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;gap:10px;z-index:5}
+.pgdots b{width:16px;height:16px;border-radius:50%;background:#fff9;box-shadow:0 2px 0 #0002}.pgdots b.on{background:#9b7bff}
+#pgPlay{z-index:5}#pgPlay svg{display:block}
+.pgcoin{position:absolute;inset:0;z-index:8;background:#0004;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}.pgcoin.hidden{display:none}
+.pgcb{display:flex;gap:16px}.pgcb button{background:#fff;border-radius:24px;box-shadow:0 5px 0 #0002;padding:14px 26px;font-size:34px;font-weight:700;color:#ffb703;display:flex;flex-direction:column;align-items:center}
+.pgcb button span{font-size:18px;color:#1d2340}#pgNo{font-size:22px;color:#1d2340;justify-content:center}
+.pggame .pgarr,.pggame #pgPlay,.pggame .pgdots,.pggame .kar,.pggame .pgcoin{display:none}
+.pggame #pgbg{filter:blur(3px);opacity:.35}
+.pgq{position:absolute;left:0;right:0;top:max(12px,env(safe-area-inset-top));bottom:calc(min(20vw,20vh) + 40px);z-index:6;display:flex;flex-direction:column;align-items:center;gap:12px;padding:0 90px;pointer-events:none}
+.pgq>*{pointer-events:auto}.pgbub{max-width:min(92vw,720px)}
+.pgst{flex:1;width:100%;min-height:0;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+.pgnums{display:flex;gap:22px}.pgnums button{width:clamp(80px,11vw,112px);height:clamp(80px,11vw,112px);border-radius:28px;background:#fff;box-shadow:0 6px 0 #0002;font-size:clamp(44px,6vw,64px);font-weight:700;color:#1d2340}
+.pgnums button.ok{background:#b8f5c8}.pgnums button.nope{animation:shake .3s;background:#ffd6dc}.pgnums button.hint{animation:hop .7s ease infinite;outline:5px solid #ffd23f}
+.swing{position:relative;height:min(46vh,100%);aspect-ratio:200/170;max-width:90%}.swf{width:100%;height:100%;display:block}
+.swp{position:absolute;left:42%;width:16%;top:5%;height:62%;transform-origin:50% 0;border-left:3px solid #7a4a1f;border-right:3px solid #7a4a1f}
+.sws{position:absolute;left:-90%;right:-90%;bottom:-62%;border-bottom:10px solid #ffb703;border-radius:0 0 8px 8px}.sws svg{width:100%;display:block}
+.sand{display:flex;align-items:center;gap:24px;width:100%;justify-content:center;flex:1;min-height:0}
+.sbox{background:#f3d79c;border:6px solid #e2bd72;border-radius:50%;padding:4% 6%;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:62%}
+.mound{width:clamp(64px,8.5vw,92px);aspect-ratio:1.4;border-radius:50% 50% 30% 30%;background:radial-gradient(ellipse at 40% 30%,#f8e3b5,#d9ad5d);box-shadow:0 4px 0 #b98b3c;padding:0;position:relative}
+.mound .emo{opacity:0;font-size:clamp(34px,4.5vw,48px);transition:opacity .2s,transform .3s}.mound.dug{background:radial-gradient(ellipse at 50% 60%,#b98b3c,#e9c987);box-shadow:inset 0 4px 0 #a0772f}
+.mound.dug .emo{opacity:0}.mound.cnt{outline:5px solid #ffd23f;animation:hop .6s ease}
+.basket{display:flex;flex-direction:column;align-items:center;gap:6px}.bk{width:clamp(130px,17vw,190px);min-height:clamp(90px,12vw,130px);background:#c98b4d;border-radius:12px 12px 40px 40px;display:flex;flex-wrap:wrap;align-content:flex-end;justify-content:center;padding:8px;box-shadow:0 5px 0 #0002}
+.bk .emo{font-size:clamp(26px,3.4vw,38px);animation:bubin .3s ease-out}.basket b{font-size:52px;color:#1d2340;background:#fff;border-radius:20px;padding:0 18px;box-shadow:0 4px 0 #0002}
+.bfield{position:relative;width:min(100%,760px);flex:1;min-height:0}
+.nball{position:absolute;transform:translate(-50%,-50%);width:clamp(76px,10vw,104px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 10%,#ff6b8a 11% 60%,#e0405f);color:#fff;font-size:clamp(40px,5.5vw,56px);font-weight:700;box-shadow:0 5px 0 #0002;padding:0;text-shadow:0 2px 0 #0003}
+.nball.nope{animation:shake .3s}.nball:nth-child(2n){background:radial-gradient(circle at 35% 30%,#fff 0 10%,#4d9bff 11% 60%,#2b6fd6)}.nball:nth-child(3n){background:radial-gradient(circle at 35% 30%,#fff 0 10%,#ffc233 11% 60%,#e09600)}
+.slidew{position:relative;width:min(100%,760px);flex:1;min-height:0}.sld{position:absolute;left:0;top:0;height:100%;width:auto;max-width:48%}
+.sground{position:absolute;left:46%;right:0;bottom:4%;display:flex;flex-wrap:wrap;justify-content:center;align-content:flex-end;gap:8px}
+.sb{width:clamp(56px,7vw,76px);aspect-ratio:1;display:block}.sb svg{width:100%;height:100%;display:block}.sb.roll{position:absolute;margin:-3% 0 0 -3%}.sb.new{animation:bubin .3s ease-out}.sb.cnt{outline:5px solid #ffd23f;border-radius:50%;animation:hop .6s ease}
+.john{display:flex;flex-direction:column;align-items:center;gap:26px}
+.jrow{display:flex;gap:clamp(6px,1.2vw,14px);align-items:flex-end;background:#fff9;border-radius:24px;padding:12px 18px}
+.blo{position:relative;display:block;width:clamp(48px,7vw,74px);aspect-ratio:.8}.blo::before{content:'';position:absolute;inset:0 0 18% 0;border-radius:50% 50% 48% 48%;background:radial-gradient(circle at 35% 30%,#fff8 0 10%,var(--c) 12%)}
+.blo i{position:absolute;left:50%;top:80%;height:30%;border-left:2px solid #7a4a1f}.blo.q::before{background:#fff;border:4px dashed #9b7bff}.blo.q b{position:absolute;inset:0 0 18% 0;display:flex;align-items:center;justify-content:center;font-size:clamp(28px,4vw,40px);color:#9b7bff}
+.blo.pop{animation:bubin .35s ease-out}
+.jopts{display:flex;gap:22px}.jopts button{background:#fff;border-radius:24px;box-shadow:0 5px 0 #0002;padding:10px 16px}.jopts button.nope{animation:shake .3s;opacity:.6}
+.hopp{display:flex;align-items:center;gap:5%;width:100%;justify-content:center;flex:1;min-height:0}.dice{width:clamp(110px,15vw,160px)}
+.hbb{position:relative;width:min(42vh,38vw);aspect-ratio:1;padding:0;background:none;box-shadow:none}.hbb>svg{width:100%;height:100%}
+.hk{position:absolute;left:30%;width:40%;bottom:30%}.hk svg{width:100%;display:block}.hk.jump{animation:hjump .55s ease-out}@keyframes hjump{40%{transform:translateY(-60%) scaleY(1.05)}80%{transform:translateY(4%) scaleY(.9)}}
+.hn{font-size:64px;color:#1d2340;background:#fff;border-radius:24px;padding:0 24px;box-shadow:0 5px 0 #0002}
+.glass{display:flex;align-items:flex-end;gap:5%;justify-content:center;width:100%;flex:1;min-height:0}.gk{width:min(30vh,24vw)}.gk svg{width:100%;display:block}
+.cone{display:flex;flex-direction:column;align-items:center;padding:0;background:none;box-shadow:none;width:clamp(90px,12vw,130px)}.cone svg{width:70%}
+.scoops{display:flex;flex-direction:column-reverse;align-items:center;margin-bottom:-12%}.scoops i{display:block;width:clamp(64px,8.5vw,92px);aspect-ratio:1.15;border-radius:50%;margin-top:-28%;box-shadow:inset 0 -6px 0 #0001;animation:bubin .3s ease-out}
+.gn{font-size:64px;color:#1d2340;background:#fff;border-radius:24px;padding:0 24px;box-shadow:0 5px 0 #0002;align-self:center}
+.pgbubl{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden}.pgbubl .sbub{pointer-events:auto}
+.pgbbar{position:absolute;top:max(44px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);pointer-events:auto;z-index:3}
 </style>
 </head>
 <body>
@@ -432,7 +496,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-20_10:36"></script>
+<script src="pics.js?v=2026-12-20_11:14"></script>
 <script>
 {
 // ---------- data ----------
@@ -461,13 +525,13 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-20 10:36';
+const VERSION = '2026-12-20 11:14';
 const START = {};
 
 // ---------- state ----------
 const KEY = 'bokstavsmonstret.v1';
 const fresh = () => ({scores:Object.fromEntries(ABC.map(l=>[l,START[l]||0])),stars:0,kase:'both',rate:0.85,seen:0});
-let S = fresh();
+let S = fresh();window._st=()=>S; // för testerna
 // iPad-appen sparar en kopia som fil på iPaden. Är webbvyns lagring tom, läs tillbaka kopian.
 try{const nv=window.__aggNative;if(nv&&nv.saved&&!localStorage.getItem(KEY)){localStorage.setItem(KEY,nv.saved);nv.restored=1}}catch(e){}
 try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&d.scores)S={...S,...d,scores:{...S.scores,...d.scores}}}catch(e){}
@@ -799,6 +863,7 @@ const CHANGELOG=[
     'Sjön i skogen har flyttat till höger, så att ingen gång går över den. Ungarna får också stå längre ut till höger nu när Aa-knappen sitter till vänster.',
     'Under kugghjulet finns knappen Leta efter ny version. Den frågar GitHub direkt, utan cache, och erbjuder omstart om det finns en nyare version.',
     'De gamla minispelen är borttagna: Mata monstret, Första ljudet, den långa Bygg ordet och den gamla skärmen Välj ditt djur. Inget av dem gick att nå i spelet längre (bara de två första gick att testa under kugghjulet). Bokstavsboken (Aa) finns kvar.',
+    'Lekplatsen: minst två ungar leker alltid på lekplatsen mitt i skogen. Tryck på den för att leka med dem: Gungan, Sandlådan, Bollen, Rutschkanan och Följa John övar siffror, plus och minus och mönster. Med pilarna hittar man karusellen, hoppborgen, glassbilen och bubbelmaskinen, som kostar stjärnor.',
     'Stigarna i skogen slingrar sig från en ny lekplats mitt i skogen (sandlåda, rutschkana och gunga) ut till varje hus. De översta husen står lite högre upp, så att det blir mer plats.',
     'Rita bokstaven: varje misslyckat försök gör bedömningen lite snällare, i tre steg. Bokstaven i ritas smalare och med mindre prick.',
     'Djuren står i en tät grupp framför sitt hus i stället för på rad: vuxna syskon bak, ungarna längst fram. Stora familjer blir lite mindre så att husen syns.',
@@ -1263,7 +1328,7 @@ function needs(P){
 function setNeed(P,n,v){needs(P);P.need[n]=Math.min(100,v);P.tt[n]=vnow();save()}
 // i skogen visas bara en pratbubbla åt gången: hos det djur som behöver mest, och först när det är riktigt lågt
 function readyEgg(){if(bedOn()||nightMode==='night')return null;const K=KINDS.find(K=>{const p=petOf(K.k);return p&&p.stage==='egg'&&!eggWait(p)});return K?K.k:null}
-function neediest(){let best=null,bv=30;KINDS.forEach(K=>{const p=petOf(K.k);if(!p||p.stage!=='grow')return;const c=needs(p);if(!c)return;const v=Math.min(...Object.values(c));if(v<bv){bv=v;best=K.k}});return best}
+function neediest(){let best=null,bv=30;const pk=playKids();KINDS.forEach(K=>{const p=petOf(K.k);if(!p||p.stage!=='grow'||pk.includes(K.k))return;const c=needs(p);if(!c)return;const v=Math.min(...Object.values(c));if(v<bv){bv=v;best=K.k}});return best}
 function worst(P){const c=needs(P);if(!c)return null;const n=Object.keys(c).sort((a,b)=>c[a]-c[b])[0];return c[n]<NEEDY?n:null}
 const NEEDIC={mat:()=>window.pic('äpple'),lek:()=>NEEDS[2].svg(),kel:()=>`<svg viewBox="0 0 100 100" class="art"><path d="M50 86 Q10 58 14 34 Q18 14 38 16 Q48 18 50 30 Q52 18 62 16 Q82 14 86 34 Q90 58 50 86Z" fill="#ff4d6d"/><ellipse cx="32" cy="32" rx="7" ry="5" fill="#fff" opacity=".5"/></svg>`};
 const NEEDTXT={mat:k=>`${NmF(k)} är hungrig!`,lek:k=>`${NmF(k)} vill leka!`,kel:k=>`${NmF(k)} vill bli klappad!`};
@@ -1436,7 +1501,7 @@ function forest(w,h){
   const path=KINDS.map((K,i)=>{const [hx,hy0]=P[K.k],hy=hy0+s*.04,dx=hx-PL[0],dy=hy-PL[1],ln=Math.hypot(dx,dy)||1,nx=-dy/ln,ny=dx/ln,k=ln*(.2+.06*(i%3))*(i%2?1:-1);
     return `M${PL[0].toFixed(1)} ${PL[1].toFixed(1)} C${(PL[0]+dx*.3+nx*k).toFixed(1)} ${(PL[1]+dy*.3+ny*k).toFixed(1)} ${(PL[0]+dx*.68-nx*k).toFixed(1)} ${(PL[1]+dy*.68-ny*k).toFixed(1)} ${hx.toFixed(1)} ${hy.toFixed(1)}`}).join(' ');
   // ett ägg som vill ha omsorg går före djurens behov: då visas bara äggets bubbla
-  const eggK=readyEgg(),needK=eggK?null:neediest();
+  const eggK=readyEgg(),needK=eggK?null:neediest(),pk=playKids();
   // husen ritas bakifrån och fram (efter y), så att det som står längre ner hamnar framför
   const homes=KINDS.slice().sort((a,b)=>P[a.k][1]-P[b.k][1]).map(K=>{
     const [x,y]=P[K.k], p=petOf(K.k);
@@ -1463,8 +1528,10 @@ function forest(w,h){
     else{const par=p.gen>0,tws=[p.tw,p.tw2].filter(Boolean),ad=homeSibs(K.k),sc=par?.17+.11*Math.min(1,p.p/GROWW):.24+.18*Math.min(1,p.p/GROWW),rk=s*sc;
       // ungen i mitten av främre raden, tvillingarna bredvid. Alla strövar lite (bara CSS i ett eget lager, så det inte blir segt)
       const kr=[...(tws[0]?[{hue:tws[0].hue||0,r:rk}]:[]),{hue:p.hue,r:rk,m:1},...(tws[1]?[{hue:tws[1].hue||0,r:rk}]:[])];
+      // ungen är på lekplatsen: bara de vuxna syskonen står vid huset
+      if(pk.includes(K.k)){if(ad.length)cluster(adRows(ad),x+s*.3,y+s*.42)}else{
       const [ax,ay]=cluster([...adRows(ad),kr],x+s*.3,y+s*.42)||[x+s*.3,y+s*.42],yy=ay-s*.12;
-      const n=K.k===needK?worst(p):null;if(n)bub=`<g class="needb"><circle cx="${ax+s*.1}" cy="${yy-s*sc*2-s*.12}" r="${s*.17}" fill="#fff" stroke="#ff4d6d" stroke-width="4"/><svg x="${ax+s*.1-s*.12}" y="${yy-s*sc*2-s*.24}" width="${s*.24}" height="${s*.24}" viewBox="0 0 100 100">${NEEDIC[n]().replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg></g>`}
+      const n=K.k===needK?worst(p):null;if(n)bub=`<g class="needb"><circle cx="${ax+s*.1}" cy="${yy-s*sc*2-s*.12}" r="${s*.17}" fill="#fff" stroke="#ff4d6d" stroke-width="4"/><svg x="${ax+s*.1-s*.12}" y="${yy-s*sc*2-s*.24}" width="${s*.24}" height="${s*.24}" viewBox="0 0 100 100">${NEEDIC[n]().replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg></g>`}}
     // på natten kikar ungar som gömmer sig i huset ut ibland och smiter in igen, så att man ser vart föräldern ska
     if(nightMode==='night'&&S.night)hides().filter(o=>o.where==='house'&&o.h===K.k).forEach((o,i)=>{const q=petOf(o.k)||{},ps=s*.4;
       bub+=`<g class="hidek" data-k="${o.k}" data-x="${x}" data-y="${y}"></g>`; // markör för att dra föräldern hit
@@ -1474,6 +1541,13 @@ function forest(w,h){
     return `<g class="home" data-k="${K.k}" data-y="${y}" role="button" aria-label="${esc(nm(K.k))}"><ellipse cx="${x}" cy="${y+4}" rx="${s*.7}" ry="${s*.12}" fill="#0000001a"/>${homeSvg(K.k,x,y,s)}${decorSvg(K.k,x,y,s)}${front?'':who+bub}<rect x="${x-s*.7}" y="${y-s*(HITH[K.k]||1.05)}" width="${s*1.4}" height="${s*((HITH[K.k]||1.05)+.1)}" fill="transparent"/>${kids}${front?who+bub:''}</g>`;
   }).join('');
   const hideG=hideSvg(w,h,s,tall,P);
+  // lekplatsen: ungarna som är där leker runt sandlådan. Karusellen snurrar mitt på när den är på.
+  const S2=s*(tall?.8:.72);let plg='';
+  if(karOn()&&!bedOn()&&nightMode!=='night')over+=karHtml(PL[0],PL[1]-S2*.02,S2*.5,true,['#ff4d6d','#3a86ff','#ffd23f','#2ec46b'].map(c=>`<span class="kdot" style="background:${c}"></span>`));
+  {const PM=playMembers(pk),SL=[[-.42,.3],[.42,.32],[-.14,.42],[.16,.44],[-.66,.12],[.66,.14]],pr=s*.19;
+    PM.slice(0,SL.length).forEach((m,i)=>{const X=PL[0]+SL[i][0]*S2,Y=PL[1]+SL[i][1]*S2;over+=`<div class="wand fk pgfk" style="left:${(X-pr).toFixed(1)}px;top:${(Y-pr*2).toFixed(1)}px;width:${(pr*2).toFixed(1)}px;height:${(pr*2).toFixed(1)}px;--wx:${(s*.06).toFixed(1)}px;animation-duration:${(7+i*1.3).toFixed(1)}s;animation-delay:-${(i*2.1).toFixed(1)}s"><div class="bobber" style="animation-duration:.9s;animation-delay:-${(i*.3).toFixed(1)}s"><svg viewBox="0 0 100 100">${ainner(m.k,m.hue)}</svg></div></div>`});
+    if(PM.length)plg+=`<g class="needb"><circle cx="${PL[0]+S2*.05}" cy="${PL[1]-S2*.72}" r="${s*.15}" fill="#fff" stroke="#ff4d6d" stroke-width="4"/><svg x="${PL[0]+S2*.05-s*.1}" y="${PL[1]-S2*.72-s*.1}" width="${s*.2}" height="${s*.2}" viewBox="0 0 100 100">${NEEDIC.lek().replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg></g>`}
+  plg=`<g id="plg" role="button" aria-label="Lekplatsen"><rect x="${PL[0]-S2*.66}" y="${PL[1]-S2*.56}" width="${S2*1.32}" height="${S2*.86}" fill="transparent"/>${plg}</g>`;
   return `<svg id="world" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">
   <defs><linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc8ea"/><stop offset=".55" stop-color="#c6e9ff"/></linearGradient>
   <linearGradient id="grG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fdc7a"/><stop offset="1" stop-color="#5fb355"/></linearGradient></defs>
@@ -1484,7 +1558,7 @@ function forest(w,h){
   <path d="M0 ${h*(tall?.36:.32)} Q${w*.5} ${h*(tall?.28:.25)} ${w} ${h*(tall?.36:.32)} V${h} H0Z" fill="url(#grG)"/>
   ${tall?'':`<ellipse cx="${w*.695}" cy="${h*.665}" rx="${s*.55}" ry="${s*.16}" fill="#7fd3ff"/><ellipse cx="${w*.675}" cy="${h*.66}" rx="${s*.2}" ry="${s*.04}" fill="#fff" opacity=".6"/>`}
   <path d="${path}" stroke="#f6e2b3" stroke-width="${s*.13}" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>
-  ${playArea(PL[0],PL[1],s*(tall?.8:.72))}
+  ${playArea(PL[0],PL[1],S2)}${plg}
   ${fl}${mush(w*.06,h*.7,s*.35)}${mush(w*.93,h*.95,s*.3)}${mush(w*(tall?.5:.64),h*.98,s*.25)}${tall?'':pine(w*.03,h*.99,s*1.1,'#2b8a63')}
   ${nightMode==='night'?`<rect width="${w}" height="${h}" fill="#1b2459" opacity=".55"/>${Array.from({length:30},(_,i)=>`<circle opacity="${(.5+r(i+40)*.5).toFixed(2)}" cx="${w*r(i+50)}" cy="${h*r(i+70)*.3}" r="${1.5+r(i+9)*2}" fill="#fff"/>`).join('')}<circle cx="${w*.12}" cy="${h*.1}" r="${s*.22}" fill="#fff6c2"/><circle cx="${w*.12+s*.09}" cy="${h*.1-s*.05}" r="${s*.2}" fill="#3a4378"/>`:''}
   ${homes}${hideG}${nightMode==='night'?`<rect width="${w}" height="${h}" fill="#1b2459" opacity=".22" pointer-events="none"/>`:''}</svg><div class="wover" style="width:${w}px;height:${h}px">${over}</div><button class="wbook wabc" id="wabc" aria-label="Bokstavsboken"><b>Aa</b></button><button class="wbook walb" id="walb" aria-label="Familjeträdet"><svg viewBox="0 0 24 24"><rect x="10.8" y="14" width="2.4" height="8" rx="1" fill="#a0673a"/><circle cx="12" cy="10" r="8.5" fill="#6cdc7a"/><circle cx="7" cy="8" r="4" fill="#8fe89a"/><path d="M12 7.5 L7.6 13 M12 7.5 L16.4 13" stroke="#2e9e6a" stroke-width="1.3" stroke-linecap="round"/><circle cx="12" cy="6.5" r="2.6" fill="#ff7ab8" stroke="#fff" stroke-width=".8"/><circle cx="7.6" cy="13.2" r="2.2" fill="#5fc2ff" stroke="#fff" stroke-width=".8"/><circle cx="16.4" cy="13.2" r="2.2" fill="#ffd23f" stroke="#fff" stroke-width=".8"/></svg></button><button class="wbook" id="wbook" aria-label="Klistermärkesbok"><svg viewBox="0 0 24 24"><path d="M5 3h11a3 3 0 0 1 3 3v15H7a2 2 0 0 1-2-2z" fill="#ff7ab8"/><path d="M5 19a2 2 0 0 1 2-2h12v4H7a2 2 0 0 1-2-2z" fill="#ffd6ea"/><path d="M12 6l1.2 2.5 2.8.4-2 2 .5 2.7L12 12.3 9.5 13.6l.5-2.7-2-2 2.8-.4z" fill="#ffd23f"/></svg></button>`;
@@ -1722,7 +1796,7 @@ function hideWire(draw){
 }
 let bedSeen=0,SEEK=null;
 setTimeout(()=>{if(!DEMO)return;const b=document.createElement('button');b.className='demob';b.textContent='Testläge, inget sparas. Tryck för att avsluta.';b.onclick=()=>{location.hash='';location.reload()};document.body.appendChild(b)},0);
-function world(){main.classList.remove('stkm','pynm');window._hatchTok=null;rbTick();TRY=null;ACT=null;
+function world(){main.classList.remove('stkm','pynm','pggame');if(PG){PG=null;pgRotate()}window._hatchTok=null;rbTick();TRY=null;ACT=null;
   if(newV&&askedV!==newV)setTimeout(checkVersion,800);
   bedStart();
   const bed=bedOn(),nNew=bed?(nightMode='night',false):nightRoll(),hid=bed?null:hideRoll();
@@ -1737,6 +1811,7 @@ function world(){main.classList.remove('stkm','pynm');window._hatchTok=null;rbTi
       // på natten sover äggen också, och man letar inte nya ägg förrän det blir dag
       if(nightMode==='night'){const q=petOf(g.dataset.k);if(q&&q.stage==='egg'){speak(`Ägget sover.|Hitta ungarna först, så blir det morgon.`);return}if(!q||q.stage==='hunt'){speak(`Det är natt.|Vi letar ägg när det blir morgon.`);return}}if(hideHomeTap(g.dataset.k))return;main.classList.remove('full');visit(g.dataset.k)}));
     hideWire(draw);
+    if($('plg'))$('plg').addEventListener('click',()=>{if(Date.now()-dragEnd<500)return;if(bedOn())return bedSay();if(nightMode==='night')return speak('Det är natt.|Lekplatsen är tom tills det blir morgon.');main.classList.remove('full');playground()});
     $('wbook').onclick=stickerBook;
     $('walb').onclick=album;
     $('wabc').onclick=()=>{start('book');speak('Bokstavsboken!|Tryck på en bokstav.')};
@@ -1754,6 +1829,7 @@ function world(){main.classList.remove('stkm','pynm');window._hatchTok=null;rbTi
   const nk=neediest(),needy=nk?[[nk,worst(petOf(nk))]].filter(x=>x[1]):[];
   // pratar inte varje gång: första besöket hälsar, sedan bara ibland
   const first=!worldSeen;worldSeen=true;
+  {const PM=playMembers(playKids());if(PM.length&&!needy.length&&Math.random()<(first?.6:.3))return speak(`${andJ(PM.map(m=>m.name))} leker på lekplatsen!|Tryck på lekplatsen för att leka med ${PM.length>1?'dem':PM[0].name}.`)}
   if(needy.length&&Math.random()<(first?1:.5))return speak(NEEDTXT[needy[0][1]](needy[0][0]));
   if(first||Math.random()<.3)speak(rndNew(FOREST_SAY));
 }
@@ -1761,8 +1837,257 @@ let worldSeen=false,lastSay='';
 const rndNew=a=>{let x;do{x=rnd(a)}while(a.length>1&&x===lastSay);lastSay=x;return x};
 const FOREST_SAY=['Välkommen till skogen!|Tryck på ett hem.','Hej igen!|Vem vill du hälsa på?','Vad fint det är i skogen idag.','Vilket djur vill du hälsa på?','Djuren har saknat dig!','Lyssna, fåglarna sjunger.|Vem vill du träffa?','Hej hej!|Tryck på ett hem.','Vad vill du göra nu?','Titta så många fina hem!'];
 
+// ---------- Lekplatsen ----------
+// Minst två ungar (om det finns så många) och högst fyra är alltid på lekplatsen i mitten av skogen. Ungar med låg lekmätare går dit först.
+// De stannar tills man går ut från lekplatsens skärm, då går de hem och två till fyra andra går dit. S.pgk = vilka som är där (nytt fält, tomt från början).
+// Går man in i huset hos en unge som är på lekplatsen springer den hem.
+const PGMAX=4,KARC=3,KART=10*60e3,HBC=12,GLC=2,BUBC=1,BUBT=30e3,BUBOK=5;
+const NUMW=['noll','ett','två','tre','fyra','fem','sex','sju','åtta','nio','tio'];
+const enN=n=>n===1?'en':NUMW[n],capF=t=>t[0].toUpperCase()+t.slice(1);
+const andJ=l=>l.length<2?(l[0]||''):l.slice(0,-1).join(', ')+' och '+l[l.length-1];
+const wt=ms=>new Promise(r=>setTimeout(r,ms));
+let PG=null,pgLeft=[],pgHome=[]; // pgHome: ungar som sprang hem när man gick in i huset, de går inte tillbaka förrän nästa byte
+function pgOk(k){if(bedOn()||nightMode==='night')return false;const p=petOf(k);return !!(p&&p.stage==='grow'&&p.name&&!hideOf(k)&&!INSIDE[k])}
+const pgSize=k=>{const p=petOf(k)||{};return 1+(p.tw?1:0)+(p.tw2?1:0)};
+const pgLek=k=>{const c=needs(petOf(k));return c?c.lek:100};
+// fyller på lekplatsen: först de som vill leka mest, sedan andra tills det är minst två. Byter inte ut dem som redan är där.
+function pgFill(avoid=[]){
+  const cur=(S.pgk||[]).filter(pgOk);let n=cur.reduce((a,k)=>a+pgSize(k),0);
+  const rest=KINDS.map(K=>K.k).filter(k=>pgOk(k)&&!cur.includes(k)&&!pgHome.includes(k)).sort((a,b)=>pgLek(a)-pgLek(b));
+  const add=k=>{cur.push(k);n+=pgSize(k)};
+  rest.filter(k=>pgLek(k)<NEEDY).forEach(k=>{if(n+pgSize(k)<=PGMAX||cur.length<2)add(k)});
+  const more=shuffle(rest.filter(k=>!cur.includes(k)));
+  [...more.filter(k=>!avoid.includes(k)),...more.filter(k=>avoid.includes(k))].forEach(k=>{if(cur.length<2&&(n+pgSize(k)<=PGMAX||cur.length<2))add(k)});
+  const ch=JSON.stringify(cur)!==JSON.stringify(S.pgk||[]);S.pgk=cur;if(ch)save();return cur}
+function playKids(){if(bedOn()||nightMode==='night')return [];return pgFill(pgLeft)}
+function pgGoHome(k){if(!S.pgk||!S.pgk.includes(k))return false;pgHome.push(k);S.pgk=S.pgk.filter(x=>x!==k);save();return true}
+// när man går ut från lekplatsen går ungarna hem och två till fyra nya går dit (helst inte samma)
+function pgRotate(){const old=(S.pgk||[]).slice();pgLeft=old;pgHome=[];S.pgk=[];
+  const cand=shuffle(KINDS.map(K=>K.k).filter(k=>pgOk(k)&&!old.includes(k))),want=2+Math.floor(Math.random()*3);let n=0;
+  cand.sort((a,b)=>(pgLek(a)<NEEDY?0:1)-(pgLek(b)<NEEDY?0:1));
+  cand.forEach(k=>{if(S.pgk.length<want&&(n+pgSize(k)<=PGMAX||S.pgk.length<2)){S.pgk.push(k);n+=pgSize(k)}});
+  save();pgFill(old)}
+function playMembers(ks){const M=[];ks.forEach(k=>{const p=petOf(k);if(!p)return;M.push({k,name:p.name,hue:p.hue||0});[p.tw,p.tw2].filter(Boolean).forEach(t=>M.push({k,name:t.name,hue:t.hue||0}))});return M}
+const karOn=()=>(S.kar||0)>Date.now(),bubOn=()=>(S.bub||0)>Date.now(),hbOwn=()=>!!(S.pg&&S.pg.hb);
+const mmax=()=>Math.min(10,5+Math.floor((S.mok||0)/3));
+function mathRes(first){S.mok=first?(S.mok||0)+1:Math.max(0,(S.mok||0)-2);save()}
+function numOpts(ans){const near=shuffle([ans-1,ans+1,ans-2,ans+2].filter(n=>n>=1&&n<=10));return [ans,near[0],near[1]].sort((a,b)=>a-b)}
+// karusellen: HTML så att den kan snurra med CSS. X,Y = mitten nertill.
+function karHtml(X,Y,S2,on,riders,id=''){const T=6,n=riders.length||1;
+  return `<div class="kar${on?' on':''}"${id?` id="${id}"`:''} style="left:${(X-S2/2).toFixed(1)}px;top:${(Y-S2).toFixed(1)}px;width:${S2.toFixed(1)}px;height:${S2.toFixed(1)}px">
+  <svg viewBox="0 0 100 100" class="kbg"><ellipse cx="50" cy="91" rx="45" ry="8" fill="#b9743c"/><ellipse cx="50" cy="87" rx="45" ry="8" fill="#ffd23f"/><ellipse cx="50" cy="86" rx="36" ry="5" fill="#ffe680"/><rect x="47" y="24" width="6" height="62" fill="#ff8fb1"/></svg>
+  <div class="kseats">${riders.map((r,i)=>`<i style="animation-delay:-${(i*T/n).toFixed(2)}s,-${(i*T/n+T/4).toFixed(2)}s"><b>${r}</b></i>`).join('')}</div>
+  <svg viewBox="0 0 100 100" class="ktop"><path d="M4 30 L50 3 L96 30Z" fill="#ff4d6d"/><path d="M27 30 L50 3 L39 30Z M61 30 L50 3 L73 30Z" fill="#fff"/><path d="M4 30 Q15.5 39 27 30 Q38.5 39 50 30 Q61.5 39 73 30 Q84.5 39 96 30Z" fill="#ffd23f"/><circle cx="50" cy="4" r="4" fill="#ffd23f"/></svg></div>`}
+function hbSvg(x,y,s){return `<g><rect x="${x-s*.48}" y="${y-s*.42}" width="${s*.96}" height="${s*.42}" rx="${s*.06}" fill="#ff7ab8"/><rect x="${x-s*.4}" y="${y-s*.3}" width="${s*.8}" height="${s*.24}" rx="${s*.05}" fill="#ffd6ea"/>
+  ${[-.44,.44].map(f=>`<rect x="${x+f*s-s*.08}" y="${y-s*.72}" width="${s*.16}" height="${s*.72}" rx="${s*.06}" fill="#5fc2ff"/><circle cx="${x+f*s}" cy="${y-s*.74}" r="${s*.1}" fill="#ffd23f"/><path d="M${x+f*s} ${y-s*.84} V${y-s*1} L${x+f*s+s*.12} ${y-s*.95} L${x+f*s} ${y-s*.9}" stroke="#7a4a1f" stroke-width="${s*.015}" fill="#2ed158"/>`).join('')}
+  <path d="M${x-s*.36} ${y-s*.42} Q${x-s*.18} ${y-s*.6} ${x} ${y-s*.42} Q${x+s*.18} ${y-s*.6} ${x+s*.36} ${y-s*.42}" fill="#a88bff"/></g>`}
+function glassSvg(x,y,s){return `<g><rect x="${x-s*.5}" y="${y-s*.5}" width="${s*.8}" height="${s*.4}" rx="${s*.06}" fill="#fff"/><rect x="${x+s*.3}" y="${y-s*.38}" width="${s*.22}" height="${s*.28}" rx="${s*.05}" fill="#8fd3ff"/><rect x="${x-s*.5}" y="${y-s*.22}" width="${s*1.02}" height="${s*.12}" fill="#ff7ab8"/>
+  <rect x="${x-s*.4}" y="${y-s*.44}" width="${s*.5}" height="${s*.16}" rx="${s*.03}" fill="#1d2340" opacity=".8"/><circle cx="${x-s*.3}" cy="${y-s*.08}" r="${s*.09}" fill="#333"/><circle cx="${x+s*.32}" cy="${y-s*.08}" r="${s*.09}" fill="#333"/>
+  <path d="M${x-s*.2} ${y-s*.5} l${s*.07} ${s*-.2} l${s*.07} ${s*.2}z" fill="#f2b66d"/><circle cx="${x-s*.13}" cy="${y-s*.74}" r="${s*.08}" fill="#ff9ec8"/><circle cx="${x-s*.13}" cy="${y-s*.86}" r="${s*.07}" fill="#fff1a8"/></g>`}
+function bubmSvg(x,y,s,L){return `<g><rect x="${x-s*.22}" y="${y-s*.55}" width="${s*.44}" height="${s*.55}" rx="${s*.08}" fill="#9b7bff"/><circle cx="${x}" cy="${y-s*.36}" r="${s*.13}" fill="#fff" opacity=".9"/>${L?`<text x="${x}" y="${y-s*.29}" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="${s*.2}" fill="#1d2340">${esc(L)}</text>`:`<circle cx="${x}" cy="${y-s*.36}" r="${s*.08}" fill="#c6e9ff"/>`}<rect x="${x-s*.06}" y="${y-s*.72}" width="${s*.12}" height="${s*.18}" fill="#7a5cff"/>
+  ${[[.2,-.95,.1],[-.15,-1.05,.07],[.05,-1.2,.12],[.32,-1.25,.06]].map(([a,b,r])=>`<circle cx="${x+a*s}" cy="${y+b*s}" r="${s*r}" fill="#c6e9ff" opacity=".7" stroke="#fff" stroke-width="${s*.01}"/>`).join('')}</g>`}
+function pgBg(w,h,page){const u=Math.min(w,h),r=i=>((Math.sin(i*77.3)+1)/2);
+  let back='';for(let i=0;i<10;i++){const x=w*(i/9)+r(i)*30-15,y=h*.36+r(i+3)*h*.04;back+=i%3?tree(x,y,u*.24*(.8+r(i+1)*.4),['#3aa57a','#2e9e6a','#4cbf8a'][i%3]):pine(x,y,u*.22,'#2b8a63')}
+  let fl='';for(let i=0;i<18;i++)fl+=`<circle cx="${w*r(i+30)}" cy="${h*(.48+r(i+60)*.5)}" r="${3+r(i)*3}" fill="${['#ff7ab8','#ffd23f','#fff','#a88bff'][i%4]}"/>`;
+  let mid='';
+  if(page===0){const s=Math.min(w*.78,h*.95),x=w*.5,y=h*.6;
+    mid=playArea(x,y,s)+`<rect class="pgh" data-g="sand" x="${x-s*.62}" y="${y-s*.08}" width="${s*1.24}" height="${s*.32}" fill="transparent"/><rect class="pgh" data-g="slide" x="${x-s*.6}" y="${y-s*.52}" width="${s*.5}" height="${s*.5}" fill="transparent"/><rect class="pgh" data-g="swing" x="${x+s*.1}" y="${y-s*.56}" width="${s*.46}" height="${s*.54}" fill="transparent"/><circle class="pgh" data-g="ball" cx="${x+s*.02}" cy="${y+s*.06}" r="${s*.11}" fill="transparent"/>`}
+  if(page===1){const s=u*.42;mid=`<g id="hbg" class="pgbuy${hbOwn()?'':' dim'}">${hbSvg(w*.72,h*.7,s)}${hbOwn()?'':`<circle cx="${w*.72}" cy="${h*.7-s*.45}" r="${s*.22}" fill="#ffffffcc" stroke="#ffb703" stroke-width="5" stroke-dasharray="10 8"/><text x="${w*.72}" y="${h*.7-s*.37}" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="${s*.17}" fill="#e09600">${HBC}★</text>`}<rect x="${w*.72-s*.55}" y="${h*.7-s*1.05}" width="${s*1.1}" height="${s*1.1}" fill="transparent"/></g>`}
+  if(page===2){const s=u*.42;mid=`<g id="glg" class="pgbuy">${glassSvg(w*.3,h*.68,s)}<rect x="${w*.3-s*.55}" y="${h*.68-s*.95}" width="${s*1.1}" height="${s*1}" fill="transparent"/></g><g id="bmg" class="pgbuy">${bubmSvg(w*.72,h*.7,s,bubOn()?S.bubL:'')}<rect x="${w*.72-s*.4}" y="${h*.7-s*1.3}" width="${s*.8}" height="${s*1.35}" fill="transparent"/></g>`}
+  return `<svg id="pgbg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}"><defs><linearGradient id="pgsk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc8ea"/><stop offset=".6" stop-color="#c6e9ff"/></linearGradient><linearGradient id="pggr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fdc7a"/><stop offset="1" stop-color="#5fb355"/></linearGradient></defs>
+  <rect width="${w}" height="${h}" fill="url(#pgsk)"/>${back}<path d="M0 ${h*.42} Q${w*.5} ${h*.34} ${w} ${h*.42} V${h} H0Z" fill="url(#pggr)"/>${fl}${mid}</svg>`}
+function playground(page=0,quiet=false){main.classList.remove('stkm','pynm','pggame');ACT=null;TRY=null;rbTick();
+  document.body.classList.add('forest');main.classList.add('full');$('title').textContent='';
+  const ks=playKids(),M=playMembers(ks),tok=(PG?PG.tok:0)+1;PG={page,ks,M,tok};
+  const draw=()=>{const r=main.getBoundingClientRect(),w=Math.max(300,r.width),h=Math.max(300,r.height),u=Math.min(w,h),kw=Math.min(u*.2,w/(M.length+1.5));
+    const ride=page===1&&karOn(),riders=ride?(M.length?M:playMembers(KINDS.map(K=>K.k).filter(pgOk).slice(0,4))).map(m=>apic(m.k,m.hue)):[];
+    main.innerHTML=`${pgBg(w,h,page)}
+    ${page===1?karHtml(w*.3,h*.74,u*.52,karOn(),riders,'karb'):''}
+    ${ride?'':`<div class="pgkids" id="pgkids">${M.map((m,i)=>`<button class="pgkid" data-i="${i}" style="width:${kw.toFixed(1)}px" aria-label="${esc(m.name)}"><div class="wb" style="animation-delay:-${(i*.37).toFixed(2)}s">${apic(m.k,m.hue)}</div><span class="sibn">${esc(m.name)}</span></button>`).join('')}</div>`}
+    ${page>0?'<button class="pgarr l" id="pgL" aria-label="Tillbaka">‹</button>':''}${page<2?'<button class="pgarr r" id="pgR" aria-label="Nästa">›</button>':''}
+    <div class="pgdots">${[0,1,2].map(i=>`<b class="${i===page?'on':''}"></b>`).join('')}</div>
+    ${page===0&&M.length?`<button class="rbtn" id="pgPlay"><svg viewBox="0 0 100 100" width="40" height="40">${NEEDIC.lek().replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg><span>Leka</span></button>`:''}
+    <div class="pgcoin hidden" id="pgcoin"></div>`;
+    if($('pgL'))$('pgL').onclick=()=>playground(page-1);
+    if($('pgR'))$('pgR').onclick=()=>playground(page+1);
+    main.querySelectorAll('.pgkid').forEach(b=>b.onclick=()=>{const m=M[+b.dataset.i];b.firstElementChild.classList.remove('happyhop');void b.offsetWidth;b.firstElementChild.classList.add('happyhop');speak(`${m.name}.|${rnd(['Kom och lek!','Vad roligt det är här!','Wiii!','Jag gillar lekplatsen!'])}`)});
+    if($('pgPlay'))$('pgPlay').onclick=()=>pgGame(null);
+    main.querySelectorAll('.pgh').forEach(g=>g.addEventListener('click',()=>{if(!M.length)return speak('Det finns inga ungar här just nu.|Ungarna kommer hit när de vill leka.');pgGame(g.dataset.g)}));
+    if($('karb'))$('karb').onclick=karTap;
+    if($('hbg'))$('hbg').addEventListener('click',hbTap);
+    if($('glg'))$('glg').addEventListener('click',glassTap);
+    if($('bmg'))$('bmg').addEventListener('click',bubTap);
+    if(bubOn()&&page===2)bubLayer(quiet);
+  };
+  PG.draw=draw;draw();
+  if(window._wr)window.removeEventListener('resize',window._wr);
+  window._wr=()=>{if($('pgbg')&&!main.classList.contains('pggame'))draw()};window.addEventListener('resize',window._wr);
+  const names=andJ(M.map(m=>m.name));if(quiet)return;
+  if(page===0)speak(M.length?`Välkommen till lekplatsen!|${names} ${M.length>1?'vill leka':'vill leka'}.|Tryck på gungan, rutschkanan, sandlådan eller bollen.|Eller tryck på Leka.`:'Välkommen till lekplatsen!|Det är inga ungar här just nu.');
+  if(page===1)speak(karOn()?`Karusellen snurrar!|${hbOwn()?'Och där är hoppborgen.':'Där borta kan man köpa en hoppborg.'}`:`Här är karusellen${hbOwn()?' och hoppborgen':''}.|Tryck på karusellen.`);
+  if(page===2)speak(bubOn()?`Bubbelmaskinen är på!|Poppa bokstaven ${nameOf(S.bubL)}.`:'Här är glassbilen och bubbelmaskinen.|Tryck på dem!');
+}
+function pgCoin(txt,cost,go){const c=$('pgcoin');if(!c)return;c.classList.remove('hidden');
+  c.innerHTML=`<div class="bubble"><span>${txt}</span></div><div class="pgcb"><button id="pgYes">${'★'.repeat(Math.min(cost,3))}${cost>3?' '+cost:''}<span>Stoppa i ${cost} ${cost===1?'stjärna':'stjärnor'}</span></button><button id="pgNo">Inte nu</button></div>`;
+  $('pgNo').onclick=()=>c.classList.add('hidden');
+  $('pgYes').onclick=()=>{c.classList.add('hidden');if(spare()<cost)return speak(`Det kostar ${enN(cost)==='en'?'en stjärna':NUMW[cost]+' stjärnor'}.|Du har ${spare()}.|Lös bokstavsuppgifter för att få fler.`);S.spent=(S.spent||0)+cost;save();setStars();go()}}
+function karTap(){if(main.classList.contains('pggame'))return;
+  if(karOn()){const m=Math.max(1,Math.ceil((S.kar-Date.now())/60000));return speak(`Karusellen snurrar!|Den snurrar ${m===1?'en minut':NUMW[Math.min(10,m)]+' minuter'} till.`)}
+  speak(`Stoppa i ${NUMW[KARC]} stjärnor, så snurrar karusellen en stund.|Alla ungar i skogen får åka och blir glada.`);
+  pgCoin(`Karusellen: ${KARC} ★. Snurrar i tio minuter.`,KARC,()=>{S.kar=Date.now()+KART;
+    KINDS.forEach(K=>{const p=petOf(K.k);if(p&&p.stage==='grow')setNeed(p,'lek',100)});statEv('k','karusell');save();confetti();playground(1,true);speak('Wiii!|Karusellen snurrar!|Alla ungarna i skogen får åka, och nu är alla glada.')})}
+function hbTap(){if(main.classList.contains('pggame'))return;
+  if(hbOwn()){if(!PG||!PG.M.length)return speak('Hoppborgen!|När det finns ungar på lekplatsen kan man hoppa här.');return pgGame('hopp')}
+  speak(`En hoppborg kostar ${NUMW[HBC]||HBC} stjärnor.|Den står kvar på lekplatsen, och då får man en ny lek.`);
+  pgCoin(`Hoppborgen: ${HBC} ★. Den står kvar för alltid.`,HBC,()=>{S.pg=S.pg||{};S.pg.hb=1;statEv('k','hoppborg');save();confetti();playground(1,true);speak('Vad roligt!|Nu finns det en hoppborg på lekplatsen.|Tryck på den för att hoppa.')})}
+function glassTap(){if(main.classList.contains('pggame'))return;
+  if(!PG||!PG.M.length)return speak('Glassbilen kommer när det finns ungar på lekplatsen.');
+  speak(`Glassbilen!|Stoppa i ${NUMW[GLC]} stjärnor, så får alla ungarna här en glass.`);
+  pgCoin(`Glass till alla: ${GLC} ★.`,GLC,()=>{statEv('k','glass');pgGlass()})}
+function bubTap(){if(main.classList.contains('pggame'))return;
+  if(bubOn())return speak(`Bubbelmaskinen är på!|Poppa bubblorna med bokstaven ${nameOf(S.bubL)}.`);
+  speak(`Bubbelmaskinen!|Stoppa i en stjärna, så blåser den bubblor en liten stund.|Poppa bubblorna med bokstaven på maskinen, så får du stjärnan tillbaka.`);
+  pgCoin(`Bubbelmaskinen: ${BUBC} ★. Poppa ${BUBOK} rätt så får du stjärnan tillbaka.`,BUBC,()=>{S.bub=Date.now()+BUBT;S.bubN=0;S.bubS=0;S.bubM=0;S.bubL=show(pickLetter());statEv('k','bubblor');save();playground(2,true)})}
+// bubbelmaskinen: i ungefär 30 sekunder svävar bubblor över lekplatsen. Bokstaven som ska poppas syns på maskinen.
+// BUBOK rätt ger tillbaka stjärnan (en gång per gång). Samma sorts bubblor som i Leka-leken hemma.
+function bubLayer(fresh){if($('pgbubl'))return;const L=document.createElement('div');L.className='pgbubl';L.id='pgbubl';main.appendChild(L);
+  const T=S.bubL,t0=T.toLowerCase();const bar=document.createElement('div');bar.className='bubble pgbbar';L.appendChild(bar);
+  const setBar=()=>{bar.innerHTML=`<span>Poppa <b class="L">${esc(T)}</b> <b id="bubc">${Math.min(BUBOK,S.bubN||0)}</b> av ${BUBOK}</span>${spk(t0)}`};setBar();
+  if(fresh)speak(`Bubblor!|Poppa bubblorna med bokstaven ${nameOf(t0)}.|${nameOf(t0)}.`);
+  const bubs=[];let last=performance.now(),spawnT=0;
+  const spawn=()=>{const W=L.clientWidth,H=L.clientHeight,sz=Math.max(64,Math.min(100,W*.1));let bl=t0;if(Math.random()>.5){for(let g=0;g<20&&bl===t0;g++)bl=pickLetter()}
+    const b=document.createElement('button');b.className='sbub';b.style.width=b.style.height=sz+'px';b.style.fontSize=(sz*.45)+'px';b.innerHTML=`<b class="L">${esc(bl===t0?T:show(bl))}</b>`;b.setAttribute('aria-label','Bubbla '+bl);L.appendChild(b);
+    const o={b,x:Math.random()*(W-sz),y:H,sz,ph:Math.random()*6,v:H/(6+Math.random()*2.5)};bubs.push(o);
+    b.onpointerdown=e=>{e.preventDefault();if(main.classList.contains('pggame'))return;
+      if(bl!==t0){b.classList.add('nope');statWrong(t0,bl,'bubbelmaskin',!S.bubM);S.bubM=1;save();speak(`Det där är bokstaven ${nameOf(bl)}.|Poppa bokstaven ${nameOf(t0)}.`);return}
+      heartsAt(e.clientX,e.clientY);b.classList.add('popped');bubs.splice(bubs.indexOf(o),1);setTimeout(()=>b.remove(),250);S.bubN=(S.bubN||0)+1;setBar();
+      if(S.bubN>=BUBOK&&!S.bubS){S.bubS=1;S.stars++;statEv('s','bubbelmaskin');statRight(t0,!S.bubM,'bubbelmaskin');save();setStars();heartsAt(e.clientX,e.clientY,true);speak(`${nameOf(t0)}!|Titta, du fick stjärnan tillbaka!`);return}
+      save();speak(nameOf(t0))}};
+  const step=t=>{if(!document.body.contains(L))return;const dt=Math.min(.05,(t-last)/1000);last=t;
+    if(!bubOn()){bubs.forEach(o=>o.b.remove());L.remove();if(PG&&PG.page===2&&$('pgbg')&&!main.classList.contains('pggame')){PG.draw();speak(S.bubS?'Bubbelmaskinen är slut.|Vad många bubblor du poppade!':'Bubbelmaskinen är slut.|Stoppa i en stjärna till för att prova igen.')}return}
+    L.style.visibility=main.classList.contains('pggame')?'hidden':'';
+    spawnT-=dt;if(spawnT<=0&&bubs.length<6){spawn();spawnT=.6+Math.random()*.4}
+    for(const o of bubs.slice()){o.y-=o.v*dt;o.ph+=dt*2;if(o.y<-o.sz){o.b.remove();bubs.splice(bubs.indexOf(o),1);continue}o.b.style.transform=`translate(${(o.x+Math.sin(o.ph)*16).toFixed(1)}px,${o.y.toFixed(1)}px)`}
+    requestAnimationFrame(step)};
+  requestAnimationFrame(t=>{last=t;step(t)})}
+// ---- lekarna. Varje lek får PG.M (ungarna) och alive() (false om man har gått därifrån). Svarar true om allt blev rätt direkt.
+function pgStage(){main.classList.add('pggame');let q=$('pgq');if(!q){q=document.createElement('div');q.className='pgq';q.id='pgq';main.appendChild(q)}
+  q.innerHTML=`<div class="bubble pgbub"><span id="pgt"></span></div><div class="pgst" id="pgst"></div>`;return $('pgst')}
+function pgSay(t,sp){const e=$('pgt');if(e)e.textContent=t;return speak(sp||t)}
+const kp=m=>apic(m.k,m.hue);
+function kidHop(i){const ks=main.querySelectorAll('.pgkid .wb');const b=ks[i%Math.max(1,ks.length)];if(!b)return;b.classList.remove('happyhop');void b.offsetWidth;b.classList.add('happyhop')}
+// tre siffror att välja mellan. Fel första gången: hint() visar hur man räknar, och rätt siffra lyser.
+function askNum(ans,hint){return new Promise(res=>{const st=$('pgst');if(!st)return res(false);const box=document.createElement('div');box.className='pgnums';
+  box.innerHTML=numOpts(ans).map(n=>`<button data-n="${n}">${n}</button>`).join('');st.appendChild(box);let miss=false,busy=false;
+  box.querySelectorAll('button').forEach(b=>b.onclick=async e=>{if(busy)return;const n=+b.dataset.n;
+    if(n===ans){busy=true;b.classList.add('ok');heartsAt(e.clientX,e.clientY);mathRes(!miss);await speak(`${capF(NUMW[ans])}!|${rnd(['Rätt!','Ja, precis!','Bra räknat!','Snyggt!'])}`);box.remove();return res(!miss)}
+    b.classList.remove('nope');void b.offsetWidth;b.classList.add('nope');
+    if(!miss){miss=true;busy=true;await speak(`Det där är ${NUMW[n]}.`);if(hint&&$('pgst'))await hint();busy=false;const r=box.querySelector(`[data-n="${ans}"]`);if(r)r.classList.add('hint')}
+    else speak(`Det där är ${NUMW[n]}.|Prova igen.`)})})}
+const GLIST_PG={swing:'Gungan',sand:'Sandlådan',ball:'Bollen',slide:'Rutschkanan',john:'Följa John',hopp:'Hoppborgen'};
+let pgLast='';
+async function pgGame(g){if(!PG||main.classList.contains('pggame'))return;const c=$('pgcoin');if(c)c.classList.add('hidden');
+  const all=['swing','sand','ball','slide','john',...(hbOwn()?['hopp']:[])];
+  if(!g)g=rnd(all.filter(x=>x!==pgLast));pgLast=g;
+  const tok=++PG.tok,alive=()=>PG&&PG.tok===tok&&!!$('pgq');statEv('p','lp-'+g,PG.ks[0]);
+  pgStage();const ok=await ({swing:gSwing,sand:gSand,ball:gBall,slide:gSlide,john:gJohn,hopp:gHopp})[g](PG.M,alive);
+  if(!alive())return;pgWin(ok)}
+async function pgWin(ok){const ks=PG.ks;let star=Math.random()<(ok?.6:.4);
+  ks.forEach(k=>{const p=petOf(k);if(!p||p.stage!=='grow')return;needs(p);p.need.lek=100;p.tt.lek=vnow();p.p=Math.min(GROWW-1,(p.p||0)+1)});
+  if(star){S.stars++;statEv('s','lekplats',ks[0]);setStars()}save();confetti();main.querySelectorAll('.pgkid .wb').forEach(b=>{b.classList.remove('happyhop');void b.offsetWidth;b.classList.add('happyhop')});
+  const t=$('pgt');if(t)t.textContent='Vad roligt!';const st=$('pgst');if(st)st.innerHTML='';
+  await speak(`${rnd(['Vad roligt det var!','Vilken rolig lek!','Ni är så bra på att leka!'])}|${PG.M.length>1?'Alla ungarna är glada.':PG.M[0].name+' är glad.'}${star?'|Och titta, du hittade en stjärna!':''}`);
+  if(!$('pgq'))return;main.classList.remove('pggame');$('pgq').remove();if(PG&&PG.draw)PG.draw()}
+// Gungan: en unge gungar några gånger, man räknar och väljer siffran
+function swingN(el,N,count){return new Promise(res=>{if(!el)return res();const D=1300;
+  const a=el.animate([{transform:'rotate(0deg)',easing:'ease-out'},{transform:'rotate(-40deg)',offset:.25,easing:'ease-in'},{transform:'rotate(0deg)',offset:.5,easing:'ease-out'},{transform:'rotate(40deg)',offset:.75,easing:'ease-in'},{transform:'rotate(0deg)'}],{duration:D,iterations:N});
+  for(let i=0;i<N;i++)setTimeout(()=>{if(!document.body.contains(el))return;tone(i%6);if(count)speak(NUMW[i+1])},i*D+D*.25);a.onfinish=()=>setTimeout(res,350)})}
+async function gSwing(M,alive){const R=Math.min(3,Math.max(2,M.length));let all=true;
+  for(let r=0;r<R;r++){if(!alive())return;const m=M[r%M.length],N=2+Math.floor(Math.random()*(Math.min(8,mmax())-1)),st=$('pgst');
+    st.innerHTML=`<div class="swing"><svg viewBox="0 0 200 170" class="swf"><path d="M16 168 L54 8 L92 168 M108 168 L146 8 L184 168" stroke="#4d7cff" stroke-width="9" fill="none" stroke-linejoin="round"/><path d="M40 9 H160" stroke="#4d7cff" stroke-width="11" stroke-linecap="round"/></svg><div class="swp" id="swp"><div class="sws">${kp(m)}</div></div></div>`;
+    await pgSay(`Räkna hur många gånger ${m.name} gungar!`,`${m.name} ska gunga.|Räkna hur många gånger ${m.name} gungar!`);if(!alive())return;
+    await swingN($('swp'),N,false);if(!alive())return;
+    pgSay(`Hur många gånger gungade ${m.name}?`);
+    const ok=await askNum(N,async()=>{await speak('Vi räknar tillsammans!');await swingN($('swp'),N,true);await speak(`${capF(NUMW[N])} gånger!`)});all=all&&ok}
+  return all}
+// Sandlådan: gräv fram rätt antal saker, sedan: hur många sandhögar är kvar?
+const SANDT=[{one:'snäcka',many:'snäckor',e:'🐚'},{one:'ädelsten',many:'ädelstenar',e:'💎'},{one:'morot',many:'morötter',e:'🥕'},{one:'boll',many:'bollar',e:'⚽'},{one:'nyckel',many:'nycklar',e:'🔑'}];
+async function gSand(M,alive){let all=true;const its=shuffle(SANDT);
+  for(let r=0;r<2;r++){if(!alive())return;const it=its[r],N=2+Math.floor(Math.random()*(Math.min(7,mmax())-1)),H=N+2+Math.floor(Math.random()*3),m=M[r%M.length],st=$('pgst');
+    st.innerHTML=`<div class="sand"><div class="sbox" id="sbox">${Array.from({length:H},(_,i)=>`<button class="mound" data-i="${i}" aria-label="Sandhög"><span class="emo">${it.e}</span></button>`).join('')}</div><div class="basket"><div class="bk" id="bk"></div><b id="bkn">0</b></div></div>`;
+    pgSay(`Gräv fram ${N} ${it.many}!`,`${m.name} bygger i sandlådan.|Gräv fram ${NUMW[N]} ${it.many}!|Tryck på sandhögarna.`);
+    await new Promise(res=>{let c=0;st.querySelectorAll('.mound').forEach(b=>b.onclick=()=>{if(c>=N||b.classList.contains('dug'))return;c++;b.classList.add('dug');tone(c-1);kidHop(c);
+      const n=c;setTimeout(()=>{const bk=$('bk');if(!bk)return;const e=document.createElement('span');e.className='emo';e.textContent=it.e;bk.appendChild(e);$('bkn').textContent=n},300);
+      speak(NUMW[c]);if(c>=N)setTimeout(res,700)})});
+    if(!alive())return;await speak(`${capF(NUMW[N])} ${it.many}!|Bra grävt!`);if(!alive())return;
+    pgSay('Hur många sandhögar är kvar?');
+    const ok=await askNum(H-N,async()=>{await speak('Vi räknar dem tillsammans!');const L=[...document.querySelectorAll('.mound:not(.dug)')];for(let i=0;i<L.length;i++){if(!alive())return;L[i].classList.add('cnt');speak(NUMW[i+1]);await wt(800)}await speak(`${capF(NUMW[H-N])} sandhögar.`)});all=all&&ok}
+  return all}
+// Bollen: bollar med siffror kastas till ungarna i ordning, sedan baklänges
+async function gBall(M,alive){const mx=mmax(),n=5,a=mx<=5?1:1+Math.floor(Math.random()*(mx-4)),nums=[...Array(n)].map((_,i)=>a+i);let all=true;
+  for(const rev of [false,true]){if(!alive())return;const order=rev?nums.slice().reverse():nums,cells=shuffle([...Array(8)].map((_,i)=>i)).slice(0,n),st=$('pgst');
+    st.innerHTML=`<div class="bfield" id="bf">${shuffle(nums).map((v,i)=>{const c=cells[i],x=((c%4)+.5)/4*100+(Math.random()*8-4),y=(Math.floor(c/4)+.5)/2*100+(Math.random()*10-5);return `<button class="nball" data-v="${v}" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%">${v}</button>`}).join('')}</div>`;
+    pgSay(rev?`Nu baklänges! Börja med ${order[0]}.`:`Kasta bollarna i ordning! Börja med ${order[0]}.`,rev?`Nu kastar vi baklänges!|Börja med ${NUMW[order[0]]}.`:`Kasta bollarna till ungarna i ordning.|Börja med ${NUMW[order[0]]}.`);
+    const ok=await new Promise(res=>{let idx=0,miss=false;st.querySelectorAll('.nball').forEach(b=>b.onclick=()=>{const v=+b.dataset.v;if(b.classList.contains('gone'))return;
+      if(v!==order[idx]){b.classList.remove('nope');void b.offsetWidth;b.classList.add('nope');miss=true;speak(`Det där är ${NUMW[v]}.|Vi letar efter ${NUMW[order[idx]]}.`);return}
+      idx++;b.classList.add('gone');tone(idx-1);speak(NUMW[v]);
+      const kids=main.querySelectorAll('.pgkid'),kt=kids[(idx-1)%Math.max(1,kids.length)];
+      if(kt){const br=b.getBoundingClientRect(),kr=kt.getBoundingClientRect();b.animate([{transform:'translate(-50%,-50%)'},{transform:`translate(calc(-50% + ${kr.left+kr.width/2-br.left-br.width/2}px),calc(-50% + ${kr.top+kr.height*.4-br.top-br.height/2}px)) scale(.5)`,opacity:.2}],{duration:600,easing:'ease-in',fill:'forwards'});setTimeout(()=>kidHop(idx-1),550)}
+      const t=$('pgt');if(t)t.textContent=order.slice(0,idx).join(' · ')+(idx<n?' · …':'');
+      if(idx>=n){mathRes(!miss);setTimeout(()=>res(!miss),800)}})});
+    if(!alive())return;await speak(rev?'Baklänges! Vad duktig du är!':`${order.map(v=>NUMW[v]).join(', ')}!|Bra!`);all=all&&ok}
+  return all}
+// Rutschkanan: bollar rullar ner (plus) eller rullar iväg (minus). Hur många ligger här nu?
+const ballI=()=>NEEDIC.lek();
+async function gSlide(M,alive){let all=true;
+  for(let r=0;r<3;r++){if(!alive())return;const mx=mmax(),minus=mx>5&&r>0&&Math.random()<.45;let a,b;
+    if(!minus){a=1+Math.floor(Math.random()*Math.min(5,mx-2));b=1+Math.floor(Math.random()*Math.min(3,mx-a))}else{a=3+Math.floor(Math.random()*(Math.min(8,mx)-2));b=1+Math.floor(Math.random()*Math.min(3,a-1))}
+    const st=$('pgst');st.innerHTML=`<div class="slidew"><svg viewBox="0 0 200 200" class="sld"><path d="M30 200 V30 M60 200 V30" stroke="#8a5528" stroke-width="7"/>${[60,95,130,165].map(y=>`<path d="M30 ${y} H60" stroke="#8a5528" stroke-width="6"/>`).join('')}<rect x="22" y="20" width="46" height="14" rx="6" fill="#ffd23f"/><path d="M58 30 Q120 40 150 140 Q160 185 200 188" stroke="#ff5c8a" stroke-width="22" fill="none" stroke-linecap="round"/></svg><div class="sground" id="sg">${Array.from({length:a},()=>`<span class="sb">${ballI()}</span>`).join('')}</div></div>`;
+    await pgSay(`Här ligger ${a} ${a===1?'boll':'bollar'}.`,`Titta! Här ligger ${enN(a)} ${a===1?'boll':'bollar'}.`);if(!alive())return;
+    if(!minus){await pgSay(`${b} till rullar ner!`,`Nu rullar ${enN(b)} till ner för rutschkanan!`);if(!alive())return;
+      for(let i=0;i<b;i++){const w=$('pgst').querySelector('.slidew'),e=document.createElement('span');e.className='sb roll';e.innerHTML=ballI();w.appendChild(e);tone(i);
+        e.animate([{left:'14%',top:'8%'},{left:'52%',top:'40%'},{left:'72%',top:'80%'},{left:'86%',top:'86%',opacity:.6}],{duration:1100,easing:'ease-in'});await wt(1100);if(!alive())return;e.remove();$('sg').insertAdjacentHTML('beforeend',`<span class="sb new">${ballI()}</span>`);await wt(250)}
+      pgSay('Hur många bollar ligger här nu?')}
+    else{await pgSay(`${b} ${b===1?'boll':'bollar'} rullar iväg!`,`Oj! ${capF(enN(b))} ${b===1?'boll':'bollar'} rullar iväg!`);if(!alive())return;
+      const L=[...$('sg').querySelectorAll('.sb')].slice(-b);L.forEach((e,i)=>{tone(i);e.animate([{transform:'translateX(0)'},{transform:'translateX(60vw) rotate(360deg)',opacity:0}],{duration:1000,delay:i*250,easing:'ease-in',fill:'forwards'})});await wt(1000+b*250);if(!alive())return;L.forEach(e=>e.remove());
+      pgSay('Hur många bollar är kvar?')}
+    const ans=minus?a-b:a+b;
+    const ok=await askNum(ans,async()=>{await speak('Vi räknar tillsammans!');const L=[...document.querySelectorAll('#sg .sb')];for(let i=0;i<L.length;i++){if(!alive())return;L[i].classList.add('cnt');speak(NUMW[i+1]);await wt(800)}await speak(`${capF(NUMW[ans])} bollar.`)});all=all&&ok}
+  return all}
+// Följa John: ballonger i ett mönster. Vilken färg kommer sedan?
+const BCOL=[['röd','#ff4d6d'],['blå','#3a86ff'],['gul','#ffd23f'],['grön','#2ec46b'],['lila','#9b5de5']];
+const blo=(c,cls='')=>`<span class="blo ${cls}" style="--c:${c}"><i></i></span>`;
+async function gJohn(M,alive){let all=true;const T=[['AB'],['AAB','ABB','AABB'],['ABC','AABB','ABB']];
+  for(let r=0;r<3;r++){if(!alive())return;const u=rnd(T[r]),cs=shuffle(BCOL).slice(0,4),map={A:cs[0],B:cs[1],C:cs[2]},F=Math.min(8,Math.max(6,u.length*2+1)),seq=[...Array(F)].map((_,i)=>map[u[i%u.length]]),ans=seq[F-1];
+    const opts=shuffle([...new Set([...seq.map(x=>x[0]),cs[3][0]])].slice(0,3).concat([]).filter((x,i,a)=>a.indexOf(x)===i));if(!opts.includes(ans[0]))opts[0]=ans[0];
+    const st=$('pgst');st.innerHTML=`<div class="john"><div class="jrow">${seq.slice(0,-1).map(x=>blo(x[1])).join('')}<span class="blo q"><i></i><b>?</b></span></div><div class="jopts">${shuffle(opts).map(n=>`<button data-c="${n}">${blo(BCOL.find(x=>x[0]===n)[1])}</button>`).join('')}</div></div>`;
+    await pgSay('Vilken färg kommer sedan?',`Följa John!|${seq.slice(0,-1).map(x=>x[0]).join(', ')}.|Vilken färg kommer sedan?`);if(!alive())return;
+    const ok=await new Promise(res=>{let miss=false,busy=false;st.querySelectorAll('.jopts button').forEach(b=>b.onclick=async e=>{if(busy)return;
+      if(b.dataset.c===ans[0]){busy=true;heartsAt(e.clientX,e.clientY);const q=st.querySelector('.blo.q');q.outerHTML=blo(ans[1],'pop');kidHop(r);mathRes(!miss);await speak(`${capF(ans[0])}!|${rnd(['Rätt!','Precis!','Bra tänkt!'])}`);return res(!miss)}
+      b.classList.remove('nope');void b.offsetWidth;b.classList.add('nope');if(!miss){miss=true;busy=true;await speak(`Inte ${b.dataset.c}.|Lyssna: ${seq.slice(0,-1).map(x=>x[0]).join(', ')}, och sen?`);busy=false}else speak('Prova igen.')})});
+    all=all&&ok}
+  return all}
+// Hoppborgen: hoppa lika många gånger som prickarna på tärningen
+const DICE={1:[[50,50]],2:[[28,28],[72,72]],3:[[28,28],[50,50],[72,72]],4:[[28,28],[72,28],[28,72],[72,72]],5:[[28,28],[72,28],[50,50],[28,72],[72,72]],6:[[28,24],[72,24],[28,50],[72,50],[28,76],[72,76]]};
+async function gHopp(M,alive){
+  for(let r=0;r<3;r++){if(!alive())return;const m=M[r%M.length],N=1+Math.floor(Math.random()*Math.min(6,mmax()+1)),st=$('pgst');
+    st.innerHTML=`<div class="hopp"><svg viewBox="0 0 100 100" class="dice"><rect x="4" y="4" width="92" height="92" rx="18" fill="#fff" stroke="#1d2340" stroke-width="4"/>${DICE[N].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="#1d2340"/>`).join('')}</svg><button class="hbb" id="hbb" aria-label="Hoppborgen"><svg viewBox="0 0 100 100">${hbSvg(50,96,90)}</svg><span class="hk" id="hk">${kp(m)}</span></button><b class="hn" id="hn">0</b></div>`;
+    await pgSay(`Hoppa lika många gånger som prickarna!`,`${m.name} ska hoppa i hoppborgen!|Titta på tärningen.|Hoppa lika många gånger som prickarna.|Tryck på hoppborgen.`);if(!alive())return;
+    await new Promise(res=>{let c=0;$('hbb').onclick=()=>{if(c>=N)return;c++;const k=$('hk');k.classList.remove('jump');void k.offsetWidth;k.classList.add('jump');tone(c-1);$('hn').textContent=c;speak(NUMW[c]);if(c>=N)setTimeout(res,900)}});
+    if(!alive())return;await speak(`${capF(NUMW[N])} hopp!|${N===1?'En prick':capF(NUMW[N])+' prickar'} på tärningen.`)}
+  return true}
+// Glassbilen: varje unge vill ha ett antal kulor (siffran står på strutens lapp). Fyller mat och lek.
+async function pgGlass(){const M=PG.M,ks=PG.ks,tok=++PG.tok,alive=()=>PG&&PG.tok===tok&&!!$('pgq');pgStage();const cols=['#ff9ec8','#fff1a8','#a7f0c0','#c6b3ff','#ffc58f'];
+  for(let i=0;i<M.length;i++){if(!alive())return;const m=M[i],N=1+Math.floor(Math.random()*Math.min(5,mmax()-1)),st=$('pgst');
+    st.innerHTML=`<div class="glass"><div class="gk">${kp(m)}</div><button class="cone" id="cone" aria-label="Glasstrut"><div class="scoops" id="scp"></div><svg viewBox="0 0 60 70"><path d="M4 4 H56 L30 68Z" fill="#f2b66d"/><path d="M12 14 L46 14 M16 26 L42 26 M20 38 L38 38" stroke="#d99a4e" stroke-width="3"/></svg></button><b class="gn">${N}</b></div>`;
+    await pgSay(`${m.name} vill ha ${N} ${N===1?'kula':'kulor'}.`,`${m.name} vill ha ${enN(N)} ${N===1?'kula':'kulor'} glass.|Tryck på struten.`);if(!alive())return;
+    await new Promise(res=>{let c=0;$('cone').onclick=()=>{if(c>=N)return;c++;const s=document.createElement('i');s.style.background=rnd(cols);$('scp').appendChild(s);tone(c-1);speak(NUMW[c]);if(c>=N)setTimeout(res,700)}});
+    if(!alive())return;await speak(`${capF(NUMW[N])} ${N===1?'kula':'kulor'}!|${rnd(['Mums!','Smaskens!','Vad gott!'])}`)}
+  if(!alive())return;ks.forEach(k=>{const p=petOf(k);if(!p||p.stage!=='grow')return;needs(p);['mat','lek'].forEach(n=>{p.need[n]=100;p.tt[n]=vnow()})});save();confetti();
+  await speak('Alla ungarna har fått glass och är mätta och glada!');if(!$('pgq'))return;main.classList.remove('pggame');$('pgq').remove();if(PG&&PG.draw)PG.draw()}
+window._pg={pgGame,glassTap,hbTap,bubTap,karTap,playground}; // för testerna
 // --- besök hemma hos ett djur
-function visit(k){main.classList.remove('stkm','pynm');
+function visit(k){main.classList.remove('stkm','pynm');pgGoHome(k);
   const A=petAll();A.cur=k;save();
   const P=petState();
   $('title').textContent=petTitle(k);
@@ -2531,6 +2856,7 @@ function gamesMenu(){
   <li><b>Överraskningar i skogen:</b> En skattkista, fjäril eller liknande kan dyka upp tidigast tio minuter efter den förra. Man öppnar den med en bokstavsuppgift där bokstaven väljs på samma sätt som ovan.</li>
   <li><b>Nattleken:</b> Är sovtimern på blir det natt när djuren vaknar, och ungarna gömmer sig bakom buskar och i andras hus. Man drar mamman eller pappan till rätt buske eller hus. Ungar som gömmer sig i ett hus kikar ut ungefär var 25:e sekund. Inne i huset blir det slumpvis bubblor eller Ficklampan: rummet är mörkt, man lyser med fingret och hittar filten med rätt bokstav (första trycket på en mörk filt lyser bara upp den). Under de andra filtarna ligger något som börjar på filtens bokstav. Tiden står still tills alla är hittade.</li>
   <li><b>Stjärnor:</b> Man får en stjärna när man svarar rätt på första försöket, och ibland när man leker.</li>
+  <li><b>Lekplatsen:</b> Mitt i skogen leker alltid minst två ungar (högst fyra), först de som har låg lekmätare. De står kvar där tills man har varit inne på lekplatsen och går ut, då går de hem och två till fyra andra går dit. Går man in i huset hos en unge som är på lekplatsen springer den hem. Inne på lekplatsen finns lekar med siffror och mönster (Gungan, Sandlådan, Bollen, Rutschkanan, Följa John och Hoppborgen). Siffrorna går från 1–5 upp till 10 när barnet svarar rätt direkt, och ner igen vid fel. En lek fyller lekmätaren och ungen växer, men det sista steget till vuxen sker alltid hemma i huset. Med pilarna kommer man till karusellen (3 stjärnor, snurrar i 10 minuter och fyller lekmätaren för alla ungar), hoppborgen (12 stjärnor, köps en gång), glassbilen (2 stjärnor, fyller mat och lek för ungarna på lekplatsen) och bubbelmaskinen (1 stjärna, 30 sekunder med bubblor med bokstaven på maskinen, fem rätt ger tillbaka stjärnan).</li>
   <li><b>Regnbågen:</b> Regnbågsfärgen till ett hus räcker en eller två dagar (slumpas vid köpet). Sen tar magin slut, huset får sin vanliga färg igen och regnbågen kan köpas på nytt för stjärnor. Medan magin är aktiv är chansen att en unge i just det huset blir regnbågsfärgad lika stor som för de andra färgerna (1 på 7, annars 1 på 12).</li>
   </ul>
   <h3>Testa</h3>
