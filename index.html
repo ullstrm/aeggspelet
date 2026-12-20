@@ -404,7 +404,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-19_22:35"></script>
+<script src="pics.js?v=2026-12-20_08:04"></script>
 <script>
 {
 // ---------- data ----------
@@ -433,7 +433,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-19 22:35';
+const VERSION = '2026-12-20 08:04';
 const START = {};
 
 // ---------- state ----------
@@ -606,7 +606,7 @@ async function speak(text,opt={}){
   const id=++speakId;musDuck(1);
   try{if(NAT)NAT.postMessage({cmd:'stop'});else synth.cancel()}catch(e){}
   // ord som rösten läser konstigt: ett bindestreck hjälper den att dela ordet rätt (bara uppläsningen, inte texten på skärmen)
-  text=text.replace(/(r)ådjur/gi,'$1å-djur').replace(/(e)nhörning/gi,(m,e)=>(e==='E'?'È':'è')+'n-hörning');
+  text=text.replace(/(r)ådjur/gi,'$1å-djur').replace(/(b)anan/gi,'$1anaan').replace(/(e)nhörning/gi,(m,e)=>(e==='E'?'È':'è')+'n-hörning');
   const parts0=text.split('|').map(t=>t.trim()).filter(Boolean),parts=[];
   // slutar en mening på "bokstaven r" säger vi bokstaven en gång till för sig själv: "Bokstaven r. r."
   parts0.forEach((t,i)=>{parts.push(t);const m=t.match(/bokstaven ([a-zåäö])[.!?]?$/i);if(m&&(parts0[i+1]||'').replace(/[.!?]/g,'').toLowerCase()!==m[1].toLowerCase())parts.push(m[1].toLowerCase()+'.')});
@@ -771,6 +771,7 @@ const CHANGELOG=[
     'Sjön i skogen har flyttat till höger, så att ingen gång går över den. Ungarna får också stå längre ut till höger nu när Aa-knappen sitter till vänster.',
     'Under kugghjulet finns knappen Leta efter ny version. Den frågar GitHub direkt, utan cache, och erbjuder omstart om det finns en nyare version.',
     'De gamla minispelen är borttagna: Mata monstret, Första ljudet, den långa Bygg ordet och den gamla skärmen Välj ditt djur. Inget av dem gick att nå i spelet längre (bara de två första gick att testa under kugghjulet). Bokstavsboken (Aa) finns kvar.',
+    'Banan läses upp som "banaan" för att det ska låta rätt.',
     'Djuren är skarpa överallt på iPad: färgerna räknas nu ut direkt i stället för med SVG-filter, som Safari ritade i låg upplösning (pixligt). Det gör också skogen lättare att rita.',
     'Efter namnbubblorna upprepas namnet, bokstäverna räknas och sägs, och man får höra något roligt om namnet (till exempel att det blir likadant baklänges).',
     'Nytt spel när en unge kläcks: namnet står i såpbubblor på rad. Man spräcker dem en i taget, och namnet avslöjas och läses upp först när alla är spräckta. Det ersätter frågan om vilken bokstav namnet börjar på.',
