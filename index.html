@@ -401,10 +401,11 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 #pgbg{position:absolute;inset:0;display:block}
 .pgh,#hbg,#glg,#bmg,#plg{cursor:pointer}
 .pgbuy.dim>g:first-child{opacity:.45}
-.kar{position:absolute;pointer-events:auto}.kar svg{position:absolute;inset:0;width:100%;height:100%}.kar .ktop{z-index:4}.kar .kbg{z-index:0}
-.kseats{position:absolute;inset:0;z-index:2}
+.kar{position:absolute;pointer-events:auto}.kar svg{position:absolute;inset:0;width:100%;height:100%}.kar .ktop{z-index:4}.kar .kbg{z-index:0}.kar .kpole{z-index:2}
+.kseats{position:absolute;inset:0}
 .kseats i{position:absolute;left:50%;bottom:9%;width:30%;margin-left:-15%;aspect-ratio:1;display:block;animation:kx 3s ease-in-out infinite alternate,kz 3s ease-in-out infinite alternate;animation-play-state:paused}
-.kar.on .kseats i{animation-play-state:running}
+.kar.on .kseats i,.kar.on .kseats i b{animation-play-state:running}
+.kseats i b{animation:ky 3s ease-in-out infinite alternate;animation-play-state:paused}@keyframes ky{from{transform:translateY(-16%)}to{transform:translateY(4%)}}
 .kseats i b{display:block;width:100%;height:100%}.kseats i svg{width:100%;height:100%;display:block}
 .kdot{display:block;width:60%;height:60%;margin:20%;border-radius:50%;border:2px solid #fff}
 @keyframes kx{from{translate:-118% 0}to{translate:118% 0}}
@@ -448,7 +449,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 .jrow{display:flex;gap:clamp(6px,1.2vw,14px);align-items:flex-end;background:#fff9;border-radius:24px;padding:12px 18px}
 .blo{position:relative;display:block;width:clamp(48px,7vw,74px);aspect-ratio:.8}.blo::before{content:'';position:absolute;inset:0 0 18% 0;border-radius:50% 50% 48% 48%;background:radial-gradient(circle at 35% 30%,#fff8 0 10%,var(--c) 12%)}
 .blo i{position:absolute;left:50%;top:80%;height:30%;border-left:2px solid #7a4a1f}.blo.q::before{background:#fff;border:4px dashed #9b7bff}.blo.q b{position:absolute;inset:0 0 18% 0;display:flex;align-items:center;justify-content:center;font-size:clamp(28px,4vw,40px);color:#9b7bff}
-.blo.pop{animation:bubin .35s ease-out}
+.blo.pop{animation:bubin .35s ease-out}.blo.small{width:clamp(32px,4.6vw,48px)}.jrow .blo,.jopts .blo{flex:none}
 .jopts{display:flex;gap:22px}.jopts button{background:#fff;border-radius:24px;box-shadow:0 5px 0 #0002;padding:10px 16px}.jopts button.nope{animation:shake .3s;opacity:.6}
 .hopp{display:flex;align-items:center;gap:5%;width:100%;justify-content:center;flex:1;min-height:0}.dice{width:clamp(110px,15vw,160px)}
 .hbb{position:relative;width:min(42vh,38vw);aspect-ratio:1;padding:0;background:none;box-shadow:none}.hbb>svg{width:100%;height:100%}
@@ -496,7 +497,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-20_11:14"></script>
+<script src="pics.js?v=2026-12-20_11:30"></script>
 <script>
 {
 // ---------- data ----------
@@ -525,7 +526,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-20 11:14';
+const VERSION = '2026-12-20 11:30';
 const START = {};
 
 // ---------- state ----------
@@ -863,6 +864,7 @@ const CHANGELOG=[
     'Sjön i skogen har flyttat till höger, så att ingen gång går över den. Ungarna får också stå längre ut till höger nu när Aa-knappen sitter till vänster.',
     'Under kugghjulet finns knappen Leta efter ny version. Den frågar GitHub direkt, utan cache, och erbjuder omstart om det finns en nyare version.',
     'De gamla minispelen är borttagna: Mata monstret, Första ljudet, den långa Bygg ordet och den gamla skärmen Välj ditt djur. Inget av dem gick att nå i spelet längre (bara de två första gick att testa under kugghjulet). Bokstavsboken (Aa) finns kvar.',
+    'Lekplatsen: Följa John är svårare, med längre mönster, luckor mitt i raden och till sist både färg och storlek. På karusellen åker ungarna bakom pelaren också.',
     'Lekplatsen: minst två ungar leker alltid på lekplatsen mitt i skogen. Tryck på den för att leka med dem: Gungan, Sandlådan, Bollen, Rutschkanan och Följa John övar siffror, plus och minus och mönster. Med pilarna hittar man karusellen, hoppborgen, glassbilen och bubbelmaskinen, som kostar stjärnor.',
     'Stigarna i skogen slingrar sig från en ny lekplats mitt i skogen (sandlåda, rutschkana och gunga) ut till varje hus. De översta husen står lite högre upp, så att det blir mer plats.',
     'Rita bokstaven: varje misslyckat försök gör bedömningen lite snällare, i tre steg. Bokstaven i ritas smalare och med mindre prick.',
@@ -1875,8 +1877,9 @@ function numOpts(ans){const near=shuffle([ans-1,ans+1,ans-2,ans+2].filter(n=>n>=
 // karusellen: HTML så att den kan snurra med CSS. X,Y = mitten nertill.
 function karHtml(X,Y,S2,on,riders,id=''){const T=6,n=riders.length||1;
   return `<div class="kar${on?' on':''}"${id?` id="${id}"`:''} style="left:${(X-S2/2).toFixed(1)}px;top:${(Y-S2).toFixed(1)}px;width:${S2.toFixed(1)}px;height:${S2.toFixed(1)}px">
-  <svg viewBox="0 0 100 100" class="kbg"><ellipse cx="50" cy="91" rx="45" ry="8" fill="#b9743c"/><ellipse cx="50" cy="87" rx="45" ry="8" fill="#ffd23f"/><ellipse cx="50" cy="86" rx="36" ry="5" fill="#ffe680"/><rect x="47" y="24" width="6" height="62" fill="#ff8fb1"/></svg>
-  <div class="kseats">${riders.map((r,i)=>`<i style="animation-delay:-${(i*T/n).toFixed(2)}s,-${(i*T/n+T/4).toFixed(2)}s"><b>${r}</b></i>`).join('')}</div>
+  <svg viewBox="0 0 100 100" class="kbg"><ellipse cx="50" cy="91" rx="45" ry="8" fill="#b9743c"/><ellipse cx="50" cy="87" rx="45" ry="8" fill="#ffd23f"/><ellipse cx="50" cy="86" rx="36" ry="5" fill="#ffe680"/></svg>
+  <svg viewBox="0 0 100 100" class="kpole"><rect x="47" y="24" width="6" height="62" fill="#ff8fb1"/></svg>
+  <div class="kseats">${riders.map((r,i)=>`<i style="animation-delay:-${(i*T/n).toFixed(2)}s,-${(i*T/n+T/4).toFixed(2)}s"><b style="animation-delay:-${(i*T/n+T/4).toFixed(2)}s">${r}</b></i>`).join('')}</div>
   <svg viewBox="0 0 100 100" class="ktop"><path d="M4 30 L50 3 L96 30Z" fill="#ff4d6d"/><path d="M27 30 L50 3 L39 30Z M61 30 L50 3 L73 30Z" fill="#fff"/><path d="M4 30 Q15.5 39 27 30 Q38.5 39 50 30 Q61.5 39 73 30 Q84.5 39 96 30Z" fill="#ffd23f"/><circle cx="50" cy="4" r="4" fill="#ffd23f"/></svg></div>`}
 function hbSvg(x,y,s){return `<g><rect x="${x-s*.48}" y="${y-s*.42}" width="${s*.96}" height="${s*.42}" rx="${s*.06}" fill="#ff7ab8"/><rect x="${x-s*.4}" y="${y-s*.3}" width="${s*.8}" height="${s*.24}" rx="${s*.05}" fill="#ffd6ea"/>
   ${[-.44,.44].map(f=>`<rect x="${x+f*s-s*.08}" y="${y-s*.72}" width="${s*.16}" height="${s*.72}" rx="${s*.06}" fill="#5fc2ff"/><circle cx="${x+f*s}" cy="${y-s*.74}" r="${s*.1}" fill="#ffd23f"/><path d="M${x+f*s} ${y-s*.84} V${y-s*1} L${x+f*s+s*.12} ${y-s*.95} L${x+f*s} ${y-s*.9}" stroke="#7a4a1f" stroke-width="${s*.015}" fill="#2ed158"/>`).join('')}
@@ -2057,14 +2060,24 @@ async function gSlide(M,alive){let all=true;
 // Följa John: ballonger i ett mönster. Vilken färg kommer sedan?
 const BCOL=[['röd','#ff4d6d'],['blå','#3a86ff'],['gul','#ffd23f'],['grön','#2ec46b'],['lila','#9b5de5']];
 const blo=(c,cls='')=>`<span class="blo ${cls}" style="--c:${c}"><i></i></span>`;
-async function gJohn(M,alive){let all=true;const T=[['AB'],['AAB','ABB','AABB'],['ABC','AABB','ABB']];
-  for(let r=0;r<3;r++){if(!alive())return;const u=rnd(T[r]),cs=shuffle(BCOL).slice(0,4),map={A:cs[0],B:cs[1],C:cs[2]},F=Math.min(8,Math.max(6,u.length*2+1)),seq=[...Array(F)].map((_,i)=>map[u[i%u.length]]),ans=seq[F-1];
-    const opts=shuffle([...new Set([...seq.map(x=>x[0]),cs[3][0]])].slice(0,3).concat([]).filter((x,i,a)=>a.indexOf(x)===i));if(!opts.includes(ans[0]))opts[0]=ans[0];
-    const st=$('pgst');st.innerHTML=`<div class="john"><div class="jrow">${seq.slice(0,-1).map(x=>blo(x[1])).join('')}<span class="blo q"><i></i><b>?</b></span></div><div class="jopts">${shuffle(opts).map(n=>`<button data-c="${n}">${blo(BCOL.find(x=>x[0]===n)[1])}</button>`).join('')}</div></div>`;
-    await pgSay('Vilken färg kommer sedan?',`Följa John!|${seq.slice(0,-1).map(x=>x[0]).join(', ')}.|Vilken färg kommer sedan?`);if(!alive())return;
+// Svårare för varje omgång: längre mönster, luckan kan sitta mitt i raden, och sista omgången har både färg och storlek (två mönster samtidigt).
+const JOHN=[['AAB','ABB','ABC','AABB'],['ABAC','AABC','ABCC','ABBC','AABB'],['ABCD','AABBC','ABCB','ABAC']];
+async function gJohn(M,alive){let all=true;
+  for(let r=0;r<3;r++){if(!alive())return;const lv=(S.mok||0)>=6?1:0,u=rnd(JOHN[Math.min(2,r+lv)]),su=r===2?rnd(['AB','AAB','ABB']):r===1&&lv?'AB':'';
+    const cs=shuffle(BCOL),map={A:cs[0],B:cs[1],C:cs[2],D:cs[3]},F=Math.min(10,Math.max(7,u.length*2+2));
+    const seq=[...Array(F)].map((_,i)=>({c:map[u[i%u.length]],big:su?su[i%su.length]==='A':true}));
+    const m=r===0?F-1:2+Math.floor(Math.random()*(F-3)),ans=seq[m],key=x=>x.c[0]+(x.big?'S':'L');
+    // svarsalternativ: rätt ballong plus sådana som är nästan rätt (fel färg eller fel storlek)
+    const pool=[];const colsU=[...new Set(seq.map(x=>x.c[0]))].map(n=>BCOL.find(x=>x[0]===n));
+    colsU.forEach(c=>pool.push({c,big:ans.big}));if(su)pool.push({c:ans.c,big:!ans.big},...colsU.map(c=>({c,big:!ans.big})));if(colsU.length<3)pool.push({c:cs[4],big:ans.big});
+    const opts=[ans,...shuffle(pool.filter((x,i,a)=>key(x)!==key(ans)&&a.findIndex(y=>key(y)===key(x))===i)).slice(0,su?3:2)];
+    const bh=x=>blo(x.c[1],x.big?'':'small');
+    const st=$('pgst');st.innerHTML=`<div class="john"><div class="jrow">${seq.map((x,i)=>i===m?'<span class="blo q"><i></i><b>?</b></span>':bh(x)).join('')}</div><div class="jopts">${shuffle(opts).map(x=>`<button data-c="${key(x)}">${bh(x)}</button>`).join('')}</div></div>`;
+    const say=seq.map((x,i)=>i===m?'hmm':(su?(x.big?'stor ':'liten ')+x.c[0]:x.c[0])).join(', ');
+    await pgSay(m===F-1?'Vilken ballong kommer sedan?':'Vilken ballong fattas?',`${r===0?'Följa John!|':r===2?'Nu blir det svårt! Titta på färgen och storleken.|':''}${m===F-1?'Vilken ballong kommer sedan?':'En ballong fattas. Vilken?'}`);if(!alive())return;
     const ok=await new Promise(res=>{let miss=false,busy=false;st.querySelectorAll('.jopts button').forEach(b=>b.onclick=async e=>{if(busy)return;
-      if(b.dataset.c===ans[0]){busy=true;heartsAt(e.clientX,e.clientY);const q=st.querySelector('.blo.q');q.outerHTML=blo(ans[1],'pop');kidHop(r);mathRes(!miss);await speak(`${capF(ans[0])}!|${rnd(['Rätt!','Precis!','Bra tänkt!'])}`);return res(!miss)}
-      b.classList.remove('nope');void b.offsetWidth;b.classList.add('nope');if(!miss){miss=true;busy=true;await speak(`Inte ${b.dataset.c}.|Lyssna: ${seq.slice(0,-1).map(x=>x[0]).join(', ')}, och sen?`);busy=false}else speak('Prova igen.')})});
+      if(b.dataset.c===key(ans)){busy=true;heartsAt(e.clientX,e.clientY);const q=st.querySelector('.blo.q');q.outerHTML=blo(ans.c[1],(ans.big?'':'small ')+'pop');kidHop(r);mathRes(!miss);await speak(`${su?(ans.big?'Stor ':'Liten ')+ans.c[0]:capF(ans.c[0])}!|${rnd(['Rätt!','Precis!','Bra tänkt!'])}`);return res(!miss)}
+      b.classList.remove('nope');void b.offsetWidth;b.classList.add('nope');if(!miss){miss=true;busy=true;await speak(`Inte den.|Lyssna: ${say}.`);busy=false}else speak('Prova igen.')})});
     all=all&&ok}
   return all}
 // Hoppborgen: hoppa lika många gånger som prickarna på tärningen
