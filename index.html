@@ -520,7 +520,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-20_16:46"></script>
+<script src="pics.js?v=2026-12-20_16:47"></script>
 <script>
 {
 // ---------- data ----------
@@ -549,7 +549,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-20 16:46';
+const VERSION = '2026-12-20 16:47';
 const START = {};
 
 // ---------- state ----------
@@ -888,6 +888,7 @@ function restoreAsk(i,label){
 // ---------- vad är nytt ----------
 const CHANGELOG=[
   ['20 december',[
+    'Under nattleken heter knappen Somna om. Då går ungarna hem, alla somnar igen, och när de vaknar blir det en ny nattlek.',
     'Sovtimern är alltid på. Från början är det 30 minuters spel och 30 minuters sömn, och valet Av finns inte längre.',
     'Inställningar: knappen Somna nu låter djuren somna direkt. Sovtimern och sovtiden går att välja mellan 5 och 90 minuter.',
     'Testa sifferytan: ett tredje val, Prickar, visar bara stödprickarna.',
@@ -3175,7 +3176,7 @@ function adult(){
   <div class="seg" id="sleepT">${[5,10,15,20,25,30,35,40,45,50,60,75,90].map(m=>`<button data-m="${m}" class="${sleepT()===m?'on':''}">${m} min</button>`).join('')}</div>
   <p class="note">Hur länge djuren sover. När de vaknar är det fortfarande natt, och ungarna har smugit iväg och gömt sig. Då blir det nattlek: man hjälper föräldrarna att hitta dem. Nattleken kommer bara efter sovtimern, eller när man trycker på Somna nu.</p>
   <div class="seg" id="bedL">${[5,10,15,20,25,30,35,40,45,50,60,75,90].map(m=>`<button data-m="${m}" class="${(S.bedLen||30)===m?'on':''}">${m} min</button>`).join('')}</div>
-  ${!bedOn()&&!(S.night&&!S.night.done)?'<div><button class="btn alt" id="bedNow">Somna nu</button></div>':''}
+  ${!bedOn()?`<div><button class="btn alt" id="bedNow">${S.night&&!S.night.done?'Somna om':'Somna nu'}</button></div>`:''}
   <p class="note">Under nattleken står tiden still. Den börjar räkna igen först när alla ungar är hittade och solen har gått upp, även om man byter timer eller trycker på knappen här under.</p>
   ${true?`<p class="note">${bedOn()?`<b>Djuren sover nu, till klockan ${bedTime()}.</b>`:S.night&&!S.night.done?'<b>Nattleken pågår. Tiden börjar räkna när alla ungar är hittade.</b>':S.bedDue?'<b>Tiden är slut. Djuren somnar när man kommer ut i skogen.</b>':S.pt&&S.pt.s<=Date.now()?`Har spelat ${Math.max(0,Math.round((Date.now()-S.pt.s)/60000))} av ${sleepT()} minuter.`:''}</p>
   <div><button class="btn alt" id="wakeB">${bedOn()?'Väck djuren nu':'Börja om tiden'}</button></div>`:''}
@@ -3238,7 +3239,7 @@ function adult(){
   const ptReset=()=>{const t=Date.now(),nt=S.night&&!S.night.done,far=t+365*864e5;S.bed=0;S.bedDue=0;S.pt=nt?{s:far,l:far}:{s:t,l:t};bedSeen=0};
   if($('wakeB'))$('wakeB').onclick=()=>{ptReset();save();adult()};
   // en vuxen kan låta djuren somna direkt (sedan nattlek när de vaknar, som vanligt)
-  if($('bedNow'))$('bedNow').onclick=()=>{const t=Date.now();S.bedDue=0;S.bed=t+bedLen();S.bedWake=1;S.pt={s:S.bed,l:S.bed};save();$('ov').classList.add('hidden');world()};
+  if($('bedNow'))$('bedNow').onclick=()=>{if(S.night&&!S.night.done){S.night.done=1;nightMode=null;S.hs={t:Date.now(),hide:null,inside:{}}} /* nattleken avbryts: ungarna går hem och alla somnar om */const t=Date.now();S.bedDue=0;S.bed=t+bedLen();S.bedWake=1;S.pt={s:S.bed,l:S.bed};save();$('ov').classList.add('hidden');world()};
   $('bedL').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.bedLen=+b.dataset.m;if(bedOn())S.bed=Math.min(S.bed,Date.now()+bedLen());save();adult()});
   $('sleepT').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.sleepT=+b.dataset.m;ptReset();save();adult()});
   const wnRun=()=>{const T=$('wnT');if(!T)return;T.innerHTML='';writeNum(T,window._wnN??7,{test:1,mall:window._wnM===1,dots:window._wnM===2,onRead:(ok,seen,info)=>{const R=$('wnR');if(R)R.innerHTML=`<b style="color:${ok?'#1a9e4b':'#d6334f'}">${ok?'Godkänt!':'Inte godkänt.'}</b> ${window._wnM===1?'':`Läste: <b>${seen||'inget'}</b>. `}<span style="opacity:.7">${info}</span>`}})};
