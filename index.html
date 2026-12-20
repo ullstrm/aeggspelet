@@ -432,7 +432,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-20_09:18"></script>
+<script src="pics.js?v=2026-12-20_09:29"></script>
 <script>
 {
 // ---------- data ----------
@@ -461,7 +461,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-20 09:18';
+const VERSION = '2026-12-20 09:29';
 const START = {};
 
 // ---------- state ----------
@@ -799,6 +799,7 @@ const CHANGELOG=[
     'Sjön i skogen har flyttat till höger, så att ingen gång går över den. Ungarna får också stå längre ut till höger nu när Aa-knappen sitter till vänster.',
     'Under kugghjulet finns knappen Leta efter ny version. Den frågar GitHub direkt, utan cache, och erbjuder omstart om det finns en nyare version.',
     'De gamla minispelen är borttagna: Mata monstret, Första ljudet, den långa Bygg ordet och den gamla skärmen Välj ditt djur. Inget av dem gick att nå i spelet längre (bara de två första gick att testa under kugghjulet). Bokstavsboken (Aa) finns kvar.',
+    'Djuren står i en tät grupp framför sitt hus i stället för på rad: vuxna syskon bak, ungarna längst fram. Stora familjer blir lite mindre så att husen syns.',
     'Går man hem med husknappen medan ungarnas namn visas hoppar spelet inte längre tillbaka in i huset.',
     'Storlekar: tvillingar och trillingar är lika stora som ungen och växer tillsammans. Vuxna syskon som bor hemma har en fast vuxenstorlek (85 % av mamman eller pappan), både i huset och i skogen. Ungen som växer står alltid längst fram.',
     'När någon blir vuxen kan man välja alla vuxna i huset till att lägga nästa ägg, även storasyskonen som bor hemma.',
@@ -1434,24 +1435,26 @@ function forest(w,h){
     const lim=Math.min(w-s*.08,...KINDS.filter(o=>o.k!==K.k&&P[o.k][0]>x&&Math.abs(P[o.k][1]-y)<s*.6).map(o=>P[o.k][0]-s*.9));
     const box=(X,Y,S2)=>`left:${X.toFixed(1)}px;top:${Y.toFixed(1)}px;width:${S2.toFixed(1)}px;height:${S2.toFixed(1)}px`;
     const kid=(hue,cx,by,r,i)=>`<div class="wand fk" style="${box(cx-r,by-r*2,r*2)};--wx:${(s*(i?.05:.08)).toFixed(1)}px;animation-duration:${(11+i*1.7).toFixed(1)}s;animation-delay:-${((K.k.length*1.3+i*2.9)%11).toFixed(1)}s"><div class="bobber" style="animation-delay:-${(i*.7).toFixed(1)}s"><svg viewBox="0 0 100 100">${ainner(K.k,hue)}</svg></div></div>`;
-    // syskonen: först till höger, sedan i rader framför huset
-    const sibRow=(sibs,cx,by0,r2)=>{let by=by0,row=0;sibs.forEach((t,i)=>{const r=t._r||r2;if(cx+r>lim){row++;by=Math.min(h-4,by0+row*r*1.05);cx=Math.max(r+4,x-s*.3+row%2*r*.6)}over+=kid(t.hue||0,cx,by,r,i+1);cx+=r*1.55})};
+    // alla som bor hemma står i en tät grupp framför huset: vuxna syskon bak (högst tre i bredd), ungarna längst fram.
+    // rows går bakifrån och fram, varje rad [{hue,r,m}]. Svarar med var ungen (m) hamnade, för behovsbubblan.
+    const cluster=(rows,cx,by)=>{if(cx<330&&by>h-96){by=Math.min(h-96,by-s*.3);cx+=s*.3} // längst ner till vänster ligger knapparna: stå ovanför dem
+      let at=null,yb=by,ys=[];for(let ri=rows.length-1;ri>=0;ri--){ys[ri]=yb;yb-=rows[ri][0].r*.62}
+      let n=0;rows.forEach((row,ri)=>{const r=row[0].r,gap=r*1.38,wd=(row.length-1)*gap,off=(rows.length-1-ri)%2?r*.4:0;
+        const mn=4;let x0=cx-wd/2+off;if(x0-r<mn)x0=mn+r;if(x0+wd+r>lim)x0=Math.max(mn+r,lim-wd-r);
+        row.forEach((t,j)=>{const X=x0+j*gap;if(t.m)at=[X,ys[ri],r];over+=kid(t.hue||0,X,Math.min(h-4,ys[ri]),r,n++)})});return at};
+    const adRows=(ad)=>{const r=s*SIBR*(ad.length>3?.66:ad.length>1?.85:1),L=ad.map(a=>({hue:a.hue||0,r})),k3=ad.length===4?2:3,out=[];for(let i=0;i<L.length;i+=k3)out.push(L.slice(i,i+k3));return out};
     if(!p||p.stage==='hunt')who=`<g class="spark"><circle cx="${x}" cy="${y-s*.25}" r="${s*.18}" fill="#fff" opacity=".85"/><text x="${x}" y="${y-s*.16}" text-anchor="middle" font-size="${s*.26}" font-family="Fredoka,sans-serif" font-weight="700" fill="#9b7bff">?</text></g>`;
     else if(p.stage==='egg'){const rdy=!eggWait(p)&&!bedOn()&&nightMode!=='night';who=`<g class="${rdy?'eggw':''}"><svg x="${x-s*.22}" y="${y-s*.5}" width="${s*.44}" height="${s*.44}" viewBox="0 0 100 100">${eggSvg(K.k,Math.round(p.p/HATCH*4)).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg></g>`;
       // ägget vill ha omsorg: ett hjärta i en bubbla, som när djuren behöver något
       if(rdy&&K.k===eggK)bub=`<g class="needb"><circle cx="${x+s*.2}" cy="${y-s*.58}" r="${s*.15}" fill="#fff" stroke="#ff4d6d" stroke-width="4"/><svg x="${x+s*.2-s*.1}" y="${y-s*.68}" width="${s*.2}" height="${s*.2}" viewBox="0 0 100 100">${eggSvg(K.k,0).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg></g>`;
       else who+=`<text class="ff" x="${x+s*.24}" y="${y-s*.46}" text-anchor="middle" font-size="${s*.18}">💤</text>`;
       // storasyskonen till ägget leker ute bredvid huset
-      if(!bedOn()&&nightMode!=='night'){const sb=homeSibs(K.k),r2=s*SIBR*(sb.length>2?.8:1);if(sb.length)sibRow(sb,x+s*.42+r2*.3,y+s*.12,r2)}}
+      if(!bedOn()&&nightMode!=='night'){const sb=homeSibs(K.k);if(sb.length)cluster(adRows(sb),x+s*.3,y+s*.4)}}
     else if(bedOn()||hideOf(K.k)||INSIDE[K.k]||nightMode==='night'){who=bedOn()||INSIDE[K.k]||(nightMode==='night'&&!hideOf(K.k))?`<text class="ff" x="${x+s*.3}" y="${y-s*.3}" text-anchor="middle" font-size="${s*.22}">💤</text>`:''}
-    else{const par=p.gen>0,sibs=[p.tw,p.tw2,...homeSibs(K.k)].filter(Boolean);let sc=par?.17+.11*Math.min(1,p.p/GROWW):.24+.18*Math.min(1,p.p/GROWW),ax=x+s*.42,yy=y;
-      // alla syskon (tvillingar och storasyskon som bor hemma) står ute samtidigt: ungen först, syskonen bredvid och i rader framför huset
-      const nTw=[p.tw,p.tw2].filter(Boolean).length,nAd=sibs.length-nTw,adR=()=>s*SIBR*(nAd>2?.8:1)*(front?.85:1),need=()=>s*sc*(1+nTw*1.55)+nAd*adR()*1.55;
-      // får de inte plats till höger (huset längst ut, bokstavsknappen i hörnet eller grannhusets förälder), så står de lite mindre framför huset i stället
-      if(ax+need()>lim){sc*=.85;ax=Math.min(x-s*.2,lim-need());yy=y+s*.18;front=1}
-      // alla strövar lite fram och tillbaka (bara CSS i ett eget lager, så det inte blir segt), var och en i sin egen takt
-      over+=kid(p.hue,ax,yy+s*.12,s*sc,0);
-      sibRow(sibs.map((t,i)=>({...t,_r:i<nTw?s*sc:adR()})),ax+s*sc*1.8,yy+s*.14,s*sc)
+    else{const par=p.gen>0,tws=[p.tw,p.tw2].filter(Boolean),ad=homeSibs(K.k),sc=par?.17+.11*Math.min(1,p.p/GROWW):.24+.18*Math.min(1,p.p/GROWW),rk=s*sc;
+      // ungen i mitten av främre raden, tvillingarna bredvid. Alla strövar lite (bara CSS i ett eget lager, så det inte blir segt)
+      const kr=[...(tws[0]?[{hue:tws[0].hue||0,r:rk}]:[]),{hue:p.hue,r:rk,m:1},...(tws[1]?[{hue:tws[1].hue||0,r:rk}]:[])];
+      const [ax,ay]=cluster([...adRows(ad),kr],x+s*.3,y+s*.42)||[x+s*.3,y+s*.42],yy=ay-s*.12;
       const n=K.k===needK?worst(p):null;if(n)bub=`<g class="needb"><circle cx="${ax+s*.1}" cy="${yy-s*sc*2-s*.12}" r="${s*.17}" fill="#fff" stroke="#ff4d6d" stroke-width="4"/><svg x="${ax+s*.1-s*.12}" y="${yy-s*sc*2-s*.24}" width="${s*.24}" height="${s*.24}" viewBox="0 0 100 100">${NEEDIC[n]().replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg></g>`}
     // på natten kikar ungar som gömmer sig i huset ut ibland och smiter in igen, så att man ser vart föräldern ska
     if(nightMode==='night'&&S.night)hides().filter(o=>o.where==='house'&&o.h===K.k).forEach((o,i)=>{const q=petOf(o.k)||{},ps=s*.4;
