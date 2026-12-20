@@ -337,6 +337,8 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 .stkm .rhint{display:none}
 /* när man flyttar klistermärken tonas djuren ut och går att trycka igenom */
 .stkm .walker,.stkm .rpar,.stkm .rbub,.pynm .walker,.pynm .rpar,.pynm .rbub{opacity:.25;pointer-events:none;transition:opacity .3s}
+.rbglow{animation:rbpulse 2.6s ease-in-out infinite}@keyframes rbpulse{50%{opacity:.72}}
+.rbsp{opacity:0;transform-box:fill-box;transform-origin:center;animation:rbtw 2.75s ease-in-out infinite}@keyframes rbtw{0%,100%{opacity:0;transform:scale(.3)}45%{opacity:1;transform:scale(1.2)}}
 .pynm .rstk{opacity:.5;pointer-events:none}
 .stkm .rstk{z-index:3}
 .stkm .rstk{pointer-events:auto;touch-action:none;cursor:grab;outline:3px dashed #ffffffcc;outline-offset:2px;border-radius:12px}
@@ -410,7 +412,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-20_08:16"></script>
+<script src="pics.js?v=2026-12-20_08:22"></script>
 <script>
 {
 // ---------- data ----------
@@ -439,7 +441,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-20 08:16';
+const VERSION = '2026-12-20 08:22';
 const START = {};
 
 // ---------- state ----------
@@ -777,6 +779,7 @@ const CHANGELOG=[
     'Sjön i skogen har flyttat till höger, så att ingen gång går över den. Ungarna får också stå längre ut till höger nu när Aa-knappen sitter till vänster.',
     'Under kugghjulet finns knappen Leta efter ny version. Den frågar GitHub direkt, utan cache, och erbjuder omstart om det finns en nyare version.',
     'De gamla minispelen är borttagna: Mata monstret, Första ljudet, den långa Bygg ordet och den gamla skärmen Välj ditt djur. Inget av dem gick att nå i spelet längre (bara de två första gick att testa under kugghjulet). Bokstavsboken (Aa) finns kvar.',
+    'Regnbågens magi räcker en eller två dagar, sen försvinner regnbågen och kan köpas igen för stjärnor. Regnbågar som redan var köpta fick upp till 12 timmar kvar. Inne i huset skimrar regnbågen och det glittrar runt den.',
     'När man pyntar blir djuren genomskinliga och går att trycka igenom, precis som när man flyttar klistermärken.',
     'Namnbubblor för tvillingar och trillingar: överst syns alla ungarna, vilken som är på tur och vilka namn som redan kommit fram, så man ser att det kommer fler.',
     'Banan läses upp som "banaan" för att det ska låta rätt.',
@@ -1350,6 +1353,13 @@ function rbHome(k,x,y,s){const id='rh'+(++rhN),H=HOME[k](x,y,s);
 KINDS.forEach(K=>DECOR[K.k].push({id:'regnbage',name:'Regnbågsfärg',d:(x,y,s)=>rbHome(K.k,x,y,s)}));
 const homeSvg=(k,x,y,s)=>owned(k).includes('regnbage')?rbHome(k,x,y,s):HOME[k](x,y,s);
 const owned=k=>((S.decor||{})[k]||[]);
+// regnbågens magi räcker 24-48 timmar, sen försvinner den och kan köpas igen. Regnbågar köpta före detta får 0-12 timmar kvar.
+const RBDAY=24*3600e3;
+function rbTick(){let ch=false;S.rbT=S.rbT||{};
+  for(const k of Object.keys(S.decor||{})){if(!owned(k).includes('regnbage'))continue;
+    if(!S.rbT[k]){S.rbT[k]=Date.now()+Math.random()*12*3600e3;ch=true}
+    else if(Date.now()>S.rbT[k]){S.decor[k]=owned(k).filter(i=>i!=='regnbage');delete S.rbT[k];S.rbGone=S.rbGone||{};S.rbGone[k]=1;ch=true}}
+  if(ch)save()}
 const decorSvg=(k,x,y,s)=>DECOR[k].filter(it=>it.id!=='regnbage'&&owned(k).includes(it.id)).map(it=>it.d(x,y,s)).join('');
 const spare=()=>S.stars-(S.spent||0);
 function decorate(k){
@@ -1635,7 +1645,7 @@ function hideWire(draw){
 }
 let bedSeen=0,SEEK=null;
 setTimeout(()=>{if(!DEMO)return;const b=document.createElement('button');b.className='demob';b.textContent='Testläge, inget sparas. Tryck för att avsluta.';b.onclick=()=>{location.hash='';location.reload()};document.body.appendChild(b)},0);
-function world(){main.classList.remove('stkm','pynm');TRY=null;ACT=null;
+function world(){main.classList.remove('stkm','pynm');rbTick();TRY=null;ACT=null;
   if(newV&&askedV!==newV)setTimeout(checkVersion,800);
   bedStart();
   const bed=bedOn(),nNew=bed?(nightMode='night',false):nightRoll(),hid=bed?null:hideRoll();
@@ -2260,6 +2270,8 @@ function roomSvg(k,w,h,edit,top=0){
   const R=ROOM[k],s=Math.min(w,h)*.16;
   // håll pyntet under mätarna och innanför skärmen
   const items=DECOR[k].map(it=>{const [fx,fy]=SLOTS[k][it.id],x=Math.min(w-s*.5,Math.max(s*.5,fx*w)),y=Math.min(h-s*.05,Math.max(fy*h,top+s*.9)),has=owned(k).includes(it.id);
+    if(has&&it.id==='regnbage'){const sp=[[-.5,-.55],[0,-.85],[.5,-.55],[-.25,-.95],[.3,-.9]].map(([a,b],i)=>`<path class="rbsp" style="animation-delay:-${i*.55}s" d="M${x+a*s} ${y+b*s-s*.07}l${s*.025} ${s*.045} ${s*.045} ${s*.025} -${s*.045} ${s*.025} -${s*.025} ${s*.045} -${s*.025} -${s*.045} -${s*.045} -${s*.025} ${s*.045} -${s*.025}z" fill="#ffe066" stroke="#fff" stroke-width="${s*.012}"/>`).join('');
+      return `<g class="item rbglow">${ITEM[it.id](x,y,s,w)}</g><g class="rbspk">${sp}</g>`}
     if(has)return `<g class="item">${ITEM[it.id](x,y,s,w)}</g>`;
     if(!edit)return '';
     return `<g class="slot" data-id="${it.id}"><g opacity=".35">${ITEM[it.id](x,y,s,w)}</g><circle cx="${x}" cy="${y-s*.4}" r="${s*.42}" fill="#ffffffaa" stroke="#ffb703" stroke-width="5" stroke-dasharray="10 8"/><text x="${x}" y="${y-s*.3}" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="${s*.32}" fill="#e09600">${COST}★</text></g>`;
@@ -2268,7 +2280,8 @@ function roomSvg(k,w,h,edit,top=0){
 }
 let walkT=0;
 function room(k,edit=false,quiet=false){
-  ACT=null;
+  ACT=null;rbTick();
+  if(S.rbGone&&S.rbGone[k]&&!edit){delete S.rbGone[k];save();quiet=true;setTimeout(()=>speak('Regnbågens magi har tagit slut.|Tryck på Pynta och köp en ny regnbåge med stjärnor!'),400)}
   const P=petState();
   document.body.classList.add('forest');
   main.classList.add('full');
@@ -2367,8 +2380,10 @@ function buy(k,id){
   const it=DECOR[k].find(i=>i.id===id);
   if(owned(k).includes(id))return;
   if(spare()<COST){speak(`${it.name} kostar ${COST} stjärnor.|Du har ${spare()}.|Lös bokstavsuppgifter för att få fler.`);return}
-  S.spent=(S.spent||0)+COST;S.decor=S.decor||{};S.decor[k]=[...owned(k),id];save();confetti();setStars();
-  speak(`Vad fint!|${it.name}.`);room(k,true);
+  S.spent=(S.spent||0)+COST;S.decor=S.decor||{};S.decor[k]=[...owned(k),id];
+  if(id==='regnbage'){S.rbT=S.rbT||{};S.rbT[k]=Date.now()+RBDAY*(1+Math.random())}
+  save();confetti();setStars();
+  speak(id==='regnbage'?`Vad fint!|${it.name}.|Regnbågens magi räcker en dag eller två.|Sen behöver den fyllas på med nya stjärnor.`:`Vad fint!|${it.name}.`);room(k,true);
 }
 // ACT: syskonet man valde i huset. Då visas och nämns det syskonet i lekarna (mätare och framsteg delas ändå)
 let ACT=null;
@@ -2430,6 +2445,7 @@ function gamesMenu(){
   <li><b>Överraskningar i skogen:</b> En skattkista, fjäril eller liknande kan dyka upp tidigast tio minuter efter den förra. Man öppnar den med en bokstavsuppgift där bokstaven väljs på samma sätt som ovan.</li>
   <li><b>Nattleken:</b> Är sovtimern på blir det natt när djuren vaknar, och ungarna gömmer sig bakom buskar och i andras hus. Man drar mamman eller pappan till rätt buske eller hus. Ungar som gömmer sig i ett hus kikar ut ungefär var 25:e sekund. Tiden står still tills alla är hittade.</li>
   <li><b>Stjärnor:</b> Man får en stjärna när man svarar rätt på första försöket, och ibland när man leker.</li>
+  <li><b>Regnbågen:</b> Regnbågsfärgen till ett hus räcker en eller två dagar (slumpas vid köpet). Sen tar magin slut, huset får sin vanliga färg igen och regnbågen kan köpas på nytt för stjärnor.</li>
   </ul>
   <h3>Testa</h3>
   <p class="note">Testa ett spel här. Djurens mätare och växande påverkas inte när man testar.</p>
