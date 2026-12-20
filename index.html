@@ -265,6 +265,15 @@ body.forest{background:linear-gradient(#ffc8ea,#c6e9ff 60%)}body.forest .sun{dis
 .albhead{position:sticky;top:0;z-index:2;background:var(--card);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px 6px}.albhead h2{margin:0}.albhead .btn{margin:0}
 .albbody{flex:1;overflow:auto;padding:0 12px;-webkit-overflow-scrolling:touch}
 .albfull .ftree .albc{width:clamp(96px,10vw,124px)}.albfull .ftree .albc .pic{width:clamp(58px,6.5vw,80px)}
+.albp{display:flex;align-items:center;justify-content:center;gap:3px;font-style:normal;font-size:12px;font-weight:600;color:#7a5cff;margin-top:2px;white-space:nowrap}.albp .pic{width:20px!important;display:inline-block}.ftree .albc .albp .pic{width:20px}
+.byv{position:absolute;inset:0;overflow:hidden}.byh{cursor:pointer}
+.byan{position:absolute;padding:0;background:none;border:0;z-index:2}.byan .wb svg{width:100%;height:auto;display:block;animation:breathe 4s ease-in-out infinite;transform-origin:50% 100%}
+.bylab{position:absolute;transform:translateX(-50%);z-index:2;pointer-events:none;white-space:nowrap}.bylab span{display:inline-flex;align-items:center;gap:4px;background:#fff;border-radius:10px;padding:1px 9px;font-weight:700;font-size:clamp(13px,1.6vw,17px);color:#2b2550}
+.byegg{display:inline-block;width:1.1em;height:1.3em;vertical-align:middle}.byegg svg{width:100%;height:100%}
+.bytitle{position:absolute;left:50%;transform:translateX(-50%);top:calc(var(--top) + 64px);background:#fff;border-radius:18px;padding:4px 18px;font-weight:700;font-size:clamp(20px,2.6vw,28px);color:#2b2550;pointer-events:none}
+.bydots b{position:relative}.bydots b .byegg{position:absolute;left:50%;top:16px;transform:translateX(-50%);width:16px;height:20px}.bynum{background:#fff;border-radius:12px;padding:2px 12px;font-weight:700;display:inline-flex;align-items:center;gap:4px}
+.bynight .byan .wb svg{animation:none;filter:brightness(.6)}.bynight .byan::after{content:'💤';position:absolute;top:-30%;right:-10%;font-size:clamp(14px,2vw,22px);animation:bob2 2.4s ease-in-out infinite}.bynight .bylab span{opacity:.75}
+.byeggin .pic{animation:none}
 .ftree .albc{width:96px}.ftree .albc .pic{width:58px}.ftree .albc b{font-size:15px}
 .albtree{display:flex;flex-wrap:wrap;align-items:center;gap:4px}.albtree .arr{font-size:22px;color:#9b7bff;font-weight:700}.albc i small{display:block;color:#888;font-style:normal;font-size:11px}
 .sbub{animation:bubin .25s ease-out;position:absolute;left:0;top:0;border-radius:50%;padding:0;border:3px solid #ffffffcc;background:radial-gradient(circle at 32% 30%,#fff 0 12%,#bfe9ff88 13% 55%,#ff9ee877 75%,#ffffff33);touch-action:none;z-index:2}
@@ -520,7 +529,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-20_18:18"></script>
+<script src="pics.js?v=2026-12-20_19:00"></script>
 <script>
 {
 // ---------- data ----------
@@ -549,7 +558,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-20 18:18';
+const VERSION = '2026-12-20 19:00';
 const START = {};
 
 // ---------- state ----------
@@ -902,6 +911,7 @@ function restoreAsk(i,label){
 // ---------- vad är nytt ----------
 const CHANGELOG=[
   ['20 december',[
+    'Ny: Grannbyn. Djur som har flyttat ut bor i en egen by bakom en stig till höger i skogen. De flyttar ihop två och två med ett djur av en annan art, och ibland kommer det ett ägg i byn. Ungarna syns i familjealbumet. Allt som redan är sparat finns kvar.',
     'Rita bokstaven: en grön bock att trycka på när man är klar. Bedömningen blir då lite snällare, och räcker det inte står det Nästan! och man får rita igen. Börja om är nu en soptunna.',
     'Testfamiljen: djuren delade av misstag samma mätare, så om man matade en blev alla mätta. Det är rättat (gällde bara testfamiljen).',
     'Karusellen fyller bara lekmätaren för ungarna som är på lekplatsen, inte för alla i skogen.',
@@ -1255,6 +1265,8 @@ const pron=g=>g==='m'?'han':'hon', parent=g=>g==='m'?'pappa':'mamma';
 const petTitle=k=>{const p=petOf(k);return p&&p.name&&p.stage==='grow'?`${Nm(k)} ${[p.name,p.tw&&p.tw.name,p.tw2&&p.tw2.name].filter(Boolean).join(p.tw2?', ':' och ').replace(/, ([^,]*)$/,' och $1')}`:Nm(k)};
 function album(){
   petAll();
+  // par i Grannbyn: partnern visas som en liten etikett under djuret
+  const PM={};if(S.by)S.by.pairs.forEach(p=>{if(p.b){PM[p.a]=p.b;PM[p.b]=p.a}});
   const sec=KINDS.map(K=>{const grown=S.album.filter(a=>a.k===K.k),p=petOf(K.k),cur=p&&p.stage==='grow'&&p.name?[{k:K.k,hue:p.hue||0,name:p.name,g:p.g,cur:1},...[p.tw,p.tw2].filter(Boolean).map(t=>({k:K.k,hue:t.hue||0,name:t.name,g:t.g,cur:1,tw:1}))]:[];
     const all=[...grown,...cur];if(!all.length)return '';
     // släktträd: varje post vet sin förälder (par). Äldre poster utan par får föregående vuxna som förälder.
@@ -1266,7 +1278,7 @@ function album(){
     all.forEach((a,i)=>{a.pi=-1;for(let j=i-1;j>=0;j--)if(!all[j].cur&&all[j].name===a.pp&&all[j]!==a){a.pi=j;break}});
     const node=i=>{const a=all[i],kids=all.map((x,j)=>x.pi===i?j:-1).filter(j=>j>=0),mo=a.pi>=0?all[a.pi]:{};
       const kd=kids.map(j=>all[j].name);
-      return `<li><button class="albc" data-n="${esc(a.name)}" data-g="${a.g}" data-c="${a.cur||0}" data-kid="${esc(kd.join(' och '))}" data-mom="${esc(mo.name||'')}" data-mg="${mo.g||''}"><span class="pic">${apic(a.k,a.hue)}</span><b>${esc(a.name)}</b><i>${a.cur?'växer':kd.length?parent(a.g):a.tw?'tvilling':'vuxen'}<small>Generation ${a.gn}</small></i></button>${kids.length?`<ul>${kids.map(node).join('')}</ul>`:''}</li>`};
+      return `<li><button class="albc" data-n="${esc(a.name)}" data-g="${a.g}" data-c="${a.cur||0}" data-kid="${esc(kd.join(' och '))}" data-mom="${esc(mo.name||'')}" data-mg="${mo.g||''}"><span class="pic">${apic(a.k,a.hue)}</span><b>${esc(a.name)}</b><i>${a.cur?'växer':a.by?'bor i byn':kd.length?parent(a.g):a.tw?'tvilling':'vuxen'}<small>Generation ${a.gn}</small></i>${(()=>{if(a.by)return `<em class="albp">${esc(a.par)} &amp; ${esc(a.p2||'')}</em>`;const q=!a.cur&&byFind(PM[a.k+'|'+a.name]);return q?`<em class="albp">♥ <span class="pic">${apic(q.k,q.hue||0)}</span>${esc(q.name)}</em>`:''})()}</button>${kids.length?`<ul>${kids.map(node).join('')}</ul>`:''}</li>`};
     const roots=all.map((a,i)=>a.pi<0?i:-1).filter(i=>i>=0);
     return `<h3>${esc(Nm(K.k))} <span class="note">(${ng} ${ng===1?'generation':'generationer'})</span></h3><div class="ftree"><ul>${roots.map(node).join('')}</ul></div>`}).join('');
   // helskärm, så att stora släktträd får plats (scrolla åt sidan och nedåt)
@@ -1281,7 +1293,7 @@ function album(){
     if(c){const r=c.getBoundingClientRect(),br=bd.getBoundingClientRect();bd.scrollLeft+=r.left+r.width/2-(br.left+br.width/2);bd.scrollTop+=Math.max(0,r.bottom-br.bottom+20)}}}
   $('ovCard').querySelectorAll('.albc').forEach(b=>b.onclick=()=>{b.classList.remove('wig');void b.offsetWidth;b.classList.add('wig');{const P=pron(b.dataset.g),C=P[0].toUpperCase()+P.slice(1);const d=b.dataset;speak(`Det här är ${d.n}.|${d.c==='1'?C+' växer fortfarande.':d.kid?C+' är '+parent(d.g)+' till '+d.kid+'.':C+' är vuxen.'}${d.mom?'|'+(d.g==='m'?'Hans':'Hennes')+' '+parent(d.mg)+' heter '+d.mom+'.':''}`)}});
   $('closeOv').onclick=()=>$('ov').classList.add('hidden');
-  const n=S.album.length;speak(n?`Du har fött upp ${n} djur!`:'Här samlas alla djur du föder upp.');
+  const n=S.album.filter(a=>!a.by).length;speak(n?`Du har fött upp ${n} djur!`:'Här samlas alla djur du föder upp.');
 }
 // varje djur kommer ihåg hur långt det har kommit
 function petState(){const A=petAll(),k=A.cur;if(!k)return {kind:null};if(!A.pets[k])A.pets[k]={stage:'hunt',p:0};const P=A.pets[k];P.kind=k;return P}
@@ -1664,10 +1676,12 @@ function forest(w,h){
   <path d="M0 ${h*(tall?.36:.32)} Q${w*.5} ${h*(tall?.28:.25)} ${w} ${h*(tall?.36:.32)} V${h} H0Z" fill="url(#grG)"/>
   ${tall?'':`<ellipse cx="${w*.695}" cy="${h*.665}" rx="${s*.55}" ry="${s*.16}" fill="#7fd3ff"/><ellipse cx="${w*.675}" cy="${h*.66}" rx="${s*.2}" ry="${s*.04}" fill="#fff" opacity=".6"/>`}
   <path d="${path}" stroke="#f6e2b3" stroke-width="${s*.13}" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>
+  ${byAny()?(()=>{/* stigen till Grannbyn: grenar av från lekplatsen och försvinner ut till höger. Syns bara när någon har flyttat ut. */const d=`M${(PL[0]+s*.3).toFixed(1)} ${(PL[1]-s*.1).toFixed(1)} C${(w*.72).toFixed(1)} ${(h*.55).toFixed(1)} ${(w*.84).toFixed(1)} ${(h*(tall?.6:.585)).toFixed(1)} ${(w+s*.3).toFixed(1)} ${(h*(tall?.57:.605)).toFixed(1)}`,cx=w-s*.42,cy=h*(tall?.578:.598),c=s*.06;
+    return `<g id="bypath" role="button" aria-label="Stigen till Grannbyn"><path d="${d}" stroke="#f6e2b3" stroke-width="${s*.09}" fill="none" stroke-linecap="round" opacity=".9"/>${[0,1].map(i=>`<path d="M${(cx+i*c*1.5).toFixed(1)} ${(cy-c).toFixed(1)} l${c.toFixed(1)} ${c.toFixed(1)} -${c.toFixed(1)} ${c.toFixed(1)}" stroke="#b39463" stroke-width="${(s*.022).toFixed(1)}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`).join('')}<path d="${d}" stroke="transparent" stroke-width="${s*.3}" fill="none"/></g>`})():''}
   ${playArea(PL[0],PL[1],S2)}${plg}
   ${fl}${mush(w*.06,h*.7,s*.35)}${mush(w*.93,h*.95,s*.3)}${mush(w*(tall?.5:.64),h*.98,s*.25)}${tall?'':pine(w*.03,h*.99,s*1.1,'#2b8a63')}
   ${nightMode==='night'?`<rect width="${w}" height="${h}" fill="#1b2459" opacity=".55"/>${Array.from({length:30},(_,i)=>`<circle opacity="${(.5+r(i+40)*.5).toFixed(2)}" cx="${w*r(i+50)}" cy="${h*r(i+70)*.3}" r="${1.5+r(i+9)*2}" fill="#fff"/>`).join('')}<circle cx="${w*.12}" cy="${h*.1}" r="${s*.22}" fill="#fff6c2"/><circle cx="${w*.12+s*.09}" cy="${h*.1-s*.05}" r="${s*.2}" fill="#3a4378"/>`:''}
-  ${homes}${hideG}${nightMode==='night'?`<rect width="${w}" height="${h}" fill="#1b2459" opacity=".22" pointer-events="none"/>`:''}</svg><div class="wover" style="width:${w}px;height:${h}px">${over}</div><button class="wbook wabc" id="wabc" aria-label="Bokstavsboken"><b>Aa</b></button><button class="wbook walb" id="walb" aria-label="Familjeträdet"><svg viewBox="0 0 24 24"><rect x="10.8" y="14" width="2.4" height="8" rx="1" fill="#a0673a"/><circle cx="12" cy="10" r="8.5" fill="#6cdc7a"/><circle cx="7" cy="8" r="4" fill="#8fe89a"/><path d="M12 7.5 L7.6 13 M12 7.5 L16.4 13" stroke="#2e9e6a" stroke-width="1.3" stroke-linecap="round"/><circle cx="12" cy="6.5" r="2.6" fill="#ff7ab8" stroke="#fff" stroke-width=".8"/><circle cx="7.6" cy="13.2" r="2.2" fill="#5fc2ff" stroke="#fff" stroke-width=".8"/><circle cx="16.4" cy="13.2" r="2.2" fill="#ffd23f" stroke="#fff" stroke-width=".8"/></svg></button><button class="wbook" id="wbook" aria-label="Klistermärkesbok"><svg viewBox="0 0 24 24"><path d="M5 3h11a3 3 0 0 1 3 3v15H7a2 2 0 0 1-2-2z" fill="#ff7ab8"/><path d="M5 19a2 2 0 0 1 2-2h12v4H7a2 2 0 0 1-2-2z" fill="#ffd6ea"/><path d="M12 6l1.2 2.5 2.8.4-2 2 .5 2.7L12 12.3 9.5 13.6l.5-2.7-2-2 2.8-.4z" fill="#ffd23f"/></svg></button>`;
+  ${homes}${hideG}${nightMode==='night'?`<rect width="${w}" height="${h}" fill="#1b2459" opacity=".22" pointer-events="none"/>`:''}</svg><div class="wover" style="width:${w}px;height:${h}px">${over}</div><button class="wbook wabc" id="wabc" aria-label="Bokstavsboken"><b>Aa</b></button><button class="wbook walb" id="walb" aria-label="Familjeträdet">${WALB}</button><button class="wbook" id="wbook" aria-label="Klistermärkesbok"><svg viewBox="0 0 24 24"><path d="M5 3h11a3 3 0 0 1 3 3v15H7a2 2 0 0 1-2-2z" fill="#ff7ab8"/><path d="M5 19a2 2 0 0 1 2-2h12v4H7a2 2 0 0 1-2-2z" fill="#ffd6ea"/><path d="M12 6l1.2 2.5 2.8.4-2 2 .5 2.7L12 12.3 9.5 13.6l.5-2.7-2-2 2.8-.4z" fill="#ffd23f"/></svg></button>`;
 }
 // ---------- överraskningar i skogen: dyker upp ibland och ger stjärnor ----------
 const SURP_GAP=10*60*1000;
@@ -1786,8 +1800,8 @@ function kidName(k){return ACT&&ACT.k===k?ACT.name:(petOf(k)||{}).name||nm(k)}
 // förälder till ungen som växer nu: P.par om den finns, annars senaste vuxna i albumet
 // syskon som bor kvar hemma: vuxna barn till samma förälder som ungen som växer nu.
 // När ett av barnen tar över huset flyttar de andra hemifrån (de finns kvar i albumet).
-function homeSibs(k){const p=petOf(k),a=parOf(k);if(!p||!a||!p.gen)return [];return S.album.filter(x=>x.k===k&&x.par===a.name).slice(-6)}
-function parOf(k){const p=petOf(k);if(p&&p.par)return p.par;const a=S.album.filter(x=>x.k===k&&!x.tw).slice(-1)[0];return a?{name:a.name,g:a.g,hue:a.hue||0}:null}
+function homeSibs(k){const p=petOf(k),a=parOf(k);if(!p||!a||!p.gen)return [];return S.album.filter(x=>x.k===k&&x.par===a.name&&!x.by).slice(-6)}
+function parOf(k){const p=petOf(k);if(p&&p.par)return p.par;const a=S.album.filter(x=>x.k===k&&!x.tw&&!x.by).slice(-1)[0];return a?{name:a.name,g:a.g,hue:a.hue||0}:null}
 function parName(k){const a=parOf(k);return a?`${nm(k)} ${a.name}`:''}
 function hideSay(){if(!HIDE)return;const k=HIDE.k,n=kidName(k),pn=parName(k);
   speak(`${n} har gömt sig!|${pn?`Kan du hjälpa ${pn} att hitta ${pron((petOf(k)||{}).g)==='han'?'honom':'henne'}?|Dra ${pn} dit med fingret.`:'Kan du hitta '+n+'?'}`)}
@@ -1930,7 +1944,7 @@ function hideWire(draw){
 }
 let bedSeen=0,SEEK=null;
 setTimeout(()=>{if(!DEMO)return;const b=document.createElement('button');b.className='demob';b.textContent='Testläge, inget sparas. Tryck för att avsluta.';b.onclick=()=>{location.hash='';location.reload()};document.body.appendChild(b)},0);
-function world(){window._navh=null;main.classList.remove('stkm','pynm','pggame');if(PG){PG=null;pgRotate()}window._hatchTok=null;rbTick();TRY=null;ACT=null;
+function world(){window._navh=null;BY=null;clearInterval(byTimer);main.classList.remove('stkm','pynm','pggame');if(PG){PG=null;pgRotate()}window._hatchTok=null;rbTick();TRY=null;ACT=null;
   if(newV&&askedV!==newV)setTimeout(checkVersion,800);
   bedStart();
   const bed=bedOn(),nNew=bed?(nightMode='night',false):nightRoll(),hid=bed?null:hideRoll();
@@ -1945,6 +1959,7 @@ function world(){window._navh=null;main.classList.remove('stkm','pynm','pggame')
       // på natten sover äggen också, och man letar inte nya ägg förrän det blir dag
       if(nightMode==='night'){const q=petOf(g.dataset.k);if(q&&q.stage==='egg'){speak(`Ägget sover.|Hitta ungarna först, så blir det morgon.`);return}if(!q||q.stage==='hunt'){speak(`Det är natt.|Vi letar ägg när det blir morgon.`);return}}if(hideHomeTap(g.dataset.k))return;main.classList.remove('full');visit(g.dataset.k)}));
     hideWire(draw);pgDragWire(draw);
+    if($('bypath'))$('bypath').addEventListener('click',()=>{if(Date.now()-dragEnd<500)return;main.classList.remove('full');byView()});
     if($('plg'))$('plg').addEventListener('click',()=>{if(Date.now()-dragEnd<500)return;if(bedOn())return bedSay();if(nightMode==='night')return speak('Det är natt.|Lekplatsen är tom tills det blir morgon.');main.classList.remove('full');playground()});
     $('wbook').onclick=stickerBook;
     $('walb').onclick=album;
@@ -2376,8 +2391,117 @@ async function pgGlass(){const M=PG.M,ks=PG.ks,tok=(PG.tok=++pgTokN),alive=()=>P
   await speak('Alla ungarna har fått glass och är mätta och glada!');if(!$('pgq'))return;main.classList.remove('pggame');$('pgq').remove();if(PG&&PG.draw)PG.draw()}
 // ---- tillbaka-pilen: ett steg bakåt. Lek på lekplatsen -> lekplatsen. Lekplatsen -> skogen.
 // Huset -> skogen. Allt som öppnats från ett hus (lekar, ägget, menyn) -> huset. Allt annat -> skogen.
+const WALB=`<svg viewBox="0 0 24 24"><rect x="10.8" y="14" width="2.4" height="8" rx="1" fill="#a0673a"/><circle cx="12" cy="10" r="8.5" fill="#6cdc7a"/><circle cx="7" cy="8" r="4" fill="#8fe89a"/><path d="M12 7.5 L7.6 13 M12 7.5 L16.4 13" stroke="#2e9e6a" stroke-width="1.3" stroke-linecap="round"/><circle cx="12" cy="6.5" r="2.6" fill="#ff7ab8" stroke="#fff" stroke-width=".8"/><circle cx="7.6" cy="13.2" r="2.2" fill="#5fc2ff" stroke="#fff" stroke-width=".8"/><circle cx="16.4" cy="13.2" r="2.2" fill="#ffd23f" stroke="#fff" stroke-width=".8"/></svg>`;
+// ---------- Grannbyn: dit vuxna djur flyttar ----------
+// De som flyttat ut räknas fram ur albumet (alla vuxna utom föräldern i varje hus och barnen som bor hemma hos den).
+// S.by={pairs:[{a:'art|namn',b:'art|namn'|null,t,ok,eggs}],egg:{p,at,seen}|null,next}. Allt nytt, börjar tomt.
+// ok=1: båda saknade egna barn när de flyttade ihop (bara då får paret ägg, högst två). Byns ungar (album-poster med by:1)
+// får aldrig egna barn eller partner, och räknas inte med i reglerna hemma.
+const BYPP=8,BYEGG=5*60e3;let BY=null,byTimer=0;
+const byKey=a=>a.k+'|'+a.name;
+const byFind=key=>{if(!key)return null;const i=key.indexOf('|'),k=key.slice(0,i),n=key.slice(i+1);return S.album.find(a=>a.k===k&&a.name===n&&!a.by)||null};
+const byKids=(a)=>S.album.filter(x=>x.by&&((x.k===a.k&&x.par===a.name)||(x.p2k===a.k&&x.p2===a.name)));
+function byHome(){const s=new Set();KINDS.forEach(K=>{const p=petOf(K.k);if(!p||!p.gen)return;const a=parOf(K.k);if(!a)return;s.add(K.k+'|'+a.name);S.album.forEach(x=>{if(x.k===K.k&&x.par===a.name&&!x.by)s.add(byKey(x))})});return s}
+const byLeaf=a=>!S.album.some(x=>x.k===a.k&&x.par===a.name&&!x.by);
+// paren: den som flyttar ut flyttar ihop med den av en annan art som väntat längst (och som också har, eller inte har, egna barn)
+function byPairs(){petAll();if(!S.by)S.by={pairs:[],egg:null,next:0};const B=S.by,home=byHome(),inP=new Set();B.pairs.forEach(p=>{inP.add(p.a);if(p.b)inP.add(p.b)});let ch=false;
+  S.album.filter(a=>!a.by&&!home.has(byKey(a))&&!inP.has(byKey(a))).forEach(a=>{const key=byKey(a),leaf=byLeaf(a)?1:0;
+    const p=B.pairs.find(p=>!p.b&&p.ok===leaf&&p.a.split('|')[0]!==a.k&&byFind(p.a));
+    if(p)p.b=key;else B.pairs.push({a:key,b:null,t:Date.now(),ok:leaf,eggs:0});inP.add(key);ch=true});
+  if(ch)save();return B.pairs}
+const byAny=()=>{try{return byPairs().length>0}catch(e){return false}};
+const bySleep=()=>bedOn()||(nightMode==='night'&&!!S.night);
+// ett ägg åt gången i hela byn: det dyker upp när man öppnar byn (hos det par som väntat längst) och kläcks efter fem minuter
+function bySpawn(){const B=S.by;if(B.egg||bySleep()||Date.now()<(B.next||0))return;
+  const c=B.pairs.map((p,i)=>({p,i})).filter(({p})=>p.b&&p.ok&&(p.eggs||0)<2&&byFind(p.a)&&byFind(p.b));if(!c.length)return;
+  c.sort((x,y)=>(x.p.eggs||0)-(y.p.eggs||0)||x.i-y.i);const now=Date.now();B.egg={p:c[0].i,at:now+BYEGG,seen:now};save()}
+function byTick(){const B=S.by;if(!B||!B.egg)return false;const now=Date.now();
+  if(bySleep()){B.egg.at+=Math.max(0,now-(B.egg.seen||now));B.egg.seen=now;save();return false} // natten: ägget väntar
+  B.egg.seen=now;if(now<B.egg.at){save();return false}
+  const p=B.pairs[B.egg.p];B.egg=null;B.next=now+(60+Math.random()*60)*60e3;
+  const A=p&&byFind(p.a),C=p&&byFind(p.b);if(A&&C){const par=Math.random()<.5?A:C,oth=par===A?C:A,n=newName();
+    S.album.push({k:par.k,hue:pickHue(par.hue||0),name:n.name,g:n.g,t:now,par:par.name,p2:oth.name,p2k:oth.k,by:1});p.eggs=(p.eggs||0)+1}
+  save();return true}
+const byHash=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return ()=>{h=(h*1103515245+12345)>>>0;return h/4294967296}};
+const byOrder=()=>S.by.pairs.map((p,i)=>i).filter(i=>byFind(S.by.pairs[i].a)).reverse(); // senaste paret först
+function byView(page=null){window._navh=null;main.classList.remove('stkm','pynm','pggame','nightroom');stopWalk();ACT=null;TRY=null;
+  byPairs();bySpawn();byTick();
+  const O=byOrder(),np=Math.max(1,Math.ceil(O.length/BYPP));
+  if(page==null){const e=S.by.egg;page=e?Math.max(0,Math.floor(O.indexOf(e.p)/BYPP)):0}
+  page=Math.max(0,Math.min(np-1,page));BY={page,room:null};
+  document.body.classList.add('forest');main.classList.add('full');$('title').textContent='';
+  const r=main.getBoundingClientRect(),W=Math.max(300,r.width),H=Math.max(300,r.height),u=Math.min(W,H),sl=bySleep();
+  const rr=i=>((Math.sin(i*77.3)+1)/2);
+  const tree=(x,y,s,c)=>`<rect x="${x-s*.07}" y="${y-s*.35}" width="${s*.14}" height="${s*.4}" rx="${s*.04}" fill="#8a5a3c"/><circle cx="${x}" cy="${y-s*.55}" r="${s*.32}" fill="${c}"/><circle cx="${x-s*.2}" cy="${y-s*.42}" r="${s*.22}" fill="${c}"/><circle cx="${x+s*.2}" cy="${y-s*.42}" r="${s*.22}" fill="${c}"/>`;
+  const pine=(x,y,s)=>`<rect x="${x-s*.05}" y="${y-s*.18}" width="${s*.1}" height="${s*.2}" fill="#7a4e33"/><path d="M${x} ${y-s} L${x+s*.32} ${y-s*.15} L${x-s*.32} ${y-s*.15}Z" fill="#2f9e62"/><path d="M${x} ${y-s*1.15} L${x+s*.24} ${y-s*.55} L${x-s*.24} ${y-s*.55}Z" fill="#3bb373"/>`;
+  const flower=(x,y,c)=>`<circle cx="${x}" cy="${y-5}" r="5" fill="${c}"/><circle cx="${x+5}" cy="${y}" r="5" fill="${c}"/><circle cx="${x}" cy="${y+5}" r="5" fill="${c}"/><circle cx="${x-5}" cy="${y}" r="5" fill="${c}"/><circle cx="${x}" cy="${y}" r="3.5" fill="#ffd23f"/>`;
+  const cloud=(x,y,s)=>`<g fill="#fff" opacity=".95"><ellipse cx="${x}" cy="${y}" rx="${s}" ry="${s*.45}"/><ellipse cx="${x-s*.55}" cy="${y+s*.1}" rx="${s*.55}" ry="${s*.35}"/><ellipse cx="${x+s*.6}" cy="${y+s*.12}" rx="${s*.5}" ry="${s*.32}"/></g>`;
+  const bridge=(x,y)=>`<rect x="${x}" y="${y}" width="${u*.08}" height="${u*.042}" rx="${u*.01}" fill="#b07a4f"/>${[0,1,2,3,4].map(i=>`<rect x="${x+u*.005+i*u*.0155}" y="${y}" width="${u*.01}" height="${u*.042}" fill="#c99366"/>`).join('')}<path d="M${x} ${y} q${u*.04} -${u*.02} ${u*.08} 0" stroke="#8a5a3c" stroke-width="${u*.006}" fill="none"/>`;
+  const sunX=W*.24,sunY=H*.11; // solen ligger en bit in, så att knapparna uppe till vänster inte täcker den
+  const st=`M${W*.46} ${H*.33} C${W*.43} ${H*.5} ${W*.56} ${H*.6} ${W*.5} ${H*.75} S${W*.44} ${H*.95} ${W*.5} ${H*1.02}`;
+  let svg=`<svg id="bybg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="position:absolute;inset:0"><defs><linearGradient id="bysk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fdcff"/><stop offset="1" stop-color="#e6f7ff"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#bysk)"/>
+  <circle cx="${sunX}" cy="${sunY}" r="${u*.057}" fill="#ffe066"/><circle cx="${sunX}" cy="${sunY}" r="${u*.077}" fill="#ffe066" opacity=".3"/>${cloud(W*.42,H*.1,u*.06)}${cloud(W*.74,H*.13,u*.055)}
+  <path d="M0 ${H*.26} Q${W*.15} ${H*.14} ${W*.33} ${H*.22} T${W*.7} ${H*.2} T${W} ${H*.22} V${H} H0Z" fill="#b6e88f"/>
+  ${[...Array(9)].map((_,i)=>pine(W*(.03+i*.12+rr(i)*.04),H*(.27+rr(i+3)*.03),u*(.085+rr(i+5)*.037))).join('')}
+  <path d="M0 ${H*.33} Q${W*.3} ${H*.26} ${W*.6} ${H*.32} T${W} ${H*.3} V${H} H0Z" fill="#9fe07a"/>
+  <path d="${st}" stroke="#7cc7f0" stroke-width="${u*.037}" fill="none" stroke-linecap="round"/><path d="${st}" stroke="#bfe9ff" stroke-width="${u*.01}" fill="none" stroke-dasharray="${u*.017} ${u*.027}" stroke-linecap="round"/>
+  <path d="M${-30} ${H*.5} C${W*.2} ${H*.44} ${W*.35} ${H*.62} ${W*.55} ${H*.57} S${W*.85} ${H*.47} ${W+30} ${H*.55}" stroke="#ecd39f" stroke-width="${u*.05}" fill="none" stroke-linecap="round"/>
+  <path d="M${-30} ${H*.9} C${W*.2} ${H*.84} ${W*.35} ${H*1} ${W*.55} ${H*.95} S${W*.85} ${H*.86} ${W+30} ${H*.93}" stroke="#ecd39f" stroke-width="${u*.05}" fill="none" stroke-linecap="round"/>
+  ${bridge(W*.485,H*.555)}${bridge(W*.485,H*.935)}
+  <g id="bypond"><ellipse cx="${W*.27}" cy="${H*.645}" rx="${u*.077}" ry="${u*.027}" fill="#7cc7f0"/><ellipse cx="${W*.27}" cy="${H*.64}" rx="${u*.057}" ry="${u*.017}" fill="#a9ddfa"/><ellipse cx="${W*.25}" cy="${H*.64}" rx="${u*.012}" ry="${u*.006}" fill="#2ec46b"/></g>
+  ${tree(W*.76,H*.66,u*.11,'#4cc47a')}${tree(W*.04,H*.66,u*.1,'#3fb36c')}
+  ${[...Array(26)].map((_,i)=>flower(W*rr(i*3+1),H*(.36+rr(i*5+2)*.6),['#ff6b8a','#ffd23f','#b77cff','#fff'][i%4])).join('')}`;
+  const pos=[[.12,.47],[.33,.43],[.66,.43],[.86,.45],[.13,.86],[.35,.82],[.67,.82],[.87,.84]];
+  const hs=u*.133,as=u*.072,ks=u*.048,idx=O.slice(page*BYPP,page*BYPP+BYPP);let ov='';
+  idx.forEach((pi,j)=>{const p=S.by.pairs[pi],A=byFind(p.a),C=byFind(p.b),[fx,fy]=pos[j],x=fx*W,y=fy*H,hk=A.k;
+    svg+=`<g class="byh" data-p="${pi}" role="button" aria-label="${esc(A.name)}">${HOME[hk](x,y-u*.012,hs)}<rect x="${x-hs*.75}" y="${y-hs*1.15}" width="${hs*1.5}" height="${hs*1.25}" fill="transparent"/></g>`;
+    const kids=[...byKids(A),...(C?byKids(C):[])].filter((v,i,a)=>a.indexOf(v)===i).slice(0,2);
+    const ad=(a,dx)=>`<button class="byan" data-n="${esc(a.name)}" data-k="${a.k}" style="left:${x+dx}px;top:${y-as+u*.015}px;width:${as}px"><div class="wb">${apic(a.k,a.hue||0)}</div></button>`;
+    ov+=C?ad(A,-as-u*.005)+ad(C,u*.005):ad(A,-as/2);
+    kids.forEach((a,i)=>{ov+=`<button class="byan bykid" data-n="${esc(a.name)}" data-k="${a.k}" style="left:${x+(i?as+u*.004:-as-ks-u*.004)}px;top:${y-ks+u*.015}px;width:${ks}px"><div class="wb">${apic(a.k,a.hue||0)}</div></button>`});
+    const egg=S.by.egg&&S.by.egg.p===pi;
+    ov+=`<div class="bylab" style="left:${x}px;top:${y+u*.018}px"><span>${esc(A.name)}${C?' &amp; '+esc(C.name):''}${egg?`<i class="byegg">${eggSvg(A.k,0)}</i>`:''}</span></div>`});
+  svg+=(sl?`<rect width="${W}" height="${H}" fill="#1b2459" opacity=".55"/>${Array.from({length:30},(_,i)=>`<circle opacity="${(.5+rr(i+40)*.5).toFixed(2)}" cx="${W*rr(i+50)}" cy="${H*rr(i+70)*.3}" r="${1.5+rr(i+9)*2}" fill="#fff"/>`).join('')}<circle cx="${sunX+u*.03}" cy="${sunY-u*.02}" r="${u*.05}" fill="#3a4378"/>`:'')+'</svg>';
+  const eggPg=S.by.egg?Math.floor(O.indexOf(S.by.egg.p)/BYPP):-1;
+  const nav=np>1?`${page>0?'<button class="pgarr l" id="byL" aria-label="Tillbaka">‹</button>':''}${page<np-1?'<button class="pgarr r" id="byR" aria-label="Nästa">›</button>':''}
+    <div class="pgdots bydots">${np<=5?[...Array(np)].map((_,i)=>`<b class="${i===page?'on':''}">${i===eggPg&&i!==page?'<i class="byegg">'+eggSvg(S.by.pairs[S.by.egg.p].a.split('|')[0],0)+'</i>':''}</b>`).join(''):`<span class="bynum">${page+1} / ${np}${eggPg>=0&&eggPg!==page?` <i class="byegg">${eggSvg(S.by.pairs[S.by.egg.p].a.split('|')[0],0)}</i> ${eggPg+1}`:''}</span>`}</div>`:'';
+  main.innerHTML=`<div class="byv${sl?' bynight':''}" style="width:${W}px;height:${H}px">${svg}${ov}<div class="bytitle">Grannbyn</div>${nav}</div><button class="wbook walb" id="bywalb" aria-label="Familjeträdet">${WALB}</button>`;
+  if($('byL'))$('byL').onclick=()=>byView(page-1);
+  if($('byR'))$('byR').onclick=()=>byView(page+1);
+  $('bywalb').onclick=album;
+  main.querySelectorAll('.byh').forEach(g=>g.addEventListener('click',()=>byRoom(+g.dataset.p)));
+  main.querySelectorAll('.byan').forEach(b=>b.onclick=()=>{const n=b.dataset.n;if(sl)return speak(`${n} sover.`);b.firstElementChild.classList.remove('happyhop');void b.offsetWidth;b.firstElementChild.classList.add('happyhop');speak(`${n}.|${rnd(SOUND[b.dataset.k]||['Hej!'])}`)});
+  if($('bypond'))$('bypond').addEventListener('click',()=>speak(sl?'Dammen sover också.':rnd(['Plask!','Det kluckar i dammen.','En groda hoppade i vattnet!'])));
+  clearInterval(byTimer);byTimer=setInterval(()=>{if(!$('bybg')){clearInterval(byTimer);return}if(byTick())byView(BY?BY.page:null)},5000);
+  if(window._wr)window.removeEventListener('resize',window._wr);
+  window._wr=()=>{if($('bybg'))byView(BY?BY.page:null)};window.addEventListener('resize',window._wr);
+}
+// inne i ett hus i byn: paret, ungarna och ägget. Pyntet och klistermärkena slumpas fram ur namnen, så huset ser likadant ut varje gång.
+function byRoom(pi){const p=S.by.pairs[pi],A=p&&byFind(p.a);if(!A)return byView();const C=byFind(p.b),k=A.k,R=ROOM[k],sl=bySleep();
+  window._navh=null;BY={page:BY?BY.page:0,room:pi};stopWalk();
+  const r=main.getBoundingClientRect(),w=Math.max(300,r.width),h=Math.max(300,r.height),u=Math.min(w,h),f=R.f,rn=byHash(p.a+(p.b||''));
+  const sh=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(rn()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+  const s=u*.16,items=sh(DECOR[k].filter(it=>it.id!=='regnbage')).slice(0,2+Math.floor(rn()*2)).map(it=>{const [fx,fy]=SLOTS[k][it.id];return `<g class="item">${ITEM[it.id](Math.min(w-s*.5,Math.max(s*.5,fx*w)),Math.min(h-s*.05,Math.max(fy*h,s*1.4)),s,w)}</g>`}).join('');
+  const stk=sh(STICKS).slice(0,3),ssz=u*.12;
+  const kids=[...byKids(A),...(C?byKids(C):[])].filter((v,i,a)=>a.indexOf(v)===i);
+  const pw=u*.36*ADULT,kw=u*.22,egg=S.by.egg&&S.by.egg.p===pi;
+  const ad=(a,x)=>`<button class="rpar byin" data-n="${esc(a.name)}" data-k="${a.k}" style="width:${pw}px;left:${x}px;top:${h*(f+.08)-pw}px" aria-label="${esc(a.name)}"><div class="wb">${apic(a.k,a.hue||0)}</div><span class="sibn">${esc(a.name)}</span></button>`;
+  main.classList.remove('stkm','pynm');main.classList.toggle('nightroom',sl);
+  main.innerHTML=`<svg id="room" class="byroom" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">${R.bg(w,h,f)}${items}</svg>
+    ${stk.map((x,i)=>`<div class="rstk" style="width:${ssz}px;left:${[.06,.4,.78][i]*w}px;top:${(.1+rn()*.18)*h}px">${window.pic(x)}</div>`).join('')}
+    ${ad(A,w*.04)}${C?ad(C,w*.96-pw):''}
+    ${kids.map((a,i)=>`<button class="rpar byin bykid" data-n="${esc(a.name)}" data-k="${a.k}" style="width:${kw}px;left:${w*(i?.6:.3)-kw/2}px;top:${h*(f+.14)-kw}px" aria-label="${esc(a.name)}"><div class="wb">${apic(a.k,a.hue||0)}</div><span class="sibn">${esc(a.name)}</span></button>`).join('')}
+    ${egg?`<button class="regg rest byeggin" id="byeggin" style="width:${u*.2}px;left:${w*.47-u*.1}px;top:${h*(f+.16)-u*.2}px" aria-label="Ägget"><div class="pic">${eggSvg(k,0)}</div>${nestSvg}</button>`:''}`;
+  main.querySelectorAll('.byin').forEach(b=>b.onclick=()=>{const n=b.dataset.n;if(sl)return speak(`${n} sover.`);b.firstElementChild.classList.remove('happyhop');void b.offsetWidth;b.firstElementChild.classList.add('happyhop');
+    const o=b.classList.contains('bykid')?null:(b.dataset.n===A.name?C:A);speak(`${n}.|${o?rnd([`Här bor jag med ${o.name}.`,'Vad roligt att du hälsar på!','Välkommen hem till oss!']):rnd(SOUND[b.dataset.k]||['Hej!'])}`)});
+  if($('byeggin'))$('byeggin').onclick=()=>speak(sl?'Ägget sover.':'Ägget vilar.|Det kläcks snart.');
+  clearInterval(byTimer);byTimer=setInterval(()=>{if(!$('room')||!BY||BY.room!==pi){clearInterval(byTimer);return}if(byTick())byRoom(pi)},5000);
+  if(window._wr)window.removeEventListener('resize',window._wr);
+  window._wr=()=>{if($('room')&&BY&&BY.room===pi)byRoom(pi)};window.addEventListener('resize',window._wr);
+}
 // window._navh = huset man senast gick in i (null i skogen, på lekplatsen och i Bokstavsboken).
 function back(){window._hatchTok=null;stopWalk();hushNow();
+  if(BY){if(BY.room!=null&&$('room')&&$('room').classList.contains('byroom'))return byView(BY.page);if($('bybg'))return world()}
   if(PG&&main.classList.contains('pggame')){PG.tok=++pgTokN;const q=$('pgq');if(q)q.remove();main.classList.remove('pggame');return PG.draw?PG.draw():playground(PG.page)}
   if($('pgbg'))return world();
   const k=window._navh,sh=$('sheet');
@@ -2705,15 +2829,15 @@ async function cared(k,need,msg,extra=1){
     // vem lägger nästa ägg? Den nya vuxna (eller tvillingen) eller mamman/pappan igen (då blir det ett syskon).
     const A={name:P.name||newName().name,g:P.g||'f',hue:P.hue||0},B=P.tw?{name:P.tw.name,g:P.tw.g||'f',hue:P.tw.hue||0}:null,T3=P.tw2?{name:P.tw2.name,g:P.tw2.g||'f',hue:P.tw2.hue||0}:null,prev=parOf(k),litter=[A,B,T3].filter(Boolean);
     // en förälder kan få högst MAXBARN barn (tvillingar och trillingar räknas som flera), sedan tar nästa generation över
-    const nbarn=prev?S.album.filter(a=>a.k===k&&a.par===prev.name).length+litter.length:0,prevOk=prev&&nbarn<MAXBARN;
+    const nbarn=prev?S.album.filter(a=>a.k===k&&a.par===prev.name&&!a.by).length+litter.length:0,prevOk=prev&&nbarn<MAXBARN;
     // alla vuxna i huset går att välja: de nya vuxna, storasyskonen som bor hemma, och mamman/pappan (om hen inte fått för många barn)
-    const homeOld=prev?S.album.filter(a=>a.k===k&&a.par===prev.name).map(a=>({name:a.name,g:a.g||'f',hue:a.hue||0,sib:1})):[];
+    const homeOld=prev?S.album.filter(a=>a.k===k&&a.par===prev.name&&!a.by).map(a=>({name:a.name,g:a.g||'f',hue:a.hue||0,sib:1})):[];
     const opts=[...litter,...homeOld,...(prevOk?[{...prev,old:1}]:[])];let C=A;
     if(opts.length>1){
       const pick=await new Promise(res=>{
         // visas som ett litet släktträd: föräldern överst, alla barn under, de nya vuxna går att välja
         const card=(x,i,cap,cls='')=>`<${i>=0?'button':'div'} class="albc etc ${cls}${i>=0?' twp':''}" ${i>=0?`data-i="${i}"`:''}><span class="pic">${apic(k,x.hue||0)}</span><b>${esc(x.name)}</b><i>${cap}</i></${i>=0?'button':'div'}>`;
-        const sibs=prev?S.album.filter(a=>a.k===k&&a.par===prev.name):[];
+        const sibs=prev?S.album.filter(a=>a.k===k&&a.par===prev.name&&!a.by):[];
         const pi=opts.findIndex(x=>x.old);
         const names=litter.map(x=>x.name),nmL=names.length>1?names.slice(0,-1).join(', ')+' och '+names[names.length-1]:names[0];
         main.innerHTML=`<div class="bubble"><span>${esc(nmL)} ${litter.length>1?'är vuxna':'är vuxen'}! Vem ska lägga nästa ägg?</span></div>
@@ -2725,7 +2849,7 @@ async function cared(k,need,msg,extra=1){
         main.querySelectorAll('.twp').forEach(b=>b.onclick=()=>{if(Date.now()-t0<2000)return;res(+b.dataset.i)})});
       C=opts[pick];
     }
-    const mainK=litter.includes(C)?C:A,rest=litter.filter(x=>x!==mainK),par=prev?prev.name:'',oldSibs=prev?S.album.filter(a=>a.k===k&&a.par===prev.name):[];
+    const mainK=litter.includes(C)?C:A,rest=litter.filter(x=>x!==mainK),par=prev?prev.name:'',oldSibs=prev?S.album.filter(a=>a.k===k&&a.par===prev.name&&!a.by):[];
     P.gen=(P.gen||0)+1;petAll().family.push(k);P.kh=[...(P.kh||[]),C.hue||0];
     S.album.push({k,hue:mainK.hue,name:mainK.name,g:mainK.g,t:Date.now(),par});
     rest.forEach(t=>S.album.push({k,hue:t.hue,name:t.name,g:t.g,t:Date.now(),tw:1,par}));
@@ -3166,6 +3290,7 @@ function gamesMenu(){
   <li><b>Djuren som växer:</b> Man väljer själv Klappa, Leka, Mata eller Bokstäver. Leka slumpar mellan bollen, såpbubblor och kurragömma, aldrig samma två gånger i rad, och ger en stjärna ungefär var tredje gång. Mata blir maten-uppgiften två gånger av tre och annars en bokstavsuppgift. Bokstäver blir Bygg ordet. Ett djur behöver åtta omsorger för att bli vuxet, och bokstavsuppgifter räknas dubbelt.</li>
   <li><b>Överraskningar i skogen:</b> En skattkista, fjäril eller liknande kan dyka upp tidigast tio minuter efter den förra. Man öppnar den med en bokstavsuppgift där bokstaven väljs på samma sätt som ovan.</li>
   <li><b>Nattleken:</b> När djuren vaknar efter sovtimern (eller efter Somna nu under kugghjulet) är det fortfarande natt, och ungarna gömmer sig bakom buskar och i andras hus. Man drar mamman eller pappan till rätt buske eller hus. Ungar som gömmer sig i ett hus kikar ut ungefär var 25:e sekund. Inne i huset blir det slumpvis bubblor eller Ficklampan: rummet är mörkt, man lyser med fingret och hittar filten med rätt bokstav (första trycket på en mörk filt lyser bara upp den). Under de andra filtarna ligger något som börjar på filtens bokstav. Tiden står still tills alla är hittade.</li>
+  <li><b>Grannbyn:</b> När ett djur har flyttat ut syns en liten stig till höger i skogen (två pilar vid dammen). Där bor de utflyttade djuren i egna hus, åtta hus per sida. Varje djur flyttar ihop med ett djur av en annan art. Bara par där ingen redan har barn i släktträdet kan få ägg, högst två per par. Det finns bara ett ägg i hela byn åt gången: det kläcks efter fem minuter, och nästa ägg kommer en till två timmar senare. Ungarna i byn bor kvar hos sina föräldrar och kan inte skötas om, men de syns i familjealbumet. Man kan gå in i husen och titta. På natten sover alla och ägget väntar. Tillbaka till skogen kommer man med pilen uppe till vänster.</li>
   <li><b>Stjärnor:</b> Man får en stjärna när man svarar rätt på första försöket, och ibland när man leker.</li>
   <li><b>Lekplatsen:</b> Mitt i skogen leker alltid minst två ungar (högst fyra), först de som har låg lekmätare. De står kvar där tills man har varit inne på lekplatsen och går ut, då går de hem och två till fyra andra går dit. Går man in i huset hos en unge som är på lekplatsen springer den hem. Man kan också dra ungar och storasyskon från husen till lekplatsen. Är det fullt går först de som kom dit själva hem, sedan de man drog dit tidigast. Mamman eller pappan till den som kom dit sist är också med. Inne på lekplatsen finns lekar med siffror och mönster (Gungan, Sandlådan, Bollen, Rutschkanan, Följa John och Hoppborgen). I Gungan och Hoppborgen skriver barnet siffror med fingret. Talen börjar på 5 och går upp mot inställningen Matte på lekplatsen (standard 10) när barnet svarar rätt direkt, och ner igen vid fel. En lek fyller lekmätaren och ungen växer, men det sista steget till vuxen sker alltid hemma i huset. Med pilarna kommer man till karusellen (3 stjärnor, snurrar i 10 minuter och fyller lekmätaren för ungarna på lekplatsen), hoppborgen (12 stjärnor, köps en gång), glassbilen (2 stjärnor, beställningar i olika färger, fyller mat och lek för ungarna på lekplatsen) och bubbelmaskinen (1 stjärna, 30 sekunder med bubblor med bokstaven på maskinen, fem rätt ger tillbaka stjärnan och fyller lekmätaren).</li>
   <li><b>Regnbågen:</b> Regnbågsfärgen till ett hus räcker en eller två dagar (slumpas vid köpet). Sen tar magin slut, huset får sin vanliga färg igen och regnbågen kan köpas på nytt för stjärnor. Den kostar 3 stjärnor, plus 1 för varje annat hus som har en regnbåge just då. Medan magin är aktiv är chansen att en unge i just det huset blir regnbågsfärgad lika stor som för de andra färgerna (1 på 7, annars 1 på 12).</li>
