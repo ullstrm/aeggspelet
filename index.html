@@ -520,7 +520,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-20_16:00"></script>
+<script src="pics.js?v=2026-12-20_16:06"></script>
 <script>
 {
 // ---------- data ----------
@@ -549,7 +549,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-20 16:00';
+const VERSION = '2026-12-20 16:06';
 const START = {};
 
 // ---------- state ----------
@@ -889,7 +889,7 @@ function restoreAsk(i,label){
 const CHANGELOG=[
   ['20 december',[
     'Rösten säger "en gång", "en boll" och "en rosa" i stället för "ett" när det är en sak.',
-    'Dra en unge från huset till lekplatsen, så leker den där. Är lekplatsen full går den som kom dit sist hem. Ett vanligt tryck på ungen öppnar huset som förut.',
+    'Dra en unge från huset till lekplatsen, så leker den där (alla barn i huset går att dra dit, även storasyskon, och tvillingar kan gå var för sig). På lekplatsen är de lika stora som i huset. Är lekplatsen full går den som kom dit sist hem. Ett vanligt tryck på ungen öppnar huset som förut.',
     'Nattleken: när man hittar en unge bakom en buske kikar den upp ur busken en stund.',
     'Hoppborgen står still när talet blir tvåsiffrigt, och spelet pratar inte medan ungen hoppar.',
     'Ficklampan säger bokstaven direkt: "Hunden Harry gömmer sig under bokstaven b. Kan du hitta honom?"',
@@ -1395,7 +1395,7 @@ function needs(P){
 function setNeed(P,n,v){needs(P);P.need[n]=Math.min(100,v);P.tt[n]=vnow();save()}
 // i skogen visas bara en pratbubbla åt gången: hos det djur som behöver mest, och först när det är riktigt lågt
 function readyEgg(){if(bedOn()||nightMode==='night')return null;const K=KINDS.find(K=>{const p=petOf(K.k);return p&&p.stage==='egg'&&!eggWait(p)});return K?K.k:null}
-function neediest(){let best=null,bv=30;const pk=playKids();KINDS.forEach(K=>{const p=petOf(K.k);if(!p||p.stage!=='grow'||pk.includes(K.k))return;const c=needs(p);if(!c)return;const v=Math.min(...Object.values(c));if(v<bv){bv=v;best=K.k}});return best}
+function neediest(){let best=null,bv=30;const pk=playKindsNow();KINDS.forEach(K=>{const p=petOf(K.k);if(!p||p.stage!=='grow'||pk.includes(K.k))return;const c=needs(p);if(!c)return;const v=Math.min(...Object.values(c));if(v<bv){bv=v;best=K.k}});return best}
 function worst(P){const c=needs(P);if(!c)return null;const n=Object.keys(c).sort((a,b)=>c[a]-c[b])[0];return c[n]<NEEDY?n:null}
 const NEEDIC={mat:()=>window.pic('äpple'),lek:()=>NEEDS[2].svg(),kel:()=>`<svg viewBox="0 0 100 100" class="art"><path d="M50 86 Q10 58 14 34 Q18 14 38 16 Q48 18 50 30 Q52 18 62 16 Q82 14 86 34 Q90 58 50 86Z" fill="#ff4d6d"/><ellipse cx="32" cy="32" rx="7" ry="5" fill="#fff" opacity=".5"/></svg>`};
 const NEEDTXT={mat:k=>`${NmF(k)} är hungrig!`,lek:k=>`${NmF(k)} vill leka!`,kel:k=>`${NmF(k)} vill bli klappad!`};
@@ -1576,14 +1576,14 @@ function forest(w,h){
     // gemensamt för ungar och syskon ute i skogen (ritas i ett eget lager ovanpå skogen)
     const lim=Math.min(w-s*.08,...KINDS.filter(o=>o.k!==K.k&&P[o.k][0]>x&&Math.abs(P[o.k][1]-y)<s*.6).map(o=>P[o.k][0]-s*.9));
     const box=(X,Y,S2)=>`left:${X.toFixed(1)}px;top:${Y.toFixed(1)}px;width:${S2.toFixed(1)}px;height:${S2.toFixed(1)}px`;
-    const kid=(hue,cx,by,r,i,kd)=>`<div class="wand fk${kd?' pgdr':''}"${kd?` data-k="${K.k}"`:''} style="${box(cx-r,by-r*2,r*2)};--wx:${(s*(i?.05:.08)).toFixed(1)}px;animation-duration:${(11+i*1.7).toFixed(1)}s;animation-delay:-${((K.k.length*1.3+i*2.9)%11).toFixed(1)}s"><div class="bobber" style="animation-delay:-${(i*.7).toFixed(1)}s"><svg viewBox="0 0 100 100">${ainner(K.k,hue)}</svg></div></div>`;
+    const kid=(hue,cx,by,r,i,kd,mi,sn)=>`<div class="wand fk${kd?' pgdr':''}"${kd?` data-k="${K.k}" data-i="${mi??''}" data-h="${hue}"${sn?` data-s="${esc(sn)}"`:''}`:''} style="${box(cx-r,by-r*2,r*2)};--wx:${(s*(i?.05:.08)).toFixed(1)}px;animation-duration:${(11+i*1.7).toFixed(1)}s;animation-delay:-${((K.k.length*1.3+i*2.9)%11).toFixed(1)}s"><div class="bobber" style="animation-delay:-${(i*.7).toFixed(1)}s"><svg viewBox="0 0 100 100">${ainner(K.k,hue)}</svg></div></div>`;
     // alla som bor hemma står i en tät grupp framför huset: vuxna syskon bak (högst tre i bredd), ungarna längst fram.
     // rows går bakifrån och fram, varje rad [{hue,r,m}]. Svarar med var ungen (m) hamnade, för behovsbubblan.
     const cluster=(rows,cx,by)=>{let at=null,yb=by,ys=[];for(let ri=rows.length-1;ri>=0;ri--){ys[ri]=yb;yb-=rows[ri][0].r*.62}
       let n=0;rows.forEach((row,ri)=>{const r=row[0].r,gap=r*1.38,wd=(row.length-1)*gap,off=(rows.length-1-ri)%2?r*.4:0;
         const mn=4;let x0=cx-wd/2+off;if(x0-r<mn)x0=mn+r;if(x0+wd+r>lim)x0=Math.max(mn+r,lim-wd-r);
-        row.forEach((t,j)=>{const X=x0+j*gap;if(t.m)at=[X,ys[ri],r];over+=kid(t.hue||0,X,Math.min(h-4,ys[ri]),r,n++,t.kd)})});return at};
-    const adRows=(ad)=>{const r=s*SIBR*(ad.length>3?.66:ad.length>1?.85:1),L=ad.map(a=>({hue:a.hue||0,r})),k3=ad.length===4?2:3,out=[];for(let i=0;i<L.length;i+=k3)out.push(L.slice(i,i+k3));return out};
+        row.forEach((t,j)=>{const X=x0+j*gap;if(t.m)at=[X,ys[ri],r];over+=kid(t.hue||0,X,Math.min(h-4,ys[ri]),r,n++,t.kd,t.i,t.sn)})});return at};
+    const adRows=(ad0)=>{const ad=ad0.filter(a=>!pk.includes(K.k+'@'+a.name)),sd=!bedOn()&&nightMode!=='night'?1:0,r=s*SIBR*(ad.length>3?.66:ad.length>1?.85:1),L=ad.map(a=>({hue:a.hue||0,r,kd:sd,sn:a.name})),k3=ad.length===4?2:3,out=[];for(let i=0;i<L.length;i+=k3)out.push(L.slice(i,i+k3));return out};
     if(!p||p.stage==='hunt')who=`<g class="spark"><circle cx="${x}" cy="${y-s*.25}" r="${s*.18}" fill="#fff" opacity=".85"/><text x="${x}" y="${y-s*.16}" text-anchor="middle" font-size="${s*.26}" font-family="Fredoka,sans-serif" font-weight="700" fill="#9b7bff">?</text></g>`;
     else if(p.stage==='egg'){const rdy=!eggWait(p)&&!bedOn()&&nightMode!=='night';who=`<g class="${rdy?'eggw':''}"><svg x="${x-s*.22}" y="${y-s*.5}" width="${s*.44}" height="${s*.44}" viewBox="0 0 100 100">${eggSvg(K.k,Math.round(p.p/HATCH*4)).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg></g>`;
       // ägget vill ha omsorg: ett hjärta i en bubbla, som när djuren behöver något
@@ -1595,9 +1595,10 @@ function forest(w,h){
     else{const par=p.gen>0,tws=[p.tw,p.tw2].filter(Boolean),ad=homeSibs(K.k),sc=par?.17+.11*Math.min(1,p.p/GROWW):.24+.18*Math.min(1,p.p/GROWW),rk=s*sc;
       // ungen i mitten av främre raden, tvillingarna bredvid. Alla strövar lite (bara CSS i ett eget lager, så det inte blir segt)
       // ungarna går att dra till lekplatsen (tvillingar och trillingar följer med som en grupp)
-      const kd=pgOk(K.k)?1:0,kr=[...(tws[0]?[{hue:tws[0].hue||0,r:rk,kd}]:[]),{hue:p.hue,r:rk,m:1,kd},...(tws[1]?[{hue:tws[1].hue||0,r:rk,kd}]:[])];
-      // ungen är på lekplatsen: bara de vuxna syskonen står vid huset
-      if(pk.includes(K.k)){if(ad.length)cluster(adRows(ad),x+s*.3,y+s*.42)}else{
+      // de ungar som är på lekplatsen står inte vid huset (hela kullen eller bara någon av dem)
+      const away=new Set(pk.filter(e=>pgK(e)===K.k).flatMap(pgMem)),kd=pgOk(K.k)?1:0;
+      const kr=[...(p.tw?[{hue:p.tw.hue||0,r:rk,kd,i:1}]:[]),{hue:p.hue,r:rk,m:1,kd,i:0},...(p.tw2?[{hue:p.tw2.hue||0,r:rk,kd,i:2}]:[])].filter(t=>!away.has(t.i));
+      if(!kr.length){if(ad.length)cluster(adRows(ad),x+s*.3,y+s*.42)}else{
       const [ax,ay]=cluster([...adRows(ad),kr],x+s*.3,y+s*.42)||[x+s*.3,y+s*.42],yy=ay-s*.12;
       const n=K.k===needK?worst(p):null;if(n)bub=`<g class="needb"><circle cx="${ax+s*.1}" cy="${yy-s*sc*2-s*.12}" r="${s*.17}" fill="#fff" stroke="#ff4d6d" stroke-width="4"/><svg x="${ax+s*.1-s*.12}" y="${yy-s*sc*2-s*.24}" width="${s*.24}" height="${s*.24}" viewBox="0 0 100 100">${NEEDIC[n]().replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg></g>`}}
     // på natten kikar ungar som gömmer sig i huset ut ibland och smiter in igen, så att man ser vart föräldern ska
@@ -1612,8 +1613,8 @@ function forest(w,h){
   // lekplatsen: ungarna som är där leker runt sandlådan. Karusellen snurrar mitt på när den är på.
   const S2=s*(tall?.8:.72);let plg='';
   if(karOn()&&!bedOn()&&nightMode!=='night')over+=karHtml(PL[0],PL[1]-S2*.02,S2*.5,true,['#ff4d6d','#3a86ff','#ffd23f','#2ec46b'].map(c=>`<span class="kdot" style="background:${c}"></span>`));
-  {const PM=playMembers(pk),SL=[[-.42,.3],[.42,.32],[-.14,.42],[.16,.44],[-.66,.12],[.66,.14]],pr=s*.19;
-    PM.slice(0,SL.length).forEach((m,i)=>{const X=PL[0]+SL[i][0]*S2,Y=PL[1]+SL[i][1]*S2;over+=`<div class="wand fk pgfk" style="left:${(X-pr).toFixed(1)}px;top:${(Y-pr*2).toFixed(1)}px;width:${(pr*2).toFixed(1)}px;height:${(pr*2).toFixed(1)}px;--wx:${(s*.06).toFixed(1)}px;animation-duration:${(7+i*1.3).toFixed(1)}s;animation-delay:-${(i*2.1).toFixed(1)}s"><div class="bobber" style="animation-duration:.9s;animation-delay:-${(i*.3).toFixed(1)}s"><svg viewBox="0 0 100 100">${ainner(m.k,m.hue)}</svg></div></div>`});
+  {const PM=playMembers(pk),SL=[[-.42,.3],[.42,.32],[-.14,.42],[.16,.44],[-.66,.12],[.66,.14]],pr0=s*.22;
+    PM.slice(0,SL.length).forEach((m,i)=>{const X=PL[0]+SL[i][0]*S2,Y=PL[1]+SL[i][1]*S2,pr=pr0*(m.sz||1);over+=`<div class="wand fk pgfk" style="left:${(X-pr).toFixed(1)}px;top:${(Y-pr*2).toFixed(1)}px;width:${(pr*2).toFixed(1)}px;height:${(pr*2).toFixed(1)}px;--wx:${(s*.06).toFixed(1)}px;animation-duration:${(7+i*1.3).toFixed(1)}s;animation-delay:-${(i*2.1).toFixed(1)}s"><div class="bobber" style="animation-duration:.9s;animation-delay:-${(i*.3).toFixed(1)}s"><svg viewBox="0 0 100 100">${ainner(m.k,m.hue)}</svg></div></div>`});
     if(PM.length)plg+=`<g class="needb"><circle cx="${PL[0]+S2*.05}" cy="${PL[1]-S2*.72}" r="${s*.15}" fill="#fff" stroke="#ff4d6d" stroke-width="4"/><svg x="${PL[0]+S2*.05-s*.1}" y="${PL[1]-S2*.72-s*.1}" width="${s*.2}" height="${s*.2}" viewBox="0 0 100 100">${NEEDIC.lek().replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg></g>`}
   plg=`<g id="plg" role="button" aria-label="Lekplatsen"><rect x="${PL[0]-S2*.66}" y="${PL[1]-S2*.56}" width="${S2*1.32}" height="${S2*.86}" fill="transparent"/>${plg}</g>`;
   return `<svg id="world" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">
@@ -1841,17 +1842,16 @@ function hideHomeTap(k){
 // dra ungar från husen till lekplatsen. Ett vanligt tryck (utan att flytta fingret) öppnar huset som förut.
 function pgDragWire(draw){
   main.querySelectorAll('.pgdr').forEach(el=>{el.style.pointerEvents='auto';el.style.touchAction='none';el.style.cursor='grab';
-    el.onpointerdown=e=>{if(bedOn()||nightMode==='night')return;e.preventDefault();e.stopPropagation();const k=el.dataset.k,sx=e.clientX,sy=e.clientY;let gh=null;hideDrag=true;
+    el.onpointerdown=e=>{if(bedOn()||nightMode==='night')return;e.preventDefault();e.stopPropagation();const k=el.dataset.k,mi=el.dataset.i===''?null:+el.dataset.i,sn=el.dataset.s||null,sx=e.clientX,sy=e.clientY;let gh=null;hideDrag=true;
       const mv=ev=>{if(!gh&&Math.hypot(ev.clientX-sx,ev.clientY-sy)<12)return;
-        if(!gh){const r=el.getBoundingClientRect();gh=document.createElement('div');gh.className='pgghost';gh.style.width=gh.style.height=Math.max(70,r.width*1.15)+'px';gh.innerHTML=apic(k,hueOf(k));document.body.appendChild(gh);
-          main.querySelectorAll(`.pgdr[data-k="${k}"]`).forEach(x=>x.style.opacity='.35')}
+        if(!gh){const r=el.getBoundingClientRect();gh=document.createElement('div');gh.className='pgghost';gh.style.width=gh.style.height=Math.max(70,r.width*1.15)+'px';gh.innerHTML=apic(k,+el.dataset.h||0);document.body.appendChild(gh);el.style.opacity='.35'}
         const z=gh.offsetWidth;gh.style.left=(ev.clientX-z/2)+'px';gh.style.top=(ev.clientY-z*.8)+'px';const pl=$('plg');if(pl){const q=pl.getBoundingClientRect(),m=30,on=ev.clientX>q.left-m&&ev.clientX<q.right+m&&ev.clientY>q.top-m&&ev.clientY<q.bottom+m;gh.classList.toggle('on',on)}};
       const up=ev=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);hideDrag=false;
         if(!gh){if(ev.type==='pointercancel')return;const g=main.querySelector(`.home[data-k="${k}"]`);if(g)g.dispatchEvent(new MouseEvent('click',{bubbles:true}));return}
-        const on=gh.classList.contains('on');gh.remove();dragEnd=Date.now();main.querySelectorAll(`.pgdr[data-k="${k}"]`).forEach(x=>x.style.opacity='');
+        const on=gh.classList.contains('on');gh.remove();dragEnd=Date.now();el.style.opacity='';
         if(!on){speak(rnd(['Släpp på lekplatsen, så får de leka där.','Dra hela vägen till lekplatsen.']));return}
-        const out=pgAdd(k);if(!out)return;draw();const M=playMembers([k]).map(m=>m.name),O=playMembers(out).map(m=>m.name);
-        speak(`${andJ(M)} ${M.length>1?'springer':'springer'} till lekplatsen!${O.length?`|${andJ(O)} går hem.`:''}`)};
+        const out=pgAdd(k,mi,sn);if(!out)return;draw();const M=playMembers([S.pgk[S.pgk.length-1]]).map(m=>m.name),O=playMembers(out).map(m=>m.name);
+        speak(`${andJ(M)} springer till lekplatsen!${O.length?`|${andJ(O)} går hem.`:''}`)};
       addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up)}})}
 function hideWire(draw){
   const svg=$('world');if(!svg||!hides().length)return;
@@ -1941,31 +1941,42 @@ const numW=n=>n<=10?NUMW[n]:String(n),enN=n=>n===1?'en':numW(n),capF=t=>t[0].toU
 const andJ=l=>l.length<2?(l[0]||''):l.slice(0,-1).join(', ')+' och '+l[l.length-1];
 const wt=ms=>new Promise(r=>setTimeout(r,ms));
 let PG=null,pgLeft=[],pgHome=[]; // pgHome: ungar som sprang hem när man gick in i huset, de går inte tillbaka förrän nästa byte
-function pgOk(k){if(bedOn()||nightMode==='night')return false;const p=petOf(k);return !!(p&&p.stage==='grow'&&p.name&&!hideOf(k)&&!INSIDE[k])}
-const pgSize=k=>{const p=petOf(k)||{};return 1+(p.tw?1:0)+(p.tw2?1:0)};
+// S.pgk: vilka som är på lekplatsen. "katt" = hela kullen, "katt#1" = bara en unge ur kullen (0 = ungen, 1 och 2 = tvillingarna), när Rut har dragit dit en själv.
+// "katt@Lova" = ett storasyskon som bor hemma (bara när Rut har dragit dit det).
+const pgK=e=>String(e).split(/[#@]/)[0],pgSib=e=>{const m=String(e).split('@');return m.length>1?homeSibs(m[0]).find(a=>a.name===m[1])||null:null},pgMem=e=>{if(String(e).includes('@'))return pgSib(e)?[9]:[];const p=petOf(pgK(e))||{},all=[0,...(p.tw?[1]:[]),...(p.tw2?[2]:[])];return String(e).includes('#')?all.filter(i=>i===+String(e).split('#')[1]):all};
+const pgKinds=es=>[...new Set(es.map(pgK))];
+function pgOk(k){if(String(k).includes('@'))return !bedOn()&&nightMode!=='night'&&!!pgSib(k);k=pgK(k);if(bedOn()||nightMode==='night')return false;const p=petOf(k);return !!(p&&p.stage==='grow'&&p.name&&!hideOf(k)&&!INSIDE[k])}
+const pgSize=e=>String(e).includes('@')?1:(pgMem(e).length||1);
 const pgLek=k=>{const c=needs(petOf(k));return c?c.lek:100};
 // fyller på lekplatsen: först de som vill leka mest, sedan andra tills det är minst två. Byter inte ut dem som redan är där.
 function pgFill(avoid=[]){
   const cur=(S.pgk||[]).filter(pgOk);let n=cur.reduce((a,k)=>a+pgSize(k),0);
-  const rest=KINDS.map(K=>K.k).filter(k=>pgOk(k)&&!cur.includes(k)&&!pgHome.includes(k)).sort((a,b)=>pgLek(a)-pgLek(b));
+  const rest=KINDS.map(K=>K.k).filter(k=>pgOk(k)&&!cur.some(e=>pgK(e)===k)&&!pgHome.includes(k)).sort((a,b)=>pgLek(a)-pgLek(b));
   const add=k=>{cur.push(k);n+=pgSize(k)};
   rest.filter(k=>pgLek(k)<NEEDY).forEach(k=>{if(n+pgSize(k)<=PGMAX||cur.length<2)add(k)});
-  const more=shuffle(rest.filter(k=>!cur.includes(k)));
+  const more=shuffle(rest.filter(k=>!cur.some(e=>pgK(e)===k)));
   [...more.filter(k=>!avoid.includes(k)),...more.filter(k=>avoid.includes(k))].forEach(k=>{if(cur.length<2&&(n+pgSize(k)<=PGMAX||cur.length<2))add(k)});
   const ch=JSON.stringify(cur)!==JSON.stringify(S.pgk||[]);S.pgk=cur;if(ch)save();return cur}
 function playKids(){if(bedOn()||nightMode==='night')return [];return pgFill(pgLeft)}
-function pgGoHome(k){if(!S.pgk||!S.pgk.includes(k))return false;pgHome.push(k);S.pgk=S.pgk.filter(x=>x!==k);save();return true}
+const playKindsNow=()=>pgKinds(playKids());
+function pgGoHome(k){if(!S.pgk||!S.pgk.some(e=>pgK(e)===k))return false;pgHome.push(k);S.pgk=S.pgk.filter(e=>pgK(e)!==k);save();return true}
 // när man går ut från lekplatsen går ungarna hem och två till fyra nya går dit (helst inte samma)
-function pgRotate(){const old=(S.pgk||[]).slice();pgLeft=old;pgHome=[];S.pgk=[];
+function pgRotate(){const old=pgKinds(S.pgk||[]);pgLeft=old;pgHome=[];S.pgk=[];
   const cand=shuffle(KINDS.map(K=>K.k).filter(k=>pgOk(k)&&!old.includes(k))),want=2+Math.floor(Math.random()*3);let n=0;
   cand.sort((a,b)=>(pgLek(a)<NEEDY?0:1)-(pgLek(b)<NEEDY?0:1));
   cand.forEach(k=>{if(S.pgk.length<want&&(n+pgSize(k)<=PGMAX||S.pgk.length<2)){S.pgk.push(k);n+=pgSize(k)}});
   save();pgFill(old)}
 // Rut drar en unge till lekplatsen: den går dit. Är det fullt går den som kom dit sist hem.
-function pgAdd(k){if(!pgOk(k))return null;pgHome=pgHome.filter(x=>x!==k);const cur=(S.pgk||[]).filter(x=>x!==k&&pgOk(x)),out=[];
-  const size=a=>a.reduce((n,x)=>n+pgSize(x),0);while(cur.length&&size(cur)+pgSize(k)>PGMAX){const o=cur.pop();out.push(o);pgHome.push(o)}
-  cur.push(k);S.pgk=cur;save();pgFill();return out}
-function playMembers(ks){const M=[];ks.forEach(k=>{const p=petOf(k);if(!p)return;M.push({k,name:p.name,hue:p.hue||0});[p.tw,p.tw2].filter(Boolean).forEach(t=>M.push({k,name:t.name,hue:t.hue||0}))});return M}
+// e = "katt" eller "katt#1" (en unge ur en kull). Ensamma ungar sparas som bara "katt".
+function pgAdd(k,i,sn){const p=petOf(k)||{},e=sn?k+'@'+sn:(p.tw||p.tw2)&&i!=null?k+'#'+i:k;if(!pgOk(e))return null;pgHome=pgHome.filter(x=>x!==k);
+  const cur=(S.pgk||[]).filter(x=>x!==e&&pgOk(x)),out=[];
+  const size=a=>a.reduce((n,x)=>n+pgSize(x),0);while(cur.length&&size(cur)+pgSize(e)>PGMAX){const o=cur.pop();out.push(o);if(!cur.some(x=>pgK(x)===pgK(o)))pgHome.push(pgK(o))}
+  cur.push(e);S.pgk=cur;save();pgFill();return out}
+// sz: storleken jämfört med ett vuxet syskon, som i huset (ungarna växer, tvillingarna är lika stora som ungen)
+const kidSz=p=>{const sc=p.gen>0?.17+.11*Math.min(1,p.p/GROWW):.24+.18*Math.min(1,p.p/GROWW);return Math.max(.5,Math.min(1,sc/SIBR))};
+function playMembers(es){const M=[];es.forEach(e=>{const k=pgK(e),p=petOf(k);if(!p)return;
+  if(String(e).includes('@')){const a=pgSib(e);if(a)M.push({k,s:a.name,name:a.name,hue:a.hue||0,sz:1});return}
+  const L=[p,p.tw,p.tw2],sz=kidSz(p);pgMem(e).forEach(i=>{const t=L[i];if(t)M.push({k,i,name:t.name,hue:t.hue||0,sz})})});return M}
 // lekarnas nummer räknas alltid uppåt (även när man gått till skogen och tillbaka), så att en gammal lek aldrig tror att den är igång igen
 let pgTokN=0;
 const karOn=()=>(S.kar||0)>Date.now(),bubOn=()=>(S.bub||0)>Date.now(),hbOwn=()=>!!(S.pg&&S.pg.hb);
@@ -1999,12 +2010,12 @@ function pgBg(w,h,page){const u=Math.min(w,h),r=i=>((Math.sin(i*77.3)+1)/2);
   <rect width="${w}" height="${h}" fill="url(#pgsk)"/>${back}<path d="M0 ${h*.42} Q${w*.5} ${h*.34} ${w} ${h*.42} V${h} H0Z" fill="url(#pggr)"/>${fl}${mid}</svg>`}
 function playground(page=0,quiet=false){if(bubOn())page=2;/* bubbelmaskinen går: man kommer tillbaka till den */window._navh=null;main.classList.remove('stkm','pynm','pggame');ACT=null;TRY=null;rbTick();
   document.body.classList.add('forest');main.classList.add('full');$('title').textContent='';
-  const ks=playKids(),M=playMembers(ks),tok=++pgTokN;PG={page,ks,M,tok};
+  const es=playKids(),ks=pgKinds(es),M=playMembers(es),tok=++pgTokN;PG={page,ks,M,tok};
   const draw=()=>{const r=main.getBoundingClientRect(),w=Math.max(300,r.width),h=Math.max(300,r.height),u=Math.min(w,h),kw=Math.min(u*.2,w/(M.length+1.5));
     const ride=page===1&&karOn(),riders=ride?(M.length?M:playMembers(KINDS.map(K=>K.k).filter(pgOk).slice(0,4))).map(m=>apic(m.k,m.hue)):[];
     main.innerHTML=`${pgBg(w,h,page)}
     ${page===1?karHtml(w*.3,h*.74,u*.52,karOn(),riders,'karb'):''}
-    ${ride?'':`<div class="pgkids" id="pgkids">${M.map((m,i)=>`<button class="pgkid" data-i="${i}" style="width:${kw.toFixed(1)}px" aria-label="${esc(m.name)}"><div class="wb" style="animation-delay:-${(i*.37).toFixed(2)}s">${apic(m.k,m.hue)}</div><span class="sibn">${esc(m.name)}</span></button>`).join('')}</div>`}
+    ${ride?'':`<div class="pgkids" id="pgkids">${M.map((m,i)=>`<button class="pgkid" data-i="${i}" style="width:${(kw*(m.sz||1)).toFixed(1)}px" aria-label="${esc(m.name)}"><div class="wb" style="animation-delay:-${(i*.37).toFixed(2)}s">${apic(m.k,m.hue)}</div><span class="sibn">${esc(m.name)}</span></button>`).join('')}</div>`}
     ${page===2&&bubOn()?'':/* medan bubbelmaskinen går kan man inte bläddra, bara gå tillbaka */`${page>0?'<button class="pgarr l" id="pgL" aria-label="Tillbaka">‹</button>':''}${page<2?'<button class="pgarr r" id="pgR" aria-label="Nästa">›</button>':''}
     <div class="pgdots">${[0,1,2].map(i=>`<b class="${i===page?'on':''}"></b>`).join('')}</div>`}
     ${page===0&&M.length?`<button class="rbtn" id="pgPlay"><svg viewBox="0 0 100 100" width="40" height="40">${NEEDIC.lek().replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg><span>Leka</span></button>`:''}
