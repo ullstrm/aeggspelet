@@ -265,7 +265,7 @@ body.forest{background:linear-gradient(#ffc8ea,#c6e9ff 60%)}body.forest .sun{dis
 .albhead{position:sticky;top:0;z-index:2;background:var(--card);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px 6px}.albhead h2{margin:0}.albhead .btn{margin:0}
 .albbody{flex:1;overflow:auto;padding:0 12px;-webkit-overflow-scrolling:touch}
 .albfull .ftree .albc{width:clamp(96px,10vw,124px)}.albfull .ftree .albc .pic{width:clamp(58px,6.5vw,80px)}
-.albp{display:flex;align-items:center;justify-content:center;gap:3px;font-style:normal;font-size:12px;font-weight:600;color:#7a5cff;margin-top:2px;white-space:nowrap}.albp .pic{width:20px!important;display:inline-block}.albc{position:relative}.byvis{display:flex;flex-direction:column-reverse;align-items:center}.byvis .sibn{margin:0 auto 2px}.albc>.byi{position:absolute;left:7px;top:7px;width:18px;height:18px}.ftree .albc .albp .pic{width:20px}
+.albp{display:flex;align-items:center;justify-content:center;gap:3px;font-style:normal;font-size:12px;font-weight:600;color:#7a5cff;margin-top:2px;white-space:nowrap}.albp .pic{width:20px!important;display:inline-block}.albc{position:relative}.albc.albsel{background:#e6ddff;box-shadow:0 0 0 4px #7a5cff}.byvis{display:flex;flex-direction:column-reverse;align-items:center}.byvis .sibn{margin:0 auto 2px}.albc>.byi{position:absolute;left:7px;top:7px;width:18px;height:18px}.ftree .albc .albp .pic{width:20px}
 .byv{position:absolute;inset:0;overflow:hidden}.byh{cursor:pointer}
 .byan{position:absolute;padding:0;background:none;border:0;z-index:2}.byan .wb svg{width:100%;height:auto;display:block;animation:breathe 4s ease-in-out infinite;transform-origin:50% 100%}
 .bylab{position:absolute;transform:translateX(-50%);z-index:2;pointer-events:none;white-space:nowrap}.bylab span{display:inline-flex;align-items:center;gap:4px;background:#fff;border-radius:10px;padding:1px 9px;font-weight:700;font-size:clamp(13px,1.6vw,17px);color:#2b2550}
@@ -529,7 +529,7 @@ body.cool #main *,body.cool #ov .qz *{pointer-events:none!important}body.cool #m
 </svg>
 </template>
 
-<script src="pics.js?v=2026-12-20_19:31"></script>
+<script src="pics.js?v=2026-12-20_19:33"></script>
 <script>
 {
 // ---------- data ----------
@@ -558,7 +558,7 @@ const BUILD = [
 const MIX = {b:'dp',d:'bq',p:'qb',q:'pd',e:'yä',y:'eui',u:'oy',o:'uå',i:'ej',å:'äöo',ä:'åöe',ö:'äåo',m:'nw',n:'mhu',g:'kj',k:'gh',h:'kn',t:'df',f:'vt',v:'fw',w:'vm',s:'zx',z:'s',x:'sk',l:'ij',j:'ig',r:'l',c:'sk',a:'åä'};
 const STICK = ['🦄','🐸','🚀','🦖','🌈','🐙','🍦','🦁','🎈','🐢','🍓','🐳','🏰','⚽','🦋','🐼','🎸','🍩','🐝','👑'];
 
-const VERSION = '2026-12-20 19:31';
+const VERSION = '2026-12-20 19:33';
 const START = {};
 
 // ---------- state ----------
@@ -911,7 +911,7 @@ function restoreAsk(i,label){
 // ---------- vad är nytt ----------
 const CHANGELOG=[
   ['20 december',[
-    'Grannbyn: inne i husen kan man bjuda hem någon från parets släkter. Tryck på trädknappen, välj vem i albumet, så kommer den och hälsar på. Trädknappen ute i byn är borttagen.',
+    'Grannbyn: inne i husen kan man bjuda hem någon från parets släkter. Tryck på trädknappen, välj hur många som helst i albumet och tryck Klar, så kommer de och hälsar på. Trädknappen ute i byn är borttagen.',
     'Familjealbumet: ett djur som fått ungar i Grannbyn står som mamma eller pappa, även när ungen liknar den andra föräldern.',
     'Familjealbumet: de som bor i Grannbyn har ett litet hus uppe till vänster på kortet, och partnern står med ett hjärta under namnet.',
     'Familjealbumet: ungen som växer hamnade ibland under fel förälder (till exempel under en moster). Nu hänger den under sin riktiga mamma eller pappa. Inget sparat ändras.',
@@ -1290,7 +1290,7 @@ function album(opt){
     const roots=all.map((a,i)=>a.pi<0?i:-1).filter(i=>i>=0);
     return `<h3>${esc(Nm(K.k))} <span class="note">(${ng} ${ng===1?'generation':'generationer'})</span></h3><div class="ftree"><ul>${roots.map(node).join('')}</ul></div>`}).join('');
   // helskärm, så att stora släktträd får plats (scrolla åt sidan och nedåt)
-  $('ovCard').innerHTML=`<div class="albhead"><h2>${opt.pick?'Vem vill hälsa på?':'Familjealbum'}</h2><button class="btn" id="closeOv">Stäng</button></div><div class="albbody"><div class="albin">${sec||'<p>Här samlas alla djur du föder upp. Kläck ett ägg för att börja!</p>'}</div></div>`;
+  $('ovCard').innerHTML=`<div class="albhead"><h2>${opt.pick?'Vem vill hälsa på?':'Familjealbum'}</h2><button class="btn" id="closeOv">${opt.pick?'Klar':'Stäng'}</button></div><div class="albbody"><div class="albin">${sec||'<p>Här samlas alla djur du föder upp. Kläck ett ägg för att börja!</p>'}</div></div>`;
   $('ovCard').classList.add('albfull');$('ov').classList.add('albov');
   $('ov').classList.remove('hidden');
   // breda träd krymps lite så att mer syns, och scrollas så att de som växer nu syns
@@ -1299,9 +1299,10 @@ function album(opt){
   // scrolla så att den som växer nu syns (i det första trädet som är bredare än skärmen)
   if(bd.scrollWidth>bd.clientWidth){const c=[...bd.querySelectorAll('.albc[data-c="1"]')].find(c=>c.closest('.ftree').firstElementChild.getBoundingClientRect().width>bd.clientWidth);
     if(c){const r=c.getBoundingClientRect(),br=bd.getBoundingClientRect();bd.scrollLeft+=r.left+r.width/2-(br.left+br.width/2);bd.scrollTop+=Math.max(0,r.bottom-br.bottom+20)}}}
-  $('ovCard').querySelectorAll('.albc').forEach(b=>b.onclick=()=>{if(opt.pick)return opt.pick(b.dataset);b.classList.remove('wig');void b.offsetWidth;b.classList.add('wig');{const P=pron(b.dataset.g),C=P[0].toUpperCase()+P.slice(1);const d=b.dataset;speak(`Det här är ${d.n}.|${d.c==='1'?C+' växer fortfarande.':d.kid?C+' är '+parent(d.g)+' till '+d.kid+'.':C+' är vuxen.'}${d.mom?'|'+(d.g==='m'?'Hans':'Hennes')+' '+parent(d.mg)+' heter '+d.mom+'.':''}`)}});
-  $('closeOv').onclick=()=>$('ov').classList.add('hidden');
-  if(opt.pick)return speak('Vem vill hälsa på?|Tryck på någon i släkten.');const n=S.album.filter(a=>!a.by).length;speak(n?`Du har fött upp ${n} djur!`:'Här samlas alla djur du föder upp.');
+  if(opt.isSel)$('ovCard').querySelectorAll('.albc').forEach(b=>b.classList.toggle('albsel',opt.isSel(b.dataset)));
+  $('ovCard').querySelectorAll('.albc').forEach(b=>b.onclick=()=>{if(opt.pick){if(opt.pick(b.dataset))b.classList.toggle('albsel');return}b.classList.remove('wig');void b.offsetWidth;b.classList.add('wig');{const P=pron(b.dataset.g),C=P[0].toUpperCase()+P.slice(1);const d=b.dataset;speak(`Det här är ${d.n}.|${d.c==='1'?C+' växer fortfarande.':d.kid?C+' är '+parent(d.g)+' till '+d.kid+'.':C+' är vuxen.'}${d.mom?'|'+(d.g==='m'?'Hans':'Hennes')+' '+parent(d.mg)+' heter '+d.mom+'.':''}`)}});
+  $('closeOv').onclick=()=>{$('ov').classList.add('hidden');if(opt.done)opt.done()};
+  if(opt.pick)return speak('Vem vill hälsa på?|Tryck på dem som ska komma, och sen Klar.');const n=S.album.filter(a=>!a.by).length;speak(n?`Du har fött upp ${n} djur!`:'Här samlas alla djur du föder upp.');
 }
 // varje djur kommer ihåg hur långt det har kommit
 function petState(){const A=petAll(),k=A.cur;if(!k)return {kind:null};if(!A.pets[k])A.pets[k]={stage:'hunt',p:0};const P=A.pets[k];P.kind=k;return P}
@@ -2486,7 +2487,7 @@ function byView(page=null){window._navh=null;main.classList.remove('stkm','pynm'
 }
 // inne i ett hus i byn: paret, ungarna och ägget. Pyntet och klistermärkena slumpas fram ur namnen, så huset ser likadant ut varje gång.
 function byRoom(pi){const p=S.by.pairs[pi],A=p&&byFind(p.a);if(!A)return byView();const C=byFind(p.b),k=A.k,R=ROOM[k],sl=bySleep();
-  window._navh=null;const vis=BY&&BY.room===pi&&!sl?BY.vis:null;BY={page:BY?BY.page:0,room:pi,vis};stopWalk();
+  window._navh=null;const vis=BY&&BY.room===pi&&!sl&&Array.isArray(BY.vis)?BY.vis:[];BY={page:BY?BY.page:0,room:pi,vis};stopWalk();
   const r=main.getBoundingClientRect(),w=Math.max(300,r.width),h=Math.max(300,r.height),u=Math.min(w,h),f=R.f,rn=byHash(p.a+(p.b||''));
   const sh=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(rn()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
   const s=u*.16,items=sh(DECOR[k].filter(it=>it.id!=='regnbage')).slice(0,2+Math.floor(rn()*2)).map(it=>{const [fx,fy]=SLOTS[k][it.id];return `<g class="item">${ITEM[it.id](Math.min(w-s*.5,Math.max(s*.5,fx*w)),Math.min(h-s*.05,Math.max(fy*h,s*1.4)),s,w)}</g>`}).join('');
@@ -2499,7 +2500,8 @@ function byRoom(pi){const p=S.by.pairs[pi],A=p&&byFind(p.a);if(!A)return byView(
     ${stk.map((x,i)=>`<div class="rstk" style="width:${ssz}px;left:${[.06,.4,.78][i]*w}px;top:${(.1+rn()*.18)*h}px">${window.pic(x)}</div>`).join('')}
     ${ad(A,w*.04)}${C?ad(C,w*.96-pw):''}
     ${kids.map((a,i)=>`<button class="rpar byin bykid" data-n="${esc(a.name)}" data-k="${a.k}" style="width:${kw}px;left:${w*(i?.6:.3)-kw/2}px;top:${h*(f+.14)-kw}px" aria-label="${esc(a.name)}"><div class="wb">${apic(a.k,a.hue||0)}</div><span class="sibn">${esc(a.name)}</span></button>`).join('')}
-    ${vis?`<button class="rpar byin byvis" data-n="${esc(vis.n)}" data-k="${vis.k}" style="width:${pw*.8}px;left:${w*.5-pw*.4}px;top:${h*(f-.03)-pw*.8}px" aria-label="${esc(vis.n)}"><div class="wb">${apic(vis.k,+vis.h||0)}</div><span class="sibn">${esc(vis.n)}</span></button>`:''}
+    ${(()=>{/* besökarna står på rad längst bak; ju fler, desto mindre och tätare */const n=vis.length,vw=Math.min(pw*.8,w*.62/Math.max(1,n)*1.25),x0=w*.5-(Math.min(n,1e3)-1)*vw*.4;
+      return vis.map((v,i)=>`<button class="rpar byin byvis" data-n="${esc(v.n)}" data-k="${v.k}" style="width:${vw}px;left:${x0+i*vw*.8-vw/2}px;top:${h*(f-.03)-vw+(i%2)*vw*.08}px" aria-label="${esc(v.n)}"><div class="wb">${apic(v.k,+v.h||0)}</div><span class="sibn">${esc(v.n)}</span></button>`).join('')})()}
     ${sl?'':`<button class="wbook" id="byvisit" style="left:max(14px,env(safe-area-inset-left))" aria-label="Bjud hem någon från släkten">${WALB}</button>`}
     ${egg?`<button class="regg rest byeggin" id="byeggin" style="width:${u*.2}px;left:${w*.47-u*.1}px;top:${h*(f+.16)-u*.2}px" aria-label="Ägget"><div class="pic">${eggSvg(k,0)}</div>${nestSvg}</button>`:''}`;
   main.querySelectorAll('.byin').forEach(b=>b.onclick=()=>{const n=b.dataset.n;if(sl)return speak(`${n} sover.`);b.firstElementChild.classList.remove('happyhop');void b.offsetWidth;b.firstElementChild.classList.add('happyhop');
@@ -2507,8 +2509,12 @@ function byRoom(pi){const p=S.by.pairs[pi],A=p&&byFind(p.a);if(!A)return byView(
   if($('byeggin'))$('byeggin').onclick=()=>speak(sl?'Ägget sover.':'Ägget vilar.|Det kläcks snart.');
   // hälsa på: familjealbumet öppnas med bara parets släkter, och den man trycker på kommer på besök (sparas inte)
   if($('byvisit'))$('byvisit').onclick=()=>{const home=new Set([A,C,...kids].filter(Boolean).map(x=>x.k+'|'+x.name));
-    album({only:[...new Set([A.k,C&&C.k].filter(Boolean))],pick:d=>{if(home.has(d.k+'|'+d.n))return speak(`${d.n} bor ju här!`);
-      $('ov').classList.add('hidden');BY.vis={k:d.k,n:d.n,h:d.h};byRoom(pi);speak(`${d.n} kommer och hälsar på!`)}})};
+    const sel=new Map((BY.vis||[]).map(v=>[v.k+'|'+v.n,v]));
+    album({only:[...new Set([A.k,C&&C.k].filter(Boolean))],isSel:d=>sel.has(d.k+'|'+d.n),
+      pick:d=>{const key=d.k+'|'+d.n;if(home.has(key)){speak(`${d.n} bor ju här!`);return false}
+        if(sel.has(key)){sel.delete(key);speak(`${d.n} stannar hemma.`)}else{sel.set(key,{k:d.k,n:d.n,h:d.h});speak(`${d.n} följer med!`)}return true},
+      done:()=>{const old=new Set((BY.vis||[]).map(v=>v.k+'|'+v.n)),nw=[...sel.values()].filter(v=>!old.has(v.k+'|'+v.n));BY.vis=[...sel.values()];byRoom(pi);
+        if(nw.length)speak(`${nw.map(v=>v.n).join(', ').replace(/, ([^,]*)$/,' och $1')} kommer och hälsar på!`)}})};
   clearInterval(byTimer);byTimer=setInterval(()=>{if(!$('room')||!BY||BY.room!==pi){clearInterval(byTimer);return}if(byTick())byRoom(pi)},5000);
   if(window._wr)window.removeEventListener('resize',window._wr);
   window._wr=()=>{if($('room')&&BY&&BY.room===pi)byRoom(pi)};window.addEventListener('resize',window._wr);
@@ -3304,7 +3310,7 @@ function gamesMenu(){
   <li><b>Djuren som växer:</b> Man väljer själv Klappa, Leka, Mata eller Bokstäver. Leka slumpar mellan bollen, såpbubblor och kurragömma, aldrig samma två gånger i rad, och ger en stjärna ungefär var tredje gång. Mata blir maten-uppgiften två gånger av tre och annars en bokstavsuppgift. Bokstäver blir Bygg ordet. Ett djur behöver åtta omsorger för att bli vuxet, och bokstavsuppgifter räknas dubbelt.</li>
   <li><b>Överraskningar i skogen:</b> En skattkista, fjäril eller liknande kan dyka upp tidigast tio minuter efter den förra. Man öppnar den med en bokstavsuppgift där bokstaven väljs på samma sätt som ovan.</li>
   <li><b>Nattleken:</b> När djuren vaknar efter sovtimern (eller efter Somna nu under kugghjulet) är det fortfarande natt, och ungarna gömmer sig bakom buskar och i andras hus. Man drar mamman eller pappan till rätt buske eller hus. Ungar som gömmer sig i ett hus kikar ut ungefär var 25:e sekund. Inne i huset blir det slumpvis bubblor eller Ficklampan: rummet är mörkt, man lyser med fingret och hittar filten med rätt bokstav (första trycket på en mörk filt lyser bara upp den). Under de andra filtarna ligger något som börjar på filtens bokstav. Tiden står still tills alla är hittade.</li>
-  <li><b>Grannbyn:</b> När ett djur har flyttat ut syns en liten stig till höger i skogen (två pilar vid dammen). Där bor de utflyttade djuren i egna hus, åtta hus per sida. Varje djur flyttar ihop med ett djur av en annan art. Bara par där ingen redan har barn i släktträdet kan få ägg, högst två per par. Det finns bara ett ägg i hela byn åt gången: det kläcks efter fem minuter, och nästa ägg kommer en till två timmar senare. Ungarna i byn bor kvar hos sina föräldrar och kan inte skötas om, men de syns i familjealbumet. I albumet har alla som bor i byn ett litet hus uppe till vänster på kortet, och partnern står med ett hjärta under namnet. Man kan gå in i husen och titta. Inne i ett hus finns knappen med trädet: då öppnas familjealbumet med bara parets släkter, och den man trycker på kommer och hälsar på (tills man går ut). På natten sover alla och ägget väntar. Tillbaka till skogen kommer man med pilen uppe till vänster.</li>
+  <li><b>Grannbyn:</b> När ett djur har flyttat ut syns en liten stig till höger i skogen (två pilar vid dammen). Där bor de utflyttade djuren i egna hus, åtta hus per sida. Varje djur flyttar ihop med ett djur av en annan art. Bara par där ingen redan har barn i släktträdet kan få ägg, högst två per par. Det finns bara ett ägg i hela byn åt gången: det kläcks efter fem minuter, och nästa ägg kommer en till två timmar senare. Ungarna i byn bor kvar hos sina föräldrar och kan inte skötas om, men de syns i familjealbumet. I albumet har alla som bor i byn ett litet hus uppe till vänster på kortet, och partnern står med ett hjärta under namnet. Man kan gå in i husen och titta. Inne i ett hus finns knappen med trädet: då öppnas familjealbumet med bara parets släkter, och man trycker på alla som ska komma (vilka som helst i släkterna, hur många som helst) och sen Klar. De hälsar på tills man går ut. På natten sover alla och ägget väntar. Tillbaka till skogen kommer man med pilen uppe till vänster.</li>
   <li><b>Stjärnor:</b> Man får en stjärna när man svarar rätt på första försöket, och ibland när man leker.</li>
   <li><b>Lekplatsen:</b> Mitt i skogen leker alltid minst två ungar (högst fyra), först de som har låg lekmätare. De står kvar där tills man har varit inne på lekplatsen och går ut, då går de hem och två till fyra andra går dit. Går man in i huset hos en unge som är på lekplatsen springer den hem. Man kan också dra ungar och storasyskon från husen till lekplatsen. Är det fullt går först de som kom dit själva hem, sedan de man drog dit tidigast. Mamman eller pappan till den som kom dit sist är också med. Inne på lekplatsen finns lekar med siffror och mönster (Gungan, Sandlådan, Bollen, Rutschkanan, Följa John och Hoppborgen). I Gungan och Hoppborgen skriver barnet siffror med fingret. Talen börjar på 5 och går upp mot inställningen Matte på lekplatsen (standard 10) när barnet svarar rätt direkt, och ner igen vid fel. En lek fyller lekmätaren och ungen växer, men det sista steget till vuxen sker alltid hemma i huset. Med pilarna kommer man till karusellen (3 stjärnor, snurrar i 10 minuter och fyller lekmätaren för ungarna på lekplatsen), hoppborgen (12 stjärnor, köps en gång), glassbilen (2 stjärnor, beställningar i olika färger, fyller mat och lek för ungarna på lekplatsen) och bubbelmaskinen (1 stjärna, 30 sekunder med bubblor med bokstaven på maskinen, fem rätt ger tillbaka stjärnan och fyller lekmätaren).</li>
   <li><b>Regnbågen:</b> Regnbågsfärgen till ett hus räcker en eller två dagar (slumpas vid köpet). Sen tar magin slut, huset får sin vanliga färg igen och regnbågen kan köpas på nytt för stjärnor. Den kostar 3 stjärnor, plus 1 för varje annat hus som har en regnbåge just då. Medan magin är aktiv är chansen att en unge i just det huset blir regnbågsfärgad lika stor som för de andra färgerna (1 på 7, annars 1 på 12).</li>
